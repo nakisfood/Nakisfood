@@ -166,7 +166,7 @@
   window.print = function(){};
 
   /* ---------------- 3) GEMEINSAME DATEN ---------------- */
-  const SH = /^nakis_(urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|mig_satgeri_hk_1203|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
+  const SH = /^nakis_(urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_satgeri_hk_1203|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
   const isSh = k => SH.test(String(k)); window.npIsSh = isSh;
   const RAW_SET = Storage.prototype.setItem, RAW_REM = Storage.prototype.removeItem, RAW_GET = Storage.prototype.getItem;
   const LS = (()=>{ try{ const s = window.localStorage; RAW_SET.call(s,'np_t','1'); RAW_REM.call(s,'np_t'); return s; }catch(e){ return null; } })();
@@ -1427,7 +1427,7 @@ body.subeonly #toolOv{left:0!important}
       <button class="icon" id="btnSetClose" title="Kapat">✕</button>
     </div>
     <div class="mbody">
-      <div class="section">Ürün Grupları</div>
+      <div class="section">Ürün Grupları Tanımlama</div>
       <p class="hint" style="margin-top:0">Burada tanımladığınız gruplar ürün kartında listeden seçilir. Adı doğrudan kutuda düzeltebilir, 🗑 ile silebilirsiniz.</p>
       <input id="grpSearch" placeholder="🔍 Grup ara…" autocomplete="off" style="width:100%;box-sizing:border-box;margin-bottom:10px">
       <div id="grpList" style="display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;padding-right:4px"></div>
@@ -1653,9 +1653,17 @@ let grpNewSet = new Set();   // bu oturumda yeni eklenen gruplar (yeşil vurgula
 /* 03.12.: Vakıf indirim oranı = (Market − Vakıf) ÷ Market; yukarı yuvarlanır (7,58 → 8). Grup oranı = grupta en çok görülen oran. Satış fiyatlarına dokunulmaz. */
 function npDiscOf(p){ const V = vakifL(), B = discBase; if(!p || V===B) return null; const v = num(p.fiyat?.[V-1]), m = num(p.fiyat?.[B-1]); if(v==null || m==null || !m) return null; return (m-v)/m*100; }
 function npDiscUp(x){ return x==null ? null : Math.ceil(Math.round(x*10000)/10000 - 1e-9); }
-function npGrpDisc(g){ const L = products.filter(p=>!p.pasif && (p.grup||'')===g).map(p=>({p, d:npDiscOf(p)})).filter(x=>x.d!=null); if(!L.length) return null;
+/* 03.12.: grup indirim oranları (Sedat Bey'in kalıbı) — tanımlıysa o oran, değilse grupta en çok görülen oran */
+const NP_GIR0 = {'TÜM KIRMIZI ET':5,'DON KIRMIZI ET':5,'KUZU ET':5,'BAKLIYAT':5,'TAZE BEYAZ ET':8,'BAL':8,'CEREZ':8,'DIGER GIDALAR':8,'HURMA':8,'KOZMETIK':8,'SEKER':8,'TEMIZLIK ÜRÜNLERI':8,'UNLU MAMULLER':8,'ZEYTIN':8};
+function npGirGet(){ try{ const v = JSON.parse(localStorage.getItem('nakis_grup_indirim_v1')||'null'); if(v && typeof v==='object') return v; }catch(e){} return Object.assign({}, NP_GIR0); }
+function npGirSet(o){ try{ localStorage.setItem('nakis_grup_indirim_v1', JSON.stringify(o)); return true; }catch(e){ return false; } }
+function npGirRate(g){ const o = npGirGet(), k = Object.keys(o).find(x=>norm(x)===norm(g||'')); const v = k!=null ? num(o[k]) : null; return v==null ? null : v; }
+/* hedef Market = Vakıf ÷ (1 − oran), kuruşa yuvarlı; mevcut Market kuruş farkıyla aynıysa uyuyor sayılır */
+function npMarketHedef(p, r){ const V = vakifL(), v = num(p.fiyat?.[V-1]); if(v==null || r==null || r>=100) return null; return Math.round((v/(1-r/100) + 1e-9)*100)/100; }
+function npGrpDisc(g){ const L = products.filter(p=>!p.pasif && (p.grup||'')===g).map(p=>({p, d:npDiscOf(p)})).filter(x=>x.d!=null); const def = npGirRate(g); if(!L.length && def==null) return null;
   const c = new Map(); L.forEach(x=>{ const r = npDiscUp(x.d); c.set(r, (c.get(r)||0)+1); });
   let rate = null, best = -1; [...c.entries()].forEach(([r,n])=>{ if(n>best || (n===best && r>rate)){ best = n; rate = r; } });
+  if(def!=null){ const B = discBase; return {rate:def, def:true, n:L.length, c, diff:L.filter(x=>{ const h = npMarketHedef(x.p, def), m = num(x.p.fiyat?.[B-1]); return h==null || m==null || Math.abs(h-m)>0.011; }).length, zero:L.filter(x=>Math.abs(x.d)<0.005).length}; }
   return {rate, n:L.length, c, diff:L.filter(x=>npDiscUp(x.d)!==rate).length, zero:L.filter(x=>Math.abs(x.d)<0.005).length}; }
 function npDiscBadge(g){ const G = npGrpDisc(g); if(!G) return '<span class="na" style="font-size:12px;width:150px;text-align:right">–</span>';
   return `<span style="width:150px;text-align:right;font-size:12.5px;white-space:nowrap" title="${esc([...G.c.entries()].sort((a,b)=>b[1]-a[1]).map(([r,n])=>'%'+r+': '+n+' '+tr('ürün')).join(' · '))}">${G.rate===0?'= ':'🏷 '}<b>%${G.rate}</b>${G.diff?` <span style="color:#b45309;font-weight:700">⚠ ${G.diff} ${esc(tr('farklı'))}</span>`:' <span style="color:#137333">✔</span>'}</span>`; }
@@ -1663,7 +1671,7 @@ window.openDiscRep = function(){ if(!can('dash') && !can('rapor')) return alert(
   openTool('Vakıf İndirim Oranları', 1200, { render(){ const DR = window.__DR, V = vakifL(), B = discBase, fE = v => v==null ? '–' : fmtN(v,2)+' €';
     const grps = [...new Set(products.filter(p=>!p.pasif).map(p=>p.grup||'').filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
     const sum = grps.map(g=>[g, npGrpDisc(g)]).filter(x=>x[1]);
-    const rows = []; (DR.g ? [DR.g] : grps).forEach(g=>{ const G = npGrpDisc(g); products.filter(p=>!p.pasif && (p.grup||'')===g).sort((a,b)=>String(a.ad).localeCompare(String(b.ad),'tr')).forEach(p=>{ const d = npDiscOf(p); if(d==null) return; const r = npDiscUp(d), ok = G && r===G.rate; if(DR.only && ok) return; rows.push({g, p, d, r, G, ok}); }); });
+    const rows = []; (DR.g ? [DR.g] : grps).forEach(g=>{ const G = npGrpDisc(g); products.filter(p=>!p.pasif && (p.grup||'')===g).sort((a,b)=>String(a.ad).localeCompare(String(b.ad),'tr')).forEach(p=>{ const d = npDiscOf(p); if(d==null) return; const r = npDiscUp(d), ok = G && (G.def ? (()=>{ const h = npMarketHedef(p, G.rate), m = num(p.fiyat?.[discBase-1]); return h!=null && m!=null && Math.abs(h-m)<=0.011; })() : r===G.rate); if(DR.only && ok) return; rows.push({g, p, d, r, G, ok}); }); });
     $('toolBody').innerHTML = `<div class="dnote" style="margin-bottom:8px">${esc(tr('İndirim oranı'))} = (${esc(lvName(B))} − ${esc(lvName(V))}) ÷ ${esc(lvName(B))}. ${esc(tr('Küsurat yukarı yuvarlanır (7,58 → 8). Grup oranı = grupta en çok görülen oran. Satış fiyatlarına dokunulmaz.'))}</div>
       <div class="tbar" style="gap:10px"><label>${esc(tr('Grup'))} <select data-dr="g"><option value="">${esc(tr('Tüm gruplar'))}</option>${grps.map(g=>`<option ${DR.g===g?'selected':''}>${esc(g)}</option>`).join('')}</select></label>
         <label><input type="checkbox" data-dr="only" ${DR.only?'checked':''}> ${esc(tr('Sadece grup oranından farklı olanlar'))}</label><span class="na">${rows.length} ${esc(tr('ürün'))}</span></div>
@@ -3595,7 +3603,8 @@ function homeSections(){
       ['plus','Yeni Ürün','ekle',()=>newProdAsk()],
       ['report','Ürün Kataloğu',null,()=>openCatalog()],
       ['layers','Ürün Şablonları',null,()=>openTpl()],
-      ['cubes','Ürün Grupları','gruplar',()=>$('btnSettings').click()],
+      ['cubes','Ürün Grupları Tanımlama','gruplar',()=>$('btnSettings').click()],
+      ['tag','Ürün Grupları İndirim Tanımlama','topfiyat',()=>openGrpInd()],
       ['tag','Fiyat Adları','fadlari',()=>$('btnNames').click()]
     ]],
     ['arac','Fiyat Araçları','c-green',[
@@ -10695,7 +10704,7 @@ i18nAdd({
       all['Fatura Yükle (PDF)'] = ['up','Fatura Yükle (PDF)','fatyukle',()=>{ if(can('fatyukle')) $('fatFile').click(); }];
       const out = [
         mk('mus','Müşteriler','c-blue', pick(['Müşteri Listesi','Yeni Müşteri','Müşteri Grupları','Müşteri Fiyat Seviyeleri','Tedarikçiler','Müşteriye Teklif','Kampanya İlanı','Fiyat Karşılaştırma'])),
-        mk('prd','Ürünler','c-gray', pick(['Ürün Listesi','Yeni Ürün','Ürün Şablonları','Hazır Kataloglar','Ürün Grupları',"Excel'den İçe Aktar",'Etiket & Fiyat Listesi'])),
+        mk('prd','Ürünler','c-gray', pick(['Ürün Listesi','Yeni Ürün','Ürün Şablonları','Hazır Kataloglar','Ürün Grupları Tanımlama','Ürün Grupları İndirim Tanımlama',"Excel'den İçe Aktar",'Etiket & Fiyat Listesi'])),
         mk('fiyr','Satış & Alış','c-teal', pick(['Satış','Alış','Fatura Yükle (PDF)','Fiyat Adları','Son Değişiklikler'])),
         mk('stk','Stoklar','c-green', pick(['Stok & Sipariş Önerisi']))
       ];
@@ -11554,7 +11563,7 @@ i18nAdd({"Resim yükle": "Bild hochladen"});
       d[3].forEach(t=>{ const tgt = /Afiş/.test(t[1]) ? prd : veri; if(tgt){ if(!tgt[3].some(x=>x[1]===t[1])) tgt[3].push(t); } });
       if(prd && veri) s.splice(s.indexOf(d), 1); }
     const prd2 = s.find(x=>x[0]==='prd'); let fa = null; s.forEach(x=>{ x[3] = x[3].filter(t=>{ if(t[1]==='Fiyat Adları'){ fa = t; return false; } return true; }); });
-    if(fa && prd2){ fa = fa.slice(); fa[1] = 'Fiyat Seviyeleri'; const gi = prd2[3].findIndex(t=>t[1]==='Ürün Grupları'); prd2[3].splice(gi>=0 ? gi+1 : prd2[3].length, 0, fa); }
+    if(fa && prd2){ fa = fa.slice(); fa[1] = 'Fiyat Seviyeleri'; const gi = prd2[3].findIndex(t=>t[1]==='Ürün Grupları İndirim Tanımlama'); prd2[3].splice(gi>=0 ? gi+1 : prd2[3].length, 0, fa); }
     const DROP = ["Excel'den İçe Aktar", 'Rapor (Excel / PDF)', "Excel'e Aktar"]; s.forEach(x=>{ x[3] = x[3].filter(t=>!DROP.includes(t[1])); });
     { const fr = s.findIndex(x=>x[0]==='fiyr'); if(fr>=0) s.splice(fr,1); }
     for(let i=s.length-1;i>=0;i--){ if(!s[i][3].length && s[i][0]!=='prd') s.splice(i,1); }
@@ -12690,6 +12699,55 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     #npBasBox label{display:flex!important;flex-direction:column;gap:4px;font-weight:800;color:#0C447C;font-size:12px}#overlay label[hidden]{display:none!important}#npBasBox input{border:2px solid #185FA5!important;font-size:15px!important;font-weight:800;padding:5px 9px!important;background:#fff}
     @media (max-width:700px){#npBasBox{width:100%;min-width:0}}`; document.head.appendChild(st);
   setInterval(()=>{ const t = document.querySelector('#npBasBox [data-i18n-np]'); if(t){ const v = tr('Başlangıç değerleri'); if(t.textContent!==v) t.textContent = v; } }, 1000); setInterval(()=>{ const t = document.querySelector('#npBasBox [data-i18n-npm]'); if(t){ const v = tr('Başlangıç Kâr Marjı'); if(t.textContent!==v) t.textContent = v; } }, 1000);
+})();
+</script>
+
+<script type="text/x-np">
+/* 03.12.: Ürün Grupları İndirim Tanımlama — grup oranı · gruba tıklayınca ürünler · Vakıf'a dokunmadan Market = Vakıf ÷ (1 − oran) · diğer program için Excel */
+(function(){
+  const GI = {open:new Set(), sel:null, q:''};
+  const KEY_MG = 'nakis_market_guncel_v1';
+  const mgGet = () => { try{ const v = JSON.parse(localStorage.getItem(KEY_MG)||'[]'); return Array.isArray(v) ? v : []; }catch(e){ return []; } };
+  const fE = v => v==null ? '–' : fmtN(v,2) + ' €';
+  function giRows(g){ const r = npGirRate(g), V = vakifL(), B = discBase;
+    return products.filter(p=>!p.pasif && (p.grup||'')===g).sort((a,b)=>String(a.ad).localeCompare(String(b.ad),'tr')).map(p=>{ const v = num(p.fiyat?.[V-1]), m = num(p.fiyat?.[B-1]), h = npMarketHedef(p, r), d = npDiscOf(p);
+      const st = v==null ? 'nov' : r==null ? 'nor' : (m!=null && h!=null && Math.abs(h-m)<=0.011) ? 'ok' : (m==null || h>m) ? 'up' : 'down';
+      return {p, v, m, h, d, st}; }); }
+  function giAll(){ const out = []; [...new Set(products.filter(p=>!p.pasif).map(p=>p.grup||'').filter(Boolean))].forEach(g=>giRows(g).forEach(x=>{ if(x.st==='up' || x.st==='down') out.push(Object.assign({g}, x)); })); return out; }
+  function giDefSel(){ GI.sel = new Set(giAll().filter(x=>x.st==='up').map(x=>x.p.id)); }   /* sadece yükselecekler hazır işaretli; düşecekler işaretsiz */
+  window.openGrpInd = function(){ if(!can('topfiyat')) return alert(tr('Bu işlem için yetkiniz yok.')); GI.open = new Set(); giDefSel();
+    openTool('Ürün Grupları İndirim Tanımlama', 1250, { render(){ const O = npGirGet(), V = vakifL(), B = discBase;
+      const grps = [...new Set(products.map(p=>p.grup||'').filter(Boolean).concat(Object.keys(O)))].filter((g,i,a)=>a.findIndex(x=>norm(x)===norm(g))===i).sort((a,b)=>a.localeCompare(b,'tr'));
+      const A = giAll(), nSel = A.filter(x=>GI.sel.has(x.p.id)).length, last = mgGet()[0];
+      const stL = {ok:'✔ ' + tr('uyuyor'), up:'⬆ ' + tr('Market yükselecek'), down:'⬇ ' + tr('Market düşmeli'), nov:'– ' + tr('Vakıf yok'), nor:'– ' + tr('oran yok')};
+      $('toolBody').innerHTML = `<div class="dnote" style="margin-bottom:8px">${esc(tr('Her grubun Vakıf indirim oranını yazın. Gruba tıklayınca ürünleri açılır.'))} <b>${esc(tr('Vakıf fiyatlarına dokunulmaz'))}</b>; ${esc(lvName(B))} = ${esc(lvName(V))} ÷ (1 − ${esc(tr('oran'))}). ${esc(tr('Market\'i düşmesi gerekenler işaretsiz gelir.'))}</div>
+        <div class="tbar" style="gap:10px"><b>${A.filter(x=>x.st==='up').length}</b> ${esc(tr('ürün yükselecek'))} · <b>${A.filter(x=>x.st==='down').length}</b> ${esc(tr('ürün düşmeli'))}<span class="grow"></span>${last ? `<button data-gia="last">📥 ${esc(tr('Son güncelleme listesi (Excel)'))} · ${esc(subeDT(last.at))}</button>` : ''}</div>
+        <div class="ttab"><table class="gitab"><thead><tr><th>${esc(tr('Grup'))}</th><th class="num">${esc(tr('Ürün'))}</th><th class="num">${esc(tr('İndirim oranı %'))}</th><th class="num">✔</th><th class="num">⬆</th><th class="num">⬇</th><th></th></tr></thead><tbody>
+        ${grps.map(g=>{ const R = giRows(g), r = npGirRate(g), op = GI.open.has(g), c = k => R.filter(x=>x.st===k).length;
+          return `<tr class="gihd${op?' on':''}" data-gig="${esc(g)}"><td><b>${op?'▾':'▸'} ${esc(g)}</b></td><td class="num">${R.length}</td><td class="num"><input data-gir="${esc(g)}" value="${r==null?'':String(r).replace('.',',')}" placeholder="–" inputmode="decimal" style="width:64px;text-align:right;font-weight:800"> %</td><td class="num" style="color:#137333">${c('ok')||''}</td><td class="num" style="color:#b45309;font-weight:700">${c('up')||''}</td><td class="num" style="color:#c62828;font-weight:700">${c('down')||''}</td><td class="na" style="font-size:12px">${op?esc(tr('kapatmak için tıklayın')):esc(tr('ürünleri görmek için tıklayın'))}</td></tr>`
+            + (op ? `<tr><td colspan="7" style="padding:0 0 8px 18px;background:#fbfcfe"><table class="giprd"><thead><tr><th></th><th>${esc(tr('Ürün'))}</th><th>${esc(tr('Stok kodu'))}</th><th class="num">${esc(lvName(V))}</th><th class="num">${esc(lvName(B))} (${esc(tr('şimdi'))})</th><th class="num">${esc(tr('İndirim'))}</th><th class="num">${esc(lvName(B))} (${esc(tr('yeni'))})</th><th class="num">${esc(tr('Fark'))}</th><th>${esc(tr('Durum'))}</th></tr></thead><tbody>
+              ${R.map(x=>`<tr style="${x.st==='up'?'background:#fff8e6':x.st==='down'?'background:#fdecec':''}"><td>${x.st==='up'||x.st==='down'?`<input type="checkbox" data-gis="${esc(x.p.id)}" ${GI.sel.has(x.p.id)?'checked':''}>`:''}</td><td class="clk" data-gip="${esc(x.p.id)}"><b>${esc(x.p.ad||'')}</b></td><td class="na">${esc(x.p.stok||'')}</td><td class="num">${fE(x.v)}</td><td class="num">${fE(x.m)}</td><td class="num">${x.d==null?'–':fmtN(x.d,2)+' %'}</td><td class="num"><b>${x.st==='up'||x.st==='down'?fE(x.h):''}</b></td><td class="num">${x.st==='up'||x.st==='down'?(x.m==null?'':(x.h-x.m>0?'+':'')+fmtN(x.h-x.m,2)+' €'):''}</td><td>${esc(stL[x.st])}</td></tr>`).join('')}</tbody></table></td></tr>` : ''); }).join('')}</tbody></table></div>`;
+      $('toolFoot').innerHTML = `<button data-ta="cancel">${esc(tr('Kapat'))}</button><span class="grow"></span><button data-gia="all">☑ ${esc(tr('Yükselecekleri seç'))}</button><button data-gia="none">☐ ${esc(tr('Seçimi kaldır'))}</button><button class="primary" data-gia="go" ${nSel?'':'disabled'}>⬆ ${esc(tr('İşaretli Market fiyatlarını güncelle'))} (${nSel})</button>`; } }); };
+  document.addEventListener('change', e=>{ const t = e.target; if(!t || !t.dataset || typeof _toolTitle==='undefined' || _toolTitle!=='Ürün Grupları İndirim Tanımlama') return;
+    if(t.dataset.gir!=null){ const O = npGirGet(), g = t.dataset.gir, k = Object.keys(O).find(x=>norm(x)===norm(g)) || g, v = num(t.value); if(String(t.value).trim()==='') delete O[k]; else if(v==null || v<0 || v>=100) return alert(tr('Geçerli bir oran yazın (0–99).')); else O[k] = v; npGirSet(O); giDefSel(); TOOL.render(); return; }
+    if(t.dataset.gis){ t.checked ? GI.sel.add(t.dataset.gis) : GI.sel.delete(t.dataset.gis); TOOL.render(); } }, true);
+  document.addEventListener('click', e=>{ if(typeof _toolTitle==='undefined' || _toolTitle!=='Ürün Grupları İndirim Tanımlama') return; const t = e.target;
+    if(t.closest('input')) return;
+    const pr = t.closest('[data-gip]'); if(pr){ try{ openModal(pr.dataset.gip); }catch(_){} return; }
+    const h = t.closest('[data-gig]'); if(h){ const g = h.dataset.gig; GI.open.has(g) ? GI.open.delete(g) : GI.open.add(g); TOOL.render(); return; }
+    const b = t.closest('[data-gia]'); if(!b) return; e.preventDefault(); const a = b.dataset.gia;
+    if(a==='all'){ giDefSel(); TOOL.render(); return; } if(a==='none'){ GI.sel = new Set(); TOOL.render(); return; }
+    if(a==='last'){ const L = mgGet()[0]; if(L) mgXlsx(L); return; }
+    if(a==='go'){ const S = giAll().filter(x=>GI.sel.has(x.p.id)); if(!S.length) return; const nd = S.filter(x=>x.st==='down').length;
+      if(!confirm(`${S.length} ${tr('ürünün')} ${lvName(discBase)} ${tr('fiyatı değişecek')}${nd ? ' (' + nd + ' ' + tr('tanesi düşecek') + ')' : ''}. ${tr('Vakıf ve diğer fiyatlara dokunulmaz. Değişen ürünlerin listesi Excel olarak iner. Devam edilsin mi?')}`)) return;
+      const B = discBase, ch = S.map(x=>{ const old = products.find(p=>p.id===x.p.id); if(!old) return null; const np = {...old, fiyat:[0,1,2,3,4,5].map(i=>(old.fiyat||[])[i] ?? '')}; np.fiyat[B-1] = x.h; return {old, np, x}; }).filter(Boolean);
+      const rec = {at:new Date().toISOString(), u:(typeof me!=='undefined' && me ? me.u : ''), lv:lvName(B), rows:ch.map(c=>({ad:c.old.ad||'', no:c.old.stok||'', g:c.old.grup||'', o:c.x.m, n:c.x.h}))};
+      if(commitProducts(ch.map(c=>({old:c.old, np:c.np})), true)){ const L = mgGet(); L.unshift(rec); try{ localStorage.setItem(KEY_MG, JSON.stringify(L.slice(0, 30))); }catch(_){}
+        GI.sel = new Set(); TOOL.render(); try{ ssToastSafe(`✔ ${ch.length} ${tr('ürünün')} ${lvName(B)} ${tr('fiyatı güncellendi')}`); }catch(_){} mgXlsx(rec); } } }, true);
+  function mgXlsx(rec){ const d = new Date(rec.at), ds = d.toLocaleDateString('de-DE').replace(/\./g,'-');
+    npXlsx(`${rec.lv} ${tr('fiyat güncellemesi')} · ${d.toLocaleString('de-DE')}`, [tr('Ürün adı'), tr('Ürün no'), tr('Eski fiyat'), tr('Yeni fiyat')], rec.rows.map(r=>[r.ad, r.no, r.o==null ? '' : fmtN(r.o,2)+' €', fmtN(r.n,2)+' €']), `${rec.lv}_Fiyat_Guncelleme_${ds}`); }
+  { const st = document.createElement('style'); st.textContent = '.gitab tr.gihd{cursor:pointer}.gitab tr.gihd:hover td{background:#f3f8fe}.gitab tr.gihd.on td{background:#eaf2fd}.giprd{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}.giprd th{background:#f1f5f9;padding:4px 6px;text-align:left;font-size:11.5px}.giprd td{padding:4px 6px;border-top:1px solid #eef1f5}.giprd .num{text-align:right;white-space:nowrap}.giprd td.clk{cursor:pointer}'; document.head.appendChild(st); }
+  i18nAdd({"Ürün Grupları Tanımlama":"Warengruppen definieren","Ürün Grupları İndirim Tanımlama":"Warengruppen-Rabatte definieren","Her grubun Vakıf indirim oranını yazın. Gruba tıklayınca ürünleri açılır.":"Vakıf-Rabattsatz je Gruppe eingeben. Klick auf eine Gruppe zeigt die Artikel.","Vakıf fiyatlarına dokunulmaz":"Vakıf-Preise bleiben unverändert","oran":"Satz","Market'i düşmesi gerekenler işaretsiz gelir.":"Artikel, deren Marktpreis sinken müsste, sind nicht vorausgewählt.","ürün yükselecek":"Artikel steigen","ürün düşmeli":"Artikel müssten sinken","Son güncelleme listesi (Excel)":"Letzte Änderungsliste (Excel)","İndirim oranı %":"Rabattsatz %","kapatmak için tıklayın":"zum Schließen klicken","ürünleri görmek için tıklayın":"Klick zeigt Artikel","şimdi":"jetzt","yeni":"neu","Durum":"Status","uyuyor":"passt","Market yükselecek":"Markt steigt","Market düşmeli":"Markt müsste sinken","Vakıf yok":"kein Vakıf","oran yok":"kein Satz","Yükselecekleri seç":"Steigende wählen","İşaretli Market fiyatlarını güncelle":"Ausgewählte Marktpreise aktualisieren","Geçerli bir oran yazın (0–99).":"Bitte gültigen Satz eingeben (0–99).","ürünün":"Artikel:","fiyatı değişecek":"-Preis wird geändert","tanesi düşecek":"davon sinken","Vakıf ve diğer fiyatlara dokunulmaz. Değişen ürünlerin listesi Excel olarak iner. Devam edilsin mi?":"Vakıf und andere Preise bleiben. Die Liste der geänderten Artikel wird als Excel geladen. Fortfahren?","fiyatı güncellendi":"-Preis aktualisiert","fiyat güncellemesi":"Preisänderung","Ürün no":"Artikelnr.","Eski fiyat":"Alter Preis","Yeni fiyat":"Neuer Preis"});
 })();
 </script>
 

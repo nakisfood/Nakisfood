@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-03 18:38",
+  "tr": "Yeni: Ürünler → «Ürün Grupları İndirim Tanımlama» (grup oranları: kırmızı et / kuzu / bakliyat %5, diğerleri %8). Gruba tıklayınca ürünler açılır; Vakıf'a dokunmadan Market = Vakıf ÷ (1 − oran). İşaretli Market fiyatları güncellenir ve diğer program için Excel (Ürün adı · Ürün no · Eski · Yeni) iner. «Ürün Grupları» menüsünün adı «Ürün Grupları Tanımlama» oldu.",
+  "de": "Neu: Artikel → «Warengruppen-Rabatte definieren». Marktpreis = Vakıf ÷ (1 − Satz), Vakıf unverändert; Excel-Liste (Name · Nr. · alt · neu) für das andere Programm. «Warengruppen» heißt jetzt «Warengruppen definieren»."
+ },
+ {
   "id": "2026-12-03 17:47",
   "tr": "Vakıf indirim oranı: Ürün Grupları'nda her grubun yanında grup oranı (Market'e göre, yukarı yuvarlı; grupta en çok görülen oran) ve farklı ürün sayısı. Yeni rapor: Analiz & Rapor → Vakıf İndirim Oranları (grup özeti + ürünler, kategori: İndirimli / İndirimsiz). Satış fiyatlarına dokunulmaz.",
   "de": "Vakıf-Rabatt: in Produktgruppen Gruppensatz (zu Markt, aufgerundet, häufigster Satz) und Anzahl Abweichungen. Neuer Bericht: Analyse & Bericht → Vakıf-Rabattsätze. Verkaufspreise unverändert."
