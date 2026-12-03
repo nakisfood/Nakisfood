@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-03 23:29",
+  "tr": "Ürün kartı hangi yoldan açılırsa açılsın Başlangıç değerleri hep kilitli başlar.",
+  "de": "Startwerte in der Artikelkarte sind beim Öffnen immer gesperrt."
+ },
+ {
   "id": "2026-12-03 23:22",
   "tr": "Ürün adı her yerde büyük ve kalın; kutulardaki yazılar ve çerçeveler daha belirgin; İndirim Tanımlama'da gereksiz iki seçim düğmesi kaldırıldı.",
   "de": "Artikelname überall groß und fett; Eingabefelder mit kräftigerer Schrift und Rahmen; zwei überflüssige Auswahl-Buttons in der Rabattdefinition entfernt."
