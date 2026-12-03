@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-03 20:10",
+  "tr": "Ürün Grupları İndirim Tanımlama: üstte Aktif / Pasif / Hepsi seçimi (bütün gruplar için geçerli) – indirim ve Market güncellemesi seçilen ürünler için yapılır. Bu ekranda ürünlerin aktif/pasif durumu değiştirilmez.",
+  "de": "Warengruppen-Rabatte: Auswahl Aktiv / Inaktiv / Alle – Rabatt und Marktpreis-Aktualisierung für die gewählten Artikel."
+ },
+ {
   "id": "2026-12-03 20:01",
   "tr": "Ürün Grupları Tanımlama ve İndirim Tanımlama: grup açılınca pasif ürünler de görünür; her ürünün yanında Aktif / Pasif anahtarı, grupta «Hepsini aktif yap / pasif yap» düğmeleri. Pasif ürünler indirim hesabına katılmaz.",
   "de": "Warengruppen und Rabatte: auch inaktive Artikel sichtbar; Aktiv/Inaktiv-Schalter je Artikel, «Alle aktivieren / deaktivieren» je Gruppe."
