@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-03 22:17",
+  "tr": "Hazır Kataloglar (ve afişler): «✔ Gönderildi» etiketinde klasör de yazar; tıklayınca menü: 📁 klasöre taşı, ⏸ durdur / ▶ tekrar yayınla, 🗑 kullanıcılardan kaldır. Durdurulan liste «⏸ Durduruldu» görünür.",
+  "de": "Fertige Kataloge: Etikett «Gesendet» zeigt den Ordner; Klick öffnet Menü: verschieben, stoppen / veröffentlichen, entfernen."
+ },
+ {
   "id": "2026-12-03 22:00",
   "tr": "Ürün kartı: grup indirim oranı tanımlıysa Market fiyatının altında «✔ uyuyor» ya da «⚠ Market olmalı X €  [uygula]» görünür. Uymayan ürün kaydedilirken sorar: «Market X € yap ve kaydet» / «Benim fiyatımla kaydet» / «Vazgeç».",
   "de": "Artikelkarte: Hinweis zum Gruppenrabatt unter dem Marktpreis; beim Speichern Abfrage (Sollwert übernehmen / eigenen Preis behalten)."
