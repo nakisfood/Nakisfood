@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-03 16:47",
+  "tr": "TAVUK KALP, TAVUK TASLIK ve TAVUK CIGER 5 KG KARTON: yanlışlıkla artan satış fiyatları (Vakıf, Market, Müşteriye özel, Son Satış) 03.12 öncesine döndürüldü; alış fiyatları aynı kaldı.",
+  "de": "TAVUK KALP, TASLIK, CIGER 5 KG: versehentlich erhöhte VK-Preise auf den Stand vor 03.12 zurückgesetzt; EK unverändert."
+ },
+ {
+  "id": "2026-12-03 16:43",
+  "tr": "Ürün kartı: alış artınca çıkan «Satış fiyatları güncellensin mi?» penceresinde artık hiçbir fiyat hazır işaretli gelmez; işaretlemezseniz satış fiyatı değişmez. Satış Fiyatı Geri Al: alıştan hemen sonra değişen satış fiyatları da «alışla aynı anda» olarak işaretli gelir.",
+  "de": "Artikelkarte: im Fenster «Verkaufspreise aktualisieren?» ist nichts mehr vorausgewählt. Verkaufspreise zurücksetzen: VK-Änderungen direkt nach EK-Änderung werden als «zusammen mit EK» vorausgewählt."
+ },
+ {
   "id": "2026-12-03 16:34",
   "tr": "Alış değişince satış fiyatı asla kendiliğinden değişmez: içe aktarma / toplu işlem alışla birlikte satışı da değiştirirse satış eski kalır ve her ürün tek tek sorulur (Hayır kalsın / Evet gelen fiyatı al / Evet ürünü aç). Toplu Fiyat Güncelleme'de alış ve satış aynı anda seçilemez. Yeni ekran: Fiyat Araçları → Satış Fiyatı Geri Al (alışla aynı anda veya toplu değişen satış fiyatlarını eskiye döndürür).",
   "de": "EK-Änderungen ändern nie automatisch VK-Preise: bei Import / Massenänderung mit EK bleibt VK unverändert und jeder Artikel wird einzeln abgefragt. In der Massenpreisänderung können EK und VK nicht zusammen gewählt werden. Neu: Preis-Tools → Verkaufspreise zurücksetzen."
