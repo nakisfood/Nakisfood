@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-03 23:38",
+  "tr": "Başlangıç değerleri: açılıp kapanan kilit düğmesi (🔒 Kilitli / 🔓 Açık), her açılışta kilitli.",
+  "de": "Startwerte: Schloss-Schalter (🔒 Gesperrt / 🔓 Offen), beim Öffnen immer gesperrt."
+ },
+ {
   "id": "2026-12-03 23:29",
   "tr": "Ürün kartı hangi yoldan açılırsa açılsın Başlangıç değerleri hep kilitli başlar.",
   "de": "Startwerte in der Artikelkarte sind beim Öffnen immer gesperrt."
