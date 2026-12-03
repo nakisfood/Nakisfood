@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-03 17:16",
+  "tr": "Hazır Kataloglar: geri alınan 3 tavuk ürününün yanlış fiyatları katalogların kayıtlı fiyat durumundan da düzeltildi. «❓ satış fiyatı» artık sadece listedeki fiyatlara (örn. Vakıf, Son Satış) bakar ve eski değerine dönen fiyatı değişmiş saymaz.",
+  "de": "Fertige Kataloge: falsche Preise der 3 Hähnchenartikel auch im gespeicherten Katalogstand korrigiert. «❓ VK-Preise» prüft nur Preise der Liste und zählt zurückgesetzte Preise nicht mehr als Änderung."
+ },
+ {
   "id": "2026-12-03 17:09",
   "tr": "Ürün kartı · Başlangıç değerleri: yanına «Başlangıç Kâr Marjı» eklendi (otomatik hesap). Kutu 🔒 kilitli; sadece admin «✎ Düzenle» ile açıp değiştirebilir, diğer kullanıcılar değiştiremez.",
   "de": "Artikelkarte · Anfangswerte: «Anfangsmarge» ergänzt (automatisch). Feld 🔒 gesperrt; nur admin kann mit «✎ Bearbeiten» ändern."

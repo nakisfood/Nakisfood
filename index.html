@@ -166,7 +166,7 @@
   window.print = function(){};
 
   /* ---------------- 3) GEMEINSAME DATEN ---------------- */
-  const SH = /^nakis_(urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
+  const SH = /^nakis_(urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|mig_satgeri_hk_1203|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
   const isSh = k => SH.test(String(k)); window.npIsSh = isSh;
   const RAW_SET = Storage.prototype.setItem, RAW_REM = Storage.prototype.removeItem, RAW_GET = Storage.prototype.getItem;
   const LS = (()=>{ try{ const s = window.localStorage; RAW_SET.call(s,'np_t','1'); RAW_REM.call(s,'np_t'); return s; }catch(e){ return null; } })();
@@ -10789,7 +10789,10 @@ i18nAdd({
   window.npOzSent = src => ozList().find(x=>x.src===src) || null;
   /* 03.12.: gönderilen katalogdan sonra ne değişti? — satış fiyatı (Fiyat 1–6, Son Satış) değişen ürünler; alış / maliyetli alış listeye girmez */
   window.npOzWhy = src => { try{ const x = ozList().find(y=>y.src===src); if(!x) return null; const k = hkJ(KEY_HK).find(z=>'k:'+z.id===src); if(!k) return null;
-      const t0 = String(x.at||''), ps = hkProds(Object.assign({}, k, {akt:k.akt||'aktif'})), sat = ps.filter(p=>p.fiyatT && String(p.fiyatT) > t0);
+      const t0 = String(x.at||''), ps = hkProds(Object.assign({}, k, {akt:k.akt||'aktif'})), SK = (k.lvs||[]).map(l=>/^[1-6]$/.test(String(l)) ? 'f'+l : String(l)).filter(x=>/^(f[1-6]|son)$/.test(x));
+      /* 03.12.: gönderim anındaki değer değişiklik kaydından bulunur; geri alınıp aynı değere dönen fiyat "değişti" sayılmaz */
+      const sat = ps.filter(p=>{ if(!SK.length || !(p.fiyatT && String(p.fiyatT) > t0)) return false; const L = (typeof chLog!=='undefined' ? chLog : []).filter(y=>y.pid===p.id && y.t > t0 && SK.includes(y.k)); if(!L.length) return true;
+        return SK.some(k=>{ const f = L.filter(y=>y.k===k); if(!f.length) return false; const at0 = f[0].o==='' || f[0].o==null ? null : num(f[0].o), cur = k==='son' ? num(p.son) : num(p.fiyat?.[+k.slice(1)-1]); return !npSame(at0, cur); }); });
       const al = ps.filter(p=>fieldChanges(p,'alis').concat(fieldChanges(p,'maliyet')).some(c=>String(c.t) > t0));
       return {x, k, ps, sat, al}; }catch(e){ return null; } };
   document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-ozwhy]'); if(!b) return; e.preventDefault(); e.stopPropagation(); const w = window.npOzWhy(b.dataset.ozwhy); if(!w) return;
@@ -12893,6 +12896,14 @@ window.NP_TUR_SEED = [["2026-12-02","TUR YOK","Bendi GmbH, Nakset Duisburg, Roqq
   setInterval(()=>{ try{ const hd = document.querySelector('header'); if(hd && !sir.parentNode){ const gs = document.getElementById('gsBox'); if(gs) gs.after(sir); else hd.appendChild(sir); }
       const n = (typeof me!=='undefined' && me && uKey(me.u)==='admin' && !document.body.classList.contains('locked')) ? window.npDenUnread() : 0;
       sir.classList.toggle('on', n>0); if(n>0) sir.innerHTML = `🚨 <b>${n}</b> ${esc(tr('yeni bildirim'))}`; }catch(e){} }, 1500);
+  /* 03.12. (2): ilk düzeltme çalışmışsa hazır katalog fiyat durumunu ayrıca düzelt */
+  setInterval(()=>{ try{ if(typeof me==='undefined' || !me || uKey(me.u)!=='admin' || document.body.classList.contains('locked')) return; const ss = window.npSyncState && window.npSyncState(); if(window.NP_RAILWAY && ss && !ss.db) return;
+      if(!localStorage.getItem('nakis_mig_satgeri_1203') || localStorage.getItem('nakis_mig_satgeri_hk_1203')) return;
+      const FIX = {'sk-151043':{f1:[3.56,2.93], f2:[3.88,3.19], f3:[3.03,2.49], son:[5.46,4.49]}, 'sk-151042':{f1:[2.52,2.47], f2:[2.74,2.69], f3:[1.73,1.70], son:[4.07,3.99]}, 'sk-152015':{f1:[3.34,3.26], f2:[3.63,3.54], f3:[1.86,1.81], son:[4.81,4.69]}};
+      const HL = hkJ(KEY_HK); let hc = 0; HL.forEach(k=>{ if(!k.snap) return; Object.entries(FIX).forEach(([id, F])=>{ const pp = products.find(x=>x.id===id); if(!pp) return; const key = tplKey(pp), sn = k.snap[key]; if(!sn) return;
+          Object.entries(F).forEach(([kk,[bad,good]])=>{ if(kk==='son'){ if(sn.son!=null && Math.abs(sn.son-bad)<0.005){ sn.son = good; hc++; } } else { const i = +kk.slice(1)-1; if(sn.f && sn.f[i]!=null && Math.abs(sn.f[i]-bad)<0.005){ sn.f[i] = good; hc++; } } });
+          if(k.ack) delete k.ack[key]; }); });
+      localStorage.setItem('nakis_mig_satgeri_hk_1203', new Date().toISOString()); if(hc && hkPut(KEY_HK, HL)){ try{ if(typeof _toolTitle!=='undefined' && _toolTitle==='Hazır Kataloglar') TOOL.render(); }catch(_){} } }catch(e){ console.error('mig satgeri hk2', e); } }, 6000);
   /* 03.12.: tek seferlik — yanlışlıkla artan 3 tavuk ürününün satış fiyatları eskiye döner (Sedat Bey'in isteği). Sadece alan hâlâ yanlış değerdeyse değişir; alışa dokunulmaz. */
   setInterval(()=>{ try{ if(typeof me==='undefined' || !me || uKey(me.u)!=='admin' || document.body.classList.contains('locked')) return; const ss = window.npSyncState && window.npSyncState(); if(window.NP_RAILWAY && ss && !ss.db) return;
       if(localStorage.getItem('nakis_mig_satgeri_1203')) return;
@@ -12901,6 +12912,10 @@ window.NP_TUR_SEED = [["2026-12-02","TUR YOK","Bendi GmbH, Nakset Duisburg, Roqq
         Object.entries(F).forEach(([k,[bad,good]])=>{ const cur = k==='son' ? num(old.son) : num(old.fiyat?.[+k.slice(1)-1]); if(cur!=null && Math.abs(cur-bad)<0.005){ if(k==='son') np.son = good; else np.fiyat[+k.slice(1)-1] = good; c++; } });
         if(c){ ch.push({old, np}); n += c; } });
       localStorage.setItem('nakis_mig_satgeri_1203', new Date().toISOString());
+      /* hazır kataloglarda kayıtlı (yanlış) fiyat durumu da düzeltilir → gönderilen listeyle aynı olur */
+      try{ const HL = hkJ(KEY_HK); let hc = 0; HL.forEach(k=>{ if(!k.snap) return; Object.entries(FIX).forEach(([id, F])=>{ const pp = products.find(x=>x.id===id); if(!pp) return; const key = tplKey(pp), sn = k.snap[key]; if(!sn) return;
+          Object.entries(F).forEach(([kk,[bad,good]])=>{ if(kk==='son'){ if(sn.son!=null && Math.abs(sn.son-bad)<0.005){ sn.son = good; hc++; } } else { const i = +kk.slice(1)-1; if(sn.f && sn.f[i]!=null && Math.abs(sn.f[i]-bad)<0.005){ sn.f[i] = good; hc++; } } });
+          if(k.ack) delete k.ack[key]; }); }); if(hc) hkPut(KEY_HK, HL); }catch(e){ console.error('mig satgeri hk', e); }
       if(ch.length && commitProducts(ch, true)) try{ ssToastSafe('✔ ' + n + ' ' + tr('satış fiyatı eski haline döndü') + ' (TAVUK KALP, TASLIK, CIGER)'); }catch(_){} }catch(e){ console.error('mig satgeri', e); } }, 5000);
   /* 27.11.: tek seferlik — serdar ve senol denetçi yapılır (Sedat Bey'in isteği) */
   setInterval(()=>{ try{ if(typeof me==='undefined' || !me || uKey(me.u)!=='admin' || document.body.classList.contains('locked')) return; const ss = window.npSyncState && window.npSyncState(); if(window.NP_RAILWAY && ss && !ss.db) return;
