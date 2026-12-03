@@ -12740,7 +12740,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     return products.filter(p=>(p.grup||'')===g && (GI.akt==='hepsi' || (GI.akt==='pasif' ? !!p.pasif : !p.pasif))).sort((a,b)=>(!!a.pasif-!!b.pasif) || String(a.ad).localeCompare(String(b.ad),'tr')).map(p=>{ const v = num(p.fiyat?.[V-1]), m = num(p.fiyat?.[B-1]), h = npMarketHedef(p, r), d = npDiscOf(p);
       const st = v==null ? 'nov' : r==null ? 'nor' : (m!=null && h!=null && Math.abs(h-m)<=0.011) ? 'ok' : (m==null || h>m) ? 'up' : 'down';
       return {p, v, m, h, d, st}; }); }
-  function giAll(){ const out = []; [...new Set(products.filter(p=>!p.pasif).map(p=>p.grup||'').filter(Boolean))].forEach(g=>giRows(g).forEach(x=>{ if(x.st==='up' || x.st==='down') out.push(Object.assign({g}, x)); })); return out; }
+  function giAll(){ const out = []; [...new Set(products.map(p=>p.grup||'').filter(Boolean))].forEach(g=>giRows(g).forEach(x=>{ if(x.st==='up' || x.st==='down') out.push(Object.assign({g}, x)); })); return out; }
   function giDefSel(){ GI.sel = new Set(giAll().filter(x=>x.st==='up').map(x=>x.p.id)); }   /* sadece yükselecekler hazır işaretli; düşecekler işaretsiz */
   window.openGrpInd = function(){ if(!can('topfiyat')) return alert(tr('Bu işlem için yetkiniz yok.')); GI.open = new Set(); giDefSel();
     openTool('Ürün Grupları İndirim Tanımlama', 1250, { render(){ const O = npGirGet(), V = vakifL(), B = discBase;
