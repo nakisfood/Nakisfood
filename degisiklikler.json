@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-03 23:22",
+  "tr": "Ürün adı her yerde büyük ve kalın; kutulardaki yazılar ve çerçeveler daha belirgin; İndirim Tanımlama'da gereksiz iki seçim düğmesi kaldırıldı.",
+  "de": "Artikelname überall groß und fett; Eingabefelder mit kräftigerer Schrift und Rahmen; zwei überflüssige Auswahl-Buttons in der Rabattdefinition entfernt."
+ },
+ {
   "id": "2026-12-03 23:06",
   "tr": "Sadece görüntüleme modu: yeni ürün ekleme, alan değiştirme ve silme tamamen kapalı; ürün kartı sadece okunur açılır, çıkarken soru sormaz.",
   "de": "Nur-Ansicht: Neuanlage, Bearbeiten und Löschen komplett gesperrt; Artikelkarte nur lesbar, Schließen ohne Rückfrage."
