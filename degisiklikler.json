@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-03 19:29",
+  "tr": "Ürün Grupları Tanımlama: ▸ ile gruptaki bütün ürünler açılır (Vakıf, Market, indirim, Son Satış) ve döküm alınır (👁 Önizle / PDF · 📊 Excel). İndirim oranı burada sadece gösterilir, «Ürün Grupları İndirim Tanımlama»dan gelir. Grup silinince ürünler silinmez, grupları boş kalır. Ad kutuları daraltıldı.",
+  "de": "Warengruppen definieren: ▸ zeigt alle Artikel der Gruppe mit Liste (Vorschau / PDF / Excel). Rabattsatz nur Anzeige (aus «Warengruppen-Rabatte»). Gruppe löschen: Artikel bleiben, Gruppe wird leer."
+ },
+ {
   "id": "2026-12-03 19:13",
   "tr": "Hazır Kataloglar: değiştirilen her satış fiyatı artık kataloglara kendiliğinden geçer (onay sorulmaz); özel kullanıcılara gönderilmiş listelerde «yeniden gönder» uyarısı takip için kalır. Market güncellemesinde verilmiş tekliflerdeki fiyat eski haliyle sabitlenir (teklif değişmez); önceki güncellemeler için de bir kez uygulanır.",
   "de": "Fertige Kataloge übernehmen jede VK-Änderung automatisch; bei gesendeten Listen bleibt «erneut senden». Bei Marktpreis-Aktualisierung bleiben Preise in bestehenden Angeboten unverändert (auch rückwirkend einmalig)."

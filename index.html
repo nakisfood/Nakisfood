@@ -1421,7 +1421,7 @@ body.subeonly #toolOv{left:0!important}
 
 <!-- AYARLAR MODAL -->
 <div class="overlay" id="setOverlay">
-  <div class="modal" style="width:min(760px,100%)">
+  <div class="modal" style="width:min(820px,100%)">
     <div class="mhead">
       <h2>Ayarlar</h2>
       <button class="icon" id="btnSetClose" title="Kapat">✕</button>
@@ -1665,8 +1665,8 @@ function npGrpDisc(g){ const L = products.filter(p=>!p.pasif && (p.grup||'')===g
   let rate = null, best = -1; [...c.entries()].forEach(([r,n])=>{ if(n>best || (n===best && r>rate)){ best = n; rate = r; } });
   if(def!=null){ const B = discBase; return {rate:def, def:true, n:L.length, c, diff:L.filter(x=>{ const h = npMarketHedef(x.p, def), m = num(x.p.fiyat?.[B-1]); return h==null || m==null || Math.abs(h-m)>0.011; }).length, zero:L.filter(x=>Math.abs(x.d)<0.005).length}; }
   return {rate, n:L.length, c, diff:L.filter(x=>npDiscUp(x.d)!==rate).length, zero:L.filter(x=>Math.abs(x.d)<0.005).length}; }
-function npDiscBadge(g){ const G = npGrpDisc(g); if(!G) return '<span class="na" style="font-size:12px;width:150px;text-align:right">–</span>';
-  return `<span style="width:150px;text-align:right;font-size:12.5px;white-space:nowrap" title="${esc([...G.c.entries()].sort((a,b)=>b[1]-a[1]).map(([r,n])=>'%'+r+': '+n+' '+tr('ürün')).join(' · '))}">${G.rate===0?'= ':'🏷 '}<b>%${G.rate}</b>${G.diff?` <span style="color:#b45309;font-weight:700">⚠ ${G.diff} ${esc(tr('farklı'))}</span>`:' <span style="color:#137333">✔</span>'}</span>`; }
+function npDiscBadge(g){ const G = npGrpDisc(g); if(!G || !G.def) return `<span class="na" style="font-size:11.5px;width:130px;text-align:right" title="${esc(tr('Oran «Ürün Grupları İndirim Tanımlama» ekranında belirlenir'))}">${esc(tr('oran tanımsız'))}</span>`;
+  return `<span style="width:130px;text-align:right;font-size:12.5px;white-space:nowrap" title="${esc(tr('Oran «Ürün Grupları İndirim Tanımlama» ekranından gelir; burada değiştirilmez.') + ' ' + [...G.c.entries()].sort((a,b)=>b[1]-a[1]).map(([r,n])=>'%'+r+': '+n+' '+tr('ürün')).join(' · '))}">${G.rate===0?'= ':'🏷 '}<b>%${G.rate}</b>${G.diff?` <span style="color:#b45309;font-weight:700">⚠ ${G.diff} ${esc(tr('farklı'))}</span>`:' <span style="color:#137333">✔</span>'}</span>`; }
 window.openDiscRep = function(){ if(!can('dash') && !can('rapor')) return alert(tr('Bu işlem için yetkiniz yok.')); window.__DR = window.__DR || {g:'', only:false};
   openTool('Vakıf İndirim Oranları', 1200, { render(){ const DR = window.__DR, V = vakifL(), B = discBase, fE = v => v==null ? '–' : fmtN(v,2)+' €';
     const grps = [...new Set(products.filter(p=>!p.pasif).map(p=>p.grup||'').filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
@@ -1683,19 +1683,36 @@ window.openDiscRep = function(){ if(!can('dash') && !can('rapor')) return alert(
     $('toolFoot').innerHTML = `<span class="grow"></span><button data-ta="cancel">${esc(tr('Kapat'))}</button>`; } }); };
 document.addEventListener('change', e=>{ const t = e.target; if(!t || !t.dataset || !t.dataset.dr || typeof _toolTitle==='undefined' || _toolTitle!=='Vakıf İndirim Oranları') return; const DR = window.__DR; if(t.dataset.dr==='g') DR.g = t.value; else DR.only = t.checked; TOOL.render(); }, true);
 document.addEventListener('click', e=>{ const r = e.target.closest && e.target.closest('[data-drp]'); if(!r || typeof _toolTitle==='undefined' || _toolTitle!=='Vakıf İndirim Oranları') return; try{ openModal(r.dataset.drp, true); }catch(_){} }, true);
+/* 03.12.: Ürün Grupları Tanımlama — ▸ ile gruptaki ürünler açılır, döküm (Önizle / PDF / Excel) alınır */
+const npGrpOpen = new Set(); const npGrpDel = new Set();
+function npGrpProdRows(g){ const V = vakifL(), B = discBase; return products.filter(p=>(p.grup||'')===g).sort((a,b)=>(!!a.pasif-!!b.pasif) || String(a.ad).localeCompare(String(b.ad),'tr')).map(p=>({p, v:num(p.fiyat?.[V-1]), m:num(p.fiyat?.[B-1]), d:npDiscOf(p), s:num(p.son)})); }
+function npGrpProdHtml(g){ const R = npGrpProdRows(g), V = vakifL(), B = discBase, fE = v => v==null ? '–' : fmtN(v,2)+' €';
+  return `<div class="gexp"><div style="display:flex;gap:6px;align-items:center;margin-bottom:4px"><b>${esc(g)}</b><span class="na">${R.length} ${esc(tr('ürün'))}</span><span style="flex:1"></span><button type="button" data-gdk="${esc(g)}" data-f="prev">👁 ${esc(tr('Önizle / PDF'))}</button><button type="button" data-gdk="${esc(g)}" data-f="xlsx">📊 Excel</button></div>
+    <table><thead><tr><th>${esc(tr('Ürün'))}</th><th>${esc(tr('Stok kodu'))}</th><th class="n">${esc(lvName(V))}</th><th class="n">${esc(lvName(B))}</th><th class="n">${esc(tr('İndirim'))}</th><th class="n">${esc(tr('Son Satış'))}</th></tr></thead><tbody>
+    ${R.map(x=>`<tr style="${x.p.pasif?'opacity:.5':''}"><td>${esc(x.p.ad||'')}${x.p.pasif?' <small>('+esc(tr('pasif'))+')</small>':''}</td><td class="na">${esc(x.p.stok||'')}</td><td class="n">${fE(x.v)}</td><td class="n">${fE(x.m)}</td><td class="n">${x.d==null?'–':fmtN(x.d,2)+' %'}</td><td class="n">${fE(x.s)}</td></tr>`).join('')}</tbody></table></div>`; }
+function npGrpDoc(g, f){ const R = npGrpProdRows(g), V = vakifL(), B = discBase, H = [tr('Ürün adı'), tr('Stok kodu'), tr('Barkod'), lvName(V), lvName(B), tr('İndirim %'), tr('Son Satış (KDV dahil)'), tr('Durum')];
+  const rows = R.map(x=>[x.p.ad||'', x.p.stok||'', x.p.barkod||'', x.v==null?'':fmtN(x.v,2)+' €', x.m==null?'':fmtN(x.m,2)+' €', x.d==null?'':fmtN(x.d,2)+' %', x.s==null?'':fmtN(x.s,2)+' €', tr(x.p.pasif?'Pasif':'Aktif')]);
+  const title = tr('Ürün grubu') + ': ' + g;
+  if(f==='xlsx') return npXlsx(title, H, rows, 'Grup_' + g.replace(/[^\wÇĞİÖŞÜçğıöşü]+/g,'_'));
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Arial,sans-serif;font-size:9.5pt;color:#1d2733;padding:14px}h1{font-size:15px;color:#b5121b;margin:0 0 4px}.m{color:#666;font-size:9pt;margin-bottom:8px}table{border-collapse:collapse;width:100%}th{background:#1d2733;color:#fff;padding:4px 6px;text-align:left;font-size:8.5pt}td{padding:4px 6px;border-bottom:1px solid #e3e7ee}td.n,th.n{text-align:right;white-space:nowrap}</style></head><body><h1>${esc(title)}</h1><div class="m">Nakis Food GmbH · ${esc(new Date().toLocaleDateString('de-DE'))} · ${R.length} ${esc(tr('ürün'))}</div>
+    <table><thead><tr>${H.map((h,i)=>`<th class="${i>=3&&i<=6?'n':''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>`<td class="${i>=3&&i<=6?'n':''}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></body></html>`;
+  openPreview({title, info:`${R.length} ${tr('ürün')}`, html, xlsx:()=>npGrpDoc(g,'xlsx'), xlsxLabel:'Excel indir', backLabel:'Geri', back:()=>{} }); }
 function renderGrpDraft(scrollTo){
   const q = typeof ssFold==='function' ? ssFold(($('grpSearch')?.value||'').trim()) : norm(($('grpSearch')?.value||'').trim());
   const fold = v => typeof ssFold==='function' ? ssFold(v) : norm(v);
   const vis = grpDraft.map((g,i)=>[g,i]).filter(([g])=>!q || fold(g.name).includes(q));
   $('grpList').innerHTML = !grpDraft.length ? '<div class="hint">Henüz grup tanımlı değil.</div>' : (vis.length ? vis.map(([g,i])=>{
     const used = g.orig ? products.filter(p=>p.grup===g.orig).length : 0, isNew = !g.orig || grpNewSet.has(g.name.trim());
+    const op = g.orig && npGrpOpen.has(g.orig);
     return `<div class="grow1${isNew?' gnew':''}" style="display:flex;gap:8px;align-items:center">
-      <input data-i="${i}" class="grpName" value="${esc(g.name)}" style="flex:1">
+      <button type="button" class="gexb${op?' on':''}" data-gex="${esc(g.orig||'')}" ${g.orig&&used?'':'disabled'} title="${esc(tr('Gruptaki ürünleri göster'))}">${op?'▾':'▸'}</button>
+      <input data-i="${i}" class="grpName" value="${esc(g.name)}" style="flex:0 1 340px;min-width:180px">
+      <span style="flex:1"></span>
       ${isNew?`<span class="gtag">${g.orig?'YENİ':'KAYDEDİLMEDİ'}</span>`:''}
       <span style="font-size:12px;color:var(--muted);width:70px;text-align:right">${used} ürün</span>
       ${g.orig ? npDiscBadge(g.orig) : ''}
       <button class="icon del" data-del="${i}" title="Sil">🗑</button>
-    </div>`;
+    </div>${op ? npGrpProdHtml(g.orig) : ''}`;
   }).join('') : '<div class="hint">Aramaya uyan grup yok. Aşağıdan yeni grup olarak ekleyebilirsiniz.</div>');
   updateSetDirty();
   if(scrollTo!=null){ const el = $('grpList').querySelector(`[data-i="${scrollTo}"]`); if(el) el.closest('div').scrollIntoView({block:'nearest'}); }
@@ -1706,7 +1723,7 @@ function updateSetDirty(){
 }
 function openSettings(){
   grpDraft = groups.map(g=>({orig:g, name:g}));
-  $('grpNew').value = ''; $('grpSearch').value = ''; $('setOk').hidden = true; grpNewSet = new Set();
+  $('grpNew').value = ''; $('grpSearch').value = ''; $('setOk').hidden = true; grpNewSet = new Set(); try{ npGrpDel.clear(); }catch(_){}
   renderGrpDraft();
   $('setOverlay').classList.add('open');
   $('grpNew').focus();
@@ -1725,9 +1742,9 @@ function addGroup(){
 function delGroup(i){
   const g = grpDraft[i];
   const used = g.orig ? products.filter(p=>p.grup===g.orig).length : 0;
-  const msg = used ? `"${g.name}" grubu ${used} üründe kullanılıyor.\nGrup listeden kaldırılır; ürünlerdeki grup bilgisi SİLİNMEZ.\n\nSilinsin mi?` : `"${g.name}" grubu silinsin mi?`;
+  const msg = used ? `"${g.name}" ${tr('grubu')} ${used} ${tr('üründe kullanılıyor.')}\n${tr('Grup silinir; ürünler SİLİNMEZ, sadece grupları boş kalır.')}\n${tr('«Kaydet» ile kesinleşir.')}\n\n${tr('Silinsin mi?')}` : `"${g.name}" ${tr('grubu silinsin mi?')}`;
   if(!confirm(msg)) return;
-  grpDraft.splice(i,1); renderGrpDraft();
+  if(g.orig) npGrpDel.add(g.orig); grpDraft.splice(i,1); renderGrpDraft();
 }
 function saveSettings(){
   // kutuya yazılıp "+ Ekle"ye basılmamış grup da kaydedilir
@@ -1746,6 +1763,9 @@ function saveSettings(){
       products.forEach(p=>{ if(p.grup===r.orig){ p.grup=r.name.trim(); touched++; } });
     }
   });
+  /* 03.12.: silinen grupların ürünleri silinmez, grupları boş kalır; indirim oranı yeni ada taşınır */
+  npGrpDel.forEach(o=>{ if(names.includes(o)) return; products.forEach(p=>{ if(p.grup===o){ p.grup = ''; touched++; } }); }); npGrpDel.clear();
+  try{ const O = npGirGet(); let ch = false; renames.forEach(r=>{ if(O[r.orig]!=null && O[r.name.trim()]==null){ O[r.name.trim()] = O[r.orig]; delete O[r.orig]; ch = true; } }); if(ch) npGirSet(O); }catch(_){}
   groups = names.slice().sort((a,b)=>a.localeCompare(b,'tr'));
   persistGroups();
   if(touched) persist();
@@ -2503,7 +2523,7 @@ $('grpNew').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefau
 const namesDirtyUpd = ()=>{ $('namesDirty').hidden = JSON.stringify(readNames())===JSON.stringify(levelNames) && +$('discBaseSel').value===discBase; };
 $('discBaseSel').addEventListener('change', namesDirtyUpd);
 $('grpList').addEventListener('input', e=>{ if(e.target.classList.contains('grpName')){ grpDraft[+e.target.dataset.i].name = e.target.value; updateSetDirty(); } });
-$('grpList').addEventListener('click', e=>{ const b=e.target.closest('[data-del]'); if(b) delGroup(+b.dataset.del); });
+$('grpList').addEventListener('click', e=>{ const x = e.target.closest('[data-gex]'); if(x){ const g = x.dataset.gex; if(!g) return; npGrpOpen.has(g) ? npGrpOpen.delete(g) : npGrpOpen.add(g); const st = $('grpList').scrollTop; renderGrpDraft(); $('grpList').scrollTop = st; return; } const d = e.target.closest('[data-gdk]'); if(d){ npGrpDoc(d.dataset.gdk, d.dataset.f); return; } const b=e.target.closest('[data-del]'); if(b) delGroup(+b.dataset.del); });
 $('btnNames').onclick = openNames;
 $('btnNamesClose').onclick = ()=>closeNames();
 $('btnNamesCancel').onclick = ()=>closeNames();
@@ -11644,6 +11664,8 @@ i18nAdd({"Hayır, satış fiyatları kalsın":"Nein, Verkaufspreise beibehalten"
 i18nAdd({"Başlangıç Kâr Marjı":"Anfangsmarge","Kilitle":"Sperren"});
 i18nAdd({"ürün bulundu":"Artikel gefunden","ilk":"erste","Ürüne tıklayınca kartı açılır":"Klick öffnet den Artikel","Seçili gruplarda bu aramaya uyan ürün yok.":"Keine Artikel in den gewählten Gruppen gefunden.","Koli":"VE"});
 i18nAdd({"farklı":"abweichend","Vakıf İndirim Oranları":"Vakıf-Rabattsätze","İndirim oranı":"Rabattsatz","Küsurat yukarı yuvarlanır (7,58 → 8). Grup oranı = grupta en çok görülen oran. Satış fiyatlarına dokunulmaz.":"Nachkommastellen werden aufgerundet (7,58 → 8). Gruppensatz = häufigster Satz der Gruppe. Verkaufspreise bleiben unverändert.","Sadece grup oranından farklı olanlar":"Nur vom Gruppensatz abweichende","Grup özeti":"Gruppenübersicht","Grup oranı":"Gruppensatz","Kategori":"Kategorie","Oranlar":"Sätze","Farklı":"Abweichend","Vakıf pahalı":"Vakıf teurer","İndirimsiz":"Ohne Rabatt","İndirimli":"Rabattiert","Yuvarlanmış":"Aufgerundet"});
+i18nAdd({"Oran «Ürün Grupları İndirim Tanımlama» ekranında belirlenir":"Satz wird in «Warengruppen-Rabatte definieren» festgelegt","oran tanımsız":"kein Satz","Oran «Ürün Grupları İndirim Tanımlama» ekranından gelir; burada değiştirilmez.":"Satz kommt aus «Warengruppen-Rabatte definieren»; hier nicht änderbar.","Gruptaki ürünleri göster":"Artikel der Gruppe anzeigen","Önizle / PDF":"Vorschau / PDF","Ürün grubu":"Warengruppe"});
+i18nAdd({"grubu":"Gruppe","üründe kullanılıyor.":"Artikeln verwendet.","Grup silinir; ürünler SİLİNMEZ, sadece grupları boş kalır.":"Die Gruppe wird gelöscht; Artikel werden NICHT gelöscht, nur ihre Gruppe wird leer.","«Kaydet» ile kesinleşir.":"Wird mit «Speichern» wirksam.","Silinsin mi?":"Löschen?","grubu silinsin mi?":"Gruppe löschen?"});
 i18nAdd({"Tam Yedek (Railway)": "Komplett-Sicherung (Railway)"}); i18nAdd({"Şablon: Vakıf – Market": "Vorlage: Vakıf – Market", "Şube Vakıf-Market Fiyat Karşılaştırma": "Filiale Vakıf-Market Preisvergleich", "Faturanızı yükleyin; Vakıf ve Market fiyatları otomatik karşılaştırılır.": "Laden Sie Ihre Rechnung hoch – Vakıf- und Market-Preise werden automatisch verglichen.", "Kayıtlı karşılaştırmalar": "Gespeicherte Vergleiche", "Kayıtlı karşılaştırma": "Gespeicherter Vergleich", "Kaydedildi": "Gespeichert", "Henüz kayıtlı karşılaştırma yok.": "Noch keine gespeicherten Vergleiche.", "Listeye dön": "Zurück zur Liste", "Devam et": "Weiter", "Kaydet ve bitir": "Speichern und beenden", "Bu karşılaştırma kaydedilmedi. Çıkılsın mı?": "Dieser Vergleich wurde nicht gespeichert. Trotzdem verlassen?", "Bu karşılaştırma kaydedilsin mi? Kaydedildikten sonra değiştirilemez.": "Diesen Vergleich speichern? Danach kann er nicht mehr geändert werden.", "Karşılaştırma kaydedildi": "Vergleich gespeichert", "Kayıtlı karşılaştırma silinsin mi?": "Gespeicherten Vergleich löschen?", "Bu fatura zaten kayıtlı. Lütfen başka bir fatura seçin.": "Diese Rechnung ist bereits gespeichert. Bitte eine andere Rechnung wählen.", "Ara: fatura no, müşteri, tarih…": "Suche: Rechnungsnr., Kunde, Datum…", "Aramaya uyan kayıt yok.": "Keine Treffer.", "Şube (kısıtlı kullanıcı)": "Filiale (eingeschränkter Benutzer)", "Şube Vakıf-Market Fiyat Karşılaştırma – sadece bu ekranı görür": "Filiale Vakıf-Market Preisvergleich – sieht nur diese Ansicht", "Arama paneli (şube)": "Suchleiste (Filiale)", "Resim": "Bild", "Şablondan çık": "Vorlage verlassen", "alış fiyatı": "Einkaufspreis", "Başka fatura yükle": "Andere Rechnung hochladen", "Faturanızı yükleyin; faturadaki fiyatlar otomatik olarak karşılaştırılır.": "Laden Sie Ihre Rechnung hoch – die Preise werden automatisch verglichen.", "Kaydedilen hali": "Gespeicherter Stand", "Kaydedilen teklif": "Gespeichertes Angebot", "fiyatlar kaydedildiği andaki gibi": "Preise wie beim Speichern", "Kaydedilen karşılaştırma silinsin mi? Fatura silinmez.": "Gespeicherten Vergleich löschen? Die Rechnung bleibt erhalten.", "nakliye": "Fracht", "Alış (fatura) + nakliye": "EK (Rechnung) + Fracht", "Nakliye müşterinin kârından düşülür; leergut iade edildiği için düşülmez. Faturadaki miktar ve fiyatlar değiştirilemez.": "Fracht wird vom Gewinn abgezogen; Leergut nicht, da es zurückgegeben wird. Menge und Preise der Rechnung sind nicht änderbar.", "Seçilen fiyattan alıp son satış fiyatından (KDV hariç) satarsa kâr. Leergut iade edildiği için kârdan düşülmez; nakliye 1. adımda girdiğiniz tutardır.": "Gewinn bei Einkauf zum gewählten Preis und Verkauf zum Endpreis (netto). Leergut wird nicht abgezogen (Rückgabe); Fracht ist der Betrag aus Schritt 1.", "Aynı ürünleri aynı son satış fiyatından satarsa: faturadaki fiyatla ve seçilen fiyatla alınca kâr. Leergut iade edildiği için kârdan düşülmez; nakliye seçilen fiyatta 1. adımda girdiğiniz tutardır.": "Gleicher Endpreis: Gewinn mit Rechnungspreis und mit gewähltem Preis. Leergut wird nicht abgezogen (Rückgabe); Fracht beim gewählten Preis ist der Betrag aus Schritt 1."}); i18nAdd({"Faturadaki fiyat": "Preis auf der Rechnung", "Fatura": "Rechnung", "fiyatlarıyla ödediğiniz toplam (nakliye / leergut dahil)": "– so viel haben Sie insgesamt bezahlt (inkl. Fracht / Leergut)", "ile seçilen fiyat aynı tutuyor.": "und der gewählte Preis ergeben denselben Betrag.", "ile almanız daha kârlı": "– Einkauf günstiger", "ile almanız daha pahalı": "– Einkauf teurer", "ile aldığınızda, seçilen fiyata göre bu kadar daha az ödediniz.": "– so viel weniger haben Sie im Vergleich zum gewählten Preis bezahlt.", "Toplam ödenen": "Gesamt bezahlt", "ile daha ucuz": "günstiger", "ile daha pahalı": "teurer"}); i18nAdd({"Veri Aktarımı (Import)": "Datenübernahme (Import)"}); i18nAdd({"Afişte hangi fiyatlar görünsün?": "Welche Preise auf dem Plakat?", "Kampanya fiyatı her zaman büyük ve kırmızı yazılır.": "Der Aktionspreis wird immer groß und rot angezeigt.", "hangi fiyat?": "welcher Preis?", "İndirim rozeti (−%)": "Rabatt-Abzeichen (−%)", "Fiyatlar KDV dahil": "Preise inkl. MwSt.", "Eski fiyat için bir fiyat seçin.": "Für den alten Preis eine Preisstufe wählen.", "Eski fiyat (üstü çizili)": "Alter Preis (durchgestrichen)"});
 i18nAdd({"Afiş başlığı": "Plakattitel", "Afiş fiyatı (büyük, kırmızı)": "Plakatpreis (groß, rot)", "fiyat seçin": "Preis wählen", "Afiş fiyatı seçin.": "Plakatpreis wählen.", "Teklif fiyatı her zaman büyük ve kırmızı yazılır.": "Der Angebotspreis wird immer groß und rot angezeigt.", "Afiş için ürün yok.": "Keine Artikel für das Plakat.", "Seçilen fiyatta hiçbir ürünün fiyatı yok.": "Für den gewählten Preis hat kein Artikel einen Preis.", "Listede görünen ürünlerden afiş": "Plakat aus den angezeigten Artikeln", "Bu katalogdan afiş": "Plakat aus diesem Katalog", "Otomatik afiş": "Automatisches Plakat", "Fiyat Listesi": "Preisliste"});
 i18nAdd({"Afiş": "Plakat", "Kampanya afişi (A4)": "Aktionsplakat (A4)", "Afiş indirildi ve Afişler’e kaydedildi": "Plakat heruntergeladen und unter Plakate gespeichert", "Afiş indirildi": "Plakat heruntergeladen", "Önce kampanyaya ürün seçin.": "Zuerst Artikel für die Aktion wählen.", "Kampanyadan otomatik": "Automatisch aus Aktion"});
@@ -12773,7 +12795,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   setTimeout(()=>{ try{ if(typeof me!=='undefined' && me && !document.body.classList.contains('locked')) hkAutoSync(); }catch(_){} }, 9000);
   function mgXlsx(rec){ const d = new Date(rec.at), ds = d.toLocaleDateString('de-DE').replace(/\./g,'-');
     npXlsx(`${rec.lv} ${tr('fiyat güncellemesi')} · ${d.toLocaleString('de-DE')}`, [tr('Ürün adı'), tr('Ürün no'), tr('Eski fiyat'), tr('Yeni fiyat')], rec.rows.map(r=>[r.ad, r.no, r.o==null ? '' : fmtN(r.o,2)+' €', fmtN(r.n,2)+' €']), `${rec.lv}_Fiyat_Guncelleme_${ds}`); }
-  { const st = document.createElement('style'); st.textContent = '#toolBody .ttab.giw{max-height:none;overflow:visible}#toolBody .giprd th{position:static}.gitab tr.gihd{cursor:pointer}.gitab tr.gihd:hover td{background:#f3f8fe}.gitab tr.gihd.on td{background:#eaf2fd}.giprd{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}.giprd th{background:#f1f5f9;padding:4px 6px;text-align:left;font-size:11.5px}.giprd td{padding:4px 6px;border-top:1px solid #eef1f5}.giprd .num{text-align:right;white-space:nowrap}.giprd td.clk{cursor:pointer}'; document.head.appendChild(st); }
+  { const st = document.createElement('style'); st.textContent = '#grpList .gexb{width:30px;padding:4px 0;font-weight:800;border-radius:8px}#grpList .gexb.on{background:#1d2733;color:#fff}#grpList .gexp{margin:-2px 0 6px 38px;border:1px solid #e3e7ee;border-radius:10px;padding:8px 10px;background:#fbfcfe}#grpList .gexp table{width:100%;border-collapse:collapse;font-size:12.5px}#grpList .gexp th{background:#f1f5f9;padding:4px 6px;text-align:left;font-size:11.5px}#grpList .gexp td{padding:4px 6px;border-top:1px solid #eef1f5}#grpList .gexp .n{text-align:right;white-space:nowrap}#setOverlay #grpList{max-height:62vh!important}#toolBody .ttab.giw{max-height:none;overflow:visible}#toolBody .giprd th{position:static}.gitab tr.gihd{cursor:pointer}.gitab tr.gihd:hover td{background:#f3f8fe}.gitab tr.gihd.on td{background:#eaf2fd}.giprd{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}.giprd th{background:#f1f5f9;padding:4px 6px;text-align:left;font-size:11.5px}.giprd td{padding:4px 6px;border-top:1px solid #eef1f5}.giprd .num{text-align:right;white-space:nowrap}.giprd td.clk{cursor:pointer}'; document.head.appendChild(st); }
   i18nAdd({"Ürün Grupları Tanımlama":"Warengruppen definieren","Ürün Grupları İndirim Tanımlama":"Warengruppen-Rabatte definieren","Her grubun Vakıf indirim oranını yazın. Gruba tıklayınca ürünleri açılır.":"Vakıf-Rabattsatz je Gruppe eingeben. Klick auf eine Gruppe zeigt die Artikel.","Vakıf fiyatlarına dokunulmaz":"Vakıf-Preise bleiben unverändert","oran":"Satz","Market'i düşmesi gerekenler işaretsiz gelir.":"Artikel, deren Marktpreis sinken müsste, sind nicht vorausgewählt.","ürün yükselecek":"Artikel steigen","ürün düşmeli":"Artikel müssten sinken","Son güncelleme listesi (Excel)":"Letzte Änderungsliste (Excel)","İndirim oranı %":"Rabattsatz %","kapatmak için tıklayın":"zum Schließen klicken","ürünleri görmek için tıklayın":"Klick zeigt Artikel","şimdi":"jetzt","yeni":"neu","Durum":"Status","uyuyor":"passt","Market yükselecek":"Markt steigt","Market düşmeli":"Markt müsste sinken","Vakıf yok":"kein Vakıf","oran yok":"kein Satz","Yükselecekleri seç":"Steigende wählen","İşaretli Market fiyatlarını güncelle":"Ausgewählte Marktpreise aktualisieren","Geçerli bir oran yazın (0–99).":"Bitte gültigen Satz eingeben (0–99).","ürünün":"Artikel:","fiyatı değişecek":"-Preis wird geändert","tanesi düşecek":"davon sinken","Vakıf ve diğer fiyatlara dokunulmaz. Değişen ürünlerin listesi Excel olarak iner. Devam edilsin mi?":"Vakıf und andere Preise bleiben. Die Liste der geänderten Artikel wird als Excel geladen. Fortfahren?","fiyatı güncellendi":"-Preis aktualisiert","fiyat güncellemesi":"Preisänderung","Ürün no":"Artikelnr.","Eski fiyat":"Alter Preis","Yeni fiyat":"Neuer Preis","hazır kataloglar güncellendi":"fertige Kataloge aktualisiert","teklif satırı eski fiyatla sabitlendi":"Angebotszeilen mit altem Preis fixiert"});
 })();
 </script>
