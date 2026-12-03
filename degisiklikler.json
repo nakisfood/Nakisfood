@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-03 15:16",
+  "tr": "Müşteriye Teklif: «Tabloda göster» anahtarları (Alış maliyetli fiyat, Alış + %, marjlar) artık hatırlanır; yeni teklifte kapanmaz.",
+  "de": "Kundenangebot: Schalter «In Tabelle anzeigen» (EK, EK + %, Margen) werden gespeichert und bei neuem Angebot nicht zurückgesetzt."
+ },
+ {
   "id": "2026-12-03 14:55",
   "tr": "Müşteriye Teklif: «Alış + %» yazılınca o satırdaki sabit fiyat (katalogdan gelen) silinir, teklif fiyatı = alış + % olur. Sütun başlığına «% hepsi» kutusu: bir yüzde yazınca bütün satırlara uygulanır.",
   "de": "Kundenangebot: Bei Eingabe von «EK + %» wird der feste Preis der Zeile (aus Katalog) entfernt, Angebotspreis = EK + %. Im Spaltenkopf Feld «% alle»: Prozentsatz für alle Zeilen."

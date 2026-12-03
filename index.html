@@ -6006,7 +6006,7 @@ let OF = null;
 function ofNew(){ const t = todayLoc();
   OF = {view:'sec', f:{akt:'aktif'}, sel:new Set(), it:{}, extra:[], ord:[], onlySel:false, id:null, src:'', cust:ofEmptyCust(), no:ofNextNo(), tarih:t, gecerli:addDays(t, OFC.gecGun||14),
     /* 20.11.: her yeni teklif sıfırdan: son seçimler hatırlanmaz (fiyat alternatifleri boş, sütun/belge/görünüm varsayılan) */
-    lvs:[], baseLv:ofDefaults().baseLv, aBase:'maliyet', vat:ofDefaults().vat, cols:npOff(ofDefaults().cols, {cost:false, mk:false, cm:false, kdisc:false}), opt:npOff(ofDefaults().opt), see:npOff(ofDefaults().see), ...ofTxt(), notlar:'', dirty:false}; }   /* 21.11.: metinler her zaman standart teklif metni (kampanya metni karışmaz) */
+    lvs:[], baseLv:ofDefaults().baseLv, aBase:'maliyet', vat:ofDefaults().vat, cols:npOff(ofDefaults().cols, {cost:false, mk:false, cm:false, kdisc:false}), opt:npOff(ofDefaults().opt), see:(()=>{ /* 03.12.: «Tabloda göster» anahtarları (alış maliyetli, Alış + %, marjlar) hatırlanır */ try{ const c = JSON.parse(localStorage.getItem(KEY_OFFCFG)||'null'); if(c && c.see) return Object.assign(npOff(ofDefaults().see), c.see); }catch(e){} return npOff(ofDefaults().see); })(), ...ofTxt(), notlar:'', dirty:false}; }   /* 21.11.: metinler her zaman standart teklif metni (kampanya metni karışmaz) */
 // müşteri kaynakları: Müşteriler bölümü + faturalar + önceki teklifler
 function ofCustSources(){
   const out = [], seen = new Set(), key = c => norm((c.ad||'')+'|'+(c.no||''));
