@@ -166,7 +166,7 @@
   window.print = function(){};
 
   /* ---------------- 3) GEMEINSAME DATEN ---------------- */
-  const SH = /^nakis_(urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_satgeri_hk_1203|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
+  const SH = /^nakis_(urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|mig_satgeri_hk_1203|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
   const isSh = k => SH.test(String(k)); window.npIsSh = isSh;
   const RAW_SET = Storage.prototype.setItem, RAW_REM = Storage.prototype.removeItem, RAW_GET = Storage.prototype.getItem;
   const LS = (()=>{ try{ const s = window.localStorage; RAW_SET.call(s,'np_t','1'); RAW_REM.call(s,'np_t'); return s; }catch(e){ return null; } })();
@@ -3635,8 +3635,7 @@ function homeSections(){
       ['label','Etiket & Fiyat Listesi','etiket',()=>openLabels()],
       ['truck','Tedarikçiler','tedarik',()=>openSuppliers()],
       ['stock','Stok & Sipariş Önerisi','stokgor',()=>openStock(),()=>cntKritik()],
-      ['clock','Son Değişiklikler','degisiklik',()=>openChLog()],
-      ['refresh','Satış Fiyatı Geri Al','topfiyat',()=>openSatGeri()]
+      ['clock','Son Değişiklikler','degisiklik',()=>openChLog()]
     ]],
     ['fiyr','Fiyat Raporları','c-teal',[
       ['refresh','Fiyat Güncellemesi Bekleyenler','kv_guncel',()=>openKarRep('guncel'),()=>cntGuncel()],
@@ -3683,7 +3682,6 @@ function homeSections(){
     ], true],
     ['ana','Analiz & Rapor','c-orange',[
       ['profit','Raporlar','dash',()=>openKar()],
-      ['report','Vakıf İndirim Oranları','dash',()=>openDiscRep()],
       ['report','Rapor (Excel / PDF)','rapor',()=>$('btnReport').click()]
     ]],
     ['veri','Veri','c-yellow',[
@@ -4168,7 +4166,7 @@ const karTitle = v => { v = KAR_ALIAS[v] || v; for(const s of KAR_MENU) for(cons
 // Satış Faturaları bölümündeki ek kutucuklar (rapor değil, işlem)
 const KAR_FAT_X = [['fatup','up','Fatura yükle (PDF)','fatyukle'], ['fatlist','list','Faturalar','kv_fatura']];
 window.npKarSecs = () => [
-  ['kar','Kâr ve marj','#D85A30','trendUp',[['top'],['zarar'],['grup']]],
+  ['kar','Kâr ve marj','#D85A30','trendUp',[['top'],['zarar'],['grup'],['@disc']]],
   ['fiy','Fiyat kontrolü','#BA7517','target',[['guncel'],['fseviye'],['@same'],['@fg']]],
   ['alis','Alış değişimleri','#185FA5','history',[['degisim']]],
   ['sat','Satış kârı','#3B6D11','invoice',[['fatura'],['musteri'],['urunsat'],['donem']]],
@@ -9567,7 +9565,7 @@ i18nAdd({
   "+ Grup ekle":"+ Gruppe hinzufügen","Grup silinsin mi? Bu gruptaki müşterilerin grubu boşaltılır.":"Gruppe löschen? Die Kunden dieser Gruppe werden keiner Gruppe zugeordnet.",
   "Grup ayarları müşteri kartında boş bırakılan alanlar için geçerlidir (fiyat seviyesi, iskonto, vade).":"Gruppeneinstellungen gelten für leere Felder in der Kundenkarte (Preisstufe, Rabatt, Zahlungsziel).",
   "Değişiklikler hemen kaydedilir. Boş bırakılan alan müşterinin grubundaki ayarı kullanır.":"Änderungen werden sofort gespeichert. Leere Felder übernehmen die Gruppeneinstellung.",
-  "Liste":"Liste","Gruplar":"Gruppen","Market fiyatı yenilendi":"Marktpreis aktualisiert","Kayıtlı karşılaştırmalar yeni Market fiyatlarıyla yenilendi":"Gespeicherte Vergleiche mit neuen Marktpreisen aktualisiert","Fiyat seviyeleri":"Preisstufen","Aktif müşteriler":"Aktive Kunden","Pasif müşteriler":"Inaktive Kunden","Hepsi":"Alle","Aktif":"Aktiv","Pasif":"Inaktiv",
+  "Liste":"Liste","Gruplar":"Gruppen","Gruplara göre Vakıf indirimi (Market'e göre)":"Vakıf-Rabatt nach Gruppen (zu Markt)","Veri temizliği (onayladığınız)":"Datenbereinigung (von Ihnen bestätigt)","Öneri / şikayet / not":"Vorschläge / Beschwerden / Notizen","Gönderilmiş fiyat listesi":"Gesendete Preislisten","İade formu":"Retourenformulare","Şube karşılaştırması (faturasıyla)":"Filialvergleiche (mit Rechnung)","Kalır: kullanıcılar, yetkiler, afişler, klasörler, ayarlar, iade sebepleri, ürünler, fiyatlar, sizin faturalarınız.":"Bleibt: Benutzer, Rechte, Plakate, Ordner, Einstellungen, Retourengründe, Artikel, Preise, Ihre Rechnungen.","Önce silinecek kayıtların yedeği bilgisayarınıza iner, sonra silinir. Geri getirilemez.":"Zuerst wird eine Sicherung der zu löschenden Einträge heruntergeladen, dann gelöscht. Nicht umkehrbar.","Şimdi değil":"Nicht jetzt","Yedeği indir ve sil":"Sicherung laden und löschen","Yedek indirilemedi; hiçbir şey silinmedi.":"Sicherung fehlgeschlagen; nichts gelöscht.","Veriler silindi; yedek indirildi":"Daten gelöscht; Sicherung heruntergeladen","Silme sırasında hata":"Fehler beim Löschen","Market fiyatı yenilendi":"Marktpreis aktualisiert","Kayıtlı karşılaştırmalar yeni Market fiyatlarıyla yenilendi":"Gespeicherte Vergleiche mit neuen Marktpreisen aktualisiert","Fiyat seviyeleri":"Preisstufen","Aktif müşteriler":"Aktive Kunden","Pasif müşteriler":"Inaktive Kunden","Hepsi":"Alle","Aktif":"Aktiv","Pasif":"Inaktiv",
   "yeni müşteri bulundu. Eklensin mi?":"neue Kunden gefunden. Hinzufügen?","Faturalarda yeni müşteri bulunamadı.":"Keine neuen Kunden in den Rechnungen gefunden.",
   "müşteri güncellenecek":"Kunden werden aktualisiert","yeni müşteri eklenecek":"neue Kunden werden hinzugefügt","Devam edilsin mi?":"Fortfahren?","Dosyada müşteri adı sütunu bulunamadı.":"Keine Spalte für den Kundennamen gefunden.",
   "gri olanlar fiyat adından otomatik":"grau = automatisch aus Preisbezeichnung","Fiyat adından otomatik":"automatisch aus Preisbezeichnung","Fiyat adlarından gruplar kendiliğinden oluşur; müşteri kartında grup seçilince fiyat seviyesi, iskonto ve vade otomatik gelir.":"Gruppen entstehen automatisch aus den Preisbezeichnungen; bei Auswahl einer Gruppe werden Preisstufe, Rabatt und Zahlungsziel automatisch übernommen.","Excel'e Aktar":"Excel-Export","Excel'den İçe Aktar":"Excel-Import","(seviye yok)":"(keine Stufe)","Tür":"Art","+ Yeni Tedarikçi":"+ Neuer Lieferant","Cari türü":"Kontoart","Tüm cariler":"Alle Kontakte","Alıcı (müşteri)":"Käufer (Kunde)","Satıcı (tedarikçi)":"Verkäufer (Lieferant)","Hizmet alan":"Leistungsempfänger","Hizmet veren":"Dienstleister","Alıcı":"Käufer","Satıcı":"Lieferant","Birden fazla seçilebilir.":"Mehrfachauswahl möglich.","hem alıcı hem satıcı. Hangi işlemi yapacaksınız?":"ist Käufer und Lieferant. Welchen Vorgang möchten Sie starten?","Teklif (satış)":"Angebot (Verkauf)","Satış":"Verkauf","Alış":"Einkauf","İşlem yap":"Vorgang starten","En az bir cari türü seçin (alıcı, satıcı, hizmet alan / veren).":"Bitte mindestens eine Kontoart wählen.","Ürünlerdeki tedarikçileri al":"Lieferanten aus Artikeln übernehmen","Ürün tedarikçileri ekranı":"Lieferanten-Übersicht (Artikel)","Ürünlerde yeni tedarikçi bulunamadı.":"Keine neuen Lieferanten in den Artikeln.","Seçilenleri kaydet":"Auswahl speichern","cari kaydedildi":"Kontakte gespeichert","Durum":"Status","Tedarikçiler":"Lieferanten","Müşteri kartında grup seçilince grubun fiyat seviyesi, iskonto ve vadesi otomatik gelir.":"Bei Auswahl einer Gruppe werden Preisstufe, Rabatt und Zahlungsziel automatisch übernommen.","Müşteri Listesi (görme)":"Kundenliste (ansehen)","Müşteri ekle / düzenle":"Kunden anlegen / bearbeiten","Müşteri sil":"Kunden löschen"
@@ -12587,9 +12585,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   const adm = () => typeof me!=='undefined' && me && uKey(me.u)==='admin';
   const eur0 = n => (n<0?'−':'') + Math.abs(Math.round(n)).toLocaleString('de-DE') + ' €';
   const pct = n => n==null || !isFinite(n) ? '–' : n.toLocaleString('de-DE',{maximumFractionDigits:1}) + ' %';
-  const SPECIAL = {'@iade':['İade raporu','Şube, ürün, sebep ve tahmini maliyet'], '@sube':['Şube karşılaştırma özeti','Kaydedilen şube karşılaştırmaları'], '@fg':['Fiyat değişiklik geçmişi','Kim, ne zaman, hangi fiyatı değiştirdi'], '@hedef':['Kâr hedefi takibi','Grupların hedef marja göre durumu'], '@same':['Aynı fiyatlı ürünler','İki fiyat seviyesi aynı olan ürünler']};
+  const SPECIAL = {'@disc':['Vakıf İndirim Oranları','Gruplara göre Vakıf indirimi (Market\'e göre)'], '@iade':['İade raporu','Şube, ürün, sebep ve tahmini maliyet'], '@sube':['Şube karşılaştırma özeti','Kaydedilen şube karşılaştırmaları'], '@fg':['Fiyat değişiklik geçmişi','Kim, ne zaman, hangi fiyatı değiştirdi'], '@hedef':['Kâr hedefi takibi','Grupların hedef marja göre durumu'], '@same':['Aynı fiyatlı ürünler','İki fiyat seviyesi aynı olan ürünler']};
   const kT = v => SPECIAL[v] || NKT[v] || KAR_INFO[v] || [v, ''];
-  const kCan = v => v==='@fg' ? can('degisiklik') : v==='@hedef' ? can('kv_top') : v==='@same' ? can('kv_fseviye') : v.startsWith('@') ? can('kullanici') : can('kv_'+(KAR_ALIAS[v]||v));
+  const kCan = v => v==='@disc' ? (can('dash') || can('rapor')) : v==='@fg' ? can('degisiklik') : v==='@hedef' ? can('kv_top') : v==='@same' ? can('kv_fseviye') : v.startsWith('@') ? can('kullanici') : can('kv_'+(KAR_ALIAS[v]||v));
   const bosCnt = () => { try{ const Ls = NPLV(), act = products.filter(p=>!p.pasif); const used = Ls.filter(L=>act.filter(p=>num(p.fiyat?.[L-1])!=null).length >= Math.max(1, act.length*0.5));
     return act.filter(p=>Ls.some(L=>num(p.fiyat?.[L-1])!=null) && used.some(L=>num(p.fiyat?.[L-1])==null)).length; }catch(e){ return null; } };
   const kNum = v => { try{
@@ -12602,7 +12600,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if(v==='zarar' || v==='guncel' || v==='eksik'){ const n = karCnt(v); return n ? [n[0], '', n[0] ? (v==='zarar' ? 'bad' : 'warn') : ''] : null; }
     return null; }catch(e){ return null; } };
   const SEC = () => (window.npKarSecs ? window.npKarSecs() : []).map(([id,t,col,ic,items])=>({id, t, col, ic, items:items.map(x=>x[0]).filter(kCan)})).filter(x=>x.items.length);
-  window.npKarGo = v => { if(v==='@iade') return window.npIadeRapor(); if(v==='@sube') return window.npSubeOzet(); if(v==='@fg') return window.npFiyatGecmis(); if(v==='@hedef') return window.npKarHedef(); if(v==='@ho') return window.npHaftalik();
+  window.npKarGo = v => { if(v==='@disc') return window.openDiscRep(); if(v==='@iade') return window.npIadeRapor(); if(v==='@sube') return window.npSubeOzet(); if(v==='@fg') return window.npFiyatGecmis(); if(v==='@hedef') return window.npKarHedef(); if(v==='@ho') return window.npHaftalik();
     if(v==='@same') return openSame(); if(v==='@iadeyeni') return window.openIadeAdmin(); if(v==='@hk') return openHK(); openKarRep(v); };
 
   /* ---------- A) kontrol paneli ---------- */
@@ -12629,8 +12627,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     const KR = window.npKhRows ? window.npKhRows() : [], below = KR.filter(r=>r.avg < r.t).length;
     const IL = can('kullanici') && window.npIadeList ? window.npIadeList().filter(f=>f.durum==='gonderildi' || f.durum==='islemde') : [], icost = window.npIadeOpenCost ? window.npIadeOpenCost() : 0;
     const kpi = (lab, val, col, extra, go) => `<button class="nkd-k" ${go?`data-nkgo="${go}"`:''}><small>${esc(lab)}</small><b style="color:${col}">${val}</b>${extra||''}</button>`;
-    const K = [mp ? kpi(tr('Bu ay fatura kârı') + ' · ' + mp.fc + ' ' + tr('fatura'), eur0(mp.v[5]), mp.v[5]<0?'#A32D2D':'#0F6E56', `<div class="nkd-sub" style="color:#5F5E5A">${esc(tr('Geçen ay'))}: ${esc(eur0(mp.v[4]))}</div>`, 'donem') : '',
-      kpi(tr('Ortalama marj') + ' · ' + lvName(1), pct(avg), '#0C447C', `<div class="nkd-sub" style="color:#5F5E5A">${act.length} ${esc(tr('aktif ürün'))}</div>`, 'top'),
+    /* 03.12.: fatura kârı yerine her fiyat seviyesinin ortalama kâr marjı (tanımlı seviyeler + Son Satış; yeni seviye eklenince kendiliğinden gelir) */
+    const lvK = NPLV().concat([7]).map(L=>{ const m = act.map(p=>{ try{ return lvl(p,L).margin; }catch(_){ return null; } }).filter(okN); return {L, n:m.length, a:m.length ? m.reduce((x,y)=>x+y,0)/m.length : null}; }).filter(x=>x.n);
+    const K = [...lvK.map(x=>kpi(tr('Ortalama marj') + ' · ' + (x.L===7 ? tr('Son Satış') : lvName(x.L)), pct(x.a), x.a!=null && x.a<0 ? '#A32D2D' : '#0C447C', `<div class="nkd-sub" style="color:#5F5E5A">${x.n} ${esc(tr('aktif ürün'))}</div>`, 'top')),
       can('kv_zarar') ? (()=>{ const z0 = karCnt('zarar'), n0 = z0 ? z0[0] : 0; return kpi(tr('Zararına satılan ürün'), String(n0), n0?'#A32D2D':'#0F6E56', `<div class="nkd-sub" style="color:#5F5E5A">${esc(tr('Maliyetin altında satılan'))}</div>`, 'zarar'); })() : '',
       can('kullanici') ? kpi(tr('Açık iade'), String(IL.length), IL.length?'#854F0B':'#0F6E56', `<div class="nkd-sub">${icost ? esc(eur0(icost)) + ' ' + esc(tr('tahmini')) : esc(tr('Bekleyen iade yok'))}</div>`, '@iade') : ''].filter(Boolean);
     const todo = []; const add = (ok, n, col, t, go) => { if(ok && n) todo.push(`<button class="nkd-r" data-nkgo="${go}"><i style="background:${col}"></i><span>${esc(tr(t))}</span><b>${n}</b><em>→</em></button>`); };
@@ -12657,7 +12656,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if(b.dataset.nkhome){ closeKarRep(); openKar(); return; } const v = b.dataset.nkgo; if(v===karCfg.view && $('karRep').classList.contains('open')) return; window.npKarGo(v); }, true);
   document.addEventListener('change', e=>{ const t = e.target; if(!t || !t.dataset || !t.dataset.nknsel) return; window.npKarGo(t.value); }, true);
 
-  const st = document.createElement('style'); st.textContent = `
+  const st = document.createElement('style'); st.textContent = `#karPanel .nkd-k,#karPanel .nkd-box,#karPanel .nkd-col,.nkd .nkd-k,.nkd .nkd-box,.nkd .nkd-col{border:3px solid var(--npc,#0F9E9E)!important;border-radius:14px!important}
   .nkd{width:100%;max-width:1240px}.nkd .nkho{font-size:20px;padding:11px 18px}
   .nkd-kpis{display:grid;gap:12px;margin:0 0 14px}.nkd-k{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#fff;border:1px solid #e3e7f0;border-radius:14px;padding:14px 16px;cursor:pointer;min-height:118px;transition:transform .12s,box-shadow .12s}
   .nkd-k:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,41,64,.10)}.nkd-k small{font-size:13px;color:#5F5E5A;font-weight:600}.nkd-k b{font-size:30px;line-height:1.15;font-weight:800}
@@ -12812,6 +12811,39 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   window.npCmpSnapMarket = cmpSnapMarket;
   setInterval(()=>{ try{ if(typeof me==='undefined' || !me || uKey(me.u)!=='admin' || document.body.classList.contains('locked')) return; const ss = window.npSyncState && window.npSyncState(); if(window.NP_RAILWAY && ss && !ss.db) return;
       if(localStorage.getItem('nakis_mig_cmpm_1203')) return; localStorage.setItem('nakis_mig_cmpm_1203', new Date().toISOString()); const n = cmpSnapMarket(null); if(n) try{ ssToastSafe('✔ ' + tr('Kayıtlı karşılaştırmalar yeni Market fiyatlarıyla yenilendi') + ' (' + n + ')'); }catch(_){} }catch(e){ console.error('mig cmpm', e); } }, 8000);
+  /* 03.12.: TEK SEFERLİK VERİ TEMİZLİĞİ (Sedat Bey'in onayı): öneri/şikayet/not, gönderilmiş fiyat listeleri, iade formları, şube karşılaştırmaları silinir.
+     Kullanıcılar, yetkiler, afişler, klasörler, ayarlar, ürünler, admin faturaları KALIR. Silmeden önce silinecekler JSON olarak indirilir. */
+  function wipeData(){ const J = k => { try{ const v = JSON.parse(localStorage.getItem(k)||'[]'); return Array.isArray(v) ? v : []; }catch(e){ return []; } };
+    const N = J('nakis_denetci_not_v1'), OZ = J('nakis_ozel_dosya_v1'), IA = J('nakis_iade_v1'), FL = (typeof faturalar!=='undefined' ? faturalar : []).filter(f=>f && f.cmpAn && f.cmpAn.sube);
+    return {N, OL:OZ.filter(x=>x && x.kind==='liste'), OZ, IA, FL}; }
+  function wipeAsk(){ if(document.getElementById('npWipe')) return; const W = wipeData(), cnt = W.N.length + W.OL.length + W.IA.length + W.FL.length;
+    if(!cnt){ localStorage.setItem('nakis_mig_wipe_1203', new Date().toISOString()); return; }
+    const ov = document.createElement('div'); ov.id = 'npWipe'; ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center';
+    ov.innerHTML = `<div style="background:#fff;border-radius:14px;padding:20px 22px;width:min(560px,94vw);box-shadow:0 16px 40px rgba(0,0,0,.3);font-size:14px">
+      <div style="font-weight:800;font-size:17px;margin-bottom:8px">🗑 ${esc(tr('Veri temizliği (onayladığınız)'))}</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:10px">${[[tr('Öneri / şikayet / not'), W.N.length],[tr('Gönderilmiş fiyat listesi'), W.OL.length],[tr('İade formu'), W.IA.length],[tr('Şube karşılaştırması (faturasıyla)'), W.FL.length]].map(([l,n])=>`<tr><td style="padding:4px 6px;border-bottom:1px solid #eef1f5">${esc(l)}</td><td style="padding:4px 6px;border-bottom:1px solid #eef1f5;text-align:right"><b>${n}</b></td></tr>`).join('')}</table>
+      <div style="background:#ecf7ef;border-radius:8px;padding:8px 10px;font-size:12.5px;margin-bottom:8px">✔ ${esc(tr('Kalır: kullanıcılar, yetkiler, afişler, klasörler, ayarlar, iade sebepleri, ürünler, fiyatlar, sizin faturalarınız.'))}</div>
+      <div style="font-size:12.5px;margin-bottom:12px">${esc(tr('Önce silinecek kayıtların yedeği bilgisayarınıza iner, sonra silinir. Geri getirilemez.'))}</div>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button data-w="no">${esc(tr('Şimdi değil'))}</button><button data-w="go" class="primary" style="font-weight:800;background:#c62828;border-color:#c62828;color:#fff">⬇ ${esc(tr('Yedeği indir ve sil'))}</button></div></div>`;
+    ov.addEventListener('click', async e=>{ const b = e.target.closest('[data-w]'); if(!b) return; e.stopPropagation(); if(b.dataset.w==='no'){ ov.remove(); return; }
+      b.disabled = true; b.textContent = '…'; const W2 = wipeData();
+      const name = 'Silinenler_Yedek_' + new Date().toISOString().slice(0,16).replace(/[:T]/g,'-') + '.json';
+      const blob = new Blob([JSON.stringify({app:'nakispanel-silinenler', date:new Date().toISOString(), notlar:W2.N, fiyatListeleri:W2.OL, iadeFormlari:W2.IA, subeKarsilastirmalari:W2.FL}, null, 1)], {type:'application/json'});
+      /* yedek GERÇEKTEN kaydedilmeden silme yok */
+      try{ let ok = false; const ns = window.claude && claude.use ? await claude.use('downloads') : null;
+        if(ns){ const r = await ns.save({filename:name, data:blob}); ok = !!(r && r.status==='saved'); }
+        else { const a2 = document.createElement('a'); a2.href = URL.createObjectURL(blob); a2.download = name; document.body.appendChild(a2); a2.click(); ok = true; await new Promise(r=>setTimeout(r, 1500)); }
+        if(!ok) throw new Error('not saved'); }
+      catch(err){ alert(tr('Yedek indirilemedi; hiçbir şey silinmedi.')); b.disabled = false; b.textContent = '⬇ ' + tr('Yedeği indir ve sil'); return; }
+      try{ localStorage.setItem('nakis_denetci_not_v1', '[]'); localStorage.setItem('nakis_ozel_dosya_v1', JSON.stringify(W2.OZ.filter(x=>!(x && x.kind==='liste')))); localStorage.setItem('nakis_iade_v1', '[]');
+        if(typeof faturalar!=='undefined'){ const keep = faturalar.filter(f=>!(f && f.cmpAn && f.cmpAn.sube)); faturalar.length = 0; keep.forEach(f=>faturalar.push(f)); if(typeof persistFat==='function') persistFat(); }
+        localStorage.setItem('nakis_mig_wipe_1203', new Date().toISOString()); ov.remove();
+        try{ ssToastSafe('✔ ' + tr('Veriler silindi; yedek indirildi') + ' (' + name + ')'); }catch(_){} setTimeout(()=>{ try{ if(TOOL && TOOL.render) TOOL.render(); }catch(_){} }, 300); }
+      catch(err){ console.error('wipe', err); alert(tr('Silme sırasında hata') + ': ' + (err && err.message || err)); } }, true);
+    document.body.appendChild(ov); }
+  setInterval(()=>{ try{ if(typeof me==='undefined' || !me || uKey(me.u)!=='admin' || document.body.classList.contains('locked')) return; const ss = window.npSyncState && window.npSyncState(); if(window.NP_RAILWAY && ss && !ss.db) return;
+      if(localStorage.getItem('nakis_mig_wipe_1203') || document.getElementById('npWipe') || window.__npWipeLater) return; wipeAsk(); }catch(e){ console.error('wipe ask', e); } }, 6000);
+  document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('#npWipe [data-w="no"]'); if(b) window.__npWipeLater = true; }, true);
   function mgXlsx(rec){ const d = new Date(rec.at), ds = d.toLocaleDateString('de-DE').replace(/\./g,'-');
     npXlsx(`${rec.lv} ${tr('fiyat güncellemesi')} · ${d.toLocaleString('de-DE')}`, [tr('Ürün adı'), tr('Ürün no'), tr('Eski fiyat'), tr('Yeni fiyat')], rec.rows.map(r=>[r.ad, r.no, r.o==null ? '' : fmtN(r.o,2)+' €', fmtN(r.n,2)+' €']), `${rec.lv}_Fiyat_Guncelleme_${ds}`); }
   { const st = document.createElement('style'); st.textContent = '.giseg{display:inline-flex;border:1px solid #d6dde6;border-radius:10px;overflow:hidden}.giseg button{border:0;border-radius:0;padding:6px 14px;font-weight:700;background:#fff}.giseg button.on{background:#c62828;color:#fff}.giseg button small{opacity:.8}#setOverlay #grpList,#setOverlay #grpSearch{max-width:940px}#setOverlay #grpNew{max-width:820px}#grpList .gexp button{white-space:nowrap;font-size:12px;padding:4px 9px}#grpList .gexp>div:first-child{flex-wrap:wrap}#grpList{gap:0!important;border:1px solid #d6dde6;border-radius:8px}#grpList>.grow1{position:relative;display:grid!important;grid-template-columns:30px minmax(160px,1fr) 80px 150px 34px;gap:8px!important;align-items:center;padding:3px 8px;border-bottom:1px solid #e3e7ee}#grpList>.grow1:nth-of-type(even){background:#f7f9fc}#grpList>.grow1:hover{background:#fff8e6}#grpList>.grow1 .gtag{position:absolute;left:46%;top:6px}#grpList>.grow1 input.grpName{padding:3px 8px;border:1px solid transparent;background:transparent;font-weight:700}#grpList>.grow1 input.grpName:hover,#grpList>.grow1 input.grpName:focus{border-color:#cfd6de;background:#fff}#grpList>.grow1>span{width:auto!important}#grpList .gexp{margin:0!important;border-radius:0!important;border-width:0 0 1px 0!important}#grpList .gexb{width:30px;padding:4px 0;font-weight:800;border-radius:8px}#grpList .gexb.on{background:#1d2733;color:#fff}#grpList .gexp{margin:-2px 0 6px 38px;border:1px solid #e3e7ee;border-radius:10px;padding:8px 10px;background:#fbfcfe}#grpList .gexp table{width:100%;border-collapse:collapse;font-size:12.5px}#grpList .gexp th{background:#f1f5f9;padding:4px 6px;text-align:left;font-size:11.5px}#grpList .gexp td{padding:4px 6px;border-top:1px solid #eef1f5}#grpList .gexp .n{text-align:right;white-space:nowrap}#setOverlay #grpList{max-height:62vh!important}#toolBody .ttab.giw{max-height:none;overflow:visible}#toolBody .giprd th{position:static}.gitab{--gc:var(--npc,#0F9E9E);--gl:color-mix(in srgb,var(--npc,#0F9E9E) 8%,#fff)}.gitab tr.gihd{cursor:pointer}.gitab tr.gihd td{background:var(--gl)}.gitab tr.gihd:hover td{filter:brightness(.97)}.gitab tr.gihd.on td{background:var(--gc);color:#fff!important}.gitab tr.gihd.on td b{color:#fff!important}.gitab tr.gihd.on td .na{color:#fff;opacity:.85}#toolBody .giprd th{background:var(--gc)!important;color:#fff}.giprd{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}.giprd th{background:#f1f5f9;padding:4px 6px;text-align:left;font-size:11.5px}.giprd td{padding:4px 6px;border-top:1px solid #eef1f5}.giprd .num{text-align:right;white-space:nowrap}.giprd td.clk{cursor:pointer}'; document.head.appendChild(st); }

@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-03 21:26",
+  "tr": "Raporlar: «Bu ay fatura kârı» yerine her fiyat seviyesinin ortalama kâr marjı (Vakıf, Market, Müşteriye özel, Son Satış; yeni seviyeler kendiliğinden gelir). Bütün kutular kalın çerçeveli (🎨 renginde). «Vakıf İndirim Oranları» Raporlar → Kâr ve marj içine taşındı; «Satış Fiyatı Geri Al» menüden kaldırıldı.",
+  "de": "Berichte: statt Rechnungsgewinn Ø-Marge je Preisstufe; Kästen mit dickem Rahmen; Vakıf-Rabattsätze unter Berichte; «Verkaufspreise zurücksetzen» aus dem Menü entfernt."
+ },
+ {
+  "id": "2026-12-03 21:14",
+  "tr": "Tek seferlik veri temizliği (admin onayıyla): öneri/şikayet/notlar, gönderilmiş fiyat listeleri, iade formları ve şube karşılaştırmaları silinir; önce silinecekler yedek dosyası olarak indirilir. Kullanıcılar, yetkiler, afişler, ayarlar kalır.",
+  "de": "Einmalige Datenbereinigung (mit Bestätigung): Vorschläge/Beschwerden/Notizen, gesendete Preislisten, Retouren und Filialvergleiche werden gelöscht; vorher Sicherung als Datei. Benutzer, Rechte, Plakate, Einstellungen bleiben."
+ },
+ {
   "id": "2026-12-03 20:55",
   "tr": "Şube Vakıf-Market karşılaştırma: kayıtlı karşılaştırmalardaki Market fiyatları yeni Market fiyatlarıyla yenilenir (bir kez geriye dönük; bundan sonra İndirim Tanımlama'dan her Market güncellemesinde). Kayıtlı karşılaştırmada «Market fiyatı yenilendi: tarih» yazar.",
   "de": "Filialvergleich: gespeicherte Vergleiche erhalten die neuen Marktpreise (einmalig rückwirkend und bei jeder Marktpreis-Aktualisierung)."
