@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-03 20:44",
+  "tr": "Ürün Grupları Tanımlama: liste daraltıldı ve Excel gibi satır satır (▸ · grup adı · ürün sayısı · oran · 🗑 yan yana, zebra satırlar).",
+  "de": "Warengruppen definieren: schmalere Liste, Zeilen wie in Excel."
+ },
+ {
+  "id": "2026-12-03 20:36",
+  "tr": "Ürün Grupları İndirim Tanımlama: her grup kendi renginde; açılan grubun başlığı ve ürün tablosunun başlığı aynı renkte.",
+  "de": "Warengruppen-Rabatte: jede Gruppe in eigener Farbe; geöffnete Gruppe und Tabellenkopf in derselben Farbe."
+ },
+ {
   "id": "2026-12-03 20:29",
   "tr": "Ürün Grupları İndirim Tanımlama: sadece pasif ürünlerden oluşan gruplar (ör. HURMA) güncellemeye dahil edilmiyordu, düğme (0) gösteriyordu – düzeltildi.",
   "de": "Warengruppen-Rabatte: Gruppen nur mit inaktiven Artikeln (z. B. HURMA) wurden nicht aktualisiert – behoben."
