@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-03 20:55",
+  "tr": "Şube Vakıf-Market karşılaştırma: kayıtlı karşılaştırmalardaki Market fiyatları yeni Market fiyatlarıyla yenilenir (bir kez geriye dönük; bundan sonra İndirim Tanımlama'dan her Market güncellemesinde). Kayıtlı karşılaştırmada «Market fiyatı yenilendi: tarih» yazar.",
+  "de": "Filialvergleich: gespeicherte Vergleiche erhalten die neuen Marktpreise (einmalig rückwirkend und bei jeder Marktpreis-Aktualisierung)."
+ },
+ {
+  "id": "2026-12-03 20:52",
+  "tr": "Ürün Grupları İndirim Tanımlama: gruba girince sadece o grup açılır (diğerleri gizlenir), alttaki «← Gruplar» ile listeye dönülür. Renkler tek renk: alttaki 🎨 ile seçilen renk.",
+  "de": "Warengruppen-Rabatte: geöffnete Gruppe allein, «← Gruppen» zurück. Eine Farbe: die mit 🎨 gewählte."
+ },
+ {
   "id": "2026-12-03 20:44",
   "tr": "Ürün Grupları Tanımlama: liste daraltıldı ve Excel gibi satır satır (▸ · grup adı · ürün sayısı · oran · 🗑 yan yana, zebra satırlar).",
   "de": "Warengruppen definieren: schmalere Liste, Zeilen wie in Excel."
