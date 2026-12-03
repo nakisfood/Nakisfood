@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-03 14:55",
+  "tr": "Müşteriye Teklif: «Alış + %» yazılınca o satırdaki sabit fiyat (katalogdan gelen) silinir, teklif fiyatı = alış + % olur. Sütun başlığına «% hepsi» kutusu: bir yüzde yazınca bütün satırlara uygulanır.",
+  "de": "Kundenangebot: Bei Eingabe von «EK + %» wird der feste Preis der Zeile (aus Katalog) entfernt, Angebotspreis = EK + %. Im Spaltenkopf Feld «% alle»: Prozentsatz für alle Zeilen."
+ },
+ {
   "id": "2026-11-28 00:32",
   "tr": "Ürün Listesi: «📚 Katalog yap» düğmesi (ekrandaki ürünlerden Hazır Katalog). Arama artık sadece seçili ürünlerin içinde yapılır. Üstteki uyarılar sadece seçili ürünlerle ilgili (0 olanlar, açık teklif ve fatura kârı gösterilmez).",
   "de": "Artikelliste: Schaltfläche «📚 Katalog erstellen» (fertiger Katalog aus den angezeigten Artikeln). Suche nur noch innerhalb der Auswahl. Hinweise oben nur zur Auswahl (keine Nullwerte, keine offenen Angebote / Rechnungsgewinn)."
