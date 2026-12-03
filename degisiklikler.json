@@ -1,5 +1,20 @@
 [
  {
+  "id": "2026-12-03 22:00",
+  "tr": "Ürün kartı: grup indirim oranı tanımlıysa Market fiyatının altında «✔ uyuyor» ya da «⚠ Market olmalı X €  [uygula]» görünür. Uymayan ürün kaydedilirken sorar: «Market X € yap ve kaydet» / «Benim fiyatımla kaydet» / «Vazgeç».",
+  "de": "Artikelkarte: Hinweis zum Gruppenrabatt unter dem Marktpreis; beim Speichern Abfrage (Sollwert übernehmen / eigenen Preis behalten)."
+ },
+ {
+  "id": "2026-12-03 21:54",
+  "tr": "Bütün tablolarda: kaydırırken başlığın üstündeki boşluk (satırların arkadan görünmesi) giderildi; tablo başlıkları daha büyük, çerçeveli ve programın seçilen renginde (🎨).",
+  "de": "Alle Tabellen: Lücke über der fixierten Kopfzeile beim Scrollen behoben; Tabellenköpfe größer, umrandet und in der gewählten Programmfarbe (🎨)."
+ },
+ {
+  "id": "2026-12-03 21:51",
+  "tr": "Sürüm bilgisi sağ alttan üst çubuğa taşındı (kullanıcı adının solunda, belirgin); artık alttaki düğmelerin üstüne binmiyor.",
+  "de": "Versionsanzeige von unten rechts in die obere Leiste verschoben (links neben dem Benutzernamen)."
+ },
+ {
   "id": "2026-12-03 21:46",
   "tr": "Şube faturasında programda olmayan ürün varsa admin'e bildirim: polis lambası «🚨 n eksik ürün» yanar; tıklayınca fatura, kullanıcı, stok kodu ve ürün listelenir, «＋ Ürün olarak ekle» ile ürün kartı dolu açılır. Ürün kaydedilince kullanıcının karşılaştırması kendiliğinden güncellenir.",
   "de": "Fehlende Artikel aus Filialrechnungen: Meldung über die Sirene; «＋ Als Artikel anlegen» öffnet die vorausgefüllte Artikelkarte; der Vergleich wird danach automatisch aktualisiert."

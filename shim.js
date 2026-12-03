@@ -131,8 +131,11 @@
   const fmt = iso => { try { return new Date(iso).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
   function badge(at) {
     let b = document.getElementById('npVer');
-    if (!b) { b = document.createElement('div'); b.id = 'npVer'; b.style.cssText = 'position:fixed;right:8px;bottom:6px;z-index:30;font:11px system-ui,sans-serif;color:#8a94a3;background:rgba(255,255,255,.85);padding:2px 7px;border-radius:6px;pointer-events:none'; document.body.appendChild(b); }
-    b.textContent = (de() ? 'Version: ' : 'Sürüm: ') + fmt(at);
+    /* 03.12.: sürüm üst çubukta (kullanıcı adının solunda), belirgin ve hiçbir düğmenin üstüne binmez */
+    if (!b) { b = document.createElement('span'); b.id = 'npVer'; b.style.cssText = 'display:inline-flex;align-items:center;gap:4px;font:700 12px system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.35);padding:4px 10px;border-radius:999px;white-space:nowrap;margin:0 8px;pointer-events:none'; }
+    const place = () => { const h = document.querySelector('header'); if (!h) return; if (b.parentNode === h || (b.parentNode && h.contains(b.parentNode))) return; const lo = [...h.querySelectorAll('button,a')].find(x => /Çıkış|Abmelden|Logout/i.test(x.textContent || '')); const us = lo && lo.previousElementSibling; (us || lo) ? (us || lo).before(b) : h.appendChild(b); };
+    place(); if (!b.__p) b.__p = setInterval(place, 1500);
+    b.textContent = '🕒 ' + (de() ? 'Version ' : 'Sürüm ') + fmt(at);
     const adm = () => { try { return typeof me !== 'undefined' && !!me && String(me.u || '').trim().toLowerCase() === 'admin'; } catch (e) { return false; } };
     const vis = () => { b.style.display = adm() ? '' : 'none'; }; vis(); if (!b.__t) b.__t = setInterval(vis, 1000);
   }
