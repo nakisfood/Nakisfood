@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-03 22:51",
+  "tr": "Cep telefonu görünümü: yan menü ☰ ile açılır, ürün listesi kart kart, pencereler tam ekran, geniş tablolar kaydırılır, Kullanıcılar ekranı alt alta.",
+  "de": "Handy-Ansicht: Seitenmenü über ☰, Produktliste als Karten, Fenster im Vollbild, breite Tabellen scrollbar, Benutzer-Ansicht untereinander."
+ },
+ {
   "id": "2026-12-03 22:36",
   "tr": "Kullanıcı ana sayfası: İade Formu en başta, kısa yol gösterici satır, büyük yazılar, «🔔 yeni cevabınız var» satırı, İade kutusunda durum (gönderildi / işlemde / onaylandı), her kutuda «?» yardım, telefonda tam ekran ve tek sütun. Kullanıcılar 5 dakika işlem yapmazsa çıkış (30 sn önce uyarı).",
   "de": "Benutzer-Startseite: Retoure zuerst, Hinweiszeile, größere Schrift, Meldung neuer Antworten, Retourenstatus, «?»-Hilfe, Handy-Ansicht; Abmeldung nach 5 Minuten Inaktivität (Warnung 30 s vorher)."

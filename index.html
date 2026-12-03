@@ -10882,6 +10882,50 @@ i18nAdd({
       return `<span style="display:inline-flex;align-items:center;gap:6px;${fs}"><button ${attr}="${esc(id)}" title="${esc(tr('Son gönderimden sonra değişiklik var'))}" style="border-color:#f0a020;background:#fff8e6;color:#7a4b00;font-weight:700">⚠ ${esc(ns ? tr('Satış fiyatı değişti – yeniden gönder') : tr('Liste değişti – yeniden gönder'))}</button><button data-ozwhy="${esc(src)}" title="${esc(tr('Son gönderimden sonra ne değişti?'))}" style="font-weight:700;${ns?'color:#b5121b':'color:#137333'}">❓ ${ns ? ns + ' ' + esc(tr('satış fiyatı')) : esc(tr('Satış fiyatı aynı'))}</button></span>`; }
     if(x) return `<button ${attr}="${esc(id)}" title="${esc(tr('Son gönderimden sonra değişiklik var'))}" style="${fs}border-color:#f0a020;background:#fff8e6;color:#7a4b00;font-weight:700">⚠ ${esc(src.startsWith('k:') ? tr('Fiyat değişti – yeniden gönder') : tr('Afiş değişti – yeniden gönder'))}</button>`;
     return `<button ${attr}="${esc(id)}" title="${esc(tr('Bugünkü fiyatlarla PDF oluşturur ve özel kullanıcılara gönderir'))}" style="${fs}border-color:#9cc3f0;background:#eef6ff;font-weight:700">📤 ${esc(tr('Özel kullanıcılara gönder'))}</button>`; };
+  /* 03.12.: TELEFON UYUMU (bütün program) — ekran 760px'ten darsa */
+  { const MQ = window.matchMedia('(max-width:760px)'), mob = () => MQ.matches;
+    const st = document.createElement('style'); st.textContent = `@media (max-width:760px){
+      body.v49{--sbw:0px!important}
+      #sNav{width:min(300px,86vw)!important;box-shadow:6px 0 24px rgba(0,0,0,.35);z-index:60!important}
+      html body header,html body.v49 header{gap:6px!important;padding-left:8px!important;padding-right:8px!important;overflow:hidden}html body header > div:empty{display:none!important}
+      header .brandlogo{height:28px!important;width:auto!important}header .homelink{padding:0!important;margin:0!important}header .langsel{width:50px!important}
+      header .naksetmark,header .hqb,header .vwbox,header .sub,header h1,#npVer{display:none!important}
+      #gsBox{flex:0 0 36px!important;width:36px!important;min-width:36px!important;overflow:hidden;padding:0 8px!important}#gsBox span{display:none}#gsBox kbd{display:none}
+      header .ubox{gap:4px!important;margin-left:auto}header .langsel{width:58px!important;padding:2px!important;font-size:12px!important}
+      #uName{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px!important}#btnLogout{padding:4px 8px!important;font-size:12px!important}
+      .overlay .modal,#toolOv .modal,#prevOverlay .modal{width:100vw!important;max-width:100vw!important;height:100%!important;max-height:100%!important;border-radius:0!important;margin:0!important}
+      .mfoot,#toolFoot{flex-wrap:wrap!important;gap:6px!important;padding:8px!important}.mfoot .npctr{position:static!important;transform:none!important;order:-1;width:100%;justify-content:center}
+      .mfoot button,#toolFoot button{min-height:40px}
+      #toolBody{overflow-x:auto!important}#toolBody .ttab,#toolBody .giw,#toolBody .nkd-gt{overflow-x:auto!important;max-width:100%}
+      #toolBody table:has(th:nth-child(5)),#karRep table:has(th:nth-child(5)){min-width:620px}
+      #karRep{overflow-x:auto}
+      .tbar{flex-wrap:wrap!important}
+      input,select,textarea{font-size:16px!important}
+      main{padding-left:6px!important;padding-right:6px!important}
+      main .tablewrap table.npmc thead{display:none}
+      main .tablewrap table.npmc,main .tablewrap table.npmc tbody{display:block;width:100%}
+      main .tablewrap table.npmc tbody tr{display:grid;grid-template-columns:1fr;gap:0;border:2px solid var(--npc,#0F9E9E);border-radius:12px;margin:0 0 10px;padding:10px 12px;background:#fff}
+      main .tablewrap table.npmc tbody td{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0!important;border-bottom:1px solid #eef1f5!important;padding:5px 0!important;font-size:13.5px;min-width:0;text-align:right!important}
+      main .tablewrap table.npmc tbody td::before{content:attr(data-l);font-size:11px;font-weight:700;color:#64748b;text-align:left;text-transform:none}
+      main .tablewrap table.npmc tbody td.npmc-full{grid-column:1/-1;font-size:15.5px;font-weight:800;justify-content:flex-start;text-align:left!important}
+      main .tablewrap table.npmc tbody td.npmc-full::before{display:none}
+      main .tablewrap table.npmc tbody td.npmc-img{grid-column:1/-1;justify-content:flex-start}main .tablewrap table.npmc tbody td.npmc-img::before{display:none}
+      main .tablewrap table.npmc tbody td.npmc-act{grid-column:1/-1;justify-content:flex-end;gap:10px}main .tablewrap table.npmc tbody td.npmc-act::before{display:none}
+      main .tablewrap table.npmc tbody td:empty{display:none}
+      main .tablewrap{overflow:visible!important;max-height:none!important}
+      .ulay{grid-template-columns:1fr!important}.ulay > *{min-width:0}
+    }`; document.head.appendChild(st);
+    /* Ürün Listesi telefonda kart kart: her hücreye başlık adı yazılır */
+    function cards(){ const tb = document.getElementById('tbody'); if(!tb) return; const t = tb.closest('table'); if(!t) return; t.classList.toggle('npmc', mob()); if(!mob()) return;
+      const hr = t.querySelector('thead tr'); if(!hr) return; const H = [...hr.children].map(th=>th.innerText.replace(/\s+/g,' ').trim());
+      tb.querySelectorAll('tr').forEach(tr=>{ [...tr.children].forEach((td,i)=>{ const h = H[i] || ''; if(td.dataset.l!==h) td.dataset.l = h;
+        if(/ÜRÜN ADI|ARTIKEL$|Ürün adı/i.test(h)) td.classList.add('npmc-full'); else if(/RES[İI]M|BILD/i.test(h)) td.classList.add('npmc-img'); else if(td.querySelector('button[data-act]')) td.classList.add('npmc-act'); }); }); }
+    { let tq = null; const mo = new MutationObserver(()=>{ clearTimeout(tq); tq = setTimeout(()=>{ try{ cards(); }catch(e){} }, 30); }); const hook = setInterval(()=>{ const tb = document.getElementById('tbody'); if(tb){ mo.observe(tb, {childList:true}); clearInterval(hook); try{ cards(); }catch(_){} } }, 500); }
+    MQ.addEventListener('change', ()=>{ try{ cards(); }catch(_){} if(mob()) document.body.classList.add('sbc'); });
+    /* telefonda yan menü kapalı başlar, bir menüye basınca kapanır */
+    setInterval(()=>{ if(mob() && !window.__npMobInit && typeof me!=='undefined' && me){ window.__npMobInit = true; document.body.classList.add('sbc'); } }, 700);
+    document.addEventListener('click', e=>{ if(!mob()) return; const a = e.target.closest && e.target.closest('#sNav .sn-i'); if(a) setTimeout(()=>document.body.classList.add('sbc'), 50);
+      if(!document.body.classList.contains('sbc') && !e.target.closest('#sNav') && !e.target.closest('#sbTog')) document.body.classList.add('sbc'); }, true); }
   /* 03.12.: kullanıcı ekranı — «?» yardım penceresi */
   document.addEventListener('click', e=>{ const q = e.target.closest && e.target.closest('[data-sphelp]'); if(!q) return; e.preventDefault(); e.stopPropagation(); document.getElementById('npSpHelpPop')?.remove();
     const t = (window.__npSpHelp||{})[q.dataset.sphelp]; if(!t) return; const ov = document.createElement('div'); ov.id = 'npSpHelpPop'; ov.style.cssText = 'position:fixed;inset:0;z-index:2147482800;background:rgba(15,23,42,.4);display:flex;align-items:center;justify-content:center;padding:16px';
