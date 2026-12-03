@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-03 20:01",
+  "tr": "Ürün Grupları Tanımlama ve İndirim Tanımlama: grup açılınca pasif ürünler de görünür; her ürünün yanında Aktif / Pasif anahtarı, grupta «Hepsini aktif yap / pasif yap» düğmeleri. Pasif ürünler indirim hesabına katılmaz.",
+  "de": "Warengruppen und Rabatte: auch inaktive Artikel sichtbar; Aktiv/Inaktiv-Schalter je Artikel, «Alle aktivieren / deaktivieren» je Gruppe."
+ },
+ {
   "id": "2026-12-03 19:29",
   "tr": "Ürün Grupları Tanımlama: ▸ ile gruptaki bütün ürünler açılır (Vakıf, Market, indirim, Son Satış) ve döküm alınır (👁 Önizle / PDF · 📊 Excel). İndirim oranı burada sadece gösterilir, «Ürün Grupları İndirim Tanımlama»dan gelir. Grup silinince ürünler silinmez, grupları boş kalır. Ad kutuları daraltıldı.",
   "de": "Warengruppen definieren: ▸ zeigt alle Artikel der Gruppe mit Liste (Vorschau / PDF / Excel). Rabattsatz nur Anzeige (aus «Warengruppen-Rabatte»). Gruppe löschen: Artikel bleiben, Gruppe wird leer."
