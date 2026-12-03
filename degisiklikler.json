@@ -1,5 +1,20 @@
 [
  {
+  "id": "2026-12-03 16:34",
+  "tr": "Alış değişince satış fiyatı asla kendiliğinden değişmez: içe aktarma / toplu işlem alışla birlikte satışı da değiştirirse satış eski kalır ve her ürün tek tek sorulur (Hayır kalsın / Evet gelen fiyatı al / Evet ürünü aç). Toplu Fiyat Güncelleme'de alış ve satış aynı anda seçilemez. Yeni ekran: Fiyat Araçları → Satış Fiyatı Geri Al (alışla aynı anda veya toplu değişen satış fiyatlarını eskiye döndürür).",
+  "de": "EK-Änderungen ändern nie automatisch VK-Preise: bei Import / Massenänderung mit EK bleibt VK unverändert und jeder Artikel wird einzeln abgefragt. In der Massenpreisänderung können EK und VK nicht zusammen gewählt werden. Neu: Preis-Tools → Verkaufspreise zurücksetzen."
+ },
+ {
+  "id": "2026-12-03 16:24",
+  "tr": "Toplu Fiyat Güncelleme: açılışta hiçbir fiyat seçili gelmez (önceden Vakıf hazır seçiliydi). Onayda satış fiyatları da değişecekse büyük uyarı çıkar.",
+  "de": "Massenpreisänderung: beim Öffnen ist kein Preis vorausgewählt (bisher Vakıf). Bei Bestätigung deutliche Warnung, wenn auch Verkaufspreise geändert werden."
+ },
+ {
+  "id": "2026-12-03 16:19",
+  "tr": "Hazır Kataloglar: gönderilen listede değişiklik varsa yanında «❓» düğmesi: son gönderimden sonra satış fiyatı değişen ürünleri tek tek gösterir; sadece alış / maliyetli alış değiştiyse «Satış fiyatı aynı» yazar.",
+  "de": "Fertige Kataloge: bei Änderungen nach dem Senden «❓»-Schaltfläche: zeigt Artikel mit geändertem VK-Preis; bei nur EK-Änderungen steht «VK-Preise gleich»."
+ },
+ {
   "id": "2026-12-03 15:16",
   "tr": "Müşteriye Teklif: «Tabloda göster» anahtarları (Alış maliyetli fiyat, Alış + %, marjlar) artık hatırlanır; yeni teklifte kapanmaz.",
   "de": "Kundenangebot: Schalter «In Tabelle anzeigen» (EK, EK + %, Margen) werden gespeichert und bei neuem Angebot nicht zurückgesetzt."

@@ -3576,7 +3576,8 @@ function homeSections(){
       ['label','Etiket & Fiyat Listesi','etiket',()=>openLabels()],
       ['truck','Tedarikçiler','tedarik',()=>openSuppliers()],
       ['stock','Stok & Sipariş Önerisi','stokgor',()=>openStock(),()=>cntKritik()],
-      ['clock','Son Değişiklikler','degisiklik',()=>openChLog()]
+      ['clock','Son Değişiklikler','degisiklik',()=>openChLog()],
+      ['refresh','Satış Fiyatı Geri Al','topfiyat',()=>openSatGeri()]
     ]],
     ['fiyr','Fiyat Raporları','c-teal',[
       ['refresh','Fiyat Güncellemesi Bekleyenler','kv_guncel',()=>openKarRep('guncel'),()=>cntGuncel()],
@@ -5553,14 +5554,47 @@ const getV = (p, k) => /^f\d$/.test(k) ? num(p.fiyat?.[+k[1]-1]) : num(p[k]);
 function setV(p, k, v){ if(/^f\d$/.test(k)){ p.fiyat = [0,1,2,3,4,5].map(i=>p.fiyat?.[i] ?? ''); p.fiyat[+k[1]-1] = v; } else p[k] = v; }
 const margin = (p, price) => { const m = num(p.maliyet); return price!=null && m ? (price-m)/m*100 : null; };
 // birden fazla ürünü kaydet (geçmiş + hedef kuralı korunur)
-function commitProducts(changed){
+/* 03.12.: ALIŞ DEĞİŞİNCE SATIŞ FİYATI ASLA KENDİLİĞİNDEN DEĞİŞMEZ (Sedat Bey).
+   Toplu işlem / içe aktarma bir üründe alışı ve satışı aynı anda değiştirirse satış eski haline döner; alışı değişen her ürün tek tek sorulur. */
+const npSatF = p => [0,1,2,3,4,5].map(i=>num(p?.fiyat?.[i])).concat([num(p?.son)]);
+const npSame = (a,b) => (a==null && b==null) || (a!=null && b!=null && Math.abs(a-b)<0.00001);
+function npAlisGuard(changed){ const Q = [];
+  changed.forEach(({old, np})=>{ if(!old || !np) return; const aC = !npSame(num(old.alis), num(np.alis)) || !npSame(num(old.maliyet), num(np.maliyet)); if(!aC) return;
+    const o = npSatF(old), n = npSatF(np), sC = o.some((v,i)=>!npSame(v, n[i])); let prop = null;
+    if(sC){ prop = {fiyat:[...(np.fiyat||[])], son:np.son}; np.fiyat = [0,1,2,3,4,5].map(i=>(old.fiyat||[])[i] ?? ''); np.son = old.son ?? ''; if(old.fiyatT) np.fiyatT = old.fiyatT; else delete np.fiyatT; }
+    Q.push({id:old.id, ad:old.ad||'', a0:num(old.alis), a1:num(np.alis), m0:num(old.maliyet), m1:num(np.maliyet), prop}); });
+  return Q; }
+window.__npAskQ = window.__npAskQ || [];
+function npAlisAskNext(){ if(document.getElementById('npAlisAsk')) return; const it = window.__npAskQ.shift(); if(!it) return;
+  const p = products.find(x=>x.id===it.id); if(!p){ npAlisAskNext(); return; }
+  if(document.getElementById('overlay')?.classList.contains('open') || document.querySelector('#npDlgOv.open')){ window.__npAskQ.unshift(it); setTimeout(npAlisAskNext, 1200); return; }
+  const fE = v => v==null ? '–' : fmtN(v,2) + ' €', LV = NPLV(), left = window.__npAskQ.length;
+  const satRows = LV.map(i=>[lvName(i), num(p.fiyat?.[i-1]), it.prop ? num(it.prop.fiyat?.[i-1]) : null]).concat([[tr('Son Satış (KDV dahil)'), num(p.son), it.prop ? num(it.prop.son) : null]]).filter(r=>r[1]!=null || r[2]!=null);
+  const ov = document.createElement('div'); ov.id = 'npAlisAsk'; ov.style.cssText = 'position:fixed;inset:0;z-index:2147482000;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center';
+  ov.innerHTML = `<div style="background:#fff;border-radius:14px;padding:18px 20px;width:min(560px,94vw);box-shadow:0 16px 40px rgba(0,0,0,.3);font-size:14px">
+    <div style="font-weight:800;font-size:16px;margin-bottom:2px">⚠ ${esc(tr('Alış fiyatı değişti'))}</div>
+    <div style="font-weight:800;font-size:15px;margin:6px 0">${esc(p.ad||it.ad)} <span class="na" style="font-weight:400;font-size:12px">${esc(p.stok||'')}</span></div>
+    <div style="margin-bottom:8px">${!npSame(it.a0,it.a1)?`${esc(tr('Fatura (Alış) Fiyatı'))}: ${fE(it.a0)} → <b>${fE(it.a1)}</b><br>`:''}${!npSame(it.m0,it.m1)?`${esc(tr('Maliyetli Alış'))}: ${fE(it.m0)} → <b>${fE(it.m1)}</b>`:''}</div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:8px"><tr style="background:#f7f9fc"><th style="text-align:left;padding:4px 6px">${esc(tr('Satış fiyatı'))}</th><th style="text-align:right;padding:4px 6px">${esc(tr('Şimdiki (değişmedi)'))}</th>${it.prop?`<th style="text-align:right;padding:4px 6px">${esc(tr('Gelen yeni fiyat'))}</th>`:''}</tr>
+      ${satRows.map(r=>`<tr><td style="padding:4px 6px;border-top:1px solid #eef1f5">${esc(r[0])}</td><td style="padding:4px 6px;border-top:1px solid #eef1f5;text-align:right"><b>${fE(r[1])}</b></td>${it.prop?`<td style="padding:4px 6px;border-top:1px solid #eef1f5;text-align:right;color:${npSame(r[1],r[2])?'#64748b':'#b5121b'}">${fE(r[2])}</td>`:''}</tr>`).join('')}</table>
+    <div style="font-weight:800;margin-bottom:10px">${esc(tr('Satış fiyatlarını değiştirmek istiyor musunuz?'))}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button data-ak="no" style="font-weight:700">✋ ${esc(tr('Hayır, kalsın'))}</button>${it.prop?`<button data-ak="take" style="font-weight:700;border-color:#1a7f3c;color:#1a7f3c">✔ ${esc(tr('Evet, gelen yeni fiyatları al'))}</button>`:''}<button data-ak="open" class="primary" style="font-weight:800">✎ ${esc(tr('Evet, ürünü aç'))}</button></div>
+    ${left?`<div class="na" style="font-size:12px;margin-top:8px;text-align:right">${esc(tr('Sırada bekleyen'))}: ${left} ${esc(tr('ürün'))}</div>`:''}</div>`;
+  ov.addEventListener('click', e=>{ const b = e.target.closest('[data-ak]'); if(!b) return; e.stopPropagation(); ov.remove(); const k = b.dataset.ak;
+    if(k==='take'){ const old = products.find(x=>x.id===it.id); if(old){ const np = {...old, fiyat:[0,1,2,3,4,5].map(i=>it.prop.fiyat?.[i] ?? ''), son:it.prop.son ?? ''}; commitProducts([{old, np}], true); } setTimeout(npAlisAskNext, 300); return; }
+    if(k==='open'){ try{ openModal(it.id); }catch(_){} const w = setInterval(()=>{ if(!document.getElementById('overlay')?.classList.contains('open')){ clearInterval(w); setTimeout(npAlisAskNext, 400); } }, 700); return; }
+    setTimeout(npAlisAskNext, 200); }, true);
+  document.body.appendChild(ov); }
+function commitProducts(changed, noGuard){
+  const askQ = noGuard ? [] : npAlisGuard(changed);
+  if(askQ.length) setTimeout(()=>{ window.__npAskQ.push(...askQ); npAlisAskNext(); }, 800);
   changed.forEach(({old, np})=>{ const i = products.findIndex(x=>x.id===old.id); if(i<0) return;
     np.updated = new Date().toISOString(); trackCost(old, np); hedefFix(np, old); products[i] = np; });
   if(persist()){ refreshGroups(); render(); return true; } return false;
 }
 
 /* ---------- 1) TOPLU FİYAT GÜNCELLEME ---------- */
-const BP = {f:{akt:'aktif'}, keys:['f1'], op:'pct', val:'', rnd:'0.01', rows:null, off:new Set()};
+const BP = {f:{akt:'aktif'}, keys:[], op:'pct', val:'', rnd:'0.01', rows:null, off:new Set()};
 function bpRound(x, r){
   if(x==null || !isFinite(x)) return null;
   const n = v => Math.round(v*100)/100;
@@ -5587,7 +5621,7 @@ function bpCalc(){
 }
 function openBulkPrice(){
   if(!can('topfiyat')) return alert(tr('Bu işlem için yetkiniz yok.'));
-  BP.rows = null; BP.off = new Set();
+  BP.rows = null; BP.off = new Set(); BP.keys = [];   /* 03.12.: her açılışta hiçbir fiyat seçili gelmez (satış fiyatları yanlışlıkla değişmesin) */
   openTool('Toplu Fiyat Güncelleme', 1150, {
     render(){
       const ops = [['pct','% artır'],['pctm','% indir'],['add','€ ekle'],['sub','€ çıkar'],['set','Sabit değer (€)'],['marj','Maliyetli alışa göre marj %']];
@@ -5637,7 +5671,9 @@ function bpFoot(){
 }
 function bpApply(){
   const rows = BP.rows.filter(r=>!BP.off.has(r.id)); if(!rows.length) return;
-  if(!confirm(`${rows.length} ${tr('fiyat değiştirilecek. Devam edilsin mi?')}`)) return;
+  const satK = [...new Set(rows.map(r=>r.k))].filter(k=>!['alis','maliyet'].includes(k));
+  if(satK.length && rows.some(r=>['alis','maliyet'].includes(r.k))) return alert(tr('Alış ve satış fiyatları aynı işlemde değiştirilemez. Önce alışları, sonra ayrı bir işlemle satış fiyatlarını güncelleyin.'));
+  if(!confirm(`${rows.length} ${tr('fiyat değiştirilecek. Devam edilsin mi?')}` + (satK.length ? `\n\n⚠ ${tr('DİKKAT: SATIŞ FİYATLARI da değişecek')}: ${satK.map(k=>tr(vfLabel(k))).join(', ')}` : `\n\n✔ ${tr('Sadece alış fiyatları değişecek; satış fiyatlarına dokunulmaz.')}`))) return;
   const m = new Map();
   rows.forEach(r=>{ if(!can(r.k)) return; let x = m.get(r.p.id); if(!x){ const old = products.find(p=>p.id===r.p.id); if(!old) return; x = {old, np:{...old, fiyat:[...(old.fiyat||[])]}}; m.set(r.p.id, x); } setV(x.np, r.k, r.nv); });
   if(commitProducts([...m.values()])){ BP.rows = null; toolClose(true); alert(`${rows.length} ${tr('fiyat güncellendi')} (${m.size} ${tr('ürün')}).`); }
@@ -8075,6 +8111,33 @@ function clRows(){
   const since = CL.per==='all' ? '' : new Date(Date.now() - (+CL.per)*86400000).toISOString(), q = norm(CL.q.trim());
   return chLog.filter(x=> (!since || x.t>=since) && fIn(CL.u, x.u||'') && fIn(CL.k, x.k||'') && (!q || norm(x.ad).includes(q))).slice().reverse();
 }
+/* 03.12.: Satış Fiyatı Geri Al — değişiklik kaydından son günlerde değişen satış fiyatlarını bulur; alışla aynı anda / toplu değişenler işaretli gelir */
+const SG = {gun:'14', sel:null};
+function sgRows(){ const since = SG.gun==='all' ? '' : new Date(Date.now() - (+SG.gun)*864e5).toISOString(), SK = new Set(['f1','f2','f3','f4','f5','f6','son']);
+  const L = chLog.filter(x=>(!since || x.t>=since) && SK.has(x.k)); const ev = new Map();   /* aynı anda kaç ürün değişti → toplu işlem */
+  chLog.forEach(x=>{ if(since && x.t<since) return; const s = ev.get(x.t) || {p:new Set(), a:new Set()}; s.p.add(x.pid); if(x.k==='alis' || x.k==='maliyet') s.a.add(x.pid); ev.set(x.t, s); });
+  const G = new Map(); L.forEach(x=>{ const key = x.pid+'|'+x.k; const g = G.get(key); if(!g) G.set(key, {pid:x.pid, ad:x.ad, k:x.k, o:x.o, n:x.n, t0:x.t, t:x.t, u:x.u, sus:false, cnt:1}); else { g.n = x.n; g.t = x.t; g.u = x.u; g.cnt++; } });
+  const out = []; G.forEach(g=>{ const p = products.find(y=>y.id===g.pid); if(!p) return; const cur = g.k==='son' ? num(p.son) : num(p.fiyat?.[+g.k.slice(1)-1]), old = g.o==='' || g.o==null ? null : num(g.o);
+    if(npSame(cur, old)) return; const e = ev.get(g.t0); g.sus = old!=null && !!(e && (e.a.has(g.pid) || e.p.size>=5));   /* eskisi boş olan (fiyat sonradan doldurulmuş) satırlar işaretli gelmez */ g.why = e && e.a.has(g.pid) ? tr('alışla aynı anda') : e && e.p.size>=5 ? tr('toplu') + ' (' + e.p.size + ' ' + tr('ürün') + ')' : tr('tek ürün');
+    out.push(Object.assign(g, {p, cur, old})); });
+  return out.sort((a,b)=>String(b.t).localeCompare(String(a.t)) || String(a.ad).localeCompare(String(b.ad))); }
+function openSatGeri(){ if(!can('topfiyat')) return alert(tr('Bu işlem için yetkiniz yok.')); SG.sel = null;
+  openTool('Satış Fiyatı Geri Al', 1150, { render(){ const R = sgRows(); if(!SG.sel) SG.sel = new Set(R.filter(r=>r.sus).map(r=>r.pid+'|'+r.k)); const fE = v => v==null ? '–' : fmtN(v,2) + ' €', lab = k => k==='son' ? tr('Son Satış (KDV dahil)') : lvName(+k.slice(1));
+    const n = R.filter(r=>SG.sel.has(r.pid+'|'+r.k)).length;
+    $('toolBody').innerHTML = `<div class="dnote" style="margin-bottom:8px">${esc(tr('Değişiklik kaydına göre seçilen dönemde satış fiyatı değişen ürünler. Alışla aynı anda veya toplu değişenler işaretli gelir. İşaretlileri eski fiyatına döndürür; alış fiyatlarına dokunulmaz.'))}</div>
+      <div class="tbar" style="gap:8px"><label>${esc(tr('Dönem'))} <select data-sg="gun">${[['3','Son 3 gün'],['7','Son 7 gün'],['14','Son 14 gün'],['30','Son 30 gün'],['all','Tümü']].map(([k,l])=>`<option value="${k}" ${SG.gun===k?'selected':''}>${esc(tr(l))}</option>`).join('')}</select></label>
+        <button data-sga="sus">⚠ ${esc(tr('Şüphelileri seç'))}</button><button data-sga="all">☑ ${esc(tr('Tümünü seç'))}</button><button data-sga="none">☐ ${esc(tr('Seçimi kaldır'))}</button><span class="na">${R.length} ${esc(tr('değişiklik'))}</span></div>
+      ${R.length ? `<div class="ttab"><table><thead><tr><th></th><th>${esc(tr('Ürün'))}</th><th>${esc(tr('Alan'))}</th><th class="num">${esc(tr('Eski (geri dönecek)'))}</th><th class="num">${esc(tr('Şimdiki'))}</th><th>${esc(tr('Ne zaman / kim'))}</th><th>${esc(tr('Nasıl'))}</th></tr></thead><tbody>
+        ${R.map(r=>{ const key = r.pid+'|'+r.k; return `<tr style="${r.sus?'background:#fff8e6':''}"><td><input type="checkbox" data-sgk="${esc(key)}" ${SG.sel.has(key)?'checked':''}></td><td><b>${esc(r.p.ad||r.ad)}</b> <span class="na">${esc(r.p.stok||'')}</span></td><td>${esc(lab(r.k))}</td><td class="num"><b style="color:#137333">${fE(r.old)}</b></td><td class="num" style="color:#b5121b">${fE(r.cur)}</td><td style="white-space:nowrap">${esc(subeDT(r.t0))} · ${esc(r.u||'?')}</td><td>${r.sus?'⚠ ':''}${esc(r.why)}</td></tr>`; }).join('')}</tbody></table></div>`
+        : `<div class="na" style="text-align:center;margin:40px">${esc(tr('Bu dönemde satış fiyatı değişen ürün yok.'))}</div>`}`;
+    $('toolFoot').innerHTML = `<button data-ta="cancel">${esc(tr('Kapat'))}</button><span class="grow"></span><button class="primary" data-sga="go" ${n?'':'disabled'}>↩ ${esc(tr('İşaretlileri eski fiyata döndür'))} (${n})</button>`; } }); }
+document.addEventListener('change', e=>{ const t = e.target; if(!t || !t.dataset) return; if(t.dataset.sg==='gun'){ SG.gun = t.value; SG.sel = null; TOOL.render(); return; }
+  if(t.dataset.sgk){ t.checked ? SG.sel.add(t.dataset.sgk) : SG.sel.delete(t.dataset.sgk); TOOL.render(); } }, true);
+document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-sga]'); if(!b || typeof _toolTitle==='undefined' || _toolTitle!=='Satış Fiyatı Geri Al') return; e.preventDefault(); e.stopPropagation(); const a = b.dataset.sga, R = sgRows();
+  if(a==='sus'){ SG.sel = new Set(R.filter(r=>r.sus).map(r=>r.pid+'|'+r.k)); TOOL.render(); return; } if(a==='all'){ SG.sel = new Set(R.map(r=>r.pid+'|'+r.k)); TOOL.render(); return; } if(a==='none'){ SG.sel = new Set(); TOOL.render(); return; }
+  if(a==='go'){ const S = R.filter(r=>SG.sel.has(r.pid+'|'+r.k)); if(!S.length) return; if(!confirm(`${S.length} ${tr('satış fiyatı eski haline dönecek. Alış fiyatlarına dokunulmaz. Devam edilsin mi?')}`)) return;
+    const m = new Map(); S.forEach(r=>{ let x = m.get(r.pid); if(!x){ const old = products.find(p=>p.id===r.pid); if(!old) return; x = {old, np:{...old, fiyat:[...(old.fiyat||[])]}}; m.set(r.pid, x); } const v = r.old==null ? '' : r.old; if(r.k==='son') x.np.son = v; else x.np.fiyat[+r.k.slice(1)-1] = v; });
+    if(commitProducts([...m.values()], true)){ SG.sel = null; TOOL.render(); try{ ssToastSafe(`✔ ${S.length} ${tr('satış fiyatı eski haline döndü')} (${m.size} ${tr('ürün')})`); }catch(_){} } } }, true);
 function openChLog(){
   if(!can('degisiklik')) return alert(tr('Bu işlem için yetkiniz yok.'));
   openTool('Son Değişiklikler', 1100, {
@@ -10722,12 +10785,31 @@ i18nAdd({
   function ozSigHas(src, sig){ if(!src || !sig) return null; return ozList().find(x=>x.src===src && x.sig===sig) || null; }
   function ozDupWarn(x){ alert('ℹ ' + tr('Bu dosya zaten gönderildi') + ' (' + deDate(String(x.at||'').slice(0,10)) + '). ' + tr('Değişiklik yok, tekrar gönderilmedi.')); }
   window.npOzSent = src => ozList().find(x=>x.src===src) || null;
+  /* 03.12.: gönderilen katalogdan sonra ne değişti? — satış fiyatı (Fiyat 1–6, Son Satış) değişen ürünler; alış / maliyetli alış listeye girmez */
+  window.npOzWhy = src => { try{ const x = ozList().find(y=>y.src===src); if(!x) return null; const k = hkJ(KEY_HK).find(z=>'k:'+z.id===src); if(!k) return null;
+      const t0 = String(x.at||''), ps = hkProds(Object.assign({}, k, {akt:k.akt||'aktif'})), sat = ps.filter(p=>p.fiyatT && String(p.fiyatT) > t0);
+      const al = ps.filter(p=>fieldChanges(p,'alis').concat(fieldChanges(p,'maliyet')).some(c=>String(c.t) > t0));
+      return {x, k, ps, sat, al}; }catch(e){ return null; } };
+  document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-ozwhy]'); if(!b) return; e.preventDefault(); e.stopPropagation(); const w = window.npOzWhy(b.dataset.ozwhy); if(!w) return;
+    const lv = (w.k.lvs||[]).map(l=>typeof hkLvLab==='function' ? hkLvLab(l) : l).join(', '), d = deDate(String(w.x.at||'').slice(0,10));
+    const row = p => `<li><b>${esc(w.k.tpl ? tplDisp(w.k.tpl, p) : p.ad)}</b> <span style="color:#64748b">${esc(p.stok||'')} · ${esc(subeDT(p.fiyatT))}</span></li>`;
+    const ov = document.createElement('div'); ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center';
+    ov.innerHTML = `<div style="background:#fff;border-radius:14px;padding:18px 20px;width:min(560px,94vw);max-height:80vh;overflow:auto;box-shadow:0 16px 40px rgba(0,0,0,.3);font-size:14px">
+      <div style="font-weight:800;font-size:16px;margin-bottom:4px">❓ ${esc(w.k.ad||'')}</div>
+      <div class="na" style="font-size:12.5px;margin-bottom:10px">${esc(tr('Son gönderim'))}: ${esc(d)} · ${esc(tr('Listedeki fiyatlar'))}: ${esc(lv||'–')}</div>
+      ${w.sat.length ? `<div style="color:#b5121b;font-weight:800;margin-bottom:4px">⚠ ${w.sat.length} ${esc(tr('üründe satış fiyatı değişti'))}</div><ul style="margin:0 0 10px 18px;padding:0">${w.sat.map(row).join('')}</ul>`
+        : `<div style="color:#137333;font-weight:800;margin-bottom:6px">✔ ${esc(tr('Satış fiyatları değişmedi.'))}</div><div style="margin-bottom:10px">${esc(tr('Değişiklik listenin içeriğinde: ürün eklendi / çıkarıldı, ürün adı, koli içi veya sütun ayarı.'))}</div>`}
+      ${w.al.length ? `<div style="background:#f7f9fc;border-radius:8px;padding:8px 10px;font-size:12.5px;margin-bottom:10px">ℹ ${w.al.length} ${esc(tr('üründe alış / maliyetli alış değişti. Alış fiyatları listede görünmez ve satış fiyatını değiştirmez.'))}</div>` : ''}
+      <div style="text-align:right"><button data-x="1" class="primary">${esc(tr('Tamam'))}</button></div></div>`;
+    ov.addEventListener('click', ev=>{ if(ev.target===ov || ev.target.closest('[data-x]')) ov.remove(); }); document.body.appendChild(ov); }, true);
   window.npOzCatSig = k => { const d = (typeof hkDataSig==='function') ? hkDataSig(k) : null; return d ? 'd:' + ozHash(d) : ''; };
   window.npOzAfSig = a => [a.aid, a.size||'', a.type||''].join('|');
   /* buton: gönderilmemiş → Gönder · gönderilmiş + aynı → sadece "Gönderildi" · değişmiş → "Değişti – yeniden gönder" */
   window.npOzBtn = (src, sig, attr, id, small) => { const L = ozList(), x = L.find(y=>y.src===src), fs = small ? 'font-size:11.5px;margin-bottom:4px;' : '';
     if(x && sig && x.sig!==sig && !(src.startsWith('k:') ? /^d:/.test(x.sig||'') : !!x.sig)){ x.sig = sig; ozSave(L); }   /* eski kayıtlar: bir kez mevcut haliyle eşitlenir */
     if(x && (!sig || x.sig===sig)) return window.npOzBadge(src);
+    if(x && src.startsWith('k:')){ const w = window.npOzWhy(src), ns = w ? w.sat.length : 0;
+      return `<span style="display:inline-flex;align-items:center;gap:6px;${fs}"><button ${attr}="${esc(id)}" title="${esc(tr('Son gönderimden sonra değişiklik var'))}" style="border-color:#f0a020;background:#fff8e6;color:#7a4b00;font-weight:700">⚠ ${esc(ns ? tr('Satış fiyatı değişti – yeniden gönder') : tr('Liste değişti – yeniden gönder'))}</button><button data-ozwhy="${esc(src)}" title="${esc(tr('Son gönderimden sonra ne değişti?'))}" style="font-weight:700;${ns?'color:#b5121b':'color:#137333'}">❓ ${ns ? ns + ' ' + esc(tr('satış fiyatı')) : esc(tr('Satış fiyatı aynı'))}</button></span>`; }
     if(x) return `<button ${attr}="${esc(id)}" title="${esc(tr('Son gönderimden sonra değişiklik var'))}" style="${fs}border-color:#f0a020;background:#fff8e6;color:#7a4b00;font-weight:700">⚠ ${esc(src.startsWith('k:') ? tr('Fiyat değişti – yeniden gönder') : tr('Afiş değişti – yeniden gönder'))}</button>`;
     return `<button ${attr}="${esc(id)}" title="${esc(tr('Bugünkü fiyatlarla PDF oluşturur ve özel kullanıcılara gönderir'))}" style="${fs}border-color:#9cc3f0;background:#eef6ff;font-weight:700">📤 ${esc(tr('Özel kullanıcılara gönder'))}</button>`; };
   window.npOzBadge = src => { const x = window.npOzSent(src); return x ? `<span style="display:inline-block;font-size:11px;font-weight:700;color:#137333;background:#e6f4ea;border:1px solid #b7dfc3;border-radius:999px;padding:1px 8px;margin:2px 0 4px">✔ ${esc(tr('Gönderildi'))} · ${esc(deDate(String(x.at||'').slice(0,10)).slice(0,6))}</span>` : ''; };
@@ -11506,6 +11588,9 @@ i18nAdd({"kayıt":"Einträge","son":"zuletzt","Kullanıcıya tıklayın; kayıtl
 i18nAdd({"Açmak için tıklayın":"Zum Öffnen klicken","Klasördeki bütün dosyaları yayınla / yayından kaldır":"Alle Dateien im Ordner veröffentlichen / zurückziehen","Kart":"Karten","Liste":"Liste"});
 i18nAdd({"Katalog yap":"Katalog erstellen","Ekrandaki ürünlerden Hazır Katalog oluştur":"Fertigen Katalog aus den angezeigten Artikeln erstellen","Ekrandaki ürünlerden Hazır Katalog oluşturulacak":"Aus den angezeigten Artikeln wird ein fertiger Katalog erstellt","Katalog adı":"Katalogname","Katalog Hazır Kataloglar'a eklendi. Şimdi açılsın mı?":"Katalog wurde zu Fertigen Katalogen hinzugefügt. Jetzt öffnen?"});
 i18nAdd({"hepsi":"alle","Bütün satırlara aynı yüzdeyi yaz (sabit fiyatlar silinir)":"Gleichen Prozentsatz für alle Zeilen (feste Preise werden entfernt)","satırda teklif fiyatı = alış + %":"Zeilen: Angebotspreis = EK + %"});
+i18nAdd({"Satış fiyatı değişti – yeniden gönder":"VK-Preis geändert – erneut senden","Liste değişti – yeniden gönder":"Liste geändert – erneut senden","Son gönderimden sonra ne değişti?":"Was hat sich seit dem letzten Senden geändert?","satış fiyatı":"VK-Preise","Satış fiyatı aynı":"VK-Preise gleich","Son gönderim":"Zuletzt gesendet","Listedeki fiyatlar":"Preise in der Liste","üründe satış fiyatı değişti":"Artikel mit geändertem VK-Preis","Satış fiyatları değişmedi.":"VK-Preise unverändert.","Değişiklik listenin içeriğinde: ürün eklendi / çıkarıldı, ürün adı, koli içi veya sütun ayarı.":"Geändert hat sich der Listeninhalt: Artikel hinzugefügt / entfernt, Name, VE oder Spalten.","üründe alış / maliyetli alış değişti. Alış fiyatları listede görünmez ve satış fiyatını değiştirmez.":"Artikel mit geändertem EK / Einstandspreis. EK steht nicht in der Liste und ändert keine VK-Preise."});
+i18nAdd({"DİKKAT: SATIŞ FİYATLARI da değişecek":"ACHTUNG: auch VERKAUFSPREISE werden geändert","Sadece alış fiyatları değişecek; satış fiyatlarına dokunulmaz.":"Nur Einkaufspreise werden geändert; Verkaufspreise bleiben."});
+i18nAdd({"Alış fiyatı değişti":"Einkaufspreis geändert","Satış fiyatı":"Verkaufspreis","Şimdiki (değişmedi)":"Aktuell (unverändert)","Gelen yeni fiyat":"Neuer Preis (Import)","Satış fiyatlarını değiştirmek istiyor musunuz?":"Möchten Sie die Verkaufspreise ändern?","Hayır, kalsın":"Nein, beibehalten","Evet, gelen yeni fiyatları al":"Ja, neue Preise übernehmen","Evet, ürünü aç":"Ja, Artikel öffnen","Sırada bekleyen":"Noch offen","Alış ve satış fiyatları aynı işlemde değiştirilemez. Önce alışları, sonra ayrı bir işlemle satış fiyatlarını güncelleyin.":"Einkaufs- und Verkaufspreise können nicht im selben Vorgang geändert werden. Zuerst EK, dann separat die VK-Preise ändern.","Satış Fiyatı Geri Al":"Verkaufspreise zurücksetzen","alışla aynı anda":"zusammen mit EK","toplu":"Massenänderung","tek ürün":"einzeln","Değişiklik kaydına göre seçilen dönemde satış fiyatı değişen ürünler. Alışla aynı anda veya toplu değişenler işaretli gelir. İşaretlileri eski fiyatına döndürür; alış fiyatlarına dokunulmaz.":"Artikel mit geändertem VK-Preis im gewählten Zeitraum (laut Änderungsprotokoll). Zusammen mit EK oder per Massenänderung geänderte sind vorausgewählt. Ausgewählte werden zurückgesetzt; EK bleibt unverändert.","Dönem":"Zeitraum","Son 3 gün":"Letzte 3 Tage","Son 14 gün":"Letzte 14 Tage","Şüphelileri seç":"Verdächtige wählen","değişiklik":"Änderungen","Eski (geri dönecek)":"Alt (wird wiederhergestellt)","Şimdiki":"Aktuell","Ne zaman / kim":"Wann / wer","Nasıl":"Wie","Bu dönemde satış fiyatı değişen ürün yok.":"Keine VK-Änderungen in diesem Zeitraum.","İşaretlileri eski fiyata döndür":"Ausgewählte zurücksetzen","satış fiyatı eski haline dönecek. Alış fiyatlarına dokunulmaz. Devam edilsin mi?":"VK-Preise werden zurückgesetzt. EK bleibt unverändert. Fortfahren?","satış fiyatı eski haline döndü":"VK-Preise zurückgesetzt"});
 i18nAdd({"Tam Yedek (Railway)": "Komplett-Sicherung (Railway)"}); i18nAdd({"Şablon: Vakıf – Market": "Vorlage: Vakıf – Market", "Şube Vakıf-Market Fiyat Karşılaştırma": "Filiale Vakıf-Market Preisvergleich", "Faturanızı yükleyin; Vakıf ve Market fiyatları otomatik karşılaştırılır.": "Laden Sie Ihre Rechnung hoch – Vakıf- und Market-Preise werden automatisch verglichen.", "Kayıtlı karşılaştırmalar": "Gespeicherte Vergleiche", "Kayıtlı karşılaştırma": "Gespeicherter Vergleich", "Kaydedildi": "Gespeichert", "Henüz kayıtlı karşılaştırma yok.": "Noch keine gespeicherten Vergleiche.", "Listeye dön": "Zurück zur Liste", "Devam et": "Weiter", "Kaydet ve bitir": "Speichern und beenden", "Bu karşılaştırma kaydedilmedi. Çıkılsın mı?": "Dieser Vergleich wurde nicht gespeichert. Trotzdem verlassen?", "Bu karşılaştırma kaydedilsin mi? Kaydedildikten sonra değiştirilemez.": "Diesen Vergleich speichern? Danach kann er nicht mehr geändert werden.", "Karşılaştırma kaydedildi": "Vergleich gespeichert", "Kayıtlı karşılaştırma silinsin mi?": "Gespeicherten Vergleich löschen?", "Bu fatura zaten kayıtlı. Lütfen başka bir fatura seçin.": "Diese Rechnung ist bereits gespeichert. Bitte eine andere Rechnung wählen.", "Ara: fatura no, müşteri, tarih…": "Suche: Rechnungsnr., Kunde, Datum…", "Aramaya uyan kayıt yok.": "Keine Treffer.", "Şube (kısıtlı kullanıcı)": "Filiale (eingeschränkter Benutzer)", "Şube Vakıf-Market Fiyat Karşılaştırma – sadece bu ekranı görür": "Filiale Vakıf-Market Preisvergleich – sieht nur diese Ansicht", "Arama paneli (şube)": "Suchleiste (Filiale)", "Resim": "Bild", "Şablondan çık": "Vorlage verlassen", "alış fiyatı": "Einkaufspreis", "Başka fatura yükle": "Andere Rechnung hochladen", "Faturanızı yükleyin; faturadaki fiyatlar otomatik olarak karşılaştırılır.": "Laden Sie Ihre Rechnung hoch – die Preise werden automatisch verglichen.", "Kaydedilen hali": "Gespeicherter Stand", "Kaydedilen teklif": "Gespeichertes Angebot", "fiyatlar kaydedildiği andaki gibi": "Preise wie beim Speichern", "Kaydedilen karşılaştırma silinsin mi? Fatura silinmez.": "Gespeicherten Vergleich löschen? Die Rechnung bleibt erhalten.", "nakliye": "Fracht", "Alış (fatura) + nakliye": "EK (Rechnung) + Fracht", "Nakliye müşterinin kârından düşülür; leergut iade edildiği için düşülmez. Faturadaki miktar ve fiyatlar değiştirilemez.": "Fracht wird vom Gewinn abgezogen; Leergut nicht, da es zurückgegeben wird. Menge und Preise der Rechnung sind nicht änderbar.", "Seçilen fiyattan alıp son satış fiyatından (KDV hariç) satarsa kâr. Leergut iade edildiği için kârdan düşülmez; nakliye 1. adımda girdiğiniz tutardır.": "Gewinn bei Einkauf zum gewählten Preis und Verkauf zum Endpreis (netto). Leergut wird nicht abgezogen (Rückgabe); Fracht ist der Betrag aus Schritt 1.", "Aynı ürünleri aynı son satış fiyatından satarsa: faturadaki fiyatla ve seçilen fiyatla alınca kâr. Leergut iade edildiği için kârdan düşülmez; nakliye seçilen fiyatta 1. adımda girdiğiniz tutardır.": "Gleicher Endpreis: Gewinn mit Rechnungspreis und mit gewähltem Preis. Leergut wird nicht abgezogen (Rückgabe); Fracht beim gewählten Preis ist der Betrag aus Schritt 1."}); i18nAdd({"Faturadaki fiyat": "Preis auf der Rechnung", "Fatura": "Rechnung", "fiyatlarıyla ödediğiniz toplam (nakliye / leergut dahil)": "– so viel haben Sie insgesamt bezahlt (inkl. Fracht / Leergut)", "ile seçilen fiyat aynı tutuyor.": "und der gewählte Preis ergeben denselben Betrag.", "ile almanız daha kârlı": "– Einkauf günstiger", "ile almanız daha pahalı": "– Einkauf teurer", "ile aldığınızda, seçilen fiyata göre bu kadar daha az ödediniz.": "– so viel weniger haben Sie im Vergleich zum gewählten Preis bezahlt.", "Toplam ödenen": "Gesamt bezahlt", "ile daha ucuz": "günstiger", "ile daha pahalı": "teurer"}); i18nAdd({"Veri Aktarımı (Import)": "Datenübernahme (Import)"}); i18nAdd({"Afişte hangi fiyatlar görünsün?": "Welche Preise auf dem Plakat?", "Kampanya fiyatı her zaman büyük ve kırmızı yazılır.": "Der Aktionspreis wird immer groß und rot angezeigt.", "hangi fiyat?": "welcher Preis?", "İndirim rozeti (−%)": "Rabatt-Abzeichen (−%)", "Fiyatlar KDV dahil": "Preise inkl. MwSt.", "Eski fiyat için bir fiyat seçin.": "Für den alten Preis eine Preisstufe wählen.", "Eski fiyat (üstü çizili)": "Alter Preis (durchgestrichen)"});
 i18nAdd({"Afiş başlığı": "Plakattitel", "Afiş fiyatı (büyük, kırmızı)": "Plakatpreis (groß, rot)", "fiyat seçin": "Preis wählen", "Afiş fiyatı seçin.": "Plakatpreis wählen.", "Teklif fiyatı her zaman büyük ve kırmızı yazılır.": "Der Angebotspreis wird immer groß und rot angezeigt.", "Afiş için ürün yok.": "Keine Artikel für das Plakat.", "Seçilen fiyatta hiçbir ürünün fiyatı yok.": "Für den gewählten Preis hat kein Artikel einen Preis.", "Listede görünen ürünlerden afiş": "Plakat aus den angezeigten Artikeln", "Bu katalogdan afiş": "Plakat aus diesem Katalog", "Otomatik afiş": "Automatisches Plakat", "Fiyat Listesi": "Preisliste"});
 i18nAdd({"Afiş": "Plakat", "Kampanya afişi (A4)": "Aktionsplakat (A4)", "Afiş indirildi ve Afişler’e kaydedildi": "Plakat heruntergeladen und unter Plakate gespeichert", "Afiş indirildi": "Plakat heruntergeladen", "Önce kampanyaya ürün seçin.": "Zuerst Artikel für die Aktion wählen.", "Kampanyadan otomatik": "Automatisch aus Aktion"});
