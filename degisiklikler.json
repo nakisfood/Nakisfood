@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-03 21:46",
+  "tr": "Şube faturasında programda olmayan ürün varsa admin'e bildirim: polis lambası «🚨 n eksik ürün» yanar; tıklayınca fatura, kullanıcı, stok kodu ve ürün listelenir, «＋ Ürün olarak ekle» ile ürün kartı dolu açılır. Ürün kaydedilince kullanıcının karşılaştırması kendiliğinden güncellenir.",
+  "de": "Fehlende Artikel aus Filialrechnungen: Meldung über die Sirene; «＋ Als Artikel anlegen» öffnet die vorausgefüllte Artikelkarte; der Vergleich wird danach automatisch aktualisiert."
+ },
+ {
   "id": "2026-12-03 21:26",
   "tr": "Raporlar: «Bu ay fatura kârı» yerine her fiyat seviyesinin ortalama kâr marjı (Vakıf, Market, Müşteriye özel, Son Satış; yeni seviyeler kendiliğinden gelir). Bütün kutular kalın çerçeveli (🎨 renginde). «Vakıf İndirim Oranları» Raporlar → Kâr ve marj içine taşındı; «Satış Fiyatı Geri Al» menüden kaldırıldı.",
   "de": "Berichte: statt Rechnungsgewinn Ø-Marge je Preisstufe; Kästen mit dickem Rahmen; Vakıf-Rabattsätze unter Berichte; «Verkaufspreise zurücksetzen» aus dem Menü entfernt."
