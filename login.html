@@ -26,6 +26,7 @@ const T={tr:{sub:'Nakis Food yönetim paneli',u:'Kullanıcı adı',p:'Şifre',go
 let L=(localStorage.getItem('nakis_dil_v1')||localStorage.getItem('np_lang')||(navigator.language||'').slice(0,2))==='de'?'de':'tr';
 function ap(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[L][e.dataset.t]);}
 document.querySelectorAll('[data-l]').forEach(a=>a.onclick=()=>{L=a.dataset.l;try{localStorage.setItem('np_lang',L);localStorage.setItem('nakis_dil_v1',L)}catch(e){}ap();});ap();
+try{if(localStorage.getItem('np_idle_out')){localStorage.removeItem('np_idle_out');e.style.color='#8a4b00';e.textContent=L==='de'?'⏱ Wegen 5 Minuten Inaktivität abgemeldet. Bitte erneut anmelden.':'⏱ 5 dakika işlem yapılmadığı için çıkış yapıldı. Lütfen tekrar giriş yapın.';}}catch(x){}
 eye.onmousedown=ev=>ev.preventDefault();eye.onclick=()=>{const sh=p.type==='password';p.type=sh?'text':'password';eye.textContent=sh?'🙈':'👁';};
 f.onsubmit=async ev=>{ev.preventDefault();b.disabled=true;e.textContent='';
  try{const r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:u.value,p:p.value})});
