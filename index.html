@@ -3456,7 +3456,9 @@ function loadUsers(){
   const a = users.find(x=>uKey(x.u)==='admin'); if(a) a.p = ALL_P.slice();
 }
 function persistUsers(){ try{ localStorage.setItem(KEY_USERS, JSON.stringify(users)); }catch(e){ alert('Kullanıcılar kaydedilemedi.'); } }
-const can = perm => !!me && perm!=='mof' && !['tedarik','stokgor','stokduz'].includes(perm) && (window.NP_RO ? !['kullanici','yukle'].includes(perm) : uKey(me.u)==='admin' || me.p.includes(perm) || ((perm==='rapxls' || perm==='rappdf') && me.p.includes('sube')) || (perm==='mof' && me.p.some(x=>/^f[1-6]$/.test(x))));
+/* 03.12.: sadece görüntüleme modunda değiştiren hiçbir yetki verilmez (yeni ürün, düzenleme, silme, toplu işlemler) */
+const NP_RO_DENY = ['kullanici','yukle','barkod','stok','ad','grup','koli','kdv','img','alis','maliyet','son','hedef','ekle','sil','aktif','toplu','topfiyat','icaktar','urt','urtsil','mduz','msil','fatyukle','fatsil'];
+const can = perm => !!me && perm!=='mof' && !['tedarik','stokgor','stokduz'].includes(perm) && (window.NP_RO ? !NP_RO_DENY.includes(perm) && !/^f[1-6]$/.test(perm) : uKey(me.u)==='admin' || me.p.includes(perm) || ((perm==='rapxls' || perm==='rappdf') && me.p.includes('sube')) || (perm==='mof' && me.p.some(x=>/^f[1-6]$/.test(x))));
 const EDIT_F = ['barkod','stok','ad','grup','koli','kdv','img','alis','maliyet','hedef','f1','f2','f3','f4','f5','f6','mof','son','tedarik','stokduz'];
 const canEdit = () => EDIT_F.some(can) || can('ekle');
 
@@ -8851,7 +8853,7 @@ function seed2Open(){
 (function(){
   const st = document.createElement('style'); st.textContent = '#npRoBar{display:none;position:fixed;left:50%;transform:translateX(-50%);top:74px;z-index:99999;background:#1f5d99;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 16px;border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,.25);pointer-events:none}body.npro #npRoBar{display:block}body.npro .npro-off{opacity:.35!important;pointer-events:none!important;filter:grayscale(1)}'; document.head.appendChild(st);
   const bar = document.createElement('div'); bar.id = 'npRoBar'; document.body.appendChild(bar);
-  const RX = /(Kaydet|Speichern|🗑|^Sil$|Kullanıcıyı sil|Uygula|Übernehmen|⬆|PDF yükle|Afiş yükle|Yeni klasör|✂|⧉|Yapıştır|Toplu sıfırla|Fiyatları güncelle|Yedek yükle)/, DL = /(⬇|Excel|PDF oluştur|PDF erstellen|📄 PDF|Yazdır|Drucken)/, SKIP = /(Onayla ve yenile|Ne değişti|Sonra|Aktualisieren)/;
+  const RX = /(Kaydet|Speichern|🗑|^Sil$|Kullanıcıyı sil|Uygula|Übernehmen|⬆|PDF yükle|Afiş yükle|Yeni klasör|✂|⧉|Yapıştır|Toplu sıfırla|Fiyatları güncelle|Yedek yükle)/, DL = /(⬇|Excel|PDF oluştur|PDF erstellen|📄 PDF|Yazdır|Drucken)/, SKIP = /(Onayla ve yenile|Ne değişti|Sonra|Aktualisieren|Kaydetmeden|Ohne Speichern|Vazgeç|Abbrechen|Geri|Zurück|Kapat|Schließen)/;
   const mark = () => { if(!window.NP_RO) return; document.querySelectorAll('button:not(.npro-off),[role="button"]:not(.npro-off)').forEach(b=>{ const tx = (b.textContent||'').trim(), ta = b.dataset ? (b.dataset.ta||b.dataset.hka||b.dataset.af||'') : '';
       if(SKIP.test(tx)) return; if(RX.test(tx) || ta==='save' || ta==='apply' || b.matches('[data-tdel],[data-hkd],[data-hkpx],[data-afdel],[data-del],[data-afcut],[data-afcopy],[data-afren],[data-hkpr],[data-tpmv],[data-hkmv],[data-hkpmv],[data-afsw]') || (!window.NP_RODL && DL.test(tx))) b.classList.add('npro-off'); }); };
   let mo = null, warnT = 0, revT = null;
@@ -9189,6 +9191,7 @@ i18nAdd({"Kaydedilmemiş değişiklik var":"Ungespeicherte Änderungen","Kaydet 
 // 3 seçenekli soru: 'save' | 'discard' | 'cancel'
 window.exitAsk = function(names, canSave){
   return new Promise(res=>{
+    if(window.NP_RO){ res('discard'); return; }   /* sadece görüntüleme: hiçbir şey kaydedilmez, sormadan çıkar */
     let d = document.getElementById('exitDlg');
     if(!d){ d = document.createElement('div'); d.id = 'exitDlg'; d.className = 'askov'; document.body.appendChild(d); }
     d.innerHTML = `<div class="askbox"><div class="askt">⚠ ${esc(T('Kaydedilmemiş değişiklik var'))}</div>

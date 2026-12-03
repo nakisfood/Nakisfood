@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-03 23:06",
+  "tr": "Sadece görüntüleme modu: yeni ürün ekleme, alan değiştirme ve silme tamamen kapalı; ürün kartı sadece okunur açılır, çıkarken soru sormaz.",
+  "de": "Nur-Ansicht: Neuanlage, Bearbeiten und Löschen komplett gesperrt; Artikelkarte nur lesbar, Schließen ohne Rückfrage."
+ },
+ {
   "id": "2026-12-03 22:51",
   "tr": "Cep telefonu görünümü: yan menü ☰ ile açılır, ürün listesi kart kart, pencereler tam ekran, geniş tablolar kaydırılır, Kullanıcılar ekranı alt alta.",
   "de": "Handy-Ansicht: Seitenmenü über ☰, Produktliste als Karten, Fenster im Vollbild, breite Tabellen scrollbar, Benutzer-Ansicht untereinander."
