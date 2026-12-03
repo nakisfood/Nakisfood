@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-03 17:25",
+  "tr": "Ürün Listesi seçim ekranı: açılışta bütün gruplar seçili (mavi). Ürünler altta sadece «Ara» kutusuna yazınca çıkar (seçili gruplar içinde); ürüne tıklayınca kartı açılır.",
+  "de": "Artikelliste-Auswahl: beim Öffnen alle Gruppen aktiv. Artikel erscheinen unten erst bei Eingabe in «Suche» (innerhalb der Gruppen); Klick öffnet den Artikel."
+ },
+ {
   "id": "2026-12-03 17:16",
   "tr": "Hazır Kataloglar: geri alınan 3 tavuk ürününün yanlış fiyatları katalogların kayıtlı fiyat durumundan da düzeltildi. «❓ satış fiyatı» artık sadece listedeki fiyatlara (örn. Vakıf, Son Satış) bakar ve eski değerine dönen fiyatı değişmiş saymaz.",
   "de": "Fertige Kataloge: falsche Preise der 3 Hähnchenartikel auch im gespeicherten Katalogstand korrigiert. «❓ VK-Preise» prüft nur Preise der Liste und zählt zurückgesetzte Preise nicht mehr als Änderung."
