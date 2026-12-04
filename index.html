@@ -3400,18 +3400,15 @@ const NEW_KV5 = ['fatura','musteri','urunsat'];   // v5 ile eklenen raporlar
 const NEW_KV = ['hedef','grup','guncel','eksik'];   // v4 ile eklenen raporlar
 // Yetki listesi: programdaki tüm ana veriler ve işlemler
 const permGroups = () => [
-  ['Ürün bilgileri (düzenleme)', [['barkod','Barkod'],['stok','Stok Kodu'],['ad','Ürün Adı'],['grup','Ürün Grubu'],['koli','Koli İçi Adet'],['kdv','KDV'],['img','Resim']]],
-  ['Alış fiyatları (düzenleme)', [['alis','Fatura (Alış) Fiyatı'],['maliyet','Alış Maliyetli Fiyat']]],
-  ['Satış fiyatları (düzenleme)', NPLV().map(i=>['f'+i, lvName(i)]).concat([['son','Son Satış (KDV dahil)'],['hedef','Başlangıç Vakıf Satış']])],
-  ['Ürün işlemleri', [['ekle','Yeni ürün ekle'],['sil','Ürün sil'],['aktif','Ürünü aktif / pasif yap'],['toplu','Toplu sıfırla'],['topfiyat','Toplu fiyat güncelleme'],['icaktar',"Excel'den içe aktarma"],['etiket','Etiket & fiyat listesi'],['degisiklik','Son değişiklikler']]],
-  ['Üretim', [['recete','Reçete tanımlama'],['urt','Üretim kaydı girme'],['urtsil','Üretim kaydı silme'],['urtrap','Üretim geçmişi & rapor']]],
+  /* 04.12.: Ürün bilgileri + Ürün işlemleri · Alış + Satış fiyatları · Ayarlar + Veri aktarımı tek kutuda; Üretim kaldırıldı */
+  ['Ürün bilgileri & işlemleri', [['barkod','Barkod'],['stok','Stok Kodu'],['ad','Ürün Adı'],['grup','Ürün Grubu'],['koli','Koli İçi Adet'],['kdv','KDV'],['img','Resim'],['ekle','Yeni ürün ekle'],['sil','Ürün sil'],['aktif','Ürünü aktif / pasif yap'],['toplu','Toplu sıfırla'],['topfiyat','Toplu fiyat güncelleme'],['icaktar',"Excel'den içe aktarma"],['etiket','Etiket & fiyat listesi'],['degisiklik','Son değişiklikler']]],
+  ['Alış & satış fiyatları (düzenleme)', [['alis','Fatura (Alış) Fiyatı'],['maliyet','Alış Maliyetli Fiyat']].concat(NPLV().map(i=>['f'+i, lvName(i)])).concat([['son','Son Satış (KDV dahil)'],['hedef','Başlangıç Vakıf Satış']])],
   /* 04.12.: «Ekranlar» + «Raporlar ekranı» tek kutuda: rapor başlığı açıksa Raporlar menüsü kendiliğinden görünür */
   ['Raporlar', KV_SECS.map(([sk,ttl])=>{ const L = KAR_MENU.flatMap(s=>s[2]).filter(t=>KV_SEC[t[0]]===sk).map(t=>t[2]); return ['kvs_'+sk, ttl + (L.length ? `<small style="display:block;font-weight:400;color:#7a8594;font-size:10.5px;line-height:1.25;margin-top:1px">${esc(L.join(' · '))}</small>` : '')]; })
     .concat([['rapor','Rapor (Excel / PDF) ekranı'],['indir','Raporları Excel / PDF olarak indir']])],
-  ['Ayarlar & Yönetim', [['gruplar','Ayarlar · Ürün grupları · İndirim bazı'],['fadlari','Fiyat adları'],['kullanici','Kullanıcı yönetimi']]],
+  ['Ayarlar, yönetim & veri aktarımı', [['gruplar','Ayarlar · Ürün grupları · İndirim bazı'],['fadlari','Fiyat adları'],['kullanici','Kullanıcı yönetimi'],['excel',"Excel'e aktar"],['yedekal','Yedek al'],['yukle','Yedek yükle']]],
   ['Müşteriler', [['teklif','Müşteriye teklif (oluşturma / kaydetme)'],['mgor','Müşteri Listesi (görme)'],['mduz','Müşteri ekle / düzenle'],['msil','Müşteri sil']]],
   ['Faturalar', [['fatyukle','Fatura yükle (PDF)'],['fatduz','Fatura düzenle (ürün eşleştirme, iskonto, transport / leergut)'],['fatsil','Fatura sil']]],
-  ['Veri aktarımı', [['excel',"Excel'e aktar"],['yedekal','Yedek al'],['yukle','Yedek yükle']]],
   ['Özel kullanıcılar', [['sube','Özel kullanıcı – sadece kendi ana sayfasını görür (Şube karşılaştırma, yayınlanan fiyat listeleri ve afişler)']]]
 ];
 const ALL_P = permGroups().flatMap(g=>g[1].map(x=>x[0]));
@@ -3873,7 +3870,7 @@ const I18N = {
 "Kullanıcı adı boş olamaz.":"Benutzername darf nicht leer sein.","Kullanıcılar kaydedilemedi.":"Benutzer konnten nicht gespeichert werden.",
 "Ürün bilgileri (düzenleme)":"Artikeldaten (bearbeiten)","Alış fiyatları (düzenleme)":"Einkaufspreise (bearbeiten)","Satış fiyatları (düzenleme)":"Verkaufspreise (bearbeiten)",
 "Ürün işlemleri":"Artikelfunktionen","Ekranlar":"Ansichten","Veri aktarımı":"Datenübertragung","Yeni ürün ekle":"Neuen Artikel anlegen","Ürün sil":"Artikel löschen",
-"Toplu sıfırla":"Massen-Zurücksetzen","Ürünü aktif / pasif yap":"Artikel aktiv / inaktiv setzen","Rapor: Excel indir":"Bericht: Excel herunterladen","Rapor: PDF oluştur":"Bericht: PDF erstellen","Raporlar ekranı":"Berichte-Ansicht","Kâr & Marj raporları":"Gewinn- & Margenberichte","Fiyat kontrolü raporları":"Preiskontroll-Berichte","Alış fiyatı takibi raporları":"Einkaufspreis-Berichte","Nakset kâr raporları":"Nakset-Gewinnberichte","Ürün kontrolü raporları":"Produktkontroll-Berichte","Rapor (Excel / PDF) ekranı":"Bericht (Excel / PDF) – Ansicht","Raporları Excel / PDF olarak indir":"Berichte als Excel / PDF herunterladen","Ayarlar & Yönetim":"Einstellungen & Verwaltung","Raporlar: Excel (CSV) / PDF indir":"Berichte: Excel (CSV) / PDF herunterladen","Görebileceğiniz rapor yok.":"Keine Berichte für Sie freigegeben.","Ayarlar · Ürün grupları · İndirim bazı":"Einstellungen · Warengruppen · Rabattbasis","Fiyat adları":"Preisbezeichnungen",
+"Toplu sıfırla":"Massen-Zurücksetzen","Ürünü aktif / pasif yap":"Artikel aktiv / inaktiv setzen","Rapor: Excel indir":"Bericht: Excel herunterladen","Rapor: PDF oluştur":"Bericht: PDF erstellen","Raporlar ekranı":"Berichte-Ansicht","Kâr & Marj raporları":"Gewinn- & Margenberichte","Fiyat kontrolü raporları":"Preiskontroll-Berichte","Alış fiyatı takibi raporları":"Einkaufspreis-Berichte","Nakset kâr raporları":"Nakset-Gewinnberichte","Ürün kontrolü raporları":"Produktkontroll-Berichte","Rapor (Excel / PDF) ekranı":"Bericht (Excel / PDF) – Ansicht","Raporları Excel / PDF olarak indir":"Berichte als Excel / PDF herunterladen","Ayarlar & Yönetim":"Einstellungen & Verwaltung","Ürün bilgileri & işlemleri":"Produktdaten & -aktionen","Alış & satış fiyatları (düzenleme)":"Einkaufs- & Verkaufspreise (bearbeiten)","Ayarlar, yönetim & veri aktarımı":"Einstellungen, Verwaltung & Datentransfer","Raporlar: Excel (CSV) / PDF indir":"Berichte: Excel (CSV) / PDF herunterladen","Görebileceğiniz rapor yok.":"Keine Berichte für Sie freigegeben.","Ayarlar · Ürün grupları · İndirim bazı":"Einstellungen · Warengruppen · Rabattbasis","Fiyat adları":"Preisbezeichnungen",
 "Excel'e aktar":"Excel-Export","Yedek al":"Backup erstellen","Yedek yükle":"Backup laden","Kullanıcı yönetimi":"Benutzerverwaltung","Resim":"Bild",
 "KDV":"MwSt.","Son Satış (KDV dahil)":"Endpreis (inkl. MwSt.)",
 // devam eden işlem parçaları
@@ -6279,9 +6276,10 @@ function openOffer(id, keep){
       if(a==='afis'){ kampAfis(); return; }
       if(a==='save') ofSave();
       if(a==='draft'){ if(!ofItems().length) return alert(tr('Önce teklife ürün seçin.')); OF.view = 'taslak'; TOOL.render(); $('toolOv').scrollTop = 0; }
-      if(a==='back'){ /* kayıtlı teklif / kampanya açıldıysa geri = listenin olduğu ilk ekran */
-        if(OF.id){ if(OF.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Devam edilsin mi?'))) return; if(OF.kamp){ kampNew(); kampStore(); } else ofNew(); }
-        OF.view = 'sec'; OF.wz = OF.id || !OF.sel.size ? (OF.sel.size ? 4 : 0) : 4; TOOL.render(); $('toolOv').scrollTop = 0; const tb = $('toolBody'); if(tb) tb.scrollTop = 0; if(!OF.sel.size){ OF.wz = 0; TOOL.render(); const d = tb && tb.querySelector('details'); if(d) d.open = true; } }
+      if(a==='back'){ /* 04.12.: kayıtlı teklif açıksa geri = AYNI teklifin seçim adımları (müşteri, fiyatlar, ürünler hepsi değiştirilebilir, kaydet aynı teklifi günceller); kampanyada eskisi gibi liste */
+        if(OF.id && OF.kamp){ if(OF.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Devam edilsin mi?'))) return; kampNew(); kampStore(); }
+        const keep = !!(OF.id && !OF.kamp);
+        OF.view = 'sec'; OF.wz = OF.sel.size ? 4 : (keep ? 1 : 0); TOOL.render(); $('toolOv').scrollTop = 0; const tb = $('toolBody'); if(tb) tb.scrollTop = 0; if(!OF.sel.size && !keep){ OF.wz = 0; TOOL.render(); const d = tb && tb.querySelector('details'); if(d) d.open = true; } }
       if(a==='new'){ if(OF.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Devam edilsin mi?'))) return; ofNew(); OF.wz = 1; TOOL.render(); const tb = $('toolBody'); if(tb) tb.scrollTop = 0; }
       if(a==='clrcust'){ OF.cust = ofEmptyCust(); OF.src = ''; OF.dirty = true; TOOL.render(); setTimeout(()=>$('toolBody').querySelector('[data-ofc="ad"]')?.focus(), 0); }
       if(a==='ofedit'){ OF.frozen = false; OF.dirty = true; TOOL.render(); return; }
@@ -6473,7 +6471,7 @@ function ofRenderDraft(){
       #toolBody .ofint{background:#fff8e6;border:1px solid #f1d78c;border-radius:6px;padding:6px 10px;font-size:12.5px;margin-top:8px;display:inline-block}
       #toolBody .ofgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin-top:14px}#toolBody .ofgrid label{font-size:12px;color:#666;display:flex;flex-direction:column;gap:2px}
       #toolBody .ofgrid textarea,#toolBody .ofgrid input{border:1px dashed #cfd5dc;border-radius:4px;padding:5px 7px;font:inherit;font-size:13px}</style>
-    <div class="tbar" style="font-size:13px"><span class="na">${esc(tr('Adım 1: Seçim'))}</span> → <b style="color:var(--brand)">${esc(tr('Adım 2: Fatura görünümünde düzenle'))}</b> → <span class="na">${esc(tr('Önizle & Yazdır'))}</span>
+    <div class="tbar" style="font-size:13px"><span class="na" data-ta="back" title="${esc(tr('Seçime dön'))}" style="cursor:pointer;text-decoration:underline">${esc(tr('Adım 1: Seçim'))}</span> → <b style="color:var(--brand)">${esc(tr('Adım 2: Fatura görünümünde düzenle'))}</b> → <span class="na">${esc(tr('Önizle & Yazdır'))}</span>
       <span class="na" style="margin-left:auto">${esc(tr('Tüm alanlara tıklayıp yazabilirsiniz. Enter = sonraki alan.'))}</span>
       <span style="margin-left:14px" class="na">${esc(tr('Dahili'))}:</span>${cc?`<label><input type="checkbox" data-ofsee="mk" ${S.mk?'checked':''}> ${esc(tr('Nakis marjı'))}</label><label><input type="checkbox" data-ofsee="alisp" ${S.alisp?'checked':''}> ${esc(tr('Alış + %'))}</label>`:''}<label><input type="checkbox" data-ofsee="cm" ${S.cm?'checked':''}> ${esc(tr('Müşteri marjı'))}</label>
       <label style="margin-left:10px">${esc(tr('Fiyatlar'))} <select data-of="vat"><option value="net" ${OF.vat==='net'?'selected':''}>${esc(tr('KDV hariç'))}</option><option value="brut" ${OF.vat==='brut'?'selected':''}>${esc(tr('KDV dahil'))}</option></select></label></div>
