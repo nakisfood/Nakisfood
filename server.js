@@ -141,6 +141,8 @@ app.use((req, res, next) => {
   req.user = s; next();
 });
 const canWrite = (req, res) => { if (req.user.ro) { res.status(403).json({ code: 'permission_denied' }); return false; } return true; };
+/* Ahmet modülleri: OPOS + Bölge Hedef (moduller/ klasörü) */
+require('./moduller/moduller')(app, { pool, express, cleanPath, uKey, findFile });
 
 // sürüm: index.html + shim.js içeriğinden; aynı kod yeniden başlarsa değişmez
 const APP_VER = (() => { try { const h = crypto.createHash('sha1'); ['index.html', 'shim.js', 'degisiklikler.json'].forEach(f => { try { h.update(fs.readFileSync(findFile('public', f))); } catch (e) { } }); return h.digest('hex').slice(0, 12); } catch (e) { return String(Date.now()); } })();
