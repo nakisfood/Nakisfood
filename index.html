@@ -3390,6 +3390,12 @@ const KAR_MENU = [
     ['uaktpas','archive','Aktif / pasif ürünler']
   ]]
 ];
+/* 04.12.: rapor yetkileri tek tek değil, başlık (bölüm) bazında verilir */
+const KV_SECS = [['kar','Kâr & Marj raporları'],['fiyat','Fiyat kontrolü raporları'],['alis','Alış fiyatı takibi raporları'],['nakset','Nakset kâr raporları'],['urun','Ürün kontrolü raporları']];
+const KV_SEC = {seviye:'kar',top:'kar',bot:'kar',udusuk:'kar',zarar:'kar',ukarzarar:'kar',umarj:'kar',grup:'kar',
+  guncel:'fiyat',fseviye:'fiyat',hedefan:'fiyat',hedef:'fiyat',fhedefalt:'fiyat',fsabit:'fiyat',
+  gecmis:'alis',degisim:'alis',etki:'alis', fatura:'nakset',musteri:'nakset',urunsat:'nakset',donem:'nakset',usatilmayan:'nakset', eksik:'urun',uaktpas:'urun'};
+const NP_OLD_REP = ['dash','rapxls','rappdf','dashexp'];
 const NEW_KV5 = ['fatura','musteri','urunsat'];   // v5 ile eklenen raporlar
 const NEW_KV = ['hedef','grup','guncel','eksik'];   // v4 ile eklenen raporlar
 // Yetki listesi: programdaki tüm ana veriler ve işlemler
@@ -3397,16 +3403,15 @@ const permGroups = () => [
   ['Ürün bilgileri (düzenleme)', [['barkod','Barkod'],['stok','Stok Kodu'],['ad','Ürün Adı'],['grup','Ürün Grubu'],['koli','Koli İçi Adet'],['kdv','KDV'],['img','Resim']]],
   ['Alış fiyatları (düzenleme)', [['alis','Fatura (Alış) Fiyatı'],['maliyet','Alış Maliyetli Fiyat']]],
   ['Satış fiyatları (düzenleme)', NPLV().map(i=>['f'+i, lvName(i)]).concat([['son','Son Satış (KDV dahil)'],['hedef','Başlangıç Vakıf Satış']])],
-  ['Ürün işlemleri', [['ekle','Yeni ürün ekle'],['sil','Ürün sil'],['aktif','Ürünü aktif / pasif yap'],['toplu','Toplu sıfırla']]],
-  ['Ürün araçları', [['topfiyat','Toplu fiyat güncelleme'],['icaktar',"Excel'den içe aktarma"],['etiket','Etiket & fiyat listesi'],['degisiklik','Son değişiklikler']]],
+  ['Ürün işlemleri', [['ekle','Yeni ürün ekle'],['sil','Ürün sil'],['aktif','Ürünü aktif / pasif yap'],['toplu','Toplu sıfırla'],['topfiyat','Toplu fiyat güncelleme'],['icaktar',"Excel'den içe aktarma"],['etiket','Etiket & fiyat listesi'],['degisiklik','Son değişiklikler']]],
   ['Üretim', [['recete','Reçete tanımlama'],['urt','Üretim kaydı girme'],['urtsil','Üretim kaydı silme'],['urtrap','Üretim geçmişi & rapor']]],
-  ['Ekranlar', [['dash','Raporlar'],['rapor','Rapor (Excel / PDF)'],['rapxls','Rapor: Excel indir'],['rappdf','Rapor: PDF oluştur']]],
-  ['Raporlar ekranı', KAR_MENU.flatMap(s=>s[2]).map(t=>['kv_'+t[0], t[2]]).concat([['dashexp','Raporlar: Excel (CSV) / PDF indir']])],
-  ['Ayarlar', [['gruplar','Ayarlar · Ürün grupları · İndirim bazı'],['fadlari','Fiyat adları']]],
+  /* 04.12.: «Ekranlar» + «Raporlar ekranı» tek kutuda: rapor başlığı açıksa Raporlar menüsü kendiliğinden görünür */
+  ['Raporlar', KV_SECS.map(([sk,ttl])=>{ const L = KAR_MENU.flatMap(s=>s[2]).filter(t=>KV_SEC[t[0]]===sk).map(t=>t[2]); return ['kvs_'+sk, ttl + (L.length ? `<small style="display:block;font-weight:400;color:#7a8594;font-size:10.5px;line-height:1.25;margin-top:1px">${esc(L.join(' · '))}</small>` : '')]; })
+    .concat([['rapor','Rapor (Excel / PDF) ekranı'],['indir','Raporları Excel / PDF olarak indir']])],
+  ['Ayarlar & Yönetim', [['gruplar','Ayarlar · Ürün grupları · İndirim bazı'],['fadlari','Fiyat adları'],['kullanici','Kullanıcı yönetimi']]],
   ['Müşteriler', [['teklif','Müşteriye teklif (oluşturma / kaydetme)'],['mgor','Müşteri Listesi (görme)'],['mduz','Müşteri ekle / düzenle'],['msil','Müşteri sil']]],
   ['Faturalar', [['fatyukle','Fatura yükle (PDF)'],['fatduz','Fatura düzenle (ürün eşleştirme, iskonto, transport / leergut)'],['fatsil','Fatura sil']]],
   ['Veri aktarımı', [['excel',"Excel'e aktar"],['yedekal','Yedek al'],['yukle','Yedek yükle']]],
-  ['Yönetim', [['kullanici','Kullanıcı yönetimi']]],
   ['Özel kullanıcılar', [['sube','Özel kullanıcı – sadece kendi ana sayfasını görür (Şube karşılaştırma, yayınlanan fiyat listeleri ve afişler)']]]
 ];
 const ALL_P = permGroups().flatMap(g=>g[1].map(x=>x[0]));
@@ -3425,13 +3430,13 @@ function loadUsers(){
   try{ users = JSON.parse(localStorage.getItem(KEY_USERS)||'null'); }catch(e){ users = null; }
   if(!Array.isArray(users) || !users.length){
     users = [
-      {u:'admin',  h:pwHash('admin','admin'),   p:ALL_P.slice(), v:9},
-      {u:'üretim', h:pwHash('üretim','üretim'), p:['alis','maliyet'], v:9}
+      {u:'admin',  h:pwHash('admin','admin'),   p:ALL_P.slice(), v:11},
+      {u:'üretim', h:pwHash('üretim','üretim'), p:['alis','maliyet'], v:11}
     ];
     persistUsers();
   }
   let mig = false;
-  users.forEach(x=>{ if(![2,3,4,5,6,7,8,9,10].includes(x.v)){ x.p = [...new Set((x.p||[]).flatMap(k=>OLD_MAP[k]||[]))]; x.v = 2; mig = true; } });
+  users.forEach(x=>{ if(![2,3,4,5,6,7,8,9,10,11].includes(x.v)){ x.p = [...new Set((x.p||[]).flatMap(k=>OLD_MAP[k]||[]))]; x.v = 2; mig = true; } });
   // v3: yeni yetkiler – mevcut kullanıcılar daha önce yapabildiklerini yapmaya devam eder
   users.forEach(x=>{ if(x.v===2){ const P = new Set(x.p||[]);
     if(EDIT_F.some(k=>P.has(k)) || P.has('ekle')) P.add('aktif');
@@ -3452,13 +3457,20 @@ function loadUsers(){
   users.forEach(x=>{ if(x.v===8){ if((x.p||[]).includes('kv_hedef') && !x.p.includes('kv_hedefan')) x.p.push('kv_hedefan'); x.v = 9; mig = true; } });
   // v10: En düşük kâr → En yüksek / en düşük kâr raporu ile birleşti
   users.forEach(x=>{ if(x.v===9){ if((x.p||[]).includes('kv_bot') && !x.p.includes('kv_top')) x.p.push('kv_top'); if((x.p||[]).includes('kv_hedef') && !x.p.includes('kv_hedefan')) x.p.push('kv_hedefan'); x.v = 10; mig = true; } });
+  // v11 (04.12.): tek tek rapor yetkileri → başlık yetkileri; 3 ayrı indirme yetkisi → tek «indir»
+  users.forEach(x=>{ if(x.v===10 || x.v===9){ const P = new Set(x.p||[]);
+    if(['rapxls','rappdf','dashexp'].some(k=>P.has(k))) P.add('indir');
+    [...P].forEach(k=>{ if(k.startsWith('kv_')){ const r = k.slice(3); if(KV_SEC[r]) P.add('kvs_'+KV_SEC[r]); } });
+    x.p = [...P].filter(k=>!k.startsWith('kv_') && !NP_OLD_REP.includes(k)); x.v = 11; mig = true; } });
   if(mig) persistUsers();
   const a = users.find(x=>uKey(x.u)==='admin'); if(a) a.p = ALL_P.slice();
 }
 function persistUsers(){ try{ localStorage.setItem(KEY_USERS, JSON.stringify(users)); }catch(e){ alert('Kullanıcılar kaydedilemedi.'); } }
 /* 03.12.: sadece görüntüleme modunda değiştiren hiçbir yetki verilmez (yeni ürün, düzenleme, silme, toplu işlemler) */
 const NP_RO_DENY = ['kullanici','yukle','barkod','stok','ad','grup','koli','kdv','img','alis','maliyet','son','hedef','ekle','sil','aktif','toplu','topfiyat','icaktar','urt','urtsil','mduz','msil','fatyukle','fatsil'];
-const can = perm => !!me && perm!=='mof' && !['tedarik','stokgor','stokduz'].includes(perm) && (window.NP_RO ? !NP_RO_DENY.includes(perm) && !/^f[1-6]$/.test(perm) : uKey(me.u)==='admin' || me.p.includes(perm) || ((perm==='rapxls' || perm==='rappdf') && me.p.includes('sube')) || (perm==='mof' && me.p.some(x=>/^f[1-6]$/.test(x))));
+const npPerm = perm => perm==='rapxls' || perm==='rappdf' || perm==='dashexp' ? 'indir' : perm.startsWith('kv_') ? (KV_SEC[perm.slice(3)] ? 'kvs_'+KV_SEC[perm.slice(3)] : 'dash') : perm;
+const can = perm => { if(window.NP_RO || !me || uKey(me.u)==='admin') return canRaw(perm); if((perm==='rapxls' || perm==='rappdf') && me.p.includes('sube')) return true; const q = npPerm(perm); if(q==='dash') return KV_SECS.some(([sk])=>me.p.includes('kvs_'+sk)); return canRaw(q); };
+const canRaw = perm => !!me && perm!=='mof' && !['tedarik','stokgor','stokduz'].includes(perm) && (window.NP_RO ? !NP_RO_DENY.includes(perm) && !/^f[1-6]$/.test(perm) : uKey(me.u)==='admin' || me.p.includes(perm) || ((perm==='rapxls' || perm==='rappdf') && me.p.includes('sube')) || (perm==='mof' && me.p.some(x=>/^f[1-6]$/.test(x))));
 const EDIT_F = ['barkod','stok','ad','grup','koli','kdv','img','alis','maliyet','hedef','f1','f2','f3','f4','f5','f6','mof','son','tedarik','stokduz'];
 const canEdit = () => EDIT_F.some(can) || can('ekle');
 
@@ -3573,7 +3585,7 @@ $('btnUsersSave').onclick = ()=>{
     if(!x.h && !x.pw && !(isAdm(x) && x.np)) return bad(`"${x.u}" için şifre girin.`);
     if(x.orig && uKey(x.orig)!==uKey(x.u) && !x.pw) return bad(`"${x.u}": kullanıcı adı değiştiği için yeni şifre girin.`);
   }
-  users = uDraft.map(x=>Object.assign({u:x.u, h: x.pw ? pwHash(x.u, x.pw) : x.h}, (x.pw || x.pt) && !(uKey(x.u)!==uKey(x.orig||x.u) && !x.pw) ? {pt: x.pw || x.pt} : {}, { p: uKey(x.u)==='admin' ? ALL_P.slice() : x.p.filter(k=>ALL_P.includes(k)), v:9}, uKey(x.u)==='admin' && x.np ? {np:true} : {}, uKey(x.u)!=='admin' && x.ro ? {ro:true} : {}, uKey(x.u)!=='admin' && x.ro && x.rodl ? {rodl:true} : {}));
+  users = uDraft.map(x=>Object.assign({u:x.u, h: x.pw ? pwHash(x.u, x.pw) : x.h}, (x.pw || x.pt) && !(uKey(x.u)!==uKey(x.orig||x.u) && !x.pw) ? {pt: x.pw || x.pt} : {}, { p: uKey(x.u)==='admin' ? ALL_P.slice() : x.p.filter(k=>ALL_P.includes(k)), v:11}, uKey(x.u)==='admin' && x.np ? {np:true} : {}, uKey(x.u)!=='admin' && x.ro ? {ro:true} : {}, uKey(x.u)!=='admin' && x.ro && x.rodl ? {rodl:true} : {}));
   persistUsers();
   const still = users.find(x=>uKey(x.u)===uKey(me.u));
   if(!still){ closeUsers(); logout(); return; }
@@ -3861,7 +3873,7 @@ const I18N = {
 "Kullanıcı adı boş olamaz.":"Benutzername darf nicht leer sein.","Kullanıcılar kaydedilemedi.":"Benutzer konnten nicht gespeichert werden.",
 "Ürün bilgileri (düzenleme)":"Artikeldaten (bearbeiten)","Alış fiyatları (düzenleme)":"Einkaufspreise (bearbeiten)","Satış fiyatları (düzenleme)":"Verkaufspreise (bearbeiten)",
 "Ürün işlemleri":"Artikelfunktionen","Ekranlar":"Ansichten","Veri aktarımı":"Datenübertragung","Yeni ürün ekle":"Neuen Artikel anlegen","Ürün sil":"Artikel löschen",
-"Toplu sıfırla":"Massen-Zurücksetzen","Ürünü aktif / pasif yap":"Artikel aktiv / inaktiv setzen","Rapor: Excel indir":"Bericht: Excel herunterladen","Rapor: PDF oluştur":"Bericht: PDF erstellen","Raporlar ekranı":"Berichte-Ansicht","Raporlar: Excel (CSV) / PDF indir":"Berichte: Excel (CSV) / PDF herunterladen","Görebileceğiniz rapor yok.":"Keine Berichte für Sie freigegeben.","Ayarlar · Ürün grupları · İndirim bazı":"Einstellungen · Warengruppen · Rabattbasis","Fiyat adları":"Preisbezeichnungen",
+"Toplu sıfırla":"Massen-Zurücksetzen","Ürünü aktif / pasif yap":"Artikel aktiv / inaktiv setzen","Rapor: Excel indir":"Bericht: Excel herunterladen","Rapor: PDF oluştur":"Bericht: PDF erstellen","Raporlar ekranı":"Berichte-Ansicht","Kâr & Marj raporları":"Gewinn- & Margenberichte","Fiyat kontrolü raporları":"Preiskontroll-Berichte","Alış fiyatı takibi raporları":"Einkaufspreis-Berichte","Nakset kâr raporları":"Nakset-Gewinnberichte","Ürün kontrolü raporları":"Produktkontroll-Berichte","Rapor (Excel / PDF) ekranı":"Bericht (Excel / PDF) – Ansicht","Raporları Excel / PDF olarak indir":"Berichte als Excel / PDF herunterladen","Ayarlar & Yönetim":"Einstellungen & Verwaltung","Raporlar: Excel (CSV) / PDF indir":"Berichte: Excel (CSV) / PDF herunterladen","Görebileceğiniz rapor yok.":"Keine Berichte für Sie freigegeben.","Ayarlar · Ürün grupları · İndirim bazı":"Einstellungen · Warengruppen · Rabattbasis","Fiyat adları":"Preisbezeichnungen",
 "Excel'e aktar":"Excel-Export","Yedek al":"Backup erstellen","Yedek yükle":"Backup laden","Kullanıcı yönetimi":"Benutzerverwaltung","Resim":"Bild",
 "KDV":"MwSt.","Son Satış (KDV dahil)":"Endpreis (inkl. MwSt.)",
 // devam eden işlem parçaları
@@ -11484,7 +11496,7 @@ i18nAdd({
     const a = t.dataset.spa;
     if(a==='add'){ const u = String($('spaU').value||'').trim(), pw = String($('spaP').value||''); if(!u || !pw) return alert(tr('Kullanıcı adı ve şifre girin.'));
       if(users.some(x=>uKey(x.u)===uKey(u))) return alert(tr('Bu kullanıcı adı zaten var.'));
-      const den = !!($('spaDen') && $('spaDen').checked); users.push(Object.assign({u, h:pwHash(u, pw), pt:pw, p:['sube'], v:10}, den ? {den:true} : {})); persistUsers(); try{ ssToastSafe('✔ ' + tr(den ? 'Denetçi eklendi' : 'Özel kullanıcı eklendi') + ': ' + u); }catch(_){} TOOL.render(); return; }
+      const den = !!($('spaDen') && $('spaDen').checked); users.push(Object.assign({u, h:pwHash(u, pw), pt:pw, p:['sube'], v:11}, den ? {den:true} : {})); persistUsers(); try{ ssToastSafe('✔ ' + tr(den ? 'Denetçi eklendi' : 'Özel kullanıcı eklendi') + ': ' + u); }catch(_){} TOOL.render(); return; }
     const x = users.find(y=>y.u===t.dataset.u); if(!x) return;
     if(a==='pw'){ const pw = prompt(tr('Yeni şifre') + ' – ' + x.u); if(!pw) return; x.h = pwHash(x.u, pw); x.pt = pw; persistUsers(); try{ ssToastSafe('✔ ' + tr('Şifre değiştirildi')); }catch(_){} TOOL.render(); return; }
     if(a==='del'){ if(!confirm(tr('Bu özel kullanıcı silinsin mi?') + '\n' + x.u)) return; users = users.filter(y=>y!==x); persistUsers(); TOOL.render(); return; } }, true);
