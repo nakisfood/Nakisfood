@@ -11,5 +11,8 @@
     "b6": "B6",
     "b7": "B7"
   },
+  "moduller": {
+    "sevk": { "duzenle": ["admin", "mustafa"] }
+  },
   "digerleri": "yok"
 }

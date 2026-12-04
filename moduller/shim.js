@@ -5,6 +5,8 @@
   'use strict';
   const C = window.__NP_MOD || {};
   const BASE = '/api/m/' + C.mod;
+  /* Sevkiyat: düzenleme yetkisi olmayanlar Bölge görünümünde (müşteri listesi + ürün siparişleri) açar */
+  if (C.mod === 'sevk' && !C.edit && location.hash !== '#bolge') { try { history.replaceState(null, '', location.pathname + location.search + '#bolge'); } catch (e) { location.hash = '#bolge'; } }
   const err = (code, message) => { const e = new Error(message || code); e.code = code; return e; };
   async function req(method, url, body, headers) {
     let r;
@@ -123,7 +125,7 @@
   /* sayfa yüklendikten sonra: çıkış düğmeleri portala döner, köşede «← NakisPanel» */
   window.__NP_TAIL = function () {
     const home = () => { location.href = '/'; };
-    ['logout', 'ptOut'].forEach(id => { const b = document.getElementById(id); if (b) { b.onclick = home; b.textContent = '← NakisPanel'; } });
+    ['logout', 'ptOut', 'logoutBtn'].forEach(id => { const b = document.getElementById(id); if (b) { b.onclick = home; b.textContent = '← NakisPanel'; } });
     /* kim giriş yaptı? (sağ altta küçük etiket) */
     const who = document.createElement('div');
     who.textContent = '👤 ' + (C.u || '?') + (C.regions ? ' · ' + C.regions.join(', ') : ' · tüm Bölgeler');
@@ -132,7 +134,7 @@
     /* kırmızı «Ana sayfa» düğmesi (OPOS) → portal ana sayfası */
     const back = document.getElementById('ptBack');
     if (back) { back.onclick = home; back.title = 'NakisPanel'; }
-    else {
+    else if (!document.querySelector('.nf-home')) {
       /* Hedef'te böyle bir düğme yok: aynı görünümde sol üstte ekle */
       const a = document.createElement('a');
       a.href = '/'; a.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Ana sayfa';

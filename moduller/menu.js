@@ -87,10 +87,12 @@
     document.body.appendChild(box); return box;
   }
 
-  fetch('/api/m/opos/me', { credentials: 'same-origin', cache: 'no-store' })
-    .then(r => r.ok ? r.json() : null)
-    .then(me => {
-      if (!me) return;
+  const allowed = new Set();
+  Promise.all(ITEMS.filter(it => !it.ext).map(it => fetch('/api/m/' + it.k + '/me', { credentials: 'same-origin', cache: 'no-store' })
+    .then(r => { if (r.ok) allowed.add(it.k); }).catch(() => { })))
+    .then(() => {
+      for (let i = ITEMS.length - 1; i >= 0; i--) if (!ITEMS[i].ext && !allowed.has(ITEMS[i].k)) ITEMS.splice(i, 1);
+      if (!ITEMS.length) return;
       const box = floatBox();
       let t = null;
       const tick = () => { t = null; const a = placeTiles(), b = placeSide(); box.style.display = (a || b) ? 'none' : 'flex'; };
