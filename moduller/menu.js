@@ -39,6 +39,28 @@
     return true;
   }
 
+  /* admin paneli: sol yan menüde (#sNav) kendi grubu «Bölge» */
+  const SVG = '<svg viewBox="0 0 24 24"><path d="M3 13h2v8H3zm4-6h2v14H7zm4 3h2v11h-2zm4-7h2v18h-2zm4 9h2v9h-2z"/></svg>';
+  function placeSide() {
+    const w = document.querySelector('#sNav .sn-wrap'); if (!w) return false;
+    if (w.querySelector('[data-npg]')) return true;
+    const g = document.createElement('div');
+    let open = true; try { open = localStorage.getItem('np_mod_side') !== '0'; } catch (e) { }
+    g.className = 'sn-g' + (open ? ' open' : ''); g.setAttribute('data-npg', '1');
+    const h = document.createElement('button'); h.className = 'sn-h'; h.style.setProperty('--c', '#d9232b');
+    h.innerHTML = '<span class="dot"></span><span class="sn-ic">' + SVG + '</span>Bölge<span class="chev">▶</span>';
+    h.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); g.classList.toggle('open'); try { localStorage.setItem('np_mod_side', g.classList.contains('open') ? '1' : '0'); } catch (x) { } });
+    const b = document.createElement('div'); b.className = 'sn-b';
+    ITEMS.forEach(it => {
+      const i = document.createElement('button'); i.className = 'sn-i'; i.style.setProperty('--c', it.col); i.setAttribute('data-npmod', it.k);
+      i.textContent = it.ic + ' ' + (de() ? it.de : it.tr)[0];
+      i.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); location.href = it.href; });
+      b.appendChild(i);
+    });
+    g.appendChild(h); g.appendChild(b); w.appendChild(g);
+    return true;
+  }
+
   function floatBox() {
     const box = document.createElement('div'); box.id = 'npModMenu';
     box.style.cssText = 'position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147482000;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;font:700 13px system-ui,sans-serif';
@@ -56,7 +78,7 @@
       if (!me) return;
       const box = floatBox();
       let t = null;
-      const tick = () => { t = null; const on = placeTiles(); box.style.display = on ? 'none' : 'flex'; };
+      const tick = () => { t = null; const a = placeTiles(), b = placeSide(); box.style.display = (a || b) ? 'none' : 'flex'; };
       new MutationObserver(() => { if (!t) t = setTimeout(tick, 150); }).observe(document.body, { childList: true, subtree: true });
       tick();
     })
