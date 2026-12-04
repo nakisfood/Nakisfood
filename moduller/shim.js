@@ -124,10 +124,16 @@
   window.__NP_TAIL = function () {
     const home = () => { location.href = '/'; };
     ['logout', 'ptOut'].forEach(id => { const b = document.getElementById(id); if (b) { b.onclick = home; b.textContent = '← NakisPanel'; } });
-    const a = document.createElement('a');
-    a.href = '/'; a.textContent = '← NakisPanel';
-    a.style.cssText = 'position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;background:#0f1724;color:#fff;font:700 12.5px system-ui,sans-serif;padding:8px 14px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:.9';
-    document.body.appendChild(a);
+    /* kırmızı «Ana sayfa» düğmesi (OPOS) → portal ana sayfası */
+    const back = document.getElementById('ptBack');
+    if (back) { back.onclick = home; back.title = 'NakisPanel'; }
+    else {
+      /* Hedef'te böyle bir düğme yok: aynı görünümde sol üstte ekle */
+      const a = document.createElement('a');
+      a.href = '/'; a.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Ana sayfa';
+      a.style.cssText = 'position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#e32a31,#b5121a);color:#fff;font:700 13.5px/1 Montserrat,system-ui,sans-serif;padding:10px 18px 10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(217,35,43,.35)';
+      document.body.appendChild(a);
+    }
     if (C.mod === 'opos' && !location.hash) { /* doğrudan konsola */ const b = document.getElementById('ptAcik'); if (b) b.click(); }
   };
 })();
