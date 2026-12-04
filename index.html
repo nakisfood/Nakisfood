@@ -3870,7 +3870,7 @@ const I18N = {
 "Kullanıcı adı boş olamaz.":"Benutzername darf nicht leer sein.","Kullanıcılar kaydedilemedi.":"Benutzer konnten nicht gespeichert werden.",
 "Ürün bilgileri (düzenleme)":"Artikeldaten (bearbeiten)","Alış fiyatları (düzenleme)":"Einkaufspreise (bearbeiten)","Satış fiyatları (düzenleme)":"Verkaufspreise (bearbeiten)",
 "Ürün işlemleri":"Artikelfunktionen","Ekranlar":"Ansichten","Veri aktarımı":"Datenübertragung","Yeni ürün ekle":"Neuen Artikel anlegen","Ürün sil":"Artikel löschen",
-"Toplu sıfırla":"Massen-Zurücksetzen","Ürünü aktif / pasif yap":"Artikel aktiv / inaktiv setzen","Rapor: Excel indir":"Bericht: Excel herunterladen","Rapor: PDF oluştur":"Bericht: PDF erstellen","Raporlar ekranı":"Berichte-Ansicht","Kâr & Marj raporları":"Gewinn- & Margenberichte","Fiyat kontrolü raporları":"Preiskontroll-Berichte","Alış fiyatı takibi raporları":"Einkaufspreis-Berichte","Nakset kâr raporları":"Nakset-Gewinnberichte","Ürün kontrolü raporları":"Produktkontroll-Berichte","Rapor (Excel / PDF) ekranı":"Bericht (Excel / PDF) – Ansicht","Raporları Excel / PDF olarak indir":"Berichte als Excel / PDF herunterladen","Ayarlar & Yönetim":"Einstellungen & Verwaltung","Ürün bilgileri & işlemleri":"Produktdaten & -aktionen","Alış & satış fiyatları (düzenleme)":"Einkaufs- & Verkaufspreise (bearbeiten)","Ayarlar, yönetim & veri aktarımı":"Einstellungen, Verwaltung & Datentransfer","Raporlar: Excel (CSV) / PDF indir":"Berichte: Excel (CSV) / PDF herunterladen","Görebileceğiniz rapor yok.":"Keine Berichte für Sie freigegeben.","Ayarlar · Ürün grupları · İndirim bazı":"Einstellungen · Warengruppen · Rabattbasis","Fiyat adları":"Preisbezeichnungen",
+"Toplu sıfırla":"Massen-Zurücksetzen","Ürünü aktif / pasif yap":"Artikel aktiv / inaktiv setzen","Rapor: Excel indir":"Bericht: Excel herunterladen","Rapor: PDF oluştur":"Bericht: PDF erstellen","Raporlar ekranı":"Berichte-Ansicht","Kâr & Marj raporları":"Gewinn- & Margenberichte","Fiyat kontrolü raporları":"Preiskontroll-Berichte","Alış fiyatı takibi raporları":"Einkaufspreis-Berichte","Nakset kâr raporları":"Nakset-Gewinnberichte","Ürün kontrolü raporları":"Produktkontroll-Berichte","Rapor (Excel / PDF) ekranı":"Bericht (Excel / PDF) – Ansicht","Raporları Excel / PDF olarak indir":"Berichte als Excel / PDF herunterladen","Ayarlar & Yönetim":"Einstellungen & Verwaltung","Bu teklif henüz kaydedilmedi.":"Dieses Angebot ist noch nicht gespeichert.","Tamam = Teklifi kaydet ve PDF al":"OK = Angebot speichern und PDF erstellen","Vazgeç = Kaydetmeden PDF al":"Abbrechen = PDF ohne Speichern erstellen","Ürün bilgileri & işlemleri":"Produktdaten & -aktionen","Alış & satış fiyatları (düzenleme)":"Einkaufs- & Verkaufspreise (bearbeiten)","Ayarlar, yönetim & veri aktarımı":"Einstellungen, Verwaltung & Datentransfer","Raporlar: Excel (CSV) / PDF indir":"Berichte: Excel (CSV) / PDF herunterladen","Görebileceğiniz rapor yok.":"Keine Berichte für Sie freigegeben.","Ayarlar · Ürün grupları · İndirim bazı":"Einstellungen · Warengruppen · Rabattbasis","Fiyat adları":"Preisbezeichnungen",
 "Excel'e aktar":"Excel-Export","Yedek al":"Backup erstellen","Yedek yükle":"Backup laden","Kullanıcı yönetimi":"Benutzerverwaltung","Resim":"Bild",
 "KDV":"MwSt.","Son Satış (KDV dahil)":"Endpreis (inkl. MwSt.)",
 // devam eden işlem parçaları
@@ -6178,14 +6178,14 @@ function ofFrozenUi(){ const tb = $('toolBody'); if(!tb) return; const on = !!(O
   const t = teklifler.find(x=>x.id===OF.id), d = document.createElement('div'); d.className = 'tbar ofzb'; d.style.cssText = 'background:#eef6ff;border:1px solid #cfe0f4;border-radius:10px;padding:8px 12px;gap:10px;margin-bottom:8px';
   d.innerHTML = `🔒 <b>${esc(tr('Kaydedilen teklif'))}</b> <span class="na">${t && t.updated ? esc(new Date(t.updated).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})) + ' · ' : ''}${esc(tr('fiyatlar kaydedildiği andaki gibi'))}</span><span class="grow"></span>${window.NP_RO ? '' : `<button data-ta="ofedit">✏ ${esc(tr('Düzenle'))}</button><button data-ta="del" style="color:#c62828">🗑 ${esc(tr('Sil'))}</button>`}`;
   tb.insertBefore(d, tb.firstChild); }
-function ofSave(){
+function ofSave(quiet){
   if(OF.kamp){ if(!ofItems().length) return alert(tr('Önce kampanyaya ürün seçin.')); if(kampSaveList()){ TOOL.render(); try{ ssToastSafe('✔ ' + tr('Kampanya kaydedildi') + ': ' + (OF.baslik||'')); }catch(e){} } return; }
   if(!ofItems().length) return alert(tr('Önce teklife ürün seçin.'));
-  if(!String(OF.cust.ad||'').trim() && !confirm(tr('Müşteri adı boş. Yine de kaydedilsin mi?'))) return;
+  if(!quiet && !String(OF.cust.ad||'').trim() && !confirm(tr('Müşteri adı boş. Yine de kaydedilsin mi?'))) return;
   const s = ofSnap(); const i = teklifler.findIndex(t=>t.id===s.id);
   if(i>=0) teklifler[i] = Object.assign({}, teklifler[i], s); else { s.created = s.updated; s.durum = 'taslak'; teklifler.push(s); }
   OF.id = s.id; OF.dirty = false; saveOfCfg();
-  if(persistOff()){ TOOL.render(); alert(tr('Teklif kaydedildi') + ': ' + s.no); }
+  if(persistOff()){ TOOL.render(); if(quiet){ try{ ssToastSafe('✔ ' + tr('Teklif kaydedildi') + ': ' + s.no); }catch(_){} } else alert(tr('Teklif kaydedildi') + ': ' + s.no); }
 }
 function ofLoad(id){ const t = teklifler.find(x=>x.id===id); if(!t) return; ofNew();
   const c = JSON.parse(JSON.stringify(t)); Object.assign(OF, c, {sel:new Set(c.sel||[]), extra:c.extra||[], ord:c.ord||[], it:c.it||{}, f:{akt:'hepsi'}, onlySel:true, view:'taslak', dirty:false});
@@ -6278,7 +6278,7 @@ function openOffer(id, keep){
       if(a==='draft'){ if(!ofItems().length) return alert(tr('Önce teklife ürün seçin.')); OF.view = 'taslak'; TOOL.render(); $('toolOv').scrollTop = 0; }
       if(a==='back'){ /* 04.12.: kayıtlı teklif açıksa geri = AYNI teklifin seçim adımları (müşteri, fiyatlar, ürünler hepsi değiştirilebilir, kaydet aynı teklifi günceller); kampanyada eskisi gibi liste */
         if(OF.id && OF.kamp){ if(OF.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Devam edilsin mi?'))) return; kampNew(); kampStore(); }
-        const keep = !!(OF.id && !OF.kamp);
+        const keep = !!(OF.id && !OF.kamp); if(keep && OF.frozen){ OF.frozen = false; OF.dirty = true; } /* seçime dönmek = düzenlemek: kilit açılır */
         OF.view = 'sec'; OF.wz = OF.sel.size ? 4 : (keep ? 1 : 0); TOOL.render(); $('toolOv').scrollTop = 0; const tb = $('toolBody'); if(tb) tb.scrollTop = 0; if(!OF.sel.size && !keep){ OF.wz = 0; TOOL.render(); const d = tb && tb.querySelector('details'); if(d) d.open = true; } }
       if(a==='new'){ if(OF.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Devam edilsin mi?'))) return; ofNew(); OF.wz = 1; TOOL.render(); const tb = $('toolBody'); if(tb) tb.scrollTop = 0; }
       if(a==='clrcust'){ OF.cust = ofEmptyCust(); OF.src = ''; OF.dirty = true; TOOL.render(); setTimeout(()=>$('toolBody').querySelector('[data-ofc="ad"]')?.focus(), 0); }
@@ -6342,7 +6342,7 @@ function ofWzList(){ if(ofWzCur()===0) return ''; const cur = OF.id ? (OF.kamp ?
 // adım düğmeleri
 document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('#toolBody [data-wzgo],#toolBody [data-wzok]'); if(!b || typeof OF==='undefined' || !OF) return; e.preventDefault(); e.stopPropagation();
   if(b.dataset.wzok!=null){ const n = +b.dataset.wzok; if(n===2 && !OF.lvs.length) return alert(tr('En az bir fiyat seçin.')); OF.wz = n + 1; }
-  else { const n = +b.dataset.wzgo; if(n===0 && OF.dirty && OF.sel.size && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Devam edilsin mi?'))) return; if(n===0 && OF.id){ if(OF.kamp){ kampNew(); kampStore(); } else ofNew(); } OF.wz = n; }
+  else { const n = +b.dataset.wzgo; if(n===0 && OF.dirty && OF.sel.size && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Devam edilsin mi?'))) return; if(n===0 && OF.id){ if(OF.kamp){ kampNew(); kampStore(); } else ofNew(); } if(n>0 && OF.frozen){ OF.frozen = false; OF.dirty = true; } OF.wz = n; }
   OF.view = 'sec'; TOOL.render(); const tb = $('toolBody'); if(tb){ const c = tb.querySelector('.ofwz.cur'); if(OF.wz===0){ tb.scrollTop = 0; const d = tb.querySelector('details'); if(d) d.open = true; } else if(c) c.scrollIntoView({block:'start'}); } }, true);
 /* 21.11.: 2. adım: Hazır katalogdan (ürün + katalogdaki fiyatlar birebir) veya şablondan (ürün + seçilen fiyat) ekleme; ikisi de seçmeli */
 function ofWzSrcHtml(){ if(typeof hkJ!=='function') return ''; const K = hkJ(KEY_HK), T = tplRaw().filter(t=>!t.del), LVS = OF_LVS(), S = OF._src || (OF._src = {k:'', t:'', lv:''});
@@ -6696,7 +6696,9 @@ function ofPreview(){
       OF.cols.cost = false; OF.cols.mk = false; OF.cols.cm = false; OF.dirty = true; saveOfCfg(); anyInt = false; }
   }
   openPreview({title: `${OF.baslik||ofTxt().baslik} ${OF.no}` + (OF.cust.ad?' – '+OF.cust.ad:'') + ' – ' + tr('Ön İzleme'), info: `${ofItems().length} ${tr('teklif satırı')}${anyInt?' · ⚠ '+tr('dahili sütunlar açık'):''}`, html: ofHtml(false),
-    pdf: ()=>{ if(anyInt && !confirm(tr('Dahili sütunlar (alış maliyeti / kâr marjları) belgede görünüyor. Müşteriye gönderilecekse önce kaldırın. Yine de PDF oluşturulsun mu?'))) return; printHtml(ofHtml(true)); }, backLabel:'Geri'});
+    pdf: ()=>{ /* 04.12.: kaydedilmemiş teklifte PDF'den önce sor */
+      if(!OF.kamp && (OF.dirty || !OF.id) && ofItems().length && confirm(tr('Bu teklif henüz kaydedilmedi.') + '\n\n' + tr('Tamam = Teklifi kaydet ve PDF al') + '\n' + tr('Vazgeç = Kaydetmeden PDF al'))) ofSave(true);
+      if(anyInt && !confirm(tr('Dahili sütunlar (alış maliyeti / kâr marjları) belgede görünüyor. Müşteriye gönderilecekse önce kaldırın. Yine de PDF oluşturulsun mu?'))) return; printHtml(ofHtml(true)); }, backLabel:'Geri'});
 }
 
 
@@ -10020,7 +10022,7 @@ i18nAdd({
 });
 (function(){
   const V = {}; // durum
-  const SEC_C = {stk:'#2e9b57', prd:'#6b717c', arac:'#2e9b57', fiyr:'#13878a', uan:'#7b4fb3', urt:'#b5121b', mus:'#e83e8c', ana:'#e2853d', veri:'#d5a50a', yon:'#7a5757', diger:'#3b82f6'};
+  const SEC_C = {stk:'#2e9b57', prd:'#6b717c', arac:'#2e9b57', fiyr:'#13878a', uan:'#7b4fb3', urt:'#b5121b', mus:'#22995a', ana:'#e2853d', veri:'#d5a50a', yon:'#7a5757', diger:'#3b82f6'};
   const KEY_SN = 'nakis_yanmenu_v1';
   let snOpen; try{ snOpen = new Set(JSON.parse(localStorage.getItem(KEY_SN)||'["prd"]')); }catch(e){ snOpen = new Set(['prd']); }
   let snActive = 'home', snActs = [];
