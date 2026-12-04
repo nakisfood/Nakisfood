@@ -1,20 +1,64 @@
-/* NakisPanel · OPOS ve Hedef düğmeleri (sadece erişimi olan kullanıcılara) */
+/* NakisPanel · OPOS ve Hedef girişleri (sadece erişimi olan kullanıcılara)
+   - Kullanıcı ana sayfasında: «Şikayet Formu» kutusunun üstünde iki kutu (aynı görünüm)
+   - Bu kutular ekranda yoksa (ör. admin paneli): sağ altta iki düğme */
 (function () {
   'use strict';
   if (window.__npModMenu) return; window.__npModMenu = true;
+  const de = () => { try { return (localStorage.getItem('nakis_dil_v1') || document.documentElement.lang) === 'de'; } catch (e) { return false; } };
+  const ITEMS = [
+    { k: 'opos', href: '/m/opos', ic: '📊', col: '#d9232b', tr: ['Açık Bakiye (OPOS)', 'Bölgelere göre açık bakiyeler ve geç ödemeler'], de: ['Offene Posten (OPOS)', 'Offene Salden je Bölge und Spätzahler'] },
+    { k: 'hedef', href: '/m/hedef', ic: '🎯', col: '#2b5d96', tr: ['Bölge Hedef', 'Hedef, sipariş ve gerçekleşen – Bölge ve hafta bazında'], de: ['Bölge-Ziele', 'Ziel, Bestellung und Ist – je Bölge und Woche'] },
+  ];
+
+  function tileFrom(ref, it) {
+    const L = de() ? it.de : it.tr;
+    const b = ref.cloneNode(true);                       // Osman'ın kutusunun aynısı
+    b.removeAttribute('data-sp'); b.setAttribute('data-npmod', it.k);
+    b.style.borderLeftColor = it.col; b.style.width = '100%'; b.style.boxSizing = 'border-box';
+    const cs = getComputedStyle(ref); b.style.padding = cs.padding; b.style.gap = cs.gap;
+    const spans = b.children;
+    if (spans[0]) { spans[0].textContent = it.ic; spans[0].style.fontSize = getComputedStyle(ref.children[0]).fontSize; }
+    const t = b.querySelector('b'), rb = ref.querySelector('b');
+    if (t) { t.textContent = L[0]; if (rb) t.style.fontSize = getComputedStyle(rb).fontSize; }
+    const sub = t && t.nextElementSibling, rs = rb && rb.nextElementSibling;
+    if (sub) { sub.textContent = L[1]; if (rs) sub.style.fontSize = getComputedStyle(rs).fontSize; }
+    b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); location.href = it.href; });
+    return b;
+  }
+  function placeTiles() {
+    const tb = document.getElementById('toolBody'); if (!tb) return false;
+    const sik = tb.querySelector('button[data-sp="sik"]') || tb.querySelector('button[data-sp="oneri"]');
+    const any = sik || tb.querySelector('button[data-sp="afis"]');
+    if (!any) return false;
+    if (tb.querySelector('[data-npmod]')) return true;
+    const anchor = (any.parentNode && any.parentNode.classList.contains('spw')) ? any.parentNode : any;
+    ITEMS.forEach(it => {
+      const t = tileFrom(any, it);
+      if (sik) anchor.before(t); else anchor.after(t);
+    });
+    return true;
+  }
+
+  function floatBox() {
+    const box = document.createElement('div'); box.id = 'npModMenu';
+    box.style.cssText = 'position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147482000;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;font:700 13px system-ui,sans-serif';
+    ITEMS.forEach(it => {
+      const a = document.createElement('a'); a.href = it.href; a.textContent = it.ic + ' ' + (de() ? it.de : it.tr)[0];
+      a.style.cssText = `background:${it.k === 'opos' ? 'linear-gradient(135deg,#e32a31,#b5121a)' : 'linear-gradient(135deg,#3b6fae,#1f3f66)'};color:#fff;padding:9px 15px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)`;
+      box.appendChild(a);
+    });
+    document.body.appendChild(box); return box;
+  }
+
   fetch('/api/m/opos/me', { credentials: 'same-origin', cache: 'no-store' })
     .then(r => r.ok ? r.json() : null)
     .then(me => {
       if (!me) return;
-      const de = (() => { try { return (localStorage.getItem('nakis_dil_v1') || document.documentElement.lang) === 'de'; } catch (e) { return false; } })();
-      const box = document.createElement('div');
-      box.id = 'npModMenu';
-      box.style.cssText = 'position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147482000;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;font:700 13px system-ui,sans-serif';
-      const btn = (href, txt, bg) => { const a = document.createElement('a'); a.href = href; a.textContent = txt;
-        a.style.cssText = `background:${bg};color:#fff;padding:9px 15px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)`; return a; };
-      box.appendChild(btn('/m/opos', de ? '📊 Offene Posten' : '📊 Açık Bakiye (OPOS)', 'linear-gradient(135deg,#e32a31,#b5121a)'));
-      box.appendChild(btn('/m/hedef', de ? '🎯 Bölge-Ziele' : '🎯 Bölge Hedef', 'linear-gradient(135deg,#3b6fae,#1f3f66)'));
-      document.body.appendChild(box);
+      const box = floatBox();
+      let t = null;
+      const tick = () => { t = null; const on = placeTiles(); box.style.display = on ? 'none' : 'flex'; };
+      new MutationObserver(() => { if (!t) t = setTimeout(tick, 150); }).observe(document.body, { childList: true, subtree: true });
+      tick();
     })
     .catch(() => { });
 })();
