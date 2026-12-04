@@ -8,7 +8,7 @@
   const ITEMS = [
     { k: 'opos', href: '/m/opos', ic: '📊', col: '#d9232b', tr: ['Açık Bakiye (OPOS)', 'Bölgelere göre açık bakiyeler ve geç ödemeler'], de: ['Offene Posten (OPOS)', 'Offene Salden je Bölge und Spätzahler'] },
     { k: 'hedef', href: '/m/hedef', ic: '🎯', col: '#2b5d96', tr: ['Bölge Hedef', 'Hedef, sipariş ve gerçekleşen – Bölge ve hafta bazında'], de: ['Bölge-Ziele', 'Ziel, Bestellung und Ist – je Bölge und Woche'] },
-    { k: 'sevk', href: 'https://claude.ai/artifact/NEcJRi3FQL6csEQ81MLuki#bolge', ext: true, ic: '🚚', col: '#11815a', tr: ['Sevkiyat Planı', 'Müşteri listesi ve ürün siparişleri'], de: ['Lieferplan', 'Kundenliste und Produktbestellungen'] },
+    { k: 'sevk', href: '/m/sevk', ic: '🚚', col: '#11815a', tr: ['Sevkiyat Planı', 'Müşteri listesi ve ürün siparişleri'], de: ['Lieferplan', 'Kundenliste und Produktbestellungen'] },
   ];
 
   const go = it => { if (it.ext) window.open(it.href, '_blank', 'noopener'); else location.href = it.href; };

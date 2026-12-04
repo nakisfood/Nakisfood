@@ -9,17 +9,18 @@ const path = require('path');
 
 module.exports = function install(app, { pool, express, cleanPath, uKey, findFile }) {
   const DIR = __dirname;
-  const MODS = { opos: 'opos.html', hedef: 'hedef.html' };
-  const NOTE_COL = { opos: 'shared/notes/bolge', hedef: 'shared/notes/sube' };
+  const MODS = { opos: 'opos.html', hedef: 'hedef.html', sevk: 'sevk.html' };
+  const NOTE_COL = { opos: 'shared/notes/bolge', hedef: 'shared/notes/sube', sevk: null };
   const parentOf = p => p.split('/').slice(0, -1).join('/');
   const normReg = s => String(s || '').trim().toUpperCase();
 
   /* ---------- erişim ---------- */
   function cfg() { try { return JSON.parse(fs.readFileSync(path.join(DIR, 'erisim.json'), 'utf8')); } catch (e) { return {}; } }
-  function access(user) {
+  function access(user, mod) {
     const c = cfg(), k = uKey(user && user.u), L = a => (a || []).map(uKey);
     if (!k) return null;
-    const edit = L(c.duzenle).includes(k) && !(user && user.ro);
+    const ed = (c.moduller && c.moduller[mod] && c.moduller[mod].duzenle) || c.duzenle;
+    const edit = L(ed).includes(k) && !(user && user.ro);
     if (edit || L(c.tam).includes(k)) return { u: k, edit, regions: null };
     const b = Object.entries(c.bolge || {}).find(([n]) => uKey(n) === k);
     if (b) return { u: k, edit: false, regions: [].concat(b[1]).map(normReg) };
@@ -28,8 +29,9 @@ module.exports = function install(app, { pool, express, cleanPath, uKey, findFil
   }
 
   /* ---------- Bölge filtresi (sadece kendi Bölge'sini gören kullanıcılar için) ---------- */
+  const pick2 = (obj, f) => { const o = {}; Object.keys(obj || {}).forEach(k => { if (f(k)) o[k] = obj[k]; }); return o; };
   const pick = (obj, regs) => { const o = {}; Object.keys(obj || {}).forEach(k => { if (regs.includes(normReg(k))) o[k] = obj[k]; }); return o; };
-  function filterDoc(mod, rel, data, regs) {
+  function filterDoc(mod, rel, data, regs, ctx) {
     if (!regs) return data;
     const seg = rel.split('/'), id = seg[seg.length - 1], col = seg.slice(0, -1).join('/');
     if (col === NOTE_COL[mod]) return regs.includes(normReg(id)) ? data : undefined;
@@ -38,6 +40,22 @@ module.exports = function install(app, { pool, express, cleanPath, uKey, findFil
       if (col === 'berichte') {
         const items = (data.items || []).filter(i => regs.includes(normReg(i.code)));
         return Object.assign({}, data, { items, count: items.length, total: Math.round(items.reduce((s, i) => s + (+i.borc || 0), 0) * 100) / 100 });
+      }
+      return undefined;
+    }
+    if (mod === 'sevk') {
+      if (rel === 'turraporu/meta') {
+        const customers = {}; Object.entries(data.customers || {}).forEach(([n, x]) => { if (regs.includes(normReg(x && x.bolge))) customers[n] = x; });
+        return Object.assign({}, data, { customers });
+      }
+      if (/^turraporu\/d-/.test(rel)) {
+        const rows = (data.rows || []).filter(r => regs.includes(normReg(r.bolge)));
+        const ids = new Set(rows.map(r => r.tourId));
+        return Object.assign({}, data, { rows, tours: (data.tours || []).filter(t => ids.has(t.id)) });
+      }
+      if (/^turraporu\/urun-/.test(rel)) {
+        const keep = n => ctx && ctx.cust && regs.includes(normReg((ctx.cust[n] || {}).bolge));
+        return Object.assign({}, data, { orders: pick2(data.orders, keep), names: pick2(data.names, keep) });
       }
       return undefined;
     }
@@ -54,7 +72,7 @@ module.exports = function install(app, { pool, express, cleanPath, uKey, findFil
   function canWriteRel(mod, a, rel) {
     if (a.edit) return true;
     const seg = rel.split('/'), id = seg[seg.length - 1], col = seg.slice(0, -1).join('/');
-    if (col !== NOTE_COL[mod]) return false;            // diğerleri sadece not yazar
+    if (!NOTE_COL[mod] || col !== NOTE_COL[mod]) return false;            // diğerleri sadece not yazar
     return !a.regions || a.regions.includes(normReg(id));
   }
   function deepMerge(a, b) {
@@ -99,12 +117,14 @@ module.exports = function install(app, { pool, express, cleanPath, uKey, findFil
       s = s.replace('const CODES=["B1","B2","B3","B4","B5","B6","B7"]', 'const CODES=(window.__NP_MOD&&window.__NP_MOD.regions)||["B1","B2","B3","B4","B5","B6","B7"]');
       s = s.replace(/href="https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+#hedef" target="_blank" rel="noopener"/, 'href="/m/hedef"');
     }
+    if (mod === 'opos') s = s.replace(/href="https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+#bolge" target="_blank" rel="noopener"/, 'href="/m/sevk"');
+    if (mod === 'sevk') s = s.replace(/a\.href="https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+";\s*a\.target="_top";/, 'a.href="/";');
     pages[mod] = { m: st.mtimeMs, s }; return s;
   }
   const esc = v => JSON.stringify(v).replace(/</g, '\\u003c');
   app.get('/m/:mod', (req, res) => {
     const mod = req.params.mod; if (!MODS[mod]) return res.status(404).send('Yok / Nicht gefunden');
-    const a = access(req.user); if (!a) return res.status(403).type('html').send('<meta charset=utf8><p style="font:16px system-ui;padding:40px">Bu sayfaya erişiminiz yok. / Kein Zugriff.<br><a href="/">← NakisPanel</a></p>');
+    const a = access(req.user, mod); if (!a) return res.status(403).type('html').send('<meta charset=utf8><p style="font:16px system-ui;padding:40px">Bu sayfaya erişiminiz yok. / Kein Zugriff.<br><a href="/">← NakisPanel</a></p>');
     let s = page(mod);
     const head = `<script>window.__NP_MOD=${esc({ mod, u: a.u, edit: a.edit, regions: a.regions })}</script><script src="/m/shim.js"></script>`;
     const m = s.match(/<meta charset=[^>]*>/i);
@@ -117,18 +137,23 @@ module.exports = function install(app, { pool, express, cleanPath, uKey, findFil
   /* ---------- modül veri API'si ---------- */
   const guard = (req, res) => {
     const mod = req.params.mod; if (!MODS[mod]) { res.status(404).json({ code: 'not_found' }); return null; }
-    const a = access(req.user); if (!a) { res.status(403).json({ code: 'permission_denied' }); return null; }
+    const a = access(req.user, mod); if (!a) { res.status(403).json({ code: 'permission_denied' }); return null; }
     const rel = req.query.path == null ? '' : cleanPath(req.query.path);
     if (req.query.path != null && !rel) { res.status(400).json({ code: 'invalid_argument' }); return null; }
     return { mod, a, rel, full: rel ? `m/${mod}/${rel}` : '' };
   };
+  async function sevkCtx(g) {
+    if (g.mod !== 'sevk' || !g.a.regions) return null;
+    const q = await pool.query('SELECT data FROM docs WHERE path=$1', ['m/sevk/turraporu/meta']);
+    return { cust: q.rows.length ? (JSON.parse(q.rows[0].data).customers || {}) : {} };
+  }
   app.get('/api/m/:mod/me', (req, res) => { const g = guard(req, res); if (!g) return; res.json({ u: g.a.u, edit: g.a.edit, regions: g.a.regions }); });
   app.get('/api/m/:mod/col', async (req, res) => {
     const g = guard(req, res); if (!g) return;
     try {
       const q = await pool.query('SELECT path, data FROM docs WHERE parent=$1', [g.full]);
-      const docs = [];
-      q.rows.forEach(r => { const rel = r.path.slice(`m/${g.mod}/`.length); const d = filterDoc(g.mod, rel, JSON.parse(r.data), g.a.regions); if (d !== undefined) docs.push({ id: rel.split('/').pop(), data: d }); });
+      const ctx = await sevkCtx(g); const docs = [];
+      q.rows.forEach(r => { const rel = r.path.slice(`m/${g.mod}/`.length); const d = filterDoc(g.mod, rel, JSON.parse(r.data), g.a.regions, ctx); if (d !== undefined) docs.push({ id: rel.split('/').pop(), data: d }); });
       res.setHeader('Cache-Control', 'no-store'); res.json({ docs });
     } catch (e) { console.error(e); res.status(500).json({ code: 'unavailable' }); }
   });
@@ -136,7 +161,7 @@ module.exports = function install(app, { pool, express, cleanPath, uKey, findFil
     const g = guard(req, res); if (!g) return;
     try {
       const q = await pool.query('SELECT data FROM docs WHERE path=$1', [g.full]);
-      const d = q.rows.length ? filterDoc(g.mod, g.rel, JSON.parse(q.rows[0].data), g.a.regions) : undefined;
+      const d = q.rows.length ? filterDoc(g.mod, g.rel, JSON.parse(q.rows[0].data), g.a.regions, await sevkCtx(g)) : undefined;
       res.setHeader('Cache-Control', 'no-store'); res.json(d === undefined ? { exists: false } : { exists: true, data: d });
     } catch (e) { console.error(e); res.status(500).json({ code: 'unavailable' }); }
   });
