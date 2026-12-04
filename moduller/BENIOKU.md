@@ -32,3 +32,13 @@ index.html'e dokunulmadı. Menü düğmeleri (sağ alt köşe) sunucu tarafında
 | `digerleri` | `"yok"` = diğer kullanıcılar hiçbir şey görmez (`"hepsi"` = hepsi okur) |
 
 Kullanıcılar (b1…b7, serdar, senol) NakisPanel → Kullanıcılar'da açılmalı.
+
+## Claude sohbetinden güncelleme
+
+Ahmet verileri Claude'a verir → Claude `moduller/guncelleme/` içine bir JSON dosyası yazar → GONDER.
+Sunucu açılışta her dosyayı **bir kez** işler. Ortak notlara dokunmaz; OPOS geçmişi otomatik eklenir.
+
+## Sevkiyat Planı (/m/sevk)
+
+Mustafa'nın TURRAPORU sayfası (izniyle). Veriler `m/sevk/turraporu/...`.
+Düzenleyenler: `erisim.json` → `moduller.sevk.duzenle` (admin, mustafa). Diğerleri Bölge görünümünde (#bolge) sadece okur; b1…b7 sadece kendi Bölgesinin satırlarını görür.

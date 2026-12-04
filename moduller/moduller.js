@@ -185,6 +185,52 @@ module.exports = function install(app, { pool, express, cleanPath, uKey, findFil
     } catch (e) { await client.query('ROLLBACK').catch(() => { }); console.error('modül seed', mod, e.message); }
     finally { client.release(); }
   }
+  /* ---------- Claude sohbetinden gelen güncellemeler: moduller/guncelleme/*.json ----------
+     Biçim: { "mod": "opos" | "hedef", "docs": { "bolge/B1": {...}, ... } }
+     Her dosya bir kez işlenir (içerik özetiyle işaretlenir). Ortak notlara (shared/...) asla dokunmaz.
+     OPOS "bolge/Bx": geçmiş (history) sunucuda, mevcut kayda eklenerek hesaplanır – Yönetim'deki Kaydet gibi. */
+  const crypto = require('crypto');
+  async function applyUpdates() {
+    const dir = path.join(DIR, 'guncelleme'); if (!fs.existsSync(dir)) return;
+    const files = fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort();
+    for (const f of files) {
+      const raw = fs.readFileSync(path.join(dir, f), 'utf8');
+      const hash = crypto.createHash('sha1').update(raw).digest('hex').slice(0, 16);
+      let u; try { u = JSON.parse(raw); } catch (e) { console.error('güncelleme okunamadı', f); continue; }
+      if (!MODS[u.mod] || !u.docs || typeof u.docs !== 'object') { console.error('güncelleme biçimi hatalı', f); continue; }
+      const mark = `m/${u.mod}/_sistem/imp/${hash}`;
+      if ((await pool.query('SELECT 1 FROM docs WHERE path=$1', [mark])).rows.length) continue;
+      const client = await pool.connect();
+      try {
+        await client.query('BEGIN'); let n = 0;
+        for (const [rel0, data0] of Object.entries(u.docs)) {
+          const rel = cleanPath(rel0); if (!rel || /^(shared|_sistem)(\/|$)/.test(rel) || !data0 || typeof data0 !== 'object') continue;
+          const p = `m/${u.mod}/${rel}`; let data = data0;
+          if (u.mod === 'opos' && /^bolge\/[^/]+$/.test(rel)) {
+            const q = await client.query('SELECT data FROM docs WHERE path=$1 FOR UPDATE', [p]);
+            const old = q.rows.length ? JSON.parse(q.rows[0].data) : {};
+            const code = rel.split('/')[1];
+            data = Object.assign({ code, name: 'Bölge ' + code.slice(1), stand: '', items: [], files: [], note: '', history: [] }, old, data0);
+            data.files = data0.files || old.files || [];
+            const items = (data.items || []).filter(i => String(i.dergah || '').trim() || +i.borc);
+            data.items = items;
+            if (!data0.history) {
+              let h = (old.history || []).filter(x => x.stand !== data.stand);
+              if (data.stand) h.push({ stand: data.stand, total: Math.round(items.reduce((s, i) => s + (+i.borc || 0), 0) * 100) / 100,
+                items: Object.fromEntries(items.map(i => [String(i.kd), Math.round((+i.borc || 0) * 100) / 100])) });
+              data.history = h.sort((a, b) => a.stand < b.stand ? -1 : 1).slice(-26);
+            }
+          }
+          await client.query(`INSERT INTO docs(path,parent,data,updated_by) VALUES($1,$2,$3,'guncelleme')
+            ON CONFLICT(path) DO UPDATE SET data=EXCLUDED.data, rev=nextval('docs_rev'), updated_by=EXCLUDED.updated_by, updated_at=now()`, [p, parentOf(p), JSON.stringify(data)]);
+          n++;
+        }
+        await client.query(`INSERT INTO docs(path,parent,data,updated_by) VALUES($1,$2,$3,'guncelleme')`, [mark, parentOf(mark), JSON.stringify({ file: f, at: new Date().toISOString(), n })]);
+        await client.query('COMMIT'); console.log(`güncelleme ${f}: ${n} kayıt`);
+      } catch (e) { await client.query('ROLLBACK').catch(() => { }); console.error('güncelleme', f, e.message); }
+      finally { client.release(); }
+    }
+  }
   let tries = 0;
-  (function run() { Promise.all(Object.keys(MODS).map(seed)).catch(e => { if (++tries < 10) setTimeout(run, 5000); else console.error('seed', e.message); }); })();
+  (function run() { Promise.all(Object.keys(MODS).map(seed)).then(applyUpdates).catch(e => { if (++tries < 10) setTimeout(run, 5000); else console.error('seed', e.message); }); })();
 };

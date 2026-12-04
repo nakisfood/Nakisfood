@@ -1,0 +1,1362 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TURRAPORU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF1F3; --surface:#FFFFFF; --ink:#18242E; --muted:#5D6B76; --line:#D3DAE0;
+  --accent:#1F5E8C; --accent-ink:#FFFFFF; --amber:#E2A01B; --danger:#B3362B; --sel:#FFF1C9;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#11181E;--surface:#19232B;--ink:#E4EAEF;--muted:#93A2AE;--line:#2C3A45;--accent:#5AA2D6;--accent-ink:#0D1820;--amber:#E9B243;--danger:#E06A5E;--sel:#3A3320;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#11181E;--surface:#19232B;--ink:#E4EAEF;--muted:#93A2AE;--line:#2C3A45;--accent:#5AA2D6;--accent-ink:#0D1820;--amber:#E9B243;--danger:#E06A5E;--sel:#3A3320;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+ body.locked .wrap{display:none}
+body.bolge #drvBtn,body.bolge #pngBtn,body.bolge #printBtn{display:none!important}
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.gbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px}
+.gbox h1{font-size:32px}
+.gbox p{margin:0;color:var(--muted)}
+.gbox label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+.gbox input{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 10px;font-size:16px;color:var(--ink)}
+.gbox .btn{padding:10px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1500px;margin:0 auto;padding:18px 16px 60px}
+.cond{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-bottom:12px}
+h1{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:28px;line-height:1;margin:0}
+.views{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px}
+.views button{border:none;background:none;padding:7px 14px;border-radius:7px;cursor:pointer;font-weight:500}
+.views button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 13px;cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+
+.days{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:6px;align-items:center}
+.day{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:6px 12px;cursor:pointer;text-align:left;line-height:1.15}
+.day b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:17px;font-weight:600}
+.day span{font-size:12px;color:var(--muted)}
+.day[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+.day input{border:none;background:none;padding:0;font-size:14px}
+.day.none{opacity:.6}
+.day.wk{text-align:center;min-width:64px}
+.wklabel{flex:0 0 auto;padding:0 6px;line-height:1.15}
+.wklabel b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:20px;font-weight:700}
+.wklabel span{font-size:12px;color:var(--muted)}
+.dayhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:6px 0 14px}
+.dayhead h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:30px;font-weight:700;margin:0}
+.dayhead .sum{color:var(--muted)}
+
+.bulk{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;display:none;flex-wrap:wrap;align-items:center;gap:8px;background:var(--amber);color:#1B1405;padding:9px 12px;border-radius:10px;margin-bottom:12px}
+.bulk.show{display:flex}
+.bulk input,.bulk select{border:1px solid rgba(0,0,0,.25);background:#fff;color:#1B1405;border-radius:6px;padding:5px 8px;width:150px}
+.bulk .btn{background:#1B1405;color:#fff;border-color:#1B1405;padding:5px 11px}
+.bulk .btn.ghost{background:transparent;color:#1B1405}
+.bulk .sep{width:1px;height:24px;background:rgba(0,0,0,.25)}
+
+.block{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:14px;overflow:hidden}
+.block.tour{border-left:8px solid var(--tc)}
+.bhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;background:color-mix(in srgb,var(--tc,var(--line)) 38%,var(--surface))}
+.block.pool .bhead{background:var(--surface);border-bottom:1px solid var(--line)}
+.bhead h3{margin:0;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:20px;font-weight:600}
+.bhead label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.bhead input{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:5px 8px;width:190px;color:var(--ink)}
+.bhead .kmbox{display:flex;align-items:center;gap:8px;font-size:14px}
+.bhead .kmbox a{color:var(--accent)}
+.bhead .tot{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table.plan{border-collapse:collapse;width:100%;min-width:1380px;table-layout:fixed}
+table.plan th{text-align:left;font-weight:600;font-size:12.5px;color:var(--muted);padding:7px 5px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.plan td{padding:3px 5px;border-bottom:1px solid var(--line);vertical-align:top}
+table.plan tbody{min-height:40px}
+table.plan tr.selected{background:var(--sel)}
+tr.sortable-ghost{opacity:.35}
+tr.dropzone td{color:var(--muted);text-align:center;padding:14px;font-size:14px}
+.grip{cursor:grab;color:var(--muted);font-size:18px;padding-top:7px!important;user-select:none;touch-action:none;text-align:center}
+.cb input{width:17px;height:17px;cursor:pointer;accent-color:var(--accent);margin-top:7px}
+td input{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:5px;padding:5px 6px;min-width:0}
+td input:focus{border-color:var(--accent);outline:none}
+td input.ro{border-color:transparent;background:transparent}
+td.num input{text-align:right;font-variant-numeric:tabular-nums}
+.cust b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cust small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cust .lt{color:var(--accent)}
+.cust input.inis{margin-top:3px;font-size:12.5px;padding:3px 6px}
+.cust input.inis.on{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 14%,var(--surface))}
+.meta{font-size:13px;color:var(--muted);padding-top:6px!important;font-variant-numeric:tabular-nums}
+.x{border:none;background:none;color:var(--muted);cursor:pointer;font-size:18px;padding:4px}
+.x:hover{color:var(--danger)}
+.empty{padding:36px 20px;text-align:center;color:var(--muted)}
+.status{font-size:13px;color:var(--muted);margin-top:6px;min-height:18px}
+
+/* sheet views: always paper, like the Excel list */
+.sheetwrap{overflow-x:auto}
+.sheet{background:#fff;color:#111;display:inline-block;min-width:100%;padding:14px;border-radius:8px}
+.sheet table{border-collapse:collapse;font:14px/1.25 Calibri,"Barlow",Arial,sans-serif;white-space:nowrap}
+.sheet th{background:#1F3B5E;color:#fff;font-weight:700;padding:5px 10px;border:1px solid #13263D;text-align:center}
+.sheet td{padding:3px 7px;border:1px solid #6b6b6b;text-align:center}
+.sheet td.r{text-align:right}
+.sheet tr.gap td{border:none;height:16px;background:#fff!important}
+.sheet td.merge{vertical-align:middle}
+.urun-t th,.urun-t td{font-size:15px;padding:5px 8px}
+.urun-t .s1,.urun-t .s2,.urun-t .s3{position:sticky;z-index:2;box-sizing:border-box;background:#fff}
+.urun-t .s1{left:0;width:96px;min-width:96px;max-width:96px}
+.urun-t .s2{left:96px;width:200px;min-width:200px;max-width:200px;text-align:left}
+.urun-t .s3{left:296px;width:70px;min-width:70px;max-width:70px}
+.urun-t th.s1,.urun-t th.s2,.urun-t th.s3{background:#1F3B5E;z-index:3}
+.urun-t tr.ft td{background:#D9E1EA;font-weight:700}
+.urun-t th.pa{white-space:normal;width:96px;min-width:96px;font-size:14px;line-height:1.2;vertical-align:bottom}
+.sheet td.merge .mtxt{display:block;white-space:normal;max-width:170px;margin:0 auto;font-weight:600}
+.sheet .note{font:13px Arial,sans-serif;color:#555;margin:0 0 8px}
+
+dialog{border:none;border-radius:12px;padding:0;max-width:620px;width:calc(100% - 24px);background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,20,30,.5)}
+.dlg{padding:20px}
+.dlg h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:24px;margin:0 0 6px}
+.dlg p{margin:0 0 14px;color:var(--muted)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.drop{display:block;border:2px dashed var(--line);border-radius:10px;padding:26px;text-align:center;cursor:pointer;color:var(--muted)}
+.drop.over{border-color:var(--accent);color:var(--ink)}
+.drop img{max-width:100%;max-height:200px;margin-top:10px;border-radius:6px}
+textarea{width:100%;min-height:170px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);font-size:13px}
+.dlg-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.msg{margin-top:12px;font-size:14px}
+.msg.err{color:var(--danger)}
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.ngrid label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}
+.ngrid .w2{grid-column:span 2}
+.ngrid input,.ngrid select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:7px 8px;font-size:15px}
+.rgrid{display:grid;grid-template-columns:110px 1fr 1fr;gap:6px;align-items:center;max-height:55vh;overflow:auto}
+.rgrid b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:17px}
+.rgrid span{font-size:13px;color:var(--muted)}
+.rgrid input{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 8px;min-width:0}
+.automsg{flex-basis:100%;font-size:14px;color:var(--accent)}
+.drow{display:grid;grid-template-columns:1.2fr 1fr .9fr 96px 34px;gap:6px;margin-bottom:6px;align-items:center}
+.drow label{display:flex;align-items:center;gap:5px;font-size:13px}
+.drow input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
+.drow input{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 8px;min-width:0}
+.dhead{display:grid;grid-template-columns:1.2fr 1fr .9fr 96px 34px;gap:6px;font-size:13px;color:var(--muted);margin-bottom:4px}
+#dgrid{max-height:50vh;overflow:auto}
+
+@media (max-width:760px){ .actions{margin-left:0;width:100%} .actions .btn{flex:1 1 auto} }
+@media print{
+  @page{size:landscape;margin:8mm}
+  body{background:#fff}
+  header,.days,.bulk,.status,.noprint{display:none!important}
+  .wrap{padding:0;max-width:none}
+  .sheet{padding:0}
+  .sheetwrap{overflow:visible}
+  .sheet th,.sheet tr td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="locked">
+<div id="gate" class="gate"><div class="gbox" role="dialog" aria-labelledby="gTitle">
+  <h1 id="gTitle">TURRAPORU</h1><p>Devam etmek için giriş yap.</p>
+  <label>Kullanıcı adı<input id="gUser" autocomplete="username" autocapitalize="off"></label>
+  <label>Şifre<input id="gPass" type="password" autocomplete="current-password"></label>
+  <div class="msg err" id="gMsg" role="alert"></div>
+  <button class="btn primary" id="gGo">Giriş yap</button>
+</div></div>
+<div class="wrap">
+  <header>
+    <h1>Günlük Sevkiyat Planı</h1>
+    <div class="views" role="group" aria-label="Görünüm">
+      <button data-view="plan" aria-pressed="true">Planlama</button>
+      <button data-view="me" aria-pressed="false">Benim listem</button>
+      <button data-view="driver" aria-pressed="false">Şoför listesi</button>
+      <button data-view="customer" aria-pressed="false">Müşteri listesi</button>
+      <button data-view="cargo" aria-pressed="false">Nakliye listesi</button>
+      <button data-view="week" aria-pressed="false">Haftalık özet</button>
+      <button data-view="urun" aria-pressed="false">Ürün siparişleri</button>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="addTopBtn">+ Sipariş ekle</button>
+      <button class="btn primary" id="importBtn">Listeyi içe aktar</button>
+      <button class="btn" id="drvBtn">Şoförler</button>
+      <button class="btn" id="pngBtn" hidden>Resim indir</button>
+      <button class="btn" id="pdfBtn" hidden>PDF / Excel (tarih aralığı)</button>
+      <button class="btn" id="custExpBtn" hidden>Müşteri sayfasına aktar</button>
+      <button class="btn" id="printBtn">Yazdır</button>
+      <button class="btn" id="logoutBtn" hidden>Çıkış</button>
+    </div>
+  </header>
+
+  <nav class="days" id="days" aria-label="Günler"></nav>
+  <div class="dayhead"><h2 id="dayTitle">–</h2><span class="sum" id="daySum"></span></div>
+
+  <div class="bulk" id="bulk">
+    <strong id="selCount">0 seçili</strong>
+    <input id="bDriver" list="dlDrivers" placeholder="Şoför">
+    <input id="bCar" list="dlCars" placeholder="Araba / plaka">
+    <button class="btn" id="bNew">Yeni tur yap</button>
+    <span class="sep"></span>
+    <select id="bTour"></select>
+    <button class="btn" id="bAdd">Bu tura ekle</button>
+    <button class="btn" id="bPool">Planlanmamışa al</button>
+    <button class="btn" id="bSelf">Kendisi alacak</button>
+    <span class="sep"></span>
+    <input id="bDate" type="date" style="width:150px">
+    <button class="btn" id="bMove">Güne taşı</button>
+    <span class="sep"></span>
+    <button class="btn ghost" id="bDel">Sil</button>
+    <button class="btn ghost" id="bClear">Seçimi kaldır</button>
+  </div>
+
+  <main id="main"></main>
+  <div class="status" id="status">Yükleniyor…</div>
+</div>
+
+<datalist id="dlDrivers"></datalist>
+<datalist id="dlCars"></datalist>
+<datalist id="dlStops"></datalist>
+<datalist id="dlRegions"><option value="B1"><option value="B2"><option value="B3"><option value="B4"><option value="B5"><option value="B6"><option value="B7"><option value="DISPIYASA"><option value="MITARBEITER"><option value="ÜRETIM"></datalist>
+
+<dialog id="dlg">
+  <div class="dlg">
+    <h2>ERP listesini içe aktar</h2>
+    <p>Siparişler LS-Datum gününe göre ilgili güne eklenir. Webshop / 7700 satırları atlanır. Aynı sipariş numarası zaten varsa senin yazdıkların korunur.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="img">Ekran görüntüsü</button>
+      <button role="tab" aria-selected="false" data-tab="txt">Metin yapıştır</button>
+    </div>
+    <div id="tabImg">
+      <label class="drop" id="drop">Resmi buraya sürükle, tıkla veya Ctrl+V ile yapıştır
+        <input type="file" id="file" accept="image/*" hidden><div id="preview"></div></label>
+    </div>
+    <div id="tabTxt" hidden><textarea id="paste" placeholder="ERP'den satırları kopyala (Ctrl+C), buraya yapıştır (Ctrl+V)"></textarea></div>
+    <div class="msg" id="impMsg"></div>
+    <div class="dlg-actions"><button class="btn" id="dlgCancel">Kapat</button><button class="btn primary" id="dlgGo">Aktar</button></div>
+  </div>
+</dialog>
+
+<dialog id="pdlg"><div class="dlg"><h2>PDF veya Excel indir</h2><p id="pInfo">Seçtiğin tarihler arasındaki her gün ayrı sayfa olarak tek bir PDF dosyasına konur.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><label style="display:flex;flex-direction:column;gap:4px;font-size:14px">Başlangıç<input type="date" id="pFrom" style="border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 8px"></label><label style="display:flex;flex-direction:column;gap:4px;font-size:14px">Bitiş<input type="date" id="pTo" style="border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 8px"></label></div>
+<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap"><button class="btn small" id="pWeek">Bu hafta</button><button class="btn small" id="pDay">Sadece bu gün</button></div>
+<div class="msg" id="pMsg"></div><div class="dlg-actions"><button class="btn" id="pCancel">Kapat</button><button class="btn" id="pXls">Excel indir</button><button class="btn primary" id="pGo">PDF indir</button></div></div></dialog>
+<dialog id="ndlg"><div class="dlg"><h2>Yeni sipariş / müşteri ekle</h2><p>Müşteri numarasını yazınca daha önce gelmiş müşterinin bilgileri kendiliğinden dolar.</p>
+<div class="ngrid">
+<label>Müşteri No<input id="nKunde" list="dlCust" inputmode="numeric"></label>
+<label>Sipariş No<input id="nAuftrag"></label>
+<label class="w2">Müşteri adı (Name)<input id="nName"></label>
+<label class="w2">Verein<input id="nVerein"></label>
+<label>Sokak<input id="nStrasse"></label>
+<label>Şehir<input id="nOrt"></label>
+<label>Bölge<input id="nBolge" list="dlRegions" placeholder="B1–B7 / DISPIYASA"></label>
+<label>Tutar € (brutto, nakliye dahil)<input id="nNetto" inputmode="decimal"></label>
+<label>Nakliye € (%7 MwSt hariç)<input id="nNak" inputmode="decimal"></label>
+<label>KG<input id="nKg" inputmode="decimal"></label>
+<label>Açıklar €<input id="nAcik" inputmode="decimal"></label>
+<label>Nereye<select id="nTarget"></select></label>
+</div>
+<div class="msg" id="nMsg"></div>
+<div class="dlg-actions"><button class="btn" id="nCancel">Kapat</button><button class="btn primary" id="nSave">Ekle</button></div></div></dialog>
+<datalist id="dlCust"></datalist>
+<dialog id="cdlg"><div class="dlg"><h2 id="cTitle">Emin misin?</h2><p id="cText" style="color:var(--ink)"></p><div class="dlg-actions"><button class="btn" id="cNo">Vazgeç</button><button class="btn primary" id="cYes">Evet</button></div></div></dialog>
+<dialog id="ddlg"><div class="dlg"><h2>Şoförler</h2><p>Şoförü ve arabasını/plakasını bir kez yaz. Bir tura şoförü seçince araba kendiliğinden dolar.</p><div class="dhead"><span>Şoför</span><span>Araba / plaka</span><span>Telefon</span><span>Nakliye firması</span><span></span></div><div id="dgrid"></div><button class="btn small" id="dAdd">+ Şoför ekle</button><div class="dlg-actions"><button class="btn" id="dCancel">Kapat</button><button class="btn primary" id="dSave">Kaydet</button></div></div></dialog>
+<dialog id="rdlg"><div class="dlg"><h2>Bölge ayarları</h2><p>Her bölgeye genelde hangi şoför ve araba gidiyorsa yaz. “Otomatik turla” bunu kullanır. Bir müşteriyi bir kez bir tura koyunca, program o müşteriyi hatırlar ve sonraki seferlerde yine aynı şoföre koyar.</p><div class="rgrid" id="rgrid"></div><div class="dlg-actions"><button class="btn" id="rCancel">Kapat</button><button class="btn primary" id="rSave">Kaydet</button></div></div></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const GUN = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+const TOUR_COLORS = ["#F2D3C4","#CACAEB","#EAD9BC","#C9E4CF","#CBDDF0","#EECFDD","#E3E3C0","#D6CDE8"];
+let store=null, sample=null, downloads=null;
+let view="plan", day=todayISO(), dayData=null, meta={days:{},drivers:[],cars:[],customers:{},regions:{},driverList:[]}, autoMsg="", drvFilter="";
+let selected=new Set(), sortables=[];
+let saveTimer=null, saving=false, again=false;
+
+/* ---------- utils ---------- */
+function todayISO(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function deToISO(s){ const m=String(s||"").match(/(\d{1,2})\.(\d{1,2})\.(\d{2,4})/); if(!m) return null; const y=m[3].length===2?"20"+m[3]:m[3]; return y+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0"); }
+function isoToDe(iso,full){ const [y,m,d]=iso.split("-"); return d+"."+m+"."+(full?y:y.slice(2)); }
+function gun(iso){ return GUN[new Date(iso+"T12:00:00").getDay()]; }
+function uid(p){ return (p||"r")+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function num(v){ if(v==null||v==="") return 0; if(typeof v==="number") return v; const s=String(v).replace(/[\s€]|kg/gi,""); if(!s||s==="-") return 0; const n=s.includes(",")?parseFloat(s.replace(/\./g,"").replace(",",".")):parseFloat(s); return isNaN(n)?0:n; }
+function eur(n){ return n.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €"; }
+const MWST=1.07;
+function brut(r){ return Math.round((num(r.netto)+num(r.nakliye))*MWST*100)/100; }
+function eurCell(v){ if(v===""||v==null) return ""; const n=num(v); return n===0?"- €":eur(n); }
+function kgTxt(v){ return (num(v)).toLocaleString("de-DE",{maximumFractionDigits:1})+" kg"; }
+function isB(r){ return /^B\s?\d+$/i.test(String(r.bolge||"").trim()); }
+function setStatus(t){ $("#status").textContent=t; }
+function esc(s){ return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function emptyDay(d){ return {date:d,tours:[],rows:[]}; }
+
+/* ---------- storage ---------- */
+function localStore(){
+  const ok=(()=>{try{localStorage.setItem("_t","1");localStorage.removeItem("_t");return true;}catch(e){return false;}})(); const mem={};
+  return {kind:ok?"local":"memory",
+    async load(k){try{const v=ok?localStorage.getItem("sevk2:"+k):mem[k];return v?JSON.parse(v):null;}catch(e){return null;}},
+    async save(k,v){const s=JSON.stringify(v);try{if(ok)localStorage.setItem("sevk2:"+k,s);else mem[k]=s;}catch(e){}}};
+}
+async function initStore(){
+  if(!window.claude||!claude.use) return localStore();
+  try{
+    const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+    if(!db||!user) return localStore();
+    const col=db.collection("turraporu");
+    return {kind:"db",
+      async load(k){const s=await col.doc(k).get();return s.exists?JSON.parse(JSON.stringify(s.data())):null;},
+      async save(k,v){await col.doc(k).set(Object.assign({},v,{by:SESSION}));},
+      watch(k,cb){ return col.doc(k).onSnapshot(sn=>{ if(sn.hasPendingWrites||sn.fromCache) return; const d=sn.exists?JSON.parse(JSON.stringify(sn.data())):null; if(d&&d.by===SESSION) return; cb(d); },()=>{}); }};
+  }catch(e){ return localStore(); }
+}
+function withTimeout(p){ return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),10000))]); }
+const SESSION="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+let unwatch=null, pendingRemote=null;
+function applyRemote(d){
+  if(!d||!Array.isArray(d.rows)||d.date!==day) return;
+  if(saveTimer||saving) return;
+  const a=document.activeElement;
+  if(a&&a.closest&&a.closest("#main")&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)){ pendingRemote=d; return; }
+  pendingRemote=null; dayData=d; dayData.tours=dayData.tours||[];
+  [...selected].forEach(id=>{ if(!dayData.rows.some(r=>r.id===id)) selected.delete(id); });
+  render(); setStatus("Başka biri bu günü değiştirdi, liste güncellendi.");
+}
+document.addEventListener("focusout",()=>{ setTimeout(()=>{ if(pendingRemote&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#main")&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))) applyRemote(pendingRemote); },50); });
+async function loadDay(d){
+  await flush();
+  if(unwatch){ try{ unwatch(); }catch(e){} unwatch=null; } pendingRemote=null;
+  day=d; selected.clear(); setStatus("Yükleniyor…");
+  let data=null;
+  try{ data=await withTimeout(store.load("d-"+d)); }catch(e){ setStatus("Gün yüklenemedi. Sayfayı yeniden aç."); }
+  dayData=data&&Array.isArray(data.rows)?JSON.parse(JSON.stringify(data)):emptyDay(d);
+  dayData.tours=dayData.tours||[];
+  render(); setStatus(savedText());
+  if(store.watch) unwatch=store.watch("d-"+d, applyRemote);
+}
+function savedText(){ return store.kind==="db"?"Kaydedildi. Programı açan herkes aynı listeyi görür.":store.kind==="local"?"Bu tarayıcıda kaydedildi.":"Kaydedilemiyor; sayfa kapanınca değişiklikler kaybolur."; }
+function scheduleSave(){ clearTimeout(saveTimer); setStatus("Kaydediliyor…"); saveTimer=setTimeout(doSave,700); }
+async function flush(){ if(saveTimer){ clearTimeout(saveTimer); saveTimer=null; await doSave(); } }
+async function doSave(){
+  saveTimer=null;
+  if(saving){ again=true; return; }
+  saving=true;
+  try{
+    dayData.updatedAt=new Date().toISOString();
+    await store.save("d-"+day, dayData);
+    learn(dayData); setCount(day, dayData.rows.length);
+    await mergeMeta();
+    await store.save("meta", meta); dirtyDays.clear();
+    setStatus(savedText()); renderDays();
+  }catch(e){ setStatus("Kaydedilemedi. Biraz sonra tekrar dene."); }
+  saving=false;
+  if(again){ again=false; doSave(); }
+}
+function learn(d){
+  const dr=new Set(meta.drivers||[]), cr=new Set(meta.cars||[]);
+  (d.tours||[]).forEach(t=>{ if(t.sofor) dr.add(t.sofor.trim()); if(t.arac) cr.add(t.arac.trim()); });
+  meta.customers=meta.customers||{}; meta.regions=meta.regions||{};
+  (d.rows||[]).forEach(r=>{
+    const k=String(r.kunde||"").trim(); if(!k) return;
+    const t=(d.tours||[]).find(x=>x.id===r.tourId);
+    const c=meta.customers[k]||{};
+    if(r.bolge) c.bolge=String(r.bolge).trim().toUpperCase();
+    if(r.inis) c.inis=String(r.inis).trim();
+    ["name","verein","strasse","ort"].forEach(f=>{ if(r[f]) c[f]=r[f]; });
+    if(r.tourId==="self"){ c.self=true; } else if(t&&(t.sofor||t.arac)){ c.self=false; c.sofor=(t.sofor||"").trim(); c.arac=(t.arac||"").trim(); }
+    if(Object.keys(c).length) meta.customers[k]=c;
+    const b=String(r.bolge||"").trim().toUpperCase();
+    if(b&&t&&(t.sofor||t.arac)&&!meta.regions[b]) meta.regions[b]={sofor:(t.sofor||"").trim(),arac:(t.arac||"").trim(),auto:true};
+  });
+  meta.drivers=[...dr].filter(Boolean).slice(-150); meta.cars=[...cr].filter(Boolean).slice(-150);
+  meta.driverList=meta.driverList||[];
+  (d.tours||[]).forEach(t=>{ const n=(t.sofor||"").trim(); if(n&&!findDrv(n)) meta.driverList.push({name:n,arac:(t.arac||"").trim(),tel:""}); });
+  fillLists();
+}
+const dirtyDays=new Set();
+function setCount(d,n){ meta.days=meta.days||{}; dirtyDays.add(d); if(n) meta.days[d]=n; else delete meta.days[d]; }
+async function mergeMeta(){
+  try{
+    const cur=await withTimeout(store.load("meta")); if(!cur) return;
+    meta.geo=Object.assign({},cur.geo||{},meta.geo||{});
+    meta.customers=Object.assign({},cur.customers||{},meta.customers||{});
+    const dd=Object.assign({},cur.days||{}); dirtyDays.forEach(d=>{ const n=(meta.days||{})[d]; if(n) dd[d]=n; else delete dd[d]; }); meta.days=dd;
+  }catch(e){}
+}
+function fillLists(){
+  const f=(id,arr)=>{ const el=$(id); el.innerHTML=""; [...new Set(arr)].sort((a,b)=>a.localeCompare(b,"tr")).forEach(v=>{const o=document.createElement("option");o.value=v;el.appendChild(o);}); };
+  f("#dlDrivers",(meta.driverList&&meta.driverList.length)?meta.driverList.map(d=>d.name):(meta.drivers||[])); f("#dlCars",[...(meta.cars||[]),...(meta.driverList||[]).map(d=>d.arac).filter(Boolean)]);
+}
+
+/* ---------- day strip ---------- */
+function renderDays(){
+  const box=$("#days"); box.innerHTML="";
+  const mon=mondayOf(day), sun=addDays(mon,6), counts=meta.days||{};
+  const pickWeek=n=>{ const m=addDays(mon,7*n); const ds=[0,1,2,3,4,5,6].map(i=>addDays(m,i)); loadDay(ds.find(d=>counts[d])||addDays(m,(new Date(day+"T12:00:00").getDay()+6)%7)); };
+  const prev=document.createElement("button"); prev.className="day wk"; prev.innerHTML="<b>‹</b><span>Önceki</span>"; prev.setAttribute("aria-label","Önceki hafta"); prev.onclick=()=>pickWeek(-1); box.appendChild(prev);
+  const lab=document.createElement("div"); lab.className="wklabel"; lab.innerHTML=`<b>KW ${isoWeekNo(mon)}</b><span>${isoToDe(mon).slice(0,6)} – ${isoToDe(sun,true)}</span>`; box.appendChild(lab);
+  for(let i=0;i<7;i++){
+    const d=addDays(mon,i), n=counts[d]||0;
+    const b=document.createElement("button"); b.className="day"+(n?"":" none"); b.setAttribute("aria-current", d===day);
+    b.innerHTML=`<b>${gun(d)}</b><span>${isoToDe(d).slice(0,6)} · ${n} sipariş</span>`;
+    b.onclick=()=>{ if(d!==day) loadDay(d); };
+    box.appendChild(b);
+  }
+  const next=document.createElement("button"); next.className="day wk"; next.innerHTML="<b>›</b><span>Sonraki</span>"; next.setAttribute("aria-label","Sonraki hafta"); next.onclick=()=>pickWeek(1); box.appendChild(next);
+  const pick=document.createElement("label"); pick.className="day"; pick.innerHTML=`<b>Başka gün</b>`;
+  const inp=document.createElement("input"); inp.type="date"; inp.setAttribute("aria-label","Gün seç");
+  inp.onchange=()=>{ if(inp.value&&Number(inp.value.slice(0,4))>=2020) loadDay(inp.value); };
+  pick.appendChild(inp); box.appendChild(pick);
+  const cur=box.querySelector('[aria-current="true"]'); cur&&cur.scrollIntoView({block:"nearest",inline:"center"});
+}
+function isoWeekNo(iso){ const t=new Date(iso+"T12:00:00"); t.setDate(t.getDate()+3-((t.getDay()+6)%7)); const w1=new Date(t.getFullYear(),0,4); return 1+Math.round(((t-w1)/86400000-3+((w1.getDay()+6)%7))/7); }
+
+/* ---------- render ---------- */
+function tourColor(i){ return TOUR_COLORS[i%TOUR_COLORS.length]; }
+function tourRows(t){ return dayData.rows.filter(r=>r.tourId===t.id); }
+function poolRows(){ const ids=new Set(dayData.tours.map(t=>t.id)); return dayData.rows.filter(r=>!r.tourId||(r.tourId!=="self"&&!ids.has(r.tourId))); }
+function render(){
+  $("#dayTitle").textContent=gun(day)+" "+isoToDe(day,true);
+  const R=dayData.rows, pool=poolRows();
+  $("#daySum").textContent=`${R.length} sipariş, ${dayData.tours.length} tur, ${pool.length} planlanmamış, toplam ${eur(R.reduce((a,r)=>a+brut(r),0))} (+7%), ${kgTxt(R.reduce((a,r)=>a+num(r.kg),0))}`;
+  document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));
+  $("#pngBtn").hidden=!(window.html2canvas&&view!=="plan");
+  $("#pdfBtn").hidden=!(window.html2canvas&&(window.jspdf||window.ExcelJS)&&view!=="plan"&&view!=="week"&&view!=="urun");
+  $("#custExpBtn").hidden=!(view==="customer"||view==="urun");
+  renderDays();
+  if(view==="plan") renderPlan(); else if(view==="week") renderWeek(); else if(view==="urun") renderUrun(); else renderSheet(view);
+  updateSel();
+}
+
+const COLS=`<colgroup><col style="width:34px"><col style="width:34px"><col style="width:78px"><col style="width:72px"><col style="width:72px"><col><col style="width:150px"><col style="width:110px"><col style="width:100px"><col style="width:84px"><col style="width:106px"><col style="width:100px"><col style="width:34px"></colgroup>`;
+const HEAD=`<thead><tr><th></th><th></th><th style="line-height:1.2;white-space:normal">Tur sırası<br>Palet sayısı</th><th>Müşteri No</th><th>Sipariş No</th><th>Müşteri / Verein / Adres</th><th>Sevkiyat tarihi</th><th style="text-align:right;line-height:1.2;white-space:normal">Tutar € brutto<br>(nakliye dahil)</th><th style="text-align:right">Nakliye € (MwSt hariç)</th><th style="text-align:right">KG</th><th style="text-align:right">Açıklar €</th><th>Bölge</th><th></th></tr></thead>`;
+
+function askConfirm(text,yes){
+  return new Promise(res=>{
+    const d=$("#cdlg"); $("#cText").textContent=text; $("#cYes").textContent=yes||"Evet";
+    const done=v=>{ d.close(); $("#cYes").onclick=$("#cNo").onclick=null; d.oncancel=null; res(v); };
+    $("#cYes").onclick=()=>done(true); $("#cNo").onclick=()=>done(false); d.oncancel=e=>{ e.preventDefault(); done(false); };
+    try{ d.showModal(); }catch(e){ res(true); }
+  });
+}
+function dateWatch(inp,run){
+  let tm=null;
+  inp.addEventListener("change",()=>{
+    clearTimeout(tm);
+    tm=setTimeout(async ()=>{
+      const v=inp.value;
+      if(!v||v===day||Number(v.slice(0,4))<2020) return;
+      if(await run(v)) return;
+      inp.value=day;
+    },700);
+  });
+}
+function sortTour(tid){
+  if(!tid||tid==="self") return;
+  const inT=dayData.rows.filter(r=>r.tourId===tid);
+  const hosts=inT.filter(r=>!hostOf(r,inT));
+  const key=r=>{ const n=parseFloat(String(r.tur||"").replace(",",".")); return isNaN(n)?Infinity:n; };
+  const ord=hosts.map((r,i)=>({r,i})).sort((a,b)=>(key(a.r)-key(b.r))||(a.i-b.i)).map(x=>x.r);
+  const out=[]; ord.forEach(h=>{ out.push(h); inT.filter(x=>hostOf(x,inT)===h).forEach(x=>out.push(x)); });
+  inT.forEach(x=>{ if(!out.includes(x)) out.push(x); });
+  const pos=[]; dayData.rows.forEach((r,i)=>{ if(r.tourId===tid) pos.push(i); });
+  pos.forEach((p,k)=>{ dayData.rows[p]=out[k]; });
+}
+function rowEl(r, idx, inTour, pal){
+  const tr=document.createElement("tr"); tr.dataset.id=r.id; if(selected.has(r.id)) tr.classList.add("selected");
+  tr.innerHTML=`<td class="grip" title="Sürükle">⠿</td><td class="cb"><input type="checkbox" aria-label="Seç" ${selected.has(r.id)?"checked":""}></td>
+   <td>${pal==="self"?`<input disabled placeholder="–" aria-label="Kendisi alacak: tur sırası yok" style="text-align:center">`:pal?`<input data-f="palet" placeholder="Palet" aria-label="Palet sayısı" title="Palet sayısı, ör. 1 veya 1 Don + 1 Taze">`:`<input data-f="tur" placeholder="${inTour?idx+1:""}" aria-label="Tur sırası">`}</td>
+   <td class="meta">${esc(r.kunde)}</td><td class="meta">${esc(r.auftrag)}</td>
+   <td class="cust"><b title="${esc(r.name)}">${esc(r.name)}</b><small>${esc(r.verein)}</small><small title="${esc(r.strasse+", "+r.ort)}">${esc([r.strasse,r.ort].filter(Boolean).join(", "))}</small>${r.liefertext?`<small class="lt">${esc(r.liefertext)}</small>`:""}<input data-f="inis" list="dlStops" class="inis${r.inis?" on":""}" placeholder="İniş yeri (başka müşteride iniyorsa)" aria-label="İniş yeri" title="Bu sipariş başka bir müşterinin yerinde indirilecekse o müşteriyi seç"></td>
+   <td><input type="date" data-move value="${day}" aria-label="Sevkiyat tarihi" title="Tarihi değiştirince sipariş o güne taşınır"><small style="display:block;padding:1px 6px;color:var(--muted);font-size:12.5px">${gun(day)}</small></td>
+   <td class="num"><input data-f="netto" inputmode="decimal" aria-label="Tutar"></td>
+   <td class="num"><input data-f="nakliye" inputmode="decimal" aria-label="Nakliye" placeholder="-"></td>
+   <td class="num"><input data-f="kg" inputmode="decimal" aria-label="KG" placeholder="0"></td>
+   <td class="num"><input data-f="acik" inputmode="decimal" aria-label="Açıklar"></td>
+   <td><input data-f="bolge" list="dlRegions" aria-label="Bölge" placeholder="B1–B7"></td>
+   <td><button class="x" title="Sil" aria-label="Siparişi sil">×</button></td>`;
+  const GROSS=["netto","nakliye"], f2=n=>n.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2}), f4=n=>n.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:4});
+  tr.querySelectorAll("input[data-f]").forEach(i=>{
+    const F=i.dataset.f, G=GROSS.includes(F);
+    const show=()=>{ if(F==="netto") return ((r.netto!==""&&r.netto!=null)||num(r.nakliye))?f2(brut(r)):""; if(F==="nakliye") return (r.nakliye!==""&&r.nakliye!=null)?f2(num(r.nakliye)):""; return r[F]??""; };
+    const setv=v=>{ if(F==="netto") r.netto = v.trim()===""?"":f4(num(v)/MWST-num(r.nakliye)); else if(F==="nakliye"){ const b=((r.netto!==""&&r.netto!=null)||num(r.nakliye))?brut(r):null; r.nakliye = v.trim()===""?"":f4(num(v)); if(b!=null) r.netto=f4(b/MWST-num(r.nakliye)); } else r[F]=v; };
+    i.value=show();
+    i.addEventListener("input",()=>{ setv(i.value); if(F==="nakliye"){ const ti=tr.querySelector('[data-f="netto"]'); if(ti&&document.activeElement!==ti) ti.value=((r.netto!==""&&r.netto!=null)||num(r.nakliye))?f2(brut(r)):""; } if(["netto","nakliye","kg","palet"].includes(F)) totals(); scheduleSave(); });
+    if(G||F==="acik") i.addEventListener("blur",()=>{ if(i.value.trim()!==""){ i.value=f2(num(i.value)); setv(i.value); scheduleSave(); } });
+    if(i.dataset.f==="bolge") i.addEventListener("blur",()=>{ i.value=i.value.trim().toUpperCase(); r.bolge=i.value; scheduleSave(); });
+  });
+  tr.querySelector(".cb input").addEventListener("change",e=>{ e.target.checked?selected.add(r.id):selected.delete(r.id); tr.classList.toggle("selected",e.target.checked); updateSel(); });
+  tr.querySelector('[data-f="inis"]').addEventListener("change",()=>placeWithHost(r));
+  { const ti=tr.querySelector('[data-f="tur"]'); if(ti&&inTour) ti.addEventListener("change",()=>{ const f=document.activeElement&&document.activeElement.dataset?document.activeElement:null; sortTour(r.tourId); render(); scheduleSave(); }); }
+  dateWatch(tr.querySelector("[data-move]"), async v=>{ if(!(await askConfirm(`${r.name}: sevkiyat tarihi ${isoToDe(v,true)} ${gun(v)} olsun mu? Sipariş o güne taşınır.`,"Taşı"))) return false; await moveTo([r.id],v,null); return true; });
+  tr.querySelector(".x").addEventListener("click",async ()=>{ if(await askConfirm(r.name+" siparişi silinsin mi?","Sil")){ dayData.rows=dayData.rows.filter(x=>x.id!==r.id); selected.delete(r.id); render(); scheduleSave(); } });
+  return tr;
+}
+function blockTotals(rows){ return {eur:rows.reduce((a,r)=>a+brut(r),0), kg:rows.reduce((a,r)=>a+num(r.kg),0)}; }
+function totals(){
+  document.querySelectorAll("[data-tot]").forEach(el=>{
+    const id=el.dataset.tot; const rows=id==="pool"?poolRows():dayData.rows.filter(r=>r.tourId===id);
+    const t=blockTotals(rows); const tt=dayData.tours.find(x=>x.id===id); const pl=tt&&isPalet(tt)?`, ${rows.reduce((a,r)=>a+num(r.palet),0)} palet`:""; el.textContent=`${rows.length} sipariş, ${eur(t.eur)}, ${kgTxt(t.kg)}${pl}`;
+  });
+}
+function renderPlan(){ fillStops();
+  sortables.forEach(s=>s.destroy()); sortables=[];
+  const main=$("#main"); main.innerHTML="";
+  if(!dayData.rows.length && !dayData.tours.length){
+    main.innerHTML=`<div class="block"><div class="empty"><p>Bu günde sipariş yok. ERP listesini içe aktar ya da siparişi elle ekle.</p><button class="btn primary" id="addEmpty">+ Sipariş ekle</button></div></div>`;
+    $("#addEmpty").onclick=()=>openAdd(null);
+    return;
+  }
+  dayData.tours.forEach((t,i)=>{
+    const b=document.createElement("section"); b.className="block tour"; b.style.setProperty("--tc",tourColor(i));
+    b.innerHTML=`<div class="bhead"><h3>Tur ${i+1}</h3>
+      <label>Şoför <input data-t="sofor" list="dlDrivers" placeholder="ör. Nihat Abi"></label>
+      <label>Plaka / Nakliye <input data-t="arac" list="dlCars" placeholder="ör. NF33 veya Kargo"></label>
+      <label>Sevkiyat tarihi <input type="date" data-tmove value="${day}" style="width:150px"></label>
+      <label><input type="checkbox" data-tpal style="width:17px;height:17px;accent-color:var(--accent)"> Nakliye firması (palet sayısı)</label>
+      <span class="tot" data-tot="${t.id}"></span>
+      <span class="kmbox" data-km="${t.id}"></span>
+      <button class="btn small" data-act="up" aria-label="Turu yukarı al">↑</button><button class="btn small" data-act="down" aria-label="Turu aşağı al">↓</button>
+      <button class="btn small" data-act="del">Turu kaldır</button></div>
+      <div class="scroll"><table class="plan">${COLS}${HEAD}<tbody data-tour="${t.id}"></tbody></table></div>`;
+    b.querySelectorAll("input[data-t]").forEach(inp=>{ inp.value=t[inp.dataset.t]||""; inp.addEventListener("input",()=>{ t[inp.dataset.t]=inp.value; scheduleSave(); }); });
+    b.querySelector('[data-t="sofor"]').addEventListener("change",e=>{ const d=findDrv(e.target.value); if(d&&d.arac&&!(t.arac||"").trim()){ t.arac=d.arac; b.querySelector('[data-t="arac"]').value=d.arac; scheduleSave(); } if(typeof t.palet!=="boolean"&&d&&d.nakliye) render(); });
+    const pc=b.querySelector("[data-tpal]"); pc.checked=isPalet(t); pc.onchange=()=>{ t.palet=pc.checked; render(); scheduleSave(); };
+    dateWatch(b.querySelector("[data-tmove]"), async v=>{ if(!(await askConfirm(`Tur ${i+1} tüm siparişleriyle ${isoToDe(v,true)} ${gun(v)} gününe taşınsın mı?`,"Taşı"))) return false; await moveTo(tourRows(t).map(r=>r.id),v,t); return true; });
+    b.querySelector('[data-act="del"]').onclick=async ()=>{ if(!(await askConfirm("Tur kaldırılsın mı? Siparişler planlanmamışa döner.","Kaldır"))) return; tourRows(t).forEach(r=>r.tourId=null); dayData.tours=dayData.tours.filter(x=>x!==t); render(); scheduleSave(); };
+    b.querySelector('[data-act="up"]').onclick=()=>moveTour(i,-1);
+    b.querySelector('[data-act="down"]').onclick=()=>moveTour(i,1);
+    const tb=b.querySelector("tbody"); const rows=tourRows(t);
+    rows.forEach((r,k)=>tb.appendChild(rowEl(r,k,true,isPalet(t))));
+    if(!rows.length) tb.innerHTML=`<tr class="dropzone"><td colspan="13">Siparişleri buraya sürükle</td></tr>`;
+    main.appendChild(b);
+  });
+  const nb=document.createElement("div"); nb.className="noprint"; nb.style.margin="0 0 14px";
+  nb.innerHTML=`<button class="btn">+ Boş tur ekle</button>`;
+  nb.firstChild.onclick=()=>{ dayData.tours.push({id:uid("t"),sofor:"",arac:""}); render(); scheduleSave(); };
+  main.appendChild(nb);
+  const sr=dayData.rows.filter(r=>r.tourId==="self");
+  const sb=document.createElement("section"); sb.className="block tour"; sb.style.setProperty("--tc","#9AA5AE");
+  sb.innerHTML=`<div class="bhead"><h3>Kendisi alacaklar</h3><span style="font-size:14px;color:var(--muted)">Müşteri malı kendisi gelip alır</span><span class="tot" data-tot="self"></span></div><div class="scroll"><table class="plan">${COLS}${HEAD}<tbody data-tour="self"></tbody></table></div>`;
+  const stb=sb.querySelector("tbody"); sr.forEach((r,k)=>stb.appendChild(rowEl(r,k,false,"self")));
+  if(!sr.length) stb.innerHTML=`<tr class="dropzone"><td colspan="13">Kendisi alacak siparişleri buraya sürükle</td></tr>`;
+  main.appendChild(sb);
+  const p=document.createElement("section"); p.className="block pool";
+  p.innerHTML=`<div class="bhead"><h3>Planlanmamış siparişler</h3><button class="btn primary small" data-act="auto">Otomatik turla</button><button class="btn small" data-act="regions">Bölge ayarları</button><button class="btn small" data-act="add">+ Sipariş ekle</button><span class="tot" data-tot="pool"></span>${autoMsg?`<span class="automsg">${esc(autoMsg)}</span>`:""}</div>
+    <div class="scroll"><table class="plan">${COLS}${HEAD}<tbody data-tour=""></tbody></table></div>`;
+  const ptb=p.querySelector("tbody"); const pr=poolRows();
+  pr.forEach((r,k)=>ptb.appendChild(rowEl(r,k,false)));
+  if(!pr.length) ptb.innerHTML=`<tr class="dropzone"><td colspan="13">Hepsi planlandı</td></tr>`;
+  main.appendChild(p); autoMsg="";
+  p.querySelector('[data-act="auto"]').onclick=autoTour;
+  p.querySelector('[data-act="regions"]').onclick=openRegions;
+  p.querySelector('[data-act="add"]').onclick=()=>openAdd(null);
+  totals();
+  dayData.tours.forEach(t=>{ const el=document.querySelector(`[data-km="${t.id}"]`); if(!el) return; const rows=tourRows(t); const k=kmTour(t,rows); if(!k){ el.remove(); return; }
+    el.innerHTML=`<label title="Google Maps'teki kilometreyi buraya yaz">KM <input data-tkm inputmode="numeric" style="width:80px" placeholder="Haritadan" value="${t.km?esc(t.km):""}"></label> ${k.manual?"":`<span style="color:var(--danger)">girilmedi</span>`} <a href="${mapsUrl(k.stops)}" target="_blank" rel="noopener">Haritada aç</a>`;
+    const ki=el.querySelector("[data-tkm]"); ki.addEventListener("change",()=>{ const v=ki.value.trim(); if(v&&!(num(v)>0)){ ki.value=t.km||""; return; } t.km=v?String(Math.round(num(v))):""; scheduleSave(); render(); });
+    const gb=el.querySelector("[data-geo]"); if(gb) gb.onclick=()=>findGeo(rows,gb); });
+  if(window.Sortable) document.querySelectorAll("tbody[data-tour]").forEach(tb=>{
+    sortables.push(Sortable.create(tb,{group:"orders",handle:".grip",animation:150,filter:".dropzone",ghostClass:"sortable-ghost",onEnd:syncFromDom}));
+  });
+}
+function stopLabel(r){ return `${r.name||""}${r.ort?` (${r.ort})`:""}`; }
+function hostOf(r,list){ const v=String(r.inis||"").trim(); if(!v) return null; return (list||dayData.rows).find(x=>x!==r&&x.id!==r.id&&stopLabel(x)===v)||null; }
+function fillStops(){ const el=document.getElementById("dlStops"); if(!el||!dayData) return; el.innerHTML=""; { const o=document.createElement("option"); o.value=SELF_LABEL; el.appendChild(o); } [...new Set(dayData.rows.map(stopLabel))].sort((a,b)=>a.localeCompare(b,"tr")).forEach(v=>{ const o=document.createElement("option"); o.value=v; el.appendChild(o); }); }
+const SELF_LABEL="Kendisi alacak";
+function placeWithHost(r){
+  if(String(r.inis||"").trim().toLowerCase()===SELF_LABEL.toLowerCase()){ r.inis=""; r.tourId="self"; setStatus(`${r.name} “Kendisi alacaklar” bölümüne kondu.`); render(); scheduleSave(); return; }
+  const h=hostOf(r);
+  if(!h){ if(r.inis) setStatus(`“${r.inis}” bu günün listesinde yok; iniş yeri not olarak kaldı.`); render(); scheduleSave(); return; }
+  r.tourId=h.tourId||null;
+  const arr=dayData.rows.filter(x=>x!==r); arr.splice(arr.indexOf(h)+1,0,r); dayData.rows=arr;
+  render(); scheduleSave();
+}
+function autoTour(){
+  const pool=poolRows(); if(!pool.length){ autoMsg="Planlanmamış sipariş yok."; render(); return; }
+  const C=meta.customers||{}, RG=meta.regions||{}; let n=0, left=0, made=0; const riders=[];
+  pool.forEach(r=>{
+    const c=C[String(r.kunde||"").trim()]||{};
+    if(!r.bolge&&c.bolge) r.bolge=c.bolge;
+    if(!r.inis&&c.inis&&hostOf({id:r.id,inis:c.inis})) r.inis=c.inis;
+    if(hostOf(r)){ riders.push(r); return; }
+    if(c.self){ r.tourId="self"; n++; return; }
+    let s=c.sofor||"", a=c.arac||"";
+    if(!s&&!a){ const rg=RG[String(r.bolge||"").trim().toUpperCase()]||{}; s=rg.sofor||""; a=rg.arac||""; }
+    if(!s&&!a){ left++; return; }
+    let t=dayData.tours.find(x=>(x.sofor||"").trim()===s&&(x.arac||"").trim()===a);
+    if(!t){ t={id:uid("t"),sofor:s,arac:a}; dayData.tours.push(t); made++; }
+    r.tourId=t.id; n++;
+  });
+  let ride=0;
+  riders.forEach(r=>{ const h=hostOf(r); if(h&&h.tourId){ r.tourId=h.tourId; const arr=dayData.rows.filter(x=>x!==r); arr.splice(arr.indexOf(h)+1,0,r); dayData.rows=arr; n++; ride++; } else left++; });
+  autoMsg = n ? `${n} sipariş tura kondu${made?`, ${made} yeni tur açıldı`:""}${ride?`, ${ride} sipariş iniş yerinin yanına kondu`:""}.` : "";
+  if(left) autoMsg += ` ${left} siparişin şoförü bilinmiyor: bölgesini yaz (Bölge ayarlarında o bölgenin şoförü varsa) ya da bir kez elle tura koy, sonra program hatırlar.`;
+  render(); if(n) scheduleSave();
+}
+function openRegions(){
+  const keys=["B1","B2","B3","B4","B5","B6","B7","DISPIYASA"]; Object.keys(meta.regions||{}).forEach(k=>{ if(!keys.includes(k)) keys.push(k); });
+  const g=$("#rgrid"); g.innerHTML="<span>Bölge</span><span>Şoför</span><span>Araba / Nakliye</span>";
+  keys.forEach(k=>{ const v=(meta.regions||{})[k]||{};
+    const b=document.createElement("b"); b.textContent=k;
+    const s=document.createElement("input"); s.setAttribute("list","dlDrivers"); s.value=v.sofor||""; s.dataset.k=k; s.dataset.f="sofor"; s.setAttribute("aria-label",k+" şoför");
+    const a=document.createElement("input"); a.setAttribute("list","dlCars"); a.value=v.arac||""; a.dataset.k=k; a.dataset.f="arac"; a.setAttribute("aria-label",k+" araba");
+    g.append(b,s,a); });
+  $("#rdlg").showModal();
+}
+$("#rCancel").onclick=()=>$("#rdlg").close();
+$("#rSave").onclick=async ()=>{
+  const R={}; document.querySelectorAll("#rgrid input").forEach(i=>{ const k=i.dataset.k; R[k]=R[k]||{}; R[k][i.dataset.f]=i.value.trim(); });
+  Object.keys(R).forEach(k=>{ if(!R[k].sofor&&!R[k].arac) delete R[k]; });
+  meta.regions=R;
+  try{ await store.save("meta",meta); setStatus("Bölge ayarları kaydedildi."); }catch(e){ setStatus("Kaydedilemedi."); }
+  $("#rdlg").close();
+};
+const DEPOT={name:"Nakis Food GmbH",addr:"Thomas-Edison-Str. 7, 47445 Moers",lat:51.4735,lng:6.6105};
+const ROAD=1.3;
+function hav(a,b){ const R=6371, toR=x=>x*Math.PI/180; const dLa=toR(b.lat-a.lat), dLo=toR(b.lng-a.lng); const h=Math.sin(dLa/2)**2+Math.cos(toR(a.lat))*Math.cos(toR(b.lat))*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+function geoOf(r){ const g=(meta.geo||{})[String(r.kunde||"").trim()]; return g&&isFinite(g.lat)&&isFinite(g.lng)?g:null; }
+function stopAddr(r){ const g=geoOf(r); if(g&&g.q) return g.q; const a=[r.strasse,r.ort].filter(Boolean).join(", ")||r.name||""; if(g&&!inDE(g)) return `${g.lat},${g.lng}`; return a?a+", Deutschland":(g?`${g.lat},${g.lng}`:""); }
+function inDE(g){ if(g.lng<5.9||g.lng>15.1||g.lat<47.2||g.lat>55.1) return false; if(g.lng<6.1&&g.lat<51.3) return false; if(g.lng<6.85&&g.lat>51.8) return false; if(g.lat<49.5&&g.lng<7.6&&g.lat>48.4&&g.lng<7.65) return false; return true; }
+function kmTour(t,rows){
+  if(!t||t.self||isPalet(t)) return null;
+  const stops=rows.filter(x=>!hostOf(x,rows)); if(!stops.length) return null;
+  const pts=[DEPOT]; let missing=0; const seen=new Set();
+  stops.forEach(x=>{ const g=geoOf(x); if(!g){ missing++; return; } const k=g.lat.toFixed(3)+","+g.lng.toFixed(3); if(seen.has(k)) return; seen.add(k); pts.push(g); });
+  pts.push(DEPOT);
+  let km=0; for(let i=1;i<pts.length;i++) km+=hav(pts[i-1],pts[i]);
+  return num(t.km)>0 ? {km:Math.round(num(t.km)), manual:true, missing:0, stops} : {km:0, manual:false, missing:0, stops};
+}
+function kmText(t,rows){ const k=kmTour(t,rows); if(!k) return ""; return k.km?`${k.km.toLocaleString("de-DE")}\u00a0km`:""; }
+function mapsUrl(stops){ return "https://www.google.com/maps/dir/"+[DEPOT.addr,...stops.map(stopAddr),DEPOT.addr].map(encodeURIComponent).join("/"); }
+async function findGeo(rows,btn){
+  const miss=rows.filter(r=>!geoOf(r)&&r.kunde);
+  if(!miss.length) return;
+  if(!sample){ setStatus("Konum bulma burada kullanılamıyor."); return; }
+  if(btn){ btn.disabled=true; btn.textContent="Konumlar aranıyor…"; }
+  try{
+    const list=miss.map(r=>({key:String(r.kunde).trim(),adres:[r.name,r.strasse,r.ort].filter(Boolean).join(", ")}));
+    const res=await sample.json(`Aşağıdaki teslimat adreslerinin (Almanya, Hollanda, Belçika veya Fransa) yaklaşık enlem ve boylamını ver. Şehir bilinmiyorsa isimden tahmin et; hiç bilmiyorsan lat ve lng null olsun. SADECE JSON dizi döndür: [{"key":"","lat":0,"lng":0}]\n\n`+JSON.stringify(list));
+    meta.geo=meta.geo||{}; let n=0;
+    (Array.isArray(res)?res:[]).forEach(o=>{ if(o&&o.key&&isFinite(o.lat)&&isFinite(o.lng)&&o.lat!==null){ meta.geo[String(o.key)]={lat:+o.lat,lng:+o.lng,src:"ai"}; n++; } });
+    await store.save("meta",meta);
+    setStatus(n?`${n} konum bulundu, kilometre güncellendi.`:"Konum bulunamadı.");
+  }catch(e){ setStatus(e&&e.code==="not_granted"?"Claude'a izin verilmedi; konum bulunamadı.":"Konum bulunamadı. Biraz sonra tekrar dene."); }
+  render();
+}
+function aracText(t){ if(t.self) return "Kendisi alacak"; const a=(t.arac||"").trim()||((findDrv(t.sofor)||{}).arac||"").trim(); if(a) return a; return isPalet(t)?"Nakliye":""; }
+function isPalet(t){ if(!t||t.self) return false; if(typeof t.palet==="boolean") return t.palet; return !!(findDrv(t.sofor)||{}).nakliye; }
+function findDrv(n){ n=String(n||"").trim().toLowerCase(); if(!n) return null; return (meta.driverList||[]).find(d=>String(d.name||"").toLowerCase()===n)||null; }
+function drvRow(d){
+  const w=document.createElement("div"); w.className="drow";
+  w.innerHTML=`<input data-k="name" placeholder="Şoför adı" aria-label="Şoför adı"><input data-k="arac" list="dlCars" placeholder="ör. NF33" aria-label="Araba / plaka"><input data-k="tel" placeholder="Telefon" inputmode="tel" aria-label="Telefon"><label><input type="checkbox" data-k="nakliye"> Palet</label><button class="x" aria-label="Şoförü sil">×</button>`;
+  w.querySelectorAll("input").forEach(i=>{ if(i.type==="checkbox") i.checked=!!d[i.dataset.k]; else i.value=d[i.dataset.k]||""; });
+  w.querySelector(".x").onclick=()=>w.remove();
+  return w;
+}
+$("#drvBtn").onclick=()=>{
+  const g=$("#dgrid"); g.innerHTML="";
+  const list=(meta.driverList&&meta.driverList.length)?meta.driverList:(meta.drivers||[]).map(n=>({name:n,arac:""}));
+  list.forEach(d=>g.appendChild(drvRow(d))); if(!list.length) g.appendChild(drvRow({}));
+  $("#ddlg").showModal();
+};
+$("#dAdd").onclick=()=>{ const r=drvRow({}); $("#dgrid").appendChild(r); r.querySelector("input").focus(); };
+$("#dCancel").onclick=()=>$("#ddlg").close();
+$("#dSave").onclick=async ()=>{
+  const L=[]; document.querySelectorAll("#dgrid .drow").forEach(w=>{ const o={}; w.querySelectorAll("input").forEach(i=>o[i.dataset.k]=i.type==="checkbox"?i.checked:i.value.trim()); if(o.name) L.push(o); });
+  meta.driverList=L; meta.drivers=L.map(d=>d.name);
+  fillLists(); updateSel();
+  try{ await store.save("meta",meta); setStatus("Şoförler kaydedildi."); }catch(e){ setStatus("Kaydedilemedi."); }
+  $("#ddlg").close();
+};
+function openAdd(target){
+  const C=meta.customers||{};
+  const dl=$("#dlCust"); dl.innerHTML="";
+  Object.keys(C).sort().forEach(k=>{ const c=C[k]; if(!c.name&&!c.ort) return; const o=document.createElement("option"); o.value=k; o.label=`${c.name||""}${c.ort?" ("+c.ort+")":""}`; dl.appendChild(o); });
+  ["nKunde","nAuftrag","nName","nVerein","nStrasse","nOrt","nBolge","nNetto","nNak","nKg","nAcik"].forEach(id=>$("#"+id).value="");
+  const sel=$("#nTarget"); sel.innerHTML=`<option value="">Planlanmamış</option>`+dayData.tours.map((t,i)=>`<option value="${t.id}">Tur ${i+1}${t.sofor?" – "+esc(t.sofor):""}</option>`).join("")+`<option value="self">Kendisi alacak</option>`;
+  sel.value=target||"";
+  $("#nMsg").textContent=""; $("#nMsg").className="msg";
+  $("#ndlg").showModal(); $("#nKunde").focus();
+}
+$("#nKunde").addEventListener("change",()=>{
+  const c=(meta.customers||{})[$("#nKunde").value.trim()]; if(!c) return;
+  const fill=(id,v)=>{ if(v&&!$("#"+id).value) $("#"+id).value=v; };
+  fill("nName",c.name); fill("nVerein",c.verein); fill("nStrasse",c.strasse); fill("nOrt",c.ort); fill("nBolge",c.bolge);
+  if(!$("#nTarget").value){ if(c.self) $("#nTarget").value="self"; else if(c.sofor){ const t=dayData.tours.find(x=>(x.sofor||"").trim().toLowerCase()===c.sofor.toLowerCase()); if(t) $("#nTarget").value=t.id; } }
+  $("#nMsg").textContent="Kayıtlı müşteri bulundu, bilgiler dolduruldu.";
+});
+$("#nCancel").onclick=()=>$("#ndlg").close();
+$("#addTopBtn").onclick=()=>{ if(view!=="plan"){ view="plan"; selected.clear(); render(); } openAdd(null); };
+$("#nSave").onclick=()=>{
+  const v=id=>$("#"+id).value.trim();
+  if(!v("nName")&&!v("nOrt")){ $("#nMsg").className="msg err"; $("#nMsg").textContent="En azından müşteri adı ya da şehir yaz."; return; }
+  const money=x=>x?num(x).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2}):"";
+  const r={id:uid(),tourId:v("nTarget")||null,tur:"",palet:"",inis:"",kunde:v("nKunde"),auftrag:v("nAuftrag"),name:v("nName")||v("nOrt"),verein:v("nVerein"),liefertext:"",
+    strasse:v("nStrasse"),ort:v("nOrt"),auftragstyp:"Warenausgang",auftragsstatus:"Bestellung",bsDatum:"",lsDatum:"",
+    netto:v("nNetto")?(num(v("nNetto"))/MWST-num(v("nNak"))).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:4}):"",nakliye:v("nNak")?num(v("nNak")).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:4}):"",kg:v("nKg"),acik:money(v("nAcik")),bolge:v("nBolge").toUpperCase()};
+  dayData.rows.push(r);
+  $("#ndlg").close(); render(); scheduleSave();
+  setStatus(`${r.name} eklendi.`);
+};
+function moveTour(i,d){ const j=i+d; if(j<0||j>=dayData.tours.length) return; const t=dayData.tours; [t[i],t[j]]=[t[j],t[i]]; render(); scheduleSave(); }
+function syncFromDom(){
+  const order=[];
+  document.querySelectorAll("tbody[data-tour]").forEach(tb=>{
+    const tid=tb.dataset.tour||null;
+    tb.querySelectorAll("tr[data-id]").forEach(tr=>{ const r=dayData.rows.find(x=>x.id===tr.dataset.id); if(r){ r.tourId=tid; order.push(r); } });
+  });
+  dayData.rows.forEach(r=>{ if(!order.includes(r)) order.push(r); });
+  dayData.rows=order; render(); scheduleSave();
+}
+
+/* ---------- sheet views ---------- */
+function buildSheet(mode){
+  const D=isoToDe(day,true), G=gun(day);
+  const cols = mode==="me"
+    ? ["Gün","Sevkiyat Tarihi","Tur Sırası<br>Palet Sayısı","Müşteri No","Sipariş No","Dergah/Dispiyasa","Şoför","Plaka / Nakliye","KM","Tutar","Nakliye","Toplam Tutar","Sipariş KG","Açıklar","Bölge"]
+    : mode==="driver"
+    ? ["Gün","Sevkiyat Tarihi","Tur Sırası<br>Palet Sayısı","Dergah/Dispiyasa","Şoför","Plaka / Nakliye","KM"]
+    : mode==="cargo"
+    ? ["Gün","Sevkiyat Tarihi","Palet Sayısı","Müşteri No","Sipariş No","Dergah/Dispiyasa","Adres","Nakliye Firması","Plaka / Nakliye","Nakliye ücreti","Toplam Nakliye","Tutar","Sipariş KG","Bölge"]
+    : ["Gün","Sevkiyat Tarihi","Tur Sırası<br>Palet Sayısı","Şehir","Şoför","Plaka / Nakliye","Tutar","Sipariş KG","Açıklar","Bölge"];
+  let body="", shown=0, hiddenTours=0;
+  [...dayData.tours, ...(mode==="driver"||mode==="cargo"?[]:[{id:"self",sofor:"Kendisi alacak",arac:"Kendisi alacak",self:true}])].forEach((t,i)=>{
+    if(mode==="cargo"&&!isPalet(t)) return;
+    if(mode==="driver"&&drvFilter&&(t.sofor||"").trim()!==drvFilter) return;
+    let rows=tourRows(t).map(r=>Object.assign({},r)); let cnt=0;
+    const pal=isPalet(t);
+    rows.forEach(x=>{ x._host=pal?null:hostOf(x,rows); if(pal) x._tur=/^\s*\d+([.,]\d+)?\s*$/.test(String(x.palet||""))?`${String(x.palet).trim()} Palet`:String(x.palet||"").trim(); else if(!x._host) x._tur=x.tur||String(++cnt); });
+    rows.forEach(x=>{ if(x._host) x._tur=x.tur||x._host._tur||""; });
+    if(t.self) rows.forEach(x=>{ x._tur=""; });
+    if(!rows.length) return;
+    if(mode==="customer"){
+      const orig=rows;
+      rows=orig.map(x=>{
+        if(!isB(x)) return {_tur:x._tur,name:"DISPIYASA",netto:"0",nakliye:"0",kg:"0",acik:"0",bolge:"DISPIYASA",_ph:true};
+        const h=hostOf(x,orig); return (h&&!isB(h))?Object.assign({},x,{inis:""}):x;
+      });
+    }
+    if(shown) body+=`<tr class="gap"><td colspan="${cols.length}"></td></tr>`;
+    shown++;
+    const bg=t.self?"#E4E7EA":tourColor(i), n=rows.length, tot=eur(tourRows(t).reduce((a,r)=>a+brut(r),0));
+    rows.forEach((r,k)=>{
+      const c=[]; const td=(v,cls="")=>c.push(`<td class="${cls}" style="background:${bg}">${esc(v)}</td>`);
+      const merge=(v)=>{ if(k===0) c.push(`<td class="merge" rowspan="${n}" style="background:${bg}"><div class="mtxt">${esc(v)}</div></td>`); };
+      td(G); td(D); td(r._tur);
+      if(mode==="cargo"){
+        td(r.kunde); td(r.auftrag);
+        const disp=x=>isB(x)?(x.ort||x.name):x.name; const h=r.inis?hostOf(r,tourRows(t)):null;
+        td(r.inis?`${disp(r)} (iniş: ${h?disp(h):r.inis})`:disp(r));
+        td([r.strasse,r.ort].filter(Boolean).join(", "));
+        merge(t.sofor||""); merge(aracText(t));
+        td(r.nakliye===""||r.nakliye==null?"- €":eurCell(num(r.nakliye)),"r");
+        merge(eur(Math.round(tourRows(t).reduce((a,x)=>a+num(x.nakliye),0)*100)/100));
+        td(eurCell(brut(r)),"r"); td(r.kg!==""&&r.kg!=null?kgTxt(r.kg):"","r"); td(r.bolge||"");
+        body+=`<tr>${c.join("")}</tr>`; return;
+      }
+      if(mode==="me"){ td(r.kunde); td(r.auftrag); }
+      if(mode==="customer"&&!r._ph){ const h=r.inis?hostOf(r,tourRows(t)):null; const city=r.ort||r.name; td(r.inis?`${city} (iniş: ${h?(h.ort||h.name):r.inis})`:city); }
+      else { const disp=x=>isB(x)?(x.ort||x.name):x.name; const h=r.inis?hostOf(r,tourRows(t)):null; td(r.inis?`${disp(r)} (iniş: ${h?disp(h):r.inis})`:disp(r)); }
+      td(t.sofor||"");
+      merge(aracText(t));
+      if(mode!=="customer") merge(kmText(t,tourRows(t)));
+      if(mode==="me"){ td(eurCell(brut(r)),"r"); td(r.nakliye===""||r.nakliye==null?"- €":eurCell(num(r.nakliye)),"r"); merge(tot); td(r.kg!==""&&r.kg!=null?kgTxt(r.kg):"","r"); td(r.acik===""||r.acik==null?"":eurCell(r.acik)==="- €"?"0,00 €":eurCell(r.acik),"r"); td(r.bolge||""); }
+      if(mode==="customer"){ td(r._ph?"0,00 €":eurCell(brut(r)),"r"); td(kgTxt(r.kg),"r"); td(r._ph?"0,00 €":(r.acik===""||r.acik==null?"":(num(r.acik)===0?"0,00 €":eur(num(r.acik)))),"r"); td(r.bolge||""); }
+      body+=`<tr>${c.join("")}</tr>`;
+    });
+  });
+  return {cols, body, shown};
+}
+function sheetTable(b){ return `<table><thead><tr>${b.cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${b.body}</tbody></table>`; }
+function renderSheet(mode){
+  sortables.forEach(s=>s.destroy()); sortables=[];
+  const drvNames=[...new Set(dayData.tours.filter(t=>tourRows(t).length).map(t=>(t.sofor||"").trim()).filter(Boolean))];
+  if(!drvNames.includes(drvFilter)) drvFilter="";
+  const B=buildSheet(mode), shown=B.shown;
+  const pool=poolRows().length;
+  const notes=[];
+  if(pool) notes.push(`${pool} planlanmamış sipariş bu listede yok.`);
+
+  $("#main").innerHTML = shown
+    ? `<p class="note noprint" style="color:var(--muted);margin:0 0 8px;font-size:14px">${notes.join(" ")}</p><div class="sheetwrap"><div class="sheet" id="sheet">${sheetTable(B)}</div></div>`
+    : `<div class="block"><div class="empty"><p>Bu gün için gösterilecek tur yok. Önce Planlama'da tur oluştur.</p></div></div>`;
+  if(mode==="driver"&&drvNames.length){
+    const bar=`<div class="noprint" style="margin:0 0 10px;display:flex;gap:6px;flex-wrap:wrap">${["",...drvNames].map(n=>`<button class="btn small" data-drv="${esc(n)}" aria-pressed="${n===drvFilter}" style="${n===drvFilter?"background:var(--accent);color:var(--accent-ink);border-color:var(--accent)":""}">${n?esc(n):"Tüm şoförler"}</button>`).join("")}</div>`;
+    $("#main").insertAdjacentHTML("afterbegin",bar);
+    document.querySelectorAll("[data-drv]").forEach(b=>b.onclick=()=>{ drvFilter=b.dataset.drv; renderSheet("driver"); });
+  }
+  fitSheet();
+}
+let weekTok=0;
+async function renderWeek(){
+  sortables.forEach(s=>s.destroy()); sortables=[];
+  const tok=++weekTok, main=$("#main");
+  main.innerHTML=`<div class="block"><div class="empty"><p>Haftalık özet hazırlanıyor…</p></div></div>`;
+  const mon=mondayOf(day), ds=[0,1,2,3,4,5,6].map(i=>addDays(mon,i));
+  await flush();
+  const docs=[];
+  for(const d of ds){
+    let data = d===day ? dayData : null;
+    if(!data && (meta.days||{})[d]){ try{ data=await withTimeout(store.load("d-"+d)); }catch(e){ data=null; } }
+    docs.push({d, rows:(data&&Array.isArray(data.rows))?data.rows:[], tours:(data&&data.tours)||[]});
+  }
+  if(tok!==weekTok||view!=="week") return;
+  const agg=()=>({n:0,tutar:0,haben:0,soll:0,nak:0,kg:0});
+  const add=(a,r)=>{ a.n++; a.tutar+=brut(r); const ac=num(r.acik); if(ac<0) a.haben+=ac; else a.soll+=ac; a.nak+=num(r.nakliye); a.kg+=num(r.kg); };
+  const order=["B1","B2","B3","B4","B5","B6","B7","DISPIYASA","MITARBEITER"];
+  const byB={}; order.forEach(k=>byB[k]=agg());
+  const tot=agg(), perDay=[];
+  let totKm=0, totMiss=0;
+  docs.forEach(({d,rows,tours})=>{ const a=agg(); a.km=0; a.kmMiss=0; tours.forEach(t=>{ const k=kmTour(t,rows.filter(r=>r.tourId===t.id)); if(k){ a.km+=k.km; if(!k.manual) a.kmMiss++; } }); totKm+=a.km; totMiss+=a.kmMiss; rows.forEach(r=>{ add(a,r); add(tot,r); const k=String(r.bolge||"").trim().toUpperCase()||"BÖLGESİZ"; if(!byB[k]) byB[k]=agg(); add(byB[k],r); }); perDay.push({d,a}); });
+  const bt=agg(); Object.values(byB).forEach(a=>{ for(const k in bt) bt[k]+=a[k]; });
+  const E=n=>eur(Math.round(n*100)/100), K=n=>kgTxt(n);
+  const H=(cells)=>`<tr>${cells.map(c=>`<th>${c}</th>`).join("")}</tr>`;
+  const row=(cells,bg,bold)=>`<tr>${cells.map((c,i)=>`<td class="${i?"r":""}" style="background:${bg};${bold?"font-weight:700;":""}${i?"":"text-align:left;"}">${esc(c)}</td>`).join("")}</tr>`;
+  let t1=`<table><thead>${H(["Günler","Sipariş sayısı","Tutar","Haben","Soll","Nakliye","Sipariş KG","KM"])}</thead><tbody>`;
+  perDay.forEach(({d,a},i)=>{ t1+=row([`${gun(d)} ${isoToDe(d)}`,String(a.n),E(a.tutar),E(a.haben),E(a.soll),E(a.nak),K(a.kg),`${a.km.toLocaleString("de-DE")} km${a.kmMiss?` (${a.kmMiss} tur girilmedi)`:""}`], i%2?"#F3F5F7":"#FFFFFF", false); });
+  t1+=row(["Toplam (Hafta)",String(tot.n),E(tot.tutar),E(tot.haben),E(tot.soll),E(tot.nak),K(tot.kg),`${totKm.toLocaleString("de-DE")} km${totMiss?` (${totMiss} tur girilmedi)`:""}`],"#D9E1EA",true)+`</tbody></table>`;
+  let t2=`<table><thead>${H(["Bölge","Sipariş sayısı","Tutar","Haben","Soll","Sipariş KG"])}</thead><tbody>`;
+  const keys=[...order, ...Object.keys(byB).filter(k=>!order.includes(k)).sort()];
+  keys.forEach((k,i)=>{ const a=byB[k]; t2+=row([k,String(a.n),E(a.tutar),E(a.haben),E(a.soll),K(a.kg)], i%2?"#F3F5F7":"#FFFFFF", false); });
+  t2+=row(["Toplam",String(bt.n),E(bt.tutar),E(bt.haben),E(bt.soll),K(bt.kg)],"#D9E1EA",true)+`</tbody></table>`;
+  main.innerHTML=`<div class="sheetwrap"><div class="sheet" id="sheet">
+    <div style="font:700 20px Arial,sans-serif;margin:0 0 4px">${isoToDe(mon,true)} – ${isoToDe(addDays(mon,6),true)} Turlar (KW ${isoWeekNo(mon)})</div>
+    <div style="font:13px Arial,sans-serif;color:#555;margin:0 0 10px">Tutarlar brutto (%7 dahil), tutar nakliye dahil. Nakliye %7 MwSt hariç. Haben: eksi açıklar, Soll: artı açıklar. KM: Google Maps'ten girilen değerler.</div>
+    ${t1}
+    <div style="font:700 17px Arial,sans-serif;margin:20px 0 8px">Bölgeye göre toplam</div>
+    ${t2}
+  </div></div>`;
+  fitSheet();
+}
+let urunTok=0, urunFam="", urunLast=null;
+async function urunExcel(btn){
+  const D=urunLast; if(!D) return;
+  if(!window.ExcelJS){ setStatus("Excel şu an hazırlanamıyor. Sayfayı yeniden aç."); return; }
+  btn.disabled=true; setStatus("Excel hazırlanıyor…");
+  try{
+    const {mon,fams,list,O}=D, kw=isoWeekNo(mon);
+    const qty=(k,no)=>num((O[k]||{})[no]);
+    const famHas=(k,f)=>f.arts.some(a=>qty(k,a.no)>0);
+    const wb=new ExcelJS.Workbook(); wb.creator="Sevkiyat Planı";
+    const ws=wb.addWorksheet("Ürün Matrisi",{pageSetup:{orientation:"landscape",paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0},views:[{state:"frozen",xSplit:3,ySplit:4}]});
+    const thin={style:"thin",color:{argb:"FF9AA3AD"}}, border={top:thin,left:thin,bottom:thin,right:thin};
+    const fill=c=>({type:"pattern",pattern:"solid",fgColor:{argb:"FF"+c}});
+    const HEAD=fill("1F3B5E"), GRP=fill("D9E1EA"), GREEN=fill("D7EFD9"), RED=fill("FBE3E1"), RED2=fill("F4C7C3");
+    const hcell=(r,c,v,f)=>{ const x=ws.getCell(r,c); x.value=v; x.font={name:"Arial",bold:true,size:10,color:{argb:f===GRP?"FF111111":"FFFFFFFF"}}; x.fill=f||HEAD; x.alignment={horizontal:"center",vertical:"middle",wrapText:true}; x.border=border; return x; };
+    ws.getCell(1,1).value=`Ürün siparişleri – KW ${kw} (${isoToDe(mon,true)} – ${isoToDe(addDays(mon,6),true)})${urunFam?" – "+urunFam:""} – Bölge 1–7`;
+    ws.getCell(1,1).font={name:"Arial",bold:true,size:14};
+    ["Müşteri No","Şehir","Bölge"].forEach((h,i)=>{ hcell(3,i+1,h); hcell(4,i+1,""); ws.mergeCells(3,i+1,4,i+1); });
+    let col=4; const artCols=[];
+    fams.forEach(f=>{ const s=col; f.arts.forEach(a=>{ hcell(4,col,`${a.short||a.name}\n(${a.unit})`); artCols.push({a,col}); col++; }); hcell(3,s,f.name,GRP); for(let c=s+1;c<col;c++) hcell(3,c,"",GRP); if(col-1>s) ws.mergeCells(3,s,3,col-1); });
+    const sum0=col;
+    fams.forEach((f,j)=>{ hcell(4,sum0+j,f.name); hcell(3,sum0+j,"",GRP); });
+    hcell(3,sum0,"Gruptan sipariş var mı?",GRP); if(fams.length>1) ws.mergeCells(3,sum0,3,sum0+fams.length-1);
+    ws.getRow(3).height=24; ws.getRow(4).height=48;
+    let r=5;
+    list.forEach(c=>{
+      const row=ws.getRow(r);
+      [/^\d+$/.test(c.k)?Number(c.k):c.k, c.ort||c.name, c.bolge].forEach((v,i)=>{ const x=row.getCell(i+1); x.value=v; x.font={name:"Arial",size:11}; x.border=border; x.alignment={horizontal:i===1?"left":"center"}; });
+      artCols.forEach(({a,col})=>{ const q=qty(c.k,a.no), x=row.getCell(col); x.value=q>0?q:null; x.fill=q>0?GREEN:RED; x.font={name:"Arial",size:11,bold:q>0,color:{argb:q>0?"FF1E6B2E":"FF111111"}}; x.alignment={horizontal:"center"}; x.border=border; });
+      fams.forEach((f,j)=>{ const v=famHas(c.k,f), x=row.getCell(sum0+j); x.value=v?"Var":"Yok"; x.fill=v?GREEN:RED2; x.font={name:"Arial",size:11,bold:true,color:{argb:v?"FF1E6B2E":"FF9C2B23"}}; x.alignment={horizontal:"center"}; x.border=border; });
+      r++;
+    });
+    const foot=(lab,fa,ff,fmt)=>{ const row=ws.getRow(r); const l=row.getCell(2); l.value=lab; l.font={name:"Arial",bold:true,size:11};
+      [1,2,3].forEach(i=>{ row.getCell(i).fill=GRP; row.getCell(i).border=border; });
+      artCols.forEach(({a,col})=>{ const x=row.getCell(col); x.value=fa(a); if(fmt) x.numFmt=fmt(a.unit); x.fill=GRP; x.font={name:"Arial",bold:true,size:11}; x.alignment={horizontal:"center"}; x.border=border; });
+      fams.forEach((f,j)=>{ const x=row.getCell(sum0+j); const v=ff(f); x.value=v===""?null:v; if(fmt&&v!=="") x.numFmt=fmt(f.arts[0].unit); x.fill=GRP; x.font={name:"Arial",bold:true,size:11}; x.alignment={horizontal:"center"}; x.border=border; });
+      r++; };
+    const artTot=a=>list.reduce((s,c)=>s+qty(c.k,a.no),0);
+    foot("Toplam satılan (Kt)",artTot,f=>new Set(f.arts.map(a=>a.unit)).size===1?f.arts.reduce((s,a)=>s+artTot(a),0):"",u=>`0 "${u}"`);
+    foot("Sipariş veren",a=>list.filter(c=>qty(c.k,a.no)>0).length,f=>list.filter(c=>famHas(c.k,f)).length);
+    foot("Sipariş vermeyen",a=>list.filter(c=>!(qty(c.k,a.no)>0)).length,f=>list.filter(c=>!famHas(c.k,f)).length);
+    r+=2;
+    ws.getCell(r,1).value="Bölge özeti – sipariş vermeyen şehir sayısı"; ws.getCell(r,1).font={name:"Arial",bold:true,size:13}; r++;
+    hcell(r,1,"Bölge"); fams.forEach((f,j)=>hcell(r,2+j,`${f.name} vermeyen şehir`)); ws.getRow(r).height=36; r++;
+    const bo=b=>{ const m=/^B(\d)$/.exec(b); return m?+m[1]:9; };
+    const regs=[...new Set(list.map(c=>String(c.bolge).trim().toUpperCase()))].sort((a,b)=>bo(a)-bo(b));
+    const regRow=(lab,cs,tot)=>{ const row=ws.getRow(r); const l=row.getCell(1); l.value=lab; l.font={name:"Arial",bold:true,size:11}; l.alignment={horizontal:"center"}; l.border=border; if(tot) l.fill=GRP;
+      fams.forEach((f,j)=>{ const x=row.getCell(2+j); x.value=cs.filter(c=>!famHas(c.k,f)).length; x.font={name:"Arial",bold:true,size:11,color:{argb:"FF9C2B23"}}; x.alignment={horizontal:"center"}; x.border=border; if(tot) x.fill=GRP; }); r++; };
+    regs.forEach(g=>regRow(g,list.filter(c=>String(c.bolge).trim().toUpperCase()===g),false));
+    regRow("Toplam",list,true);
+    ws.getColumn(1).width=12; ws.getColumn(2).width=28; ws.getColumn(3).width=10;
+    artCols.forEach(({col})=>{ ws.getColumn(col).width=11; }); fams.forEach((f,j)=>{ ws.getColumn(sum0+j).width=9; });
+    const v=wb.addWorksheet("Vermeyenler",{views:[{state:"frozen",ySplit:3}]});
+    v.getCell(1,1).value=`Ürün grubundan hiç sipariş vermeyenler – KW ${kw} – Bölge 1–7`; v.getCell(1,1).font={name:"Arial",bold:true,size:14};
+    fams.forEach((f,j)=>{ const n=list.filter(c=>!famHas(c.k,f)); const h=v.getCell(3,j+1); h.value=`${f.name} (${n.length})`; h.font={name:"Arial",bold:true,color:{argb:"FFFFFFFF"}}; h.fill=HEAD; h.alignment={horizontal:"center"};
+      n.forEach((c,i)=>{ const x=v.getCell(4+i,j+1); x.value=`${c.ort||c.name} (${c.bolge})`; x.font={name:"Arial",size:11}; x.border=border; }); v.getColumn(j+1).width=28; });
+    const buf=await wb.xlsx.writeBuffer();
+    const how=await saveFile(`Urun_Siparisleri_KW${kw}${urunFam?"_"+urunFam:""}.xlsx`,new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+    setStatus(how==="fallback"?FALLBACK_MSG:`Ürün siparişleri KW ${kw} Excel olarak kaydedildi.`);
+  }catch(e){ setStatus("Excel kaydedilmedi."); }
+  btn.disabled=false;
+}
+async function renderUrun(){
+  sortables.forEach(s=>s.destroy()); sortables=[];
+  const tok=++urunTok, main=$("#main");
+  main.innerHTML=`<div class="block"><div class="empty"><p>Ürün siparişleri hazırlanıyor…</p></div></div>`;
+  const mon=mondayOf(day), ds=[0,1,2,3,4,5,6].map(i=>addDays(mon,i));
+  await flush();
+  let U=null; try{ U=await withTimeout(store.load("urun-"+mon)); }catch(e){ U=null; }
+  const docs=[];
+  for(const d of ds){
+    let data = d===day ? dayData : null;
+    if(!data && (meta.days||{})[d]){ try{ data=await withTimeout(store.load("d-"+d)); }catch(e){ data=null; } }
+    docs.push({d, rows:(data&&Array.isArray(data.rows))?data.rows:[], tours:(data&&data.tours)||[]});
+  }
+  if(tok!==urunTok||view!=="urun") return;
+  if(!U||!Array.isArray(U.fam)){
+    main.innerHTML=`<div class="block"><div class="empty"><p>KW ${isoWeekNo(mon)} için ürün sipariş raporu yok. Ürün bazlı sipariş raporlarını (PDF) Claude'a gönderirsen buraya eklenir.</p></div></div>`; return;
+  }
+  const O=U.orders||{}, N=U.names||{};
+  const custs=new Map();
+  docs.forEach(({d,rows,tours})=>{ const T={}; tours.forEach(t=>T[t.id]=t);
+    rows.forEach(r=>{ const k=String(r.kunde||"").trim(); if(!k) return; const b=String(r.bolge||"").trim().toUpperCase(); if(!/^B[1-7]$/.test(b)) return;
+      const sof=r.tourId==="self"?"Kendisi alacak":((T[r.tourId]||{}).sofor||"Planlanmamış");
+      const c=custs.get(k)||{k,name:(N[k]||{}).name||r.name,ort:r.ort||(N[k]||{}).city||"",bolge:r.bolge||"",days:[]};
+      c.days.push(`${gun(d).slice(0,3)} ${isoToDe(d).slice(0,6)} (${sof})`); custs.set(k,c); }); });
+  Object.keys(O).forEach(k=>{ if(custs.has(k)) return; const mb=String(((meta.customers||{})[k]||{}).bolge||"").trim().toUpperCase(); if(!/^B[1-7]$/.test(mb)) return; custs.set(k,{k,name:(N[k]||{}).name||k,ort:(N[k]||{}).city||"",bolge:mb,days:["bu hafta sevkiyat yok"]}); });
+  const bo=b=>{ const m=/^B(\d)$/.exec(b); return m?+m[1]:9; };
+  const list=[...custs.values()].sort((a,b)=>bo(a.bolge)-bo(b.bolge)||a.bolge.localeCompare(b.bolge)||(a.ort||a.name).localeCompare(b.ort||b.name,"tr"));
+  const fams=U.fam.filter(f=>!urunFam||f.name===urunFam);
+  const has=(k,no)=>num((O[k]||{})[no])>0;
+  const famHas=(k,f)=>f.arts.some(a=>has(k,a.no));
+  const RED="#FBE3E1", GREEN="#D7EFD9";
+  let h=`<tr><th rowspan="2" class="s1">Müşteri No</th><th rowspan="2" class="s2">Şehir</th><th rowspan="2" class="s3">Bölge</th>${fams.map(f=>`<th colspan="${f.arts.length}">${esc(f.name)}</th>`).join("")}<th colspan="${fams.length}">Gruptan sipariş var mı?</th></tr>`;
+  h+=`<tr>${fams.map(f=>f.arts.map(a=>`<th class="pa" title="${esc(a.no+" "+a.name)}">${esc(a.short||a.name)}<br><span style="font-weight:400">(${esc(a.unit)})</span></th>`).join("")).join("")}${fams.map(f=>`<th style="font-size:14px;min-width:64px">${esc(f.name)}</th>`).join("")}</tr>`;
+  let b="";
+  list.forEach(c=>{
+    b+=`<tr><td class="s1">${esc(c.k)}</td><td class="s2">${esc(c.ort||c.name)}</td><td class="s3">${esc(c.bolge)}</td>`;
+    fams.forEach(f=>f.arts.forEach(a=>{ const q=num((O[c.k]||{})[a.no]); b+=`<td style="background:${q>0?GREEN:RED};font-weight:${q>0?700:400}">${q>0?q.toLocaleString("de-DE"):""}</td>`; }));
+    fams.forEach(f=>{ const v=famHas(c.k,f); b+=`<td style="background:${v?GREEN:"#F4C7C3"};font-weight:700;color:${v?"#1E6B2E":"#9C2B23"}">${v?"Var":"Yok"}</td>`; });
+    b+=`</tr>`;
+  });
+  const foot=(lab,fn,fnF)=>`<tr class="ft"><td class="s1" style="background:#D9E1EA"></td><td class="s2" style="background:#D9E1EA">${lab}</td><td class="s3" style="background:#D9E1EA"></td>${fams.map(f=>f.arts.map(a=>`<td style="background:#D9E1EA;font-weight:700">${fn(a)}</td>`).join("")).join("")}${fams.map(f=>`<td style="background:#D9E1EA;font-weight:700">${fnF(f)}</td>`).join("")}</tr>`;
+  const artTot=a=>list.reduce((s,c)=>s+num((O[c.k]||{})[a.no]),0);
+  const famTot=f=>{ const u=[...new Set(f.arts.map(a=>a.unit))]; return u.length===1?`${f.arts.reduce((s,a)=>s+artTot(a),0).toLocaleString("de-DE")} ${u[0]}`:""; };
+  b+=foot("Toplam satılan (Kt)",a=>`${artTot(a).toLocaleString("de-DE")} ${a.unit}`,famTot);
+  b+=foot("Sipariş veren",a=>list.filter(c=>has(c.k,a.no)).length,f=>list.filter(c=>famHas(c.k,f)).length);
+  b+=foot("Sipariş vermeyen",a=>list.filter(c=>!has(c.k,a.no)).length,f=>list.filter(c=>!famHas(c.k,f)).length);
+  const miss=fams.map(f=>`<div style="min-width:220px;flex:1"><div style="font:700 15px Arial,sans-serif;margin:0 0 4px">${esc(f.name)} – vermeyenler (${list.filter(c=>!famHas(c.k,f)).length})</div><div style="font:13px Arial,sans-serif;line-height:1.45">${list.filter(c=>!famHas(c.k,f)).map(c=>esc((c.ort||c.name)+(c.bolge?" ("+c.bolge+")":""))).join("<br>")||"–"}</div></div>`).join("");
+  const bar=`<div class="noprint" style="margin:0 0 10px;display:flex;gap:6px;flex-wrap:wrap">${["",...U.fam.map(f=>f.name)].map(n=>`<button class="btn small" data-fam="${esc(n)}" style="${n===urunFam?"background:var(--accent);color:var(--accent-ink);border-color:var(--accent)":""}">${n?esc(n):"Tüm ürünler"}</button>`).join("")}<button class="btn small" id="urunXls" style="margin-left:auto">Excel indir</button></div>`;
+  urunLast={mon,fams,list,O};
+  const regs=[...new Set(list.map(c=>String(c.bolge).trim().toUpperCase()))].sort((a,b)=>bo(a)-bo(b));
+  let rt=`<tr><th style="min-width:90px">Bölge</th>${fams.map(f=>`<th style="min-width:110px;white-space:normal">${esc(f.name)} vermeyen şehir</th>`).join("")}</tr>`;
+  const regRow=(lab,cs,ft)=>`<tr${ft?' class="ft"':""}><td style="font-weight:700">${lab}</td>${fams.map(f=>`<td style="font-weight:700;color:#9C2B23">${cs.filter(c=>!famHas(c.k,f)).length}</td>`).join("")}</tr>`;
+  regs.forEach(rg=>{ rt+=regRow(rg,list.filter(c=>String(c.bolge).trim().toUpperCase()===rg),false); });
+  rt+=regRow("Toplam",list,true);
+  main.innerHTML=bar+`<div class="sheetwrap"><div class="sheet" id="sheet">
+    <div style="font:700 20px Arial,sans-serif;margin:0 0 4px">Ürün siparişleri – KW ${isoWeekNo(mon)} (${isoToDe(mon,true)} – ${isoToDe(addDays(mon,6),true)})${urunFam?" – "+esc(urunFam):""}</div>
+    <div style="font:13px Arial,sans-serif;color:#555;margin:0 0 10px">Yeşil: sipariş var (miktar). Kırmızı: sipariş yok. Kaynak: ${esc(U.source||"ürün raporları")}. Sadece Bölge 1–7.</div>
+    <table class="urun-t"><thead>${h}</thead><tbody>${b}</tbody></table>
+    <div style="font:700 18px Arial,sans-serif;margin:22px 0 8px">Bölge özeti – sipariş vermeyen şehir sayısı</div>
+    <table class="urun-t"><tbody>${rt}</tbody></table>
+    <div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:20px">${miss}</div>
+  </div></div>`;
+  main.querySelectorAll("[data-fam]").forEach(x=>x.onclick=()=>{ urunFam=x.dataset.fam; renderUrun(); });
+  const xb=document.getElementById("urunXls"); if(xb) xb.onclick=()=>urunExcel(xb);
+  fitSheet();
+}
+function fitSheet(){
+  const w=document.querySelector(".sheetwrap"), s=document.getElementById("sheet"); if(!w||!s) return;
+  s.style.zoom="";
+  if(view==="urun") return;
+  const need=s.scrollWidth, have=w.clientWidth-2;
+  if(need>have&&have>0) s.style.zoom=Math.max(.45,have/need).toFixed(3);
+}
+let fitT=null; window.addEventListener("resize",()=>{ clearTimeout(fitT); fitT=setTimeout(fitSheet,150); });
+window.addEventListener("beforeprint",()=>{ const s=document.getElementById("sheet"); if(s) s.style.zoom=""; });
+window.addEventListener("afterprint",fitSheet);
+
+/* ---------- bulk ---------- */
+function updateSel(){
+  $("#bulk").classList.toggle("show", view==="plan" && selected.size>0);
+  $("#selCount").textContent=selected.size+" seçili";
+  const s=$("#bTour"); s.innerHTML=dayData.tours.map((t,i)=>`<option value="${t.id}">Tur ${i+1}${t.sofor?" – "+esc(t.sofor):""}</option>`).join("") || `<option value="">Tur yok</option>`;
+}
+function selRows(){ return dayData.rows.filter(r=>selected.has(r.id)); }
+function putInTour(tid){
+  const picked=selRows(); picked.forEach(r=>r.tourId=tid);
+  dayData.rows=[...dayData.rows.filter(r=>!selected.has(r.id)), ...picked];
+  selected.clear(); render(); scheduleSave();
+}
+$("#bNew").onclick=()=>{ const s=$("#bDriver").value.trim(); let a=$("#bCar").value.trim(); if(!a){ const d=findDrv(s); if(d) a=d.arac||""; } const t={id:uid("t"),sofor:s,arac:a}; dayData.tours.push(t); $("#bDriver").value=$("#bCar").value=""; putInTour(t.id); };
+$("#bAdd").onclick=()=>{ const v=$("#bTour").value; if(v) putInTour(v); };
+$("#bPool").onclick=()=>putInTour(null);
+$("#bSelf").onclick=()=>putInTour("self");
+$("#bClear").onclick=()=>{ selected.clear(); render(); };
+$("#bDel").onclick=async ()=>{ if(!(await askConfirm(selected.size+" sipariş silinsin mi?","Sil"))) return; dayData.rows=dayData.rows.filter(r=>!selected.has(r.id)); selected.clear(); render(); scheduleSave(); };
+$("#bMove").onclick=()=>{
+  const to=$("#bDate").value; if(!to||to===day){ $("#bDate").focus(); return; }
+  moveTo([...selected], to, null);
+};
+async function moveTo(ids,to,tour){
+  if(!to||to===day) return;
+  const idset=new Set(ids);
+  const picked=dayData.rows.filter(r=>idset.has(r.id)).map(r=>Object.assign({},r,{tourId:tour?tour.id:(r.tourId==="self"?"self":null)}));
+  if(!picked.length && !tour) return;
+  setStatus("Taşınıyor…");
+  try{
+    const target=(await withTimeout(store.load("d-"+to)))||emptyDay(to);
+    target.rows=target.rows||[]; target.tours=target.tours||[];
+    if(tour && !target.tours.some(x=>x.id===tour.id)) target.tours.push(JSON.parse(JSON.stringify(tour)));
+    picked.forEach(p=>{ target.rows=target.rows.filter(x=>x.id!==p.id); target.rows.push(p); });
+    target.updatedAt=new Date().toISOString();
+    await store.save("d-"+to,target); setCount(to,target.rows.length);
+    dayData.rows=dayData.rows.filter(r=>!idset.has(r.id));
+    if(tour) dayData.tours=dayData.tours.filter(x=>x.id!==tour.id);
+    ids.forEach(i=>selected.delete(i));
+    render(); await flushNow();
+    setStatus(`${tour?"Tur ve ":""}${picked.length} sipariş ${isoToDe(to,true)} ${gun(to)} gününe taşındı.`);
+  }catch(e){ setStatus("Taşınamadı. Tekrar dene."); }
+}
+async function flushNow(){ clearTimeout(saveTimer); await doSave(); }
+
+/* ---------- header buttons ---------- */
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{ view=b.dataset.view; selected.clear(); render(); });
+if(location.hash==="#bolge"){
+  view="customer";
+  document.body.classList.add("bolge");
+  document.querySelectorAll(".views button").forEach(b=>{
+    if(!["customer","urun"].includes(b.dataset.view)) b.hidden=true;
+  });
+}
+$("#printBtn").onclick=()=>{ try{ window.print(); }catch(e){} };
+$("#pngBtn").onclick=async ()=>{
+  const el=$("#sheet"); if(!el) return;
+  setStatus("Resim hazırlanıyor…");
+  try{
+    el.style.zoom=""; let canvas; try{ canvas=await html2canvas(el,{backgroundColor:"#ffffff",scale:2}); } finally { fitSheet(); }
+    const blob=await new Promise(r=>canvas.toBlob(r,"image/png"));
+    const name={me:"Benim",driver:"Sofor",customer:"Musteri",cargo:"Nakliye",week:"Haftalik_Ozet",urun:"Urun_Siparisleri"}[view];
+    await saveFile(`${name}${view==="driver"&&drvFilter?"_"+drvFilter.replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşü-]+/g,"_"):""}_${isoToDe(day,true)}.png`,blob);
+    setStatus("Resim kaydedildi.");
+  }catch(e){ setStatus("Resim kaydedilmedi."); }
+};
+
+
+/* ---------- export for the customer page ---------- */
+function safeBg(c){ c=String(c||"").trim(); return /^(#[0-9a-f]{3,8}|rgba?\([\d.,\s%]+\))$/i.test(c)?c:""; }
+async function buildCustomerExport(){
+  const mon=mondayOf(day), ds=[0,1,2,3,4,5,6].map(i=>addDays(mon,i));
+  await flush();
+  const sd=dayData, sday=day, docs=[];
+  for(const d of ds){
+    let data = d===sday ? sd : null;
+    if(!data && (meta.days||{})[d]){ try{ data=await withTimeout(store.load("d-"+d)); }catch(e){ data=null; } }
+    docs.push({d,data});
+  }
+  const out={v:1,week:mon,kw:isoWeekNo(mon),created:new Date().toISOString(),days:[],urun:null};
+  const tbl=document.createElement("table");
+  for(const {d,data} of docs){
+    if(!data||!Array.isArray(data.rows)||!data.rows.length) continue;
+    data.tours=data.tours||[];
+    let B; dayData=data; day=d; try{ B=buildSheet("customer"); } finally { dayData=sd; day=sday; }
+    if(!B.shown) continue;
+    tbl.innerHTML=`<tbody>${B.body}</tbody>`;
+    const rows=[...tbl.querySelectorAll("tbody tr")].map(tr=>tr.classList.contains("gap")?"gap":[...tr.children].map(td=>({t:td.textContent,rs:Number(td.getAttribute("rowspan")||1),bg:safeBg(td.style.backgroundColor||td.style.background),r:td.classList.contains("r")?1:0,m:td.classList.contains("merge")?1:0})));
+    out.days.push({date:d,gun:gun(d),cols:B.cols.map(c=>c.replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"")),rows});
+  }
+  let U=null; try{ U=await withTimeout(store.load("urun-"+mon)); }catch(e){ U=null; }
+  if(U&&Array.isArray(U.fam)){
+    const O=U.orders||{}, N=U.names||{}, custs=new Map();
+    docs.forEach(({d,data})=>{ if(!data) return; (data.rows||[]).forEach(r=>{ const k=String(r.kunde||"").trim(); const b=String(r.bolge||"").trim().toUpperCase(); if(!k||!/^B[1-7]$/.test(b)||custs.has(k)) return; custs.set(k,{k,city:r.ort||(N[k]||{}).city||r.name||"",bolge:b}); }); });
+    Object.keys(O).forEach(k=>{ if(custs.has(k)) return; const mb=String(((meta.customers||{})[k]||{}).bolge||"").trim().toUpperCase(); if(/^B[1-7]$/.test(mb)) custs.set(k,{k,city:(N[k]||{}).city||(N[k]||{}).name||k,bolge:mb}); });
+    const nos=new Set(U.fam.flatMap(f=>f.arts.map(a=>a.no)));
+    out.urun={fam:U.fam.map(f=>({name:f.name,arts:f.arts.map(a=>({no:a.no,short:a.short||a.name,unit:a.unit}))})),
+      rows:[...custs.values()].map(c=>{ const q={}; Object.entries(O[c.k]||{}).forEach(([no,v])=>{ if(nos.has(no)&&num(v)>0) q[no]=num(v); }); return Object.assign(c,{q}); })};
+  }
+  return out;
+}
+$("#custExpBtn").onclick=async ()=>{
+  setStatus("Müşteri sayfası için hazırlanıyor…");
+  try{
+    const out=await buildCustomerExport();
+    if(!out.days.length&&!out.urun){ setStatus("Bu hafta için aktarılacak bir şey yok."); return; }
+    const how=await saveFile(`Musteri_sayfasi_KW${out.kw}.json`,new Blob([JSON.stringify(out)],{type:"application/json"}));
+    setStatus(how==="fallback"?FALLBACK_MSG:`KW ${out.kw} dosyası kaydedildi. Müşteri sayfasında “Veri yükle” ile yükle.`);
+  }catch(e){ setStatus("Dosya hazırlanamadı."); }
+};
+
+/* ---------- PDF for a date range ---------- */
+const FALLBACK_MSG="Dosya hazır. İndirme başlamadıysa bu cihazda dosya kaydetme kapalı olabilir: Claude uygulamasını güncelle ya da programı bilgisayardan claude.ai üzerinden aç.";
+async function saveFile(filename, blob){
+  if(!downloads && window.claude && claude.use){ try{ downloads=await claude.use("downloads"); }catch(e){ downloads=null; } }
+  if(downloads){
+    try{ await downloads.save({filename, data:blob}); return "ok"; }
+    catch(e){ if(e&&(e.code==="declined"||e.code==="rate_limited"||e.code==="too_large")) throw e; }
+  }
+  const u=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=u; a.download=filename; a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000);
+  return "fallback";
+}
+function isoOf(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function addDays(iso,n){ const d=new Date(iso+"T12:00:00"); d.setDate(d.getDate()+n); return isoOf(d); }
+function mondayOf(iso){ const d=new Date(iso+"T12:00:00"); return addDays(iso,-((d.getDay()+6)%7)); }
+const LIST_NAME={me:"Benim listem",driver:"Şoför listesi",customer:"Müşteri listesi",cargo:"Nakliye listesi"};
+$("#pdfBtn").onclick=()=>{ const m=mondayOf(day); $("#pFrom").value=m; $("#pTo").value=addDays(m,6); $("#pMsg").textContent=""; $("#pMsg").className="msg"; $("#pInfo").textContent=`${LIST_NAME[view]||""}${view==="driver"&&drvFilter?" ("+drvFilter+")":""}: seçtiğin tarihler arasındaki her gün PDF'te ayrı sayfa, Excel'de ayrı sayfa (sekme) olur.`; $("#pdlg").showModal(); };
+$("#pWeek").onclick=()=>{ const m=mondayOf(day); $("#pFrom").value=m; $("#pTo").value=addDays(m,6); };
+$("#pDay").onclick=()=>{ $("#pFrom").value=day; $("#pTo").value=day; };
+$("#pCancel").onclick=()=>$("#pdlg").close();
+
+function rangeDates(){ const from=$("#pFrom").value, to=$("#pTo").value; if(!from||!to||to<from) return null; const ds=[]; for(let d=from; d<=to && ds.length<62; d=addDays(d,1)) ds.push(d); return {from,to,ds}; }
+async function collectSheets(ds,mode){
+  const out=[], sd=dayData, sday=day;
+  for(const d of ds){
+    let data = d===sday ? sd : null;
+    if(!data){ if(!(meta.days||{})[d]) continue; data=await withTimeout(store.load("d-"+d)); }
+    if(!data||!Array.isArray(data.rows)||!data.rows.length) continue;
+    data.tours=data.tours||[];
+    let B; dayData=data; day=d; try{ B=buildSheet(mode); } finally { dayData=sd; day=sday; }
+    if(B.shown) out.push({d,B});
+  }
+  return out;
+}
+function fileBase(mode,from,to){ return `${{me:"Benim",driver:"Sofor",customer:"Musteri",cargo:"Nakliye"}[mode]}${mode==="driver"&&drvFilter?"_"+drvFilter.replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşü-]+/g,"_"):""}_${isoToDe(from,true)}${to!==from?"-"+isoToDe(to,true):""}`; }
+function rgbToArgb(c){ const m=String(c||"").match(/\d+/g); if(!m||m.length<3) return null; return "FF"+m.slice(0,3).map(x=>Number(x).toString(16).padStart(2,"0")).join("").toUpperCase(); }
+function cellValue(t){
+  t=t.trim();
+  if(t==="- €") return {v:0,f:'#,##0.00 "€";-#,##0.00 "€";"- €"'};
+  let m=t.match(/^(-?[\d.]+,\d+)\s*€$/); if(m) return {v:num(m[1]),f:'#,##0.00 "€";-#,##0.00 "€";"- €"'};
+  m=t.match(/^(-?[\d.]+(?:,\d+)?)\s*kg$/); if(m) return {v:num(m[1]),f:'#,##0 "kg"'};
+  m=t.match(/^([\d.]+)\s*km$/); if(m) return {v:num(m[1].replace(/\./g,"")),f:'#,##0 "km"'};
+  if(/^\d{2}\.\d{2}\.\d{4}$/.test(t)){ const [dd,mm,yy]=t.split("."); return {v:new Date(Date.UTC(+yy,+mm-1,+dd)),f:"dd.mm.yyyy"}; }
+  if(/^\d+$/.test(t)&&t.length<9) return {v:Number(t)};
+  return {v:t};
+}
+$("#pXls").onclick=async ()=>{
+  const msg=$("#pMsg"), btn=$("#pXls"), mode=view==="plan"?"me":view; msg.className="msg";
+  const R=rangeDates(); if(!R){ msg.className="msg err"; msg.textContent="Başlangıç ve bitiş tarihini kontrol et."; return; }
+  if(!window.ExcelJS){ msg.className="msg err"; msg.textContent="Excel şu an hazırlanamıyor. Sayfayı yeniden aç."; return; }
+  btn.disabled=true; msg.textContent="Excel hazırlanıyor…";
+  try{
+    await flush();
+    const sheets=await collectSheets(R.ds,mode);
+    if(!sheets.length){ msg.className="msg err"; msg.textContent="Bu tarihlerde gösterilecek tur yok."; btn.disabled=false; return; }
+    const wb=new ExcelJS.Workbook(); wb.creator="Sevkiyat Planı";
+    const thin={style:"thin",color:{argb:"FF6B6B6B"}}, border={top:thin,left:thin,bottom:thin,right:thin};
+    const tmp=document.createElement("div");
+    for(const {d,B} of sheets){
+      const ws=wb.addWorksheet(`${gun(d)} ${isoToDe(d)}`.slice(0,31).replace(/[:\\/?*\[\]]/g,"-"),{pageSetup:{orientation:"landscape",paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.3,right:.3,top:.4,bottom:.4,header:.2,footer:.2}},views:[{state:"frozen",ySplit:3}]});
+      const title=ws.getCell(1,1); title.value=`${LIST_NAME[mode]}${mode==="driver"&&drvFilter?" – "+drvFilter:""}: ${gun(d)} ${isoToDe(d,true)}`; title.font={name:"Arial",bold:true,size:14};
+      tmp.innerHTML=sheetTable(B);
+      const ths=[...tmp.querySelectorAll("thead th")];
+      const widths=ths.map(th=>Math.max(8,...th.innerHTML.split(/<br\s*\/?>/i).map(x=>x.replace(/<[^>]+>/g,"").length+2)));
+      ths.forEach((th,i)=>{ const c=ws.getCell(3,i+1); c.value=th.innerHTML.split(/<br\s*\/?>/i).map(x=>x.replace(/<[^>]+>/g,"").replace(/&amp;/g,"&")).join("\n");
+        c.font={name:"Arial",bold:true,color:{argb:"FFFFFFFF"},size:10}; c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF1F3B5E"}}; c.alignment={horizontal:"center",vertical:"middle",wrapText:true}; c.border=border; });
+      ws.getRow(3).height=30;
+      let r=4; const occ={};
+      for(const tr of tmp.querySelectorAll("tbody tr")){
+        if(tr.classList.contains("gap")){ r++; continue; }
+        let col=1;
+        for(const td of tr.children){
+          while(occ[r+":"+col]) col++;
+          const span=Number(td.getAttribute("rowspan")||1);
+          const cv=cellValue(td.textContent); const c=ws.getCell(r,col); c.value=cv.v; if(cv.f) c.numFmt=cv.f;
+          const bg=rgbToArgb(td.style.background||td.style.backgroundColor);
+          c.font={name:"Arial",size:10,bold:td.classList.contains("merge")};
+          if(bg) c.fill={type:"pattern",pattern:"solid",fgColor:{argb:bg}};
+          c.alignment={horizontal:td.classList.contains("r")?"right":"center",vertical:"middle",wrapText:td.classList.contains("merge")};
+          c.border=border;
+          widths[col-1]=Math.max(widths[col-1]||8, Math.min(td.classList.contains("merge")?24:48, td.textContent.trim().length+2));
+          if(span>1){
+            for(let k=1;k<span;k++){ occ[(r+k)+":"+col]=1; const cc=ws.getCell(r+k,col); if(bg) cc.fill={type:"pattern",pattern:"solid",fgColor:{argb:bg}}; cc.border=border; }
+            ws.mergeCells(r,col,r+span-1,col);
+          }
+          col++;
+        }
+        r++;
+      }
+      widths.forEach((w,i)=>{ ws.getColumn(i+1).width=w; });
+    }
+    const buf=await wb.xlsx.writeBuffer();
+    const how=await saveFile(fileBase(mode,R.from,R.to)+".xlsx",new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+    if(how==="fallback"){ msg.textContent=FALLBACK_MSG; btn.disabled=false; return; }
+    msg.textContent=`${sheets.length} gün Excel dosyasına kaydedildi.`; setTimeout(()=>$("#pdlg").close(),1500);
+  }catch(e){ msg.className="msg err"; msg.textContent="Excel kaydedilmedi."; console.error(e); }
+  btn.disabled=false;
+};
+$("#pGo").onclick=async ()=>{
+  const msg=$("#pMsg"), go=$("#pGo"), from=$("#pFrom").value, to=$("#pTo").value, mode=view==="plan"?"me":view;
+  msg.className="msg";
+  if(!from||!to||to<from){ msg.className="msg err"; msg.textContent="Başlangıç ve bitiş tarihini kontrol et."; return; }
+  const dates=[]; for(let d=from; d<=to && dates.length<62; d=addDays(d,1)) dates.push(d);
+  go.disabled=true; msg.textContent="PDF hazırlanıyor…";
+  await flush();
+  const host=document.createElement("div"); host.style.cssText="position:fixed;left:-30000px;top:0;";
+  document.body.appendChild(host);
+  const pdf=new window.jspdf.jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
+  const PW=297-16, PH=210-16; let pages=0, days=0;
+  const sd=dayData, sday=day;
+  try{
+    for(const d of dates){
+      let data = d===sday ? sd : null;
+      if(!data){ if(!(meta.days||{})[d]) continue; data=await withTimeout(store.load("d-"+d)); }
+      if(!data||!Array.isArray(data.rows)||!data.rows.length) continue;
+      data.tours=data.tours||[];
+      let B; dayData=data; day=d; try{ B=buildSheet(mode); } finally { dayData=sd; day=sday; }
+      if(!B.shown) continue;
+      msg.textContent=`PDF hazırlanıyor… ${gun(d)} ${isoToDe(d,true)}`;
+      host.innerHTML=`<div class="sheet" style="display:block;min-width:0;width:max-content;border-radius:0"><div style="font:700 18px Arial,sans-serif;color:#111;margin:0 0 8px">${esc(LIST_NAME[mode])}${mode==="driver"&&drvFilter?" – "+esc(drvFilter):""}: ${gun(d)} ${isoToDe(d,true)}</div>${sheetTable(B)}</div>`;
+      const canvas=await html2canvas(host.firstChild,{backgroundColor:"#ffffff",scale:2});
+      const sliceH=Math.floor(canvas.width*PH/PW);
+      for(let y=0;y<canvas.height;y+=sliceH){
+        const c=document.createElement("canvas"); c.width=canvas.width; c.height=Math.min(sliceH,canvas.height-y);
+        const g=c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(canvas,0,-y);
+        if(pages) pdf.addPage();
+        pdf.addImage(c.toDataURL("image/jpeg",0.92),"JPEG",8,8,PW,PW*c.height/c.width); pages++;
+      }
+      days++;
+    }
+  }catch(e){ msg.className="msg err"; msg.textContent="PDF hazırlanamadı. Tekrar dene."; go.disabled=false; host.remove(); return; }
+  host.remove();
+  if(!pages){ msg.className="msg err"; msg.textContent="Bu tarihlerde gösterilecek tur yok."; go.disabled=false; return; }
+  const fname=`${{me:"Benim",driver:"Sofor",customer:"Musteri",cargo:"Nakliye"}[mode]}${mode==="driver"&&drvFilter?"_"+drvFilter.replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşü-]+/g,"_"):""}_${isoToDe(from,true)}${to!==from?"-"+isoToDe(to,true):""}.pdf`;
+  try{ const how=await saveFile(fname,pdf.output("blob")); if(how==="fallback"){ msg.textContent=FALLBACK_MSG; go.disabled=false; return; } msg.textContent=`${days} gün, ${pages} sayfa kaydedildi.`; setTimeout(()=>$("#pdlg").close(),1500); }
+  catch(e){ msg.className="msg err"; msg.textContent="PDF kaydedilmedi."; }
+  go.disabled=false;
+};
+/* ---------- import ---------- */
+const dlg=$("#dlg"); let imgBlob=null, tab="img";
+$("#importBtn").onclick=()=>{ imgBlob=null; $("#preview").innerHTML=""; $("#paste").value=""; $("#impMsg").textContent=""; $("#impMsg").className="msg"; dlg.showModal(); };
+$("#dlgCancel").onclick=()=>dlg.close();
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ tab=b.dataset.tab; document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b)); $("#tabImg").hidden=tab!=="img"; $("#tabTxt").hidden=tab!=="txt"; });
+function setImg(blob){ imgBlob=blob; $("#preview").innerHTML=""; const im=document.createElement("img"); im.src=URL.createObjectURL(blob); im.alt="Seçilen ekran görüntüsü"; $("#preview").appendChild(im); }
+$("#file").onchange=e=>{ const f=e.target.files[0]; if(f) setImg(f); };
+const drop=$("#drop");
+drop.addEventListener("dragover",e=>{e.preventDefault();drop.classList.add("over");});
+drop.addEventListener("dragleave",()=>drop.classList.remove("over"));
+drop.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("over");const f=[...e.dataTransfer.files].find(f=>f.type.startsWith("image/"));if(f)setImg(f);});
+document.addEventListener("paste",e=>{ if(!dlg.open) return; const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith("image/")); if(it){ e.preventDefault(); setImg(it.getAsFile()); document.querySelector('[data-tab="img"]').click(); } });
+
+const PROMPT=`Aşağıdaki veri bir ERP sipariş listesidir (Alman yazılımı). Her sipariş tabloda iki satır kaplar:
+1. satır: (Typ), Kunde, Name, Verein, Liefertext, Straße, Auftrag, SubST, Auftragstyp, BS-Datum, Nettowert, Tour, Tourenbezeichnung
+2. satır: Ort (şehir), Auftragsstatus, LS-Datum.
+Bazı sütunlar görünmeyebilir. Her siparişi çıkar ve SADECE bir JSON dizisi döndür:
+[{"kunde":"","name":"","verein":"","liefertext":"","strasse":"","ort":"","auftrag":"","auftragstyp":"","auftragsstatus":"","bsDatum":"","lsDatum":"","netto":"","tour":"","tourenbezeichnung":""}]
+Metinleri göründüğü gibi yaz. Tarihler TT.AA.YY. netto Alman biçiminde (ör. "1526,00"). Boş hücre için "".`;
+function localParse(text){
+  const L=text.split(/\r?\n/).map(l=>l.split("\t").map(x=>x.trim())).filter(c=>c.some(Boolean)), out=[];
+  for(let i=0;i<L.length;i++){
+    const c=L[i], k=c.findIndex(x=>/^\d{4,6}$/.test(x)); if(k<0||!c[k+5]||!/^\d{4,6}$/.test(c[k+5])) continue;
+    const g=n=>c[k+n]||"", nx=L[i+1]||[];
+    out.push({kunde:g(0),name:g(1),verein:g(2),liefertext:g(3),strasse:g(4),auftrag:g(5),auftragstyp:g(7),bsDatum:g(8),netto:g(9),tour:g(10),tourenbezeichnung:g(11),
+      ort:nx.find(x=>x&&!/^\d+$/.test(x)&&!/^\d\d\.\d\d\.\d\d$/.test(x)&&x!=="Bestellung")||"",auftragsstatus:nx.includes("Bestellung")?"Bestellung":"",lsDatum:nx.find(x=>/^\d\d\.\d\d\.\d\d$/.test(x))||""});
+  }
+  return out;
+}
+function isWebshop(o){ return String(o.tour||"").trim()==="7700"||/webshop/i.test(String(o.tourenbezeichnung||"")); }
+function mergeInto(d,o){
+  const base={kunde:o.kunde,name:o.name,verein:o.verein,liefertext:o.liefertext,strasse:o.strasse,ort:o.ort,auftrag:String(o.auftrag||"").trim(),auftragstyp:o.auftragstyp,auftragsstatus:o.auftragsstatus,bsDatum:o.bsDatum,lsDatum:o.lsDatum};
+  Object.keys(base).forEach(k=>base[k]=String(base[k]??""));
+  const ex=base.auftrag&&d.rows.find(r=>String(r.auftrag).trim()===base.auftrag);
+  if(ex){ Object.assign(ex,base); if(!ex.netto&&o.netto) ex.netto=num(o.netto).toLocaleString("de-DE",{minimumFractionDigits:2}); return "u"; }
+  d.rows.push(Object.assign({id:uid(),tourId:null,tur:"",nakliye:"",kg:"",acik:"",bolge:((meta.customers||{})[String(o.kunde||"").trim()]||{}).bolge||"",netto:o.netto?num(o.netto).toLocaleString("de-DE",{minimumFractionDigits:2}):""},base)); return "a";
+}
+$("#dlgGo").onclick=async ()=>{
+  const msg=$("#impMsg"), go=$("#dlgGo"); msg.className="msg"; go.disabled=true;
+  let items=null;
+  try{
+    if(tab==="img"){
+      if(!imgBlob){ msg.textContent="Önce bir ekran görüntüsü seç."; go.disabled=false; return; }
+      if(!sample){ msg.className="msg err"; msg.textContent="Resimden okuma burada kullanılamıyor. Satırları kopyalayıp 'Metin yapıştır' sekmesini kullan."; go.disabled=false; return; }
+      msg.textContent="Resim okunuyor, bu 20–60 saniye sürebilir…";
+      items=await sample.json(PROMPT+"\n\nVeri ekteki resimde.",{images:[imgBlob]});
+    }else{
+      const t=$("#paste").value.trim(); if(!t){ msg.textContent="Önce satırları yapıştır."; go.disabled=false; return; }
+      items=localParse(t);
+      if(!items.length&&sample){ msg.textContent="Metin okunuyor…"; items=await sample.json(PROMPT+"\n\nVeri:\n"+t,{modelTier:"quick"}); }
+    }
+  }catch(e){
+    msg.className="msg err";
+    msg.textContent=e&&e.code==="not_granted"?"Claude'a izin verilmedi. 'Metin yapıştır' ile devam edebilirsin.":e&&e.code==="rate_limited"?"Çok fazla istek. Bir dakika sonra tekrar dene.":"Liste okunamadı. Daha net bir ekran görüntüsü dene veya satırları yapıştır.";
+    go.disabled=false; return;
+  }
+  if(!Array.isArray(items)) items=items&&Array.isArray(items.rows)?items.rows:[];
+  const byDay={}; let skipped=0;
+  items.forEach(o=>{ if(!o||isWebshop(o)){ skipped++; return; } const d=deToISO(o.lsDatum)||day; (byDay[d]=byDay[d]||[]).push(o); });
+  const dates=Object.keys(byDay).sort();
+  if(!dates.length){ msg.className="msg err"; msg.textContent=skipped?"Bütün satırlar Webshop/7700 olduğu için atlandı.":"Listede sipariş bulunamadı."; go.disabled=false; return; }
+  msg.textContent="Kaydediliyor…";
+  await flush();
+  const report=[];
+  try{
+    for(const d of dates){
+      let a=0,u=0;
+      const target = d===day ? dayData : ((await withTimeout(store.load("d-"+d)))||emptyDay(d));
+      target.rows=target.rows||[]; target.tours=target.tours||[];
+      byDay[d].forEach(o=>{ mergeInto(target,o)==="a"?a++:u++; });
+      target.updatedAt=new Date().toISOString();
+      await store.save("d-"+d,target); setCount(d,target.rows.length);
+      report.push(`${gun(d)} ${isoToDe(d)}: ${a} yeni${u?`, ${u} güncellendi`:""}`);
+    }
+    await store.save("meta",meta);
+  }catch(e){ msg.className="msg err"; msg.textContent="Kaydedilemedi. Tekrar dene."; go.disabled=false; return; }
+  go.disabled=false;
+  msg.textContent=report.join("; ")+(skipped?`; ${skipped} Webshop satırı atlandı`:"")+".";
+  if(!dates.includes(day)) await loadDay(dates[dates.length-1]); else render();
+};
+
+/* ---------- login gate ---------- */
+const GATE_HASH="c604e12ae4ad7b3b6ab09b17bd802ceb0464da45212432eae8f6444132bec45f";
+async function sha(t){ const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+function unlock(){ document.body.classList.remove("locked"); const g=$("#gate"); g&&g.remove(); startApp(); }
+async function tryLogin(){
+  const h=await sha("sevk|"+$("#gUser").value.trim().toLowerCase()+"|"+$("#gPass").value);
+  if(h===GATE_HASH){ try{ sessionStorage.setItem("sevk-auth",h); }catch(e){} unlock(); }
+  else { $("#gMsg").textContent="Kullanıcı adı veya şifre yanlış."; $("#gPass").value=""; $("#gPass").focus(); }
+}
+$("#logoutBtn").onclick=async ()=>{ await flush(); try{ sessionStorage.removeItem("sevk-auth"); }catch(e){} location.reload(); };
+(function(){
+  let ok=true;
+  if(ok){ unlock(); return; }
+  $("#gGo").onclick=tryLogin;
+  ["#gUser","#gPass"].forEach(id=>$(id).addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); if(id==="#gUser") $("#gPass").focus(); else tryLogin(); } }));
+  $("#gUser").focus();
+})();
+
+/* ---------- start ---------- */
+async function startApp(){
+  store=await initStore();
+  try{ const m=await withTimeout(store.load("meta")); if(m) meta=Object.assign({days:{},drivers:[],cars:[],customers:{},regions:{},driverList:[]},m); }catch(e){}
+  fillLists();
+  const dates=Object.keys(meta.days||{}).sort();
+  const t=todayISO();
+  const start = dates.includes(t) ? t : (dates.find(d=>d>t) || dates[dates.length-1] || t);
+  await loadDay(start);
+  if(window.claude&&claude.use){
+    try{ sample=await claude.use("sample"); }catch(e){ sample=null; }
+    try{ downloads=await claude.use("downloads"); }catch(e){ downloads=null; }
+    render();
+  }
+}
+})();
+if(location.hash==="#bolge"){
+  const st=document.createElement("style");
+  st.textContent=".nf-home{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#e32a31,#b5121a);color:#fff;border-radius:999px;padding:10px 18px 10px 14px;margin-right:14px;font:700 13.5px/1 Montserrat,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(217,35,43,.35)}.nf-home:hover{filter:brightness(1.07)}";
+  document.head.appendChild(st);
+  const a=document.createElement("a");
+  a.className="nf-home";
+  a.href="https://claude.ai/artifact/CUekLRyHbgF4GGaUaoHhpC";
+  a.target="_top";
+  a.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Ana sayfa';
+  document.querySelector("header h1").before(a);
+}
+</script>
+</body>
+</html>
+
+</body></html>

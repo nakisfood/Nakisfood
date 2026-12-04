@@ -124,6 +124,11 @@
   window.__NP_TAIL = function () {
     const home = () => { location.href = '/'; };
     ['logout', 'ptOut'].forEach(id => { const b = document.getElementById(id); if (b) { b.onclick = home; b.textContent = '← NakisPanel'; } });
+    /* kim giriş yaptı? (sağ altta küçük etiket) */
+    const who = document.createElement('div');
+    who.textContent = '👤 ' + (C.u || '?') + (C.regions ? ' · ' + C.regions.join(', ') : ' · tüm Bölgeler');
+    who.style.cssText = 'position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483000;background:rgba(15,23,36,.85);color:#fff;font:600 12px system-ui,sans-serif;padding:6px 12px;border-radius:999px;pointer-events:none';
+    document.body.appendChild(who);
     /* kırmızı «Ana sayfa» düğmesi (OPOS) → portal ana sayfası */
     const back = document.getElementById('ptBack');
     if (back) { back.onclick = home; back.title = 'NakisPanel'; }
