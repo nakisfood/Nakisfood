@@ -13345,7 +13345,15 @@ window.NP_TUR_SEED = [["2026-12-02","TUR YOK","Bendi GmbH, Nakset Duisburg, Roqq
     + 'input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{border-color:var(--npc,#0F9E9E)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--npc,#0F9E9E) 22%,transparent)!important}'
     + 'input:disabled,select:disabled,textarea:disabled,input[readonly]{color:#334155!important}'
     + 'input::placeholder,textarea::placeholder{font-weight:500;color:#7b8794}'
-    + '#overlay label,.modal label,#toolBody label{font-weight:700;color:#1e293b}';
+    + '#overlay label,.modal label,#toolBody label{font-weight:700;color:#1e293b}'
+    /* 07.12.: sol menü açık ve uçuk renkler */
+    + '#sNav{background:#f6f8fc!important;color:#334155!important;border-right:1px solid #e3e8f0}'
+    + '#sNav .sn-h{color:#1e293b!important;background:color-mix(in srgb,var(--c,#94a3b8) 13%,#fff)!important;margin-top:7px}'
+    + '#sNav .sn-h:hover{background:color-mix(in srgb,var(--c,#94a3b8) 24%,#fff)!important;color:#0f172a!important}'
+    + '#sNav .sn-h .dot{opacity:.7}#sNav .sn-home{color:#0f172a!important;background:#fff!important;box-shadow:0 1px 3px rgba(15,23,42,.06)}'
+    + '#sNav .sn-i{color:#475569!important}#sNav .sn-i:hover{background:#eaf0f7!important;color:#0f172a!important}'
+    + '#sNav .sn-i.on{background:#fff!important;color:#0f172a!important;box-shadow:inset 3px 0 0 var(--c,#c4252d),0 1px 3px rgba(15,23,42,.08)!important}'
+    + '#sNav .sn-sep{background:#e3e8f0!important}#sNav .sn-n{background:#e2e8f0!important;color:#334155!important}#sNav .sn-ic svg{fill:#64748b}';
   document.head.appendChild(st);
   const RX = /^(ürün adı|ürün|ürünler|artikel|artikelname|bezeichnung|ürün \/ hizmet|faturadaki ürün|mamul)$/i;
   const mark = () => { document.querySelectorAll('table').forEach(t=>{ const hr = t.tHead && t.tHead.rows[0]; if(!hr) return;
