@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-08 21:10",
+  "tr": "Eksik ürünler: Vakıf – İndirim % – Market yan yana; biri yazılınca diğeri hesaplanır, ikisi elle yazılırsa indirim fiyatlardan bulunur. KIYMA %5, SAKATAT %8, KANDIL SIMIT %10.",
+  "de": "Fehlende Produkte: Vakıf – Rabatt % – Market nebeneinander; eines eingeben, das andere wird berechnet. KIYMA 5 %, SAKATAT 8 %, KANDIL SIMIT 10 %."
+ },
+ {
+  "id": "2026-12-08 20:30",
+  "tr": "Tüm çıktılarda sütun başlıkları verinin hizasında (sayılar sağda). Ürün kartında grup indirimi görünür; eski «Müşteriye Özel Fiyat» satırı ve adsız fiyat seviyeleri kaldırıldı.",
+  "de": "In allen Ausdrucken stehen Spaltenköpfe bündig zu den Daten. Gruppenrabatt in der Produktkarte sichtbar."
+ },
+ {
   "id": "2026-12-08 19:47",
   "tr": "Ürün Listesi → PDF / Excel: önce hangi sütunların olacağı mavi aç/kapa ile seçilir (hatırlanır), sonra Görünüm, PDF veya Excel.",
   "de": "Produktliste → PDF / Excel: zuerst Spalten wählen (gemerkt), dann Ansicht, PDF oder Excel."
