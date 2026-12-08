@@ -13381,6 +13381,9 @@ window.NP_TUR_SEED = [["2026-12-02","TUR YOK","Bendi GmbH, Nakset Duisburg, Roqq
     + 'input:disabled,select:disabled,textarea:disabled,input[readonly]{color:#334155!important}'
     + 'input::placeholder,textarea::placeholder{font-weight:500;color:#7b8794}'
     + '#overlay label,.modal label,#toolBody label{font-weight:700;color:#1e293b}'
+    /* 08.12.: üst şeritte arama ve «+ Yeni Ürün» yok; arama ana sayfada logonun altında */
+    + 'header #gsBox,header .hqb{display:none!important}'
+    + '#gsHome{display:flex;align-items:center;gap:10px;width:min(600px,92vw);margin:22px 0 6px;position:relative;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;border:2px solid #d6dde6;border-radius:14px;padding:13px 18px;color:#64748b;font-size:16px;cursor:text;box-shadow:0 4px 14px rgba(15,23,42,.07);text-align:left}#gsHome:hover{border-color:var(--npc,#b5121b)}#gsHome span{overflow:hidden;text-overflow:ellipsis}#gsHome kbd{white-space:nowrap;margin-left:auto;font:12px ui-monospace,monospace;border:1px solid #cbd3df;border-radius:5px;padding:2px 6px;color:#64748b}'
     /* 07.12.: sol menü açık ve uçuk renkler */
     + '#sNav{background:#f6f8fc!important;color:#334155!important;border-right:1px solid #e3e8f0}'
     + '#sNav .sn-h{color:#1e293b!important;background:color-mix(in srgb,var(--c,#94a3b8) 13%,#fff)!important;margin-top:7px}'
@@ -13390,6 +13393,10 @@ window.NP_TUR_SEED = [["2026-12-02","TUR YOK","Bendi GmbH, Nakset Duisburg, Roqq
     + '#sNav .sn-i.on{background:#fff!important;color:#0f172a!important;box-shadow:inset 3px 0 0 var(--c,#c4252d),0 1px 3px rgba(15,23,42,.08)!important}'
     + '#sNav .sn-sep{background:#e3e8f0!important}#sNav .sn-n{background:#e2e8f0!important;color:#334155!important}#sNav .sn-ic svg{fill:#64748b}';
   document.head.appendChild(st);
+  const gsHome = () => { try{ const hs = document.querySelector('#gsBox span'), txt = hs ? hs.textContent : 'Ara…', ex = document.getElementById('gsHome'); if(ex){ const sp = ex.querySelector('span'); if(sp && sp.textContent!==txt) sp.textContent = txt; return; }
+    const img = document.querySelector('.v53wel .cd img'); if(!img) return; const b = document.createElement('div'); b.id = 'gsHome'; b.setAttribute('role','button');
+    b.innerHTML = '⌕ <span></span><kbd>Ctrl K</kbd>'; b.querySelector('span').textContent = txt; b.onclick = () => { const g = document.getElementById('gsBox'); if(g) g.click(); }; img.after(b); }catch(e){} };
+  new MutationObserver(()=>gsHome()).observe(document.body, {childList:true, subtree:true});
   const RX = /^(ürün adı|ürün|ürünler|artikel|artikelname|bezeichnung|ürün \/ hizmet|faturadaki ürün|mamul)$/i;
   const mark = () => { document.querySelectorAll('table').forEach(t=>{ const hr = t.tHead && t.tHead.rows[0]; if(!hr) return;
       let idx = -1, c = 0; [...hr.cells].forEach(th=>{ const tx = (th.innerText||'').split('\n')[0].replace(/[▲▼↑↓⇅⬍]/g,'').trim(); if(idx<0 && RX.test(tx)) idx = c; c += th.colSpan||1; });
