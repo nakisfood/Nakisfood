@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 13:54",
+  "tr": "Yeni yetki «Afiş kullanıcısı»: girince sadece Afişler açılır, afiş ve video yükler; programın başka yerini görmez.",
+  "de": "Neues Recht «Plakat-Benutzer»: sieht nach der Anmeldung nur Plakate, lädt Plakate und Videos hoch; sonst nichts."
+ },
+ {
   "id": "2026-12-08 13:28",
   "tr": "Almanca kontrol: eksik çeviriler tamamlandı (fiyat listesi bildirimleri, liste KPI'ları, yetki açıklamaları, satış birimi).",
   "de": "Deutsch-Prüfung: fehlende Übersetzungen ergänzt (Preislisten-Hinweise, Listen-Kennzahlen, Rechte-Beschreibungen, Verkaufseinheit)."
