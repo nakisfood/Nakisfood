@@ -10755,6 +10755,8 @@ i18nAdd({
       const s = _hs2.apply(this, arguments), MV = ['Afişler','Kilo Çeşitleri Oluştur', 'Hedef Fiyatın Altındakiler', 'Uzun Süredir Fiyatı Değişmeyenler'];
       let af = null; s.forEach(x=>{ x[3] = x[3].filter(t=>{ if(t[1]==='Afişler'){ af = t; return false; } return !MV.includes(t[1]); }); });
       const dg = [af || ['grid','Afişler',null,()=>openAfis()]];   /* Kilo Çeşitleri menüden kaldırıldı (oluşturulan ürünler duruyor) */
+      /* 08.12.: «Diğer» bölümü yok; Afişler hep Ürünler'in içinde (açılışta bir an «Diğer» görünmesin) */
+      const prd = s.find(x=>x[0]==='prd'); if(prd){ prd[3] = prd[3].concat(dg); return s.filter(x=>x[3].length); }
       return s.filter(x=>x[3].length).concat([['diger','Diğer','c-gray',dg]]); }; }
   { const _hs4 = homeSections; homeSections = function(){ const s = _hs4.apply(this, arguments);
       try{ const m = s.find(x=>x[0]==='mus'); if(m && !m[3].some(t=>t[1]==='Şube Vakıf-Market Fiyat Karşılaştırma')){ const i = m[3].findIndex(t=>t[1]==='Fiyat Karşılaştırma'); m[3].splice(i>=0 ? i+1 : m[3].length, 0, ['updown','Şube Vakıf-Market Fiyat Karşılaştırma',null,()=>openSubeVM()]); } }catch(e){}
