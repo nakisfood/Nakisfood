@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 21:40",
+  "tr": "Ürün kartı: Vakıf – İndirim % – Market birbirini hesaplar (Eksik ürünlerdeki gibi). «UNLU MAMULLER» Excel'deki «UNLU ÜRÜNLER» ile birleştirildi.",
+  "de": "Produktkarte: Vakıf – Rabatt % – Market berechnen sich gegenseitig. «UNLU MAMULLER» mit «UNLU ÜRÜNLER» zusammengeführt."
+ },
+ {
   "id": "2026-12-08 21:10",
   "tr": "Eksik ürünler: Vakıf – İndirim % – Market yan yana; biri yazılınca diğeri hesaplanır, ikisi elle yazılırsa indirim fiyatlardan bulunur. KIYMA %5, SAKATAT %8, KANDIL SIMIT %10.",
   "de": "Fehlende Produkte: Vakıf – Rabatt % – Market nebeneinander; eines eingeben, das andere wird berechnet. KIYMA 5 %, SAKATAT 8 %, KANDIL SIMIT 10 %."

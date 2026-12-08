@@ -168,7 +168,7 @@
   window.print = function(){};
 
   /* ---------------- 3) GEMEINSAME DATEN ---------------- */
-  const SH = /^nakis_(urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_grafik_0812|mig_delta_0812|mig_delta2_0812|mig_delta3_0812|mig_delta4_0812|mig_gir_0812|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
+  const SH = /^nakis_(urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_grafik_0812|mig_delta_0812|mig_delta2_0812|mig_delta3_0812|mig_delta4_0812|mig_gir_0812|mig_unlu_0812|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
   const isSh = k => SH.test(String(k)); window.npIsSh = isSh;
   const RAW_SET = Storage.prototype.setItem, RAW_REM = Storage.prototype.removeItem, RAW_GET = Storage.prototype.getItem;
   const LS = (()=>{ try{ const s = window.localStorage; RAW_SET.call(s,'np_t','1'); RAW_REM.call(s,'np_t'); return s; }catch(e){ return null; } })();
@@ -1657,7 +1657,7 @@ let grpNewSet = new Set();   // bu oturumda yeni eklenen gruplar (yeşil vurgula
 function npDiscOf(p){ const V = vakifL(), B = discBase; if(!p || V===B) return null; const v = num(p.fiyat?.[V-1]), m = num(p.fiyat?.[B-1]); if(v==null || m==null || !m) return null; return (m-v)/m*100; }
 function npDiscUp(x){ return x==null ? null : Math.ceil(Math.round(x*10000)/10000 - 1e-9); }
 /* 03.12.: grup indirim oranları (Sedat Bey'in kalıbı) — tanımlıysa o oran, değilse grupta en çok görülen oran */
-const NP_GIR0 = {'TÜM KIRMIZI ET':5,'DON KIRMIZI ET':5,'KUZU ET':5,'BAKLIYAT':5,'TAZE BEYAZ ET':8,'BAL':8,'CEREZ':8,'DIGER GIDALAR':8,'HURMA':8,'KOZMETIK':8,'SEKER':8,'TEMIZLIK ÜRÜNLERI':8,'UNLU MAMULLER':8,'ZEYTIN':8,'KIYMA':5,'SAKATAT':8,'KANDIL SIMIT':10};
+const NP_GIR0 = {'TÜM KIRMIZI ET':5,'DON KIRMIZI ET':5,'KUZU ET':5,'BAKLIYAT':5,'TAZE BEYAZ ET':8,'BAL':8,'CEREZ':8,'DIGER GIDALAR':8,'HURMA':8,'KOZMETIK':8,'SEKER':8,'TEMIZLIK ÜRÜNLERI':8,'UNLU ÜRÜNLER':8,'ZEYTIN':8,'KIYMA':5,'SAKATAT':8,'KANDIL SIMIT':10};
 function npGirGet(){ try{ const v = JSON.parse(localStorage.getItem('nakis_grup_indirim_v1')||'null'); if(v && typeof v==='object') return v; }catch(e){} return Object.assign({}, NP_GIR0); }
 function npGirSet(o){ try{ localStorage.setItem('nakis_grup_indirim_v1', JSON.stringify(o)); return true; }catch(e){ return false; } }
 function npGirRate(g){ const o = npGirGet(), k = Object.keys(o).find(x=>norm(x)===norm(g||'')); const v = k!=null ? num(o[k]) : null; return v==null ? null : v; }
@@ -13077,16 +13077,31 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function cardDisc(){ const g = $('f_grup') ? $('f_grup').value : '', r = npGirRate(g), V = vakifL(), B = discBase; if(r==null || V===B) return null;
     const v = num($('fp'+V)?.value), m = num($('fp'+B)?.value); if(v==null) return null; const h = Math.round((v/(1-r/100) + 1e-9)*100)/100;
     return {g, r, v, m, h, ok: m!=null && Math.abs(m-h)<=0.011}; }
-  /* 08.12.: kartta grup indirimi hep görünür; Vakıf yazılınca Market (boşsa ya da otomatikse) kendiliğinden dolar */
-  function grpLbl(){ const sel = $('f_grup'); if(!sel || !$('overlay')?.classList.contains('open')) return; let d = $('npGrpRate'); if(!d){ d = document.createElement('div'); d.id = 'npGrpRate'; d.style.cssText = 'font-size:11.5px;font-weight:700;margin-top:3px'; sel.after(d); }
-    const r = npGirRate(sel.value), V = vakifL(), B = discBase; if(!sel.value){ d.textContent = ''; return; }
-    if(r==null || V===B){ d.style.color = '#8a939c'; d.textContent = tr('Bu grupta indirim tanımlı değil'); return; }
-    d.style.color = '#137333'; d.textContent = tr('Grup indirimi') + ': %' + String(r).replace('.',',') + ' → ' + lvName(B) + ' = ' + lvName(V) + ' ÷ ' + String(Math.round((1-r/100)*100)/100).replace('.',','); }
-  function autoMkt(){ const V = vakifL(), B = discBase, vi = $('fp'+V), mi = $('fp'+B); if(!vi || !mi || V===B || mi.disabled) return; const r = npGirRate($('f_grup')?.value||''), v = num(vi.value);
-    if(r==null || v==null) return; if(String(mi.value).trim()!=='' && mi.dataset.auto!=='1') return; const h = Math.round((v/(1-r/100)+1e-9)*100)/100; mi.value = fmtIn(h); mi.dataset.auto = '1'; try{ updateCalc(); }catch(_){} }
-  document.addEventListener('input', e=>{ const t = e.target; if(!t || !t.closest || !t.closest('#overlay')) return; const V = vakifL(), B = discBase; if(t.id==='fp'+B) t.dataset.auto = ''; if(t.id==='fp'+V || t.id==='f_grup') autoMkt(); }, true);
-  document.addEventListener('change', e=>{ const t = e.target; if(t && t.id==='f_grup') { grpLbl(); autoMkt(); } }, true);
-  { const ov = $('overlay'); if(ov){ let was = false; new MutationObserver(()=>{ const o = ov.classList.contains('open'); if(o && !was){ const mi = $('fp'+discBase); if(mi) mi.dataset.auto = ''; setTimeout(()=>{ grpLbl(); cardHint(); }, 60); } was = o; }).observe(ov, {attributes:true, attributeFilter:['class']}); } }
+  /* 08.12.: kartta da Vakıf ⇄ İndirim % ⇄ Market (Eksik ürünlerdeki gibi). Oran gruptan gelir; ikisi de elle yazılırsa fiyatlardan bulunur. Oran ayrıca kaydedilmez. */
+  const CT = {v:'', m:'', rs:'g'};
+  const r2c = x => Math.round((x+1e-9)*100)/100;
+  function grpLbl(reset){ const sel = $('f_grup'); if(!sel || !$('overlay')?.classList.contains('open')) return; let d = $('npGrpRate');
+    if(!d){ d = document.createElement('div'); d.id = 'npGrpRate'; d.style.cssText = 'font-size:12px;font-weight:700;margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap';
+      d.innerHTML = `<span>${esc(tr('İndirim'))} %</span><input id="npGrpPct" inputmode="decimal" autocomplete="off" style="width:64px;padding:3px 6px;font-weight:700"><span id="npGrpSrc" style="font-weight:700"></span>`; sel.after(d); }
+    const V = vakifL(), B = discBase; if(V===B){ d.style.display = 'none'; return; } d.style.display = 'flex';
+    const pi = $('npGrpPct'), vi = $('fp'+V), mi = $('fp'+B); pi.disabled = !!(mi && mi.disabled);
+    if(reset){ const v = num(vi?.value), m = num(mi?.value), r = npGirRate(sel.value);
+      if(v!=null && m!=null && m>0) setPct((1-v/m)*100, 'f'); else setPct(r, r!=null ? 'g' : 'x'); } }
+  function setPct(x, src){ const pi = $('npGrpPct'), sp = $('npGrpSrc'); if(!pi) return; CT.rs = src; pi.value = x==null ? '' : String(Math.round(x*10)/10).replace('.',',');
+    if(sp){ sp.textContent = tr(src==='g' ? 'gruptan' : src==='f' ? 'fiyatlardan' : src==='m' ? 'elle' : 'Bu grupta indirim tanımlı değil'); sp.style.color = src==='g' ? '#137333' : '#b06000'; } }
+  function cardTri(k){ const V = vakifL(), B = discBase, vi = $('fp'+V), mi = $('fp'+B), pi = $('npGrpPct'); if(!vi || !mi || !pi || V===B || mi.disabled) return;
+    const v = num(vi.value), m = num(mi.value), r0 = num(pi.value), r = r0!=null && r0>=0 && r0<100 ? r0 : null, mark = (el, a) => { el.dataset.auto = a ? '1' : ''; el.style.background = a ? '#eaf6ee' : ''; };
+    if(k==='v'){ CT.v = v==null ? '' : 'man'; mark(vi, false);
+      if(v!=null && CT.m==='man' && m!=null && m>0) setPct((1-v/m)*100, 'f'); else if(v!=null && r!=null){ mi.value = fmtIn(r2c(v/(1-r/100))); CT.m = 'auto'; mark(mi, true); } else if(v==null && CT.m==='auto'){ mi.value = ''; CT.m = ''; mark(mi, false); } }
+    else if(k==='m'){ CT.m = m==null ? '' : 'man'; mark(mi, false);
+      if(m!=null && CT.v==='man' && v!=null && m>0) setPct((1-v/m)*100, 'f'); else if(m!=null && r!=null){ vi.value = fmtIn(r2c(m*(1-r/100))); CT.v = 'auto'; mark(vi, true); } else if(m==null && CT.v==='auto'){ vi.value = ''; CT.v = ''; mark(vi, false); } }
+    else if(k==='r'){ setPct(r, 'm'); pi.value = String(pi.value); if(r==null) return;
+      if(v!=null && CT.v==='man'){ mi.value = fmtIn(r2c(v/(1-r/100))); CT.m = 'auto'; mark(mi, true); } else if(m!=null && CT.m==='man'){ vi.value = fmtIn(r2c(m*(1-r/100))); CT.v = 'auto'; mark(vi, true); } else if(v!=null){ mi.value = fmtIn(r2c(v/(1-r/100))); CT.m = 'auto'; mark(mi, true); } }
+    try{ updateCalc(); }catch(_){} try{ cardHint(); }catch(_){} }
+  document.addEventListener('input', e=>{ const t = e.target; if(!t || !t.closest || !t.closest('#overlay')) return; const V = vakifL(), B = discBase;
+    if(t.id==='fp'+V) cardTri('v'); else if(t.id==='fp'+B) cardTri('m'); else if(t.id==='npGrpPct'){ const keep = t.value; cardTri('r'); t.value = keep; } }, true);
+  document.addEventListener('change', e=>{ const t = e.target; if(t && t.id==='f_grup'){ grpLbl(true); const pi = $('npGrpPct'); if(pi && CT.rs!=='f'){ const vi = $('fp'+vakifL()); if(vi && num(vi.value)!=null && CT.m!=='man') cardTri('v'); } } }, true);
+  { const ov = $('overlay'); if(ov){ let was = false; new MutationObserver(()=>{ const o = ov.classList.contains('open'); if(o && !was){ setTimeout(()=>{ const vi = $('fp'+vakifL()), mi = $('fp'+discBase); CT.v = num(vi?.value)!=null ? 'man' : ''; CT.m = num(mi?.value)!=null ? 'man' : ''; [vi, mi].forEach(x=>{ if(x){ x.dataset.auto = ''; x.style.background = ''; } }); grpLbl(true); try{ cardHint(); }catch(_){} }, 60); } was = o; }).observe(ov, {attributes:true, attributeFilter:['class']}); } }
   function cardHint(){ const inp = $('fp'+discBase); if(!inp || !$('overlay')?.classList.contains('open')) return; let d = $('npDiscHint');
     const c = cardDisc(); if(!c){ if(d) d.remove(); return; }
     if(!d){ d = document.createElement('div'); d.id = 'npDiscHint'; inp.closest('td,label,div')?.appendChild(d) || inp.after(d); }
@@ -13653,6 +13668,14 @@ window.NP_TUR_SEED = [["2026-12-02","TUR YOK","Bendi GmbH, Nakset Duisburg, Roqq
     if(typeof npSyncState==='function' && !(npSyncState()||{}).db) return; if(localStorage.getItem('nakis_mig_gir_0812')) return;
     const o = npGirGet(); let n = 0; [['KIYMA',5],['SAKATAT',8],['KANDIL SIMIT',10]].forEach(([g, r])=>{ if(npGirRate(g)==null){ const k = Object.keys(o).find(x=>norm(x)===norm(g)); o[k||g] = r; n++; } });
     if(n) npGirSet(o); localStorage.setItem('nakis_mig_gir_0812', new Date().toISOString()); }catch(e){} }, 4700);
+  /* tek seferlik (08.12., Sedat): «UNLU MAMULLER» Excel'de yok → Excel'deki «UNLU ÜRÜNLER» geçerli: ürünler oraya taşınır, eski grup ve oranı kaldırılır */
+  setInterval(()=>{ try{ if(typeof me==='undefined' || !me || uKey(me.u)!=='admin' || document.body.classList.contains('locked') || window.NP_RO) return;
+    if(typeof npSyncState==='function' && !(npSyncState()||{}).db) return; if(localStorage.getItem('nakis_mig_unlu_0812')) return; if(!Array.isArray(products) || !products.length) return;
+    const A = 'UNLU MAMULLER', Bg = 'UNLU ÜRÜNLER', now = new Date().toISOString(); let n = 0;
+    products.forEach(p=>{ if(norm(p.grup||'')===norm(A)){ p.grup = Bg; p.updated = now; n++; } });
+    const O = npGirGet(), ka = Object.keys(O).find(x=>norm(x)===norm(A)); if(ka!=null){ if(npGirRate(Bg)==null) O[Bg] = O[ka]; delete O[ka]; npGirSet(O); }
+    const L = groups.length; groups = groups.filter(g=>norm(g)!==norm(A)); if(!groups.some(g=>norm(g)===norm(Bg))) groups.push(Bg); if(groups.length!==L || n){ groups.sort((a,b)=>a.localeCompare(b,'tr')); persistGroups(); try{ refreshGroups(); }catch(_){} }
+    localStorage.setItem('nakis_mig_unlu_0812', now); if(n){ persist(); try{ render(); }catch(_){} } }catch(e){} }, 4800);
   /* ---- tek seferlik geri alma: b1…b7 özel kullanıcı olarak kalır (08.12. taşıma hatası) ---- */
   setInterval(()=>{ try{ if(typeof me==='undefined' || !me || uKey(me.u)!=='admin' || document.body.classList.contains('locked') || window.NP_RO) return;
     if(typeof npSyncState==='function' && !(npSyncState()||{}).db) return; if(localStorage.getItem('nakis_mig_bolgegeri_0812')) return;
