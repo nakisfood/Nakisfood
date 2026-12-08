@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 19:20",
+  "tr": "DELTA çiftleri: 26 döner şişine Excel numarası yazıldı, 3 üründe numara Excel'e göre değişti; çift eklenen pasif kayıtlar silindi. Yeni ürün sayısı 127.",
+  "de": "DELTA-Duplikate: 26 Spieße mit Excel-Nummer, 3 Nummern laut Excel; doppelte inaktive Einträge entfernt."
+ },
+ {
   "id": "2026-12-08 18:51",
   "tr": "Eksik bilgi raporu: pasif (yeni) ürünler de görünür; «Göster: Önce eksikler / Hepsi (eksikler üstte)».",
   "de": "Bericht fehlende Angaben: auch inaktive (neue) Artikel; Anzeige «nur fehlende / alle»."
