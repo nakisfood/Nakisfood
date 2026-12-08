@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 09:59",
+  "tr": "Yeni: Yönetim → Bölge Kullanıcıları (sadece Bölge Hedef + Sevkiyat Planı görür, b1…b7 taşındı). Özel Kullanıcılar paneli Raporlar gibi kutular, İade Formları panelin içinde, şifre 🔑 ile açılır.",
+  "de": "Neu: Verwaltung → Regionsbenutzer (sehen nur Bölge-Ziele + Lieferplan, b1…b7 übernommen). Spezielle Benutzer als Kacheln wie Berichte, Retouren im Panel, Passwort per 🔑."
+ },
+ {
   "id": "2026-12-07 10:10",
   "tr": "Sol menü açık ve uçuk renklerle; ürün adı büyük, kutular belirgin (yeni sürüm üzerine).",
   "de": "Seitenmenü in hellen Pastellfarben; Artikelname groß, Eingabefelder kräftiger."

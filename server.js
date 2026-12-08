@@ -129,6 +129,7 @@ app.post('/login', express.json({ limit: '10kb' }), async (req, res) => {
       if (u && (u.h === pwHash(u.u, pw) || (u.np && uKey(u.u) === 'admin' && !pw))) ok = { u: u.u, ro: !!u.ro };
     }
     if (!ok) { await new Promise(r => setTimeout(r, 600)); return res.status(401).json({ ok: false }); }
+    refreshBolge();
     setSession(res, makeToken(ok.u, ok.ro)); res.json({ ok: true, u: uKey(ok.u) });
   } catch (e) { console.error(e); res.status(500).json({ ok: false }); }
 });
@@ -142,7 +143,11 @@ app.use((req, res, next) => {
 });
 const canWrite = (req, res) => { if (req.user.ro) { res.status(403).json({ code: 'permission_denied' }); return false; } return true; };
 /* Ahmet modülleri: OPOS + Bölge Hedef (moduller/ klasörü) */
-require('./moduller/moduller')(app, { pool, express, cleanPath, uKey, findFile });
+/* 08.12.: panelde açılan Bölge Kullanıcıları (kullanıcı kaydında «bolge» alanı) – modüller için önbellek */
+const BOLGE = new Map();
+async function refreshBolge() { try { const L = await loadUsers(); BOLGE.clear(); L.forEach(x => { if (x && x.bolge && uKey(x.u) !== 'admin') BOLGE.set(uKey(x.u), String(x.bolge)); }); } catch (e) { } }
+refreshBolge(); setInterval(refreshBolge, 30000);
+require('./moduller/moduller')(app, { pool, express, cleanPath, uKey, findFile, bolgeOf: k => BOLGE.get(uKey(k)) || null });
 
 // sürüm: index.html + shim.js içeriğinden; aynı kod yeniden başlarsa değişmez
 const APP_VER = (() => { try { const h = crypto.createHash('sha1'); ['index.html', 'shim.js', 'degisiklikler.json'].forEach(f => { try { h.update(fs.readFileSync(findFile('public', f))); } catch (e) { } }); return h.digest('hex').slice(0, 12); } catch (e) { return String(Date.now()); } })();
