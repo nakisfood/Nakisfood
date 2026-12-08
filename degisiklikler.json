@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 18:51",
+  "tr": "Eksik bilgi raporu: pasif (yeni) ürünler de görünür; «Göster: Önce eksikler / Hepsi (eksikler üstte)».",
+  "de": "Bericht fehlende Angaben: auch inaktive (neue) Artikel; Anzeige «nur fehlende / alle»."
+ },
+ {
   "id": "2026-12-08 18:24",
   "tr": "Ürün kartında Stok alanı (yetki: «Stok (görme / girme)»), Ürün Listesi'nde Stok sütunu. Satış birimi: Adet, Kg, Karton, Palet.",
   "de": "Bestandsfeld in der Artikelkarte (Recht «Bestand»), Spalte in der Liste. Verkaufseinheit: Stück, kg, Karton, Palette."
