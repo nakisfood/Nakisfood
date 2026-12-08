@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 13:28",
+  "tr": "Almanca kontrol: eksik çeviriler tamamlandı (fiyat listesi bildirimleri, liste KPI'ları, yetki açıklamaları, satış birimi).",
+  "de": "Deutsch-Prüfung: fehlende Übersetzungen ergänzt (Preislisten-Hinweise, Listen-Kennzahlen, Rechte-Beschreibungen, Verkaufseinheit)."
+ },
+ {
   "id": "2026-12-08 13:05",
   "tr": "Üst şeritten arama kutusu ve «+ Yeni Ürün» kaldırıldı; arama ana sayfada logonun altında (Ctrl K her yerde çalışır).",
   "de": "Suchfeld und «+ Neuer Artikel» aus der Kopfleiste entfernt; Suche auf der Startseite unter dem Logo (Strg K funktioniert überall)."
