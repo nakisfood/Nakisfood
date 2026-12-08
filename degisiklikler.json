@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 11:37",
+  "tr": "Özel ve Bölge Kullanıcıları: şifre her satırda görünür (👁); ✏️ Düzenle (ad değiştir), 🔑 Şifre değiştir, 🗑 Sil.",
+  "de": "Spezielle und Regionsbenutzer: Passwort sichtbar (👁); ✏️ Bearbeiten, 🔑 Passwort ändern, 🗑 Löschen."
+ },
+ {
   "id": "2026-12-08 11:29",
   "tr": "Bölge Kullanıcıları: şifre satırda görünür (👁), «Şifre değiştir» ve «Sil» açıkça yanında.",
   "de": "Regionsbenutzer: Passwort in der Zeile sichtbar (👁), «Passwort ändern» und «Löschen» direkt daneben."
