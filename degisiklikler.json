@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 17:57",
+  "tr": "Tarayıcı geri (←) tuşu: açık pencereleri (Afişler dahil) adım adım kapatır; ana sayfada «Programdan çıkmak istiyor musunuz?» diye sorar. Afiş klasör kartlarında adlar düzgün görünür.",
+  "de": "Browser-Zurück: schließt Fenster schrittweise; auf der Startseite Rückfrage «Programm verlassen?». Ordnernamen bei Plakaten wieder lesbar."
+ },
+ {
   "id": "2026-12-08 17:40",
   "tr": "Bölge kullanıcıları (depo, muhasebe…): «Çıkış» düğmesi artık doğrudan çıkış yapıyor.",
   "de": "Regionsbenutzer: «Abmelden» meldet jetzt direkt ab."
