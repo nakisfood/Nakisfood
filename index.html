@@ -11595,7 +11595,7 @@ i18nAdd({
     const keyOf = E => { const a = E.closest('[id]'); return (a ? a.id : '') + '>' + (E.id || E.className || E.tagName); };
     const isSw = c => c.matches && (c.matches('label') || c.querySelector) && !!c.querySelector('input[type=checkbox]') && c.tagName!=='TR';
     const apply = (E, q) => { const n = norm(String(q||'').trim()); [...E.children].forEach(c=>{ if(!isSw(c)) return; c.classList.toggle('npswhide', !!n && !norm(c.textContent||'').includes(n)); }); };
-    function scan(){ document.querySelectorAll('#npPick .pkchips, .replist, .npswset .chips, .lbside .lbsec, #toolBody .chips, .modal .chips, .ov .chips').forEach(E=>{
+    function scan(){ document.querySelectorAll('.replist, .npswset .chips, .lbside .lbsec, #toolBody .chips, .modal .chips, .ov .chips').forEach(E=>{
         if(E.matches(SKIP) || E.closest('table')) return; const kids = [...E.children].filter(isSw); if(kids.length < 15) return;
         const k = keyOf(E); let box = E.previousElementSibling; if(!(box && box.classList && box.classList.contains('npswq'))){ box = document.createElement('input'); box.className = 'npswq'; box.type = 'search'; box.placeholder = '🔎 ' + tr('Listede ara…'); box.value = VAL[k] || ''; E.before(box);
           box.addEventListener('input', ()=>{ VAL[k] = box.value; apply(E, box.value); }); box.addEventListener('keydown', e=>{ if(e.key==='Escape' && box.value){ e.stopPropagation(); e.preventDefault(); box.value = ''; VAL[k] = ''; apply(E, ''); } }); }
