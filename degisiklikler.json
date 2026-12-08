@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 14:22",
+  "tr": "Afişler: klasör ve afiş kartlarında 🗑 Sil (admin ve afiş kullanıcısı). Klasör silinince içindekiler bir üst klasöre taşınır.",
+  "de": "Plakate: 🗑 Löschen direkt auf Ordner- und Plakatkarten (Admin und Plakat-Benutzer)."
+ },
+ {
   "id": "2026-12-08 14:05",
   "tr": "Afiş kullanıcısı girişte menüyü bir an bile görmeden doğrudan Afişler'e geçer.",
   "de": "Plakat-Benutzer sehen beim Anmelden das Menü nicht mehr kurz aufblitzen."
