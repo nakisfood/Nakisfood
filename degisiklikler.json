@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 10:32",
+  "tr": "b1…b7 Özel Kullanıcılar'a geri döndü. Özel Kullanıcılar kutuları büyük ve ortada. Bölge kullanıcıları OPOS'u da görür; admin üç ekrana Bölge Kullanıcıları'ndan girer.",
+  "de": "b1…b7 wieder bei Speziellen Benutzern. Kacheln größer und zentriert. Regionsbenutzer sehen auch OPOS; Admin öffnet die drei Ansichten über Regionsbenutzer."
+ },
+ {
   "id": "2026-12-08 09:59",
   "tr": "Yeni: Yönetim → Bölge Kullanıcıları (sadece Bölge Hedef + Sevkiyat Planı görür, b1…b7 taşındı). Özel Kullanıcılar paneli Raporlar gibi kutular, İade Formları panelin içinde, şifre 🔑 ile açılır.",
   "de": "Neu: Verwaltung → Regionsbenutzer (sehen nur Bölge-Ziele + Lieferplan, b1…b7 übernommen). Spezielle Benutzer als Kacheln wie Berichte, Retouren im Panel, Passwort per 🔑."

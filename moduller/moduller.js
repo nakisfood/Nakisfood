@@ -19,9 +19,9 @@ module.exports = function install(app, { pool, express, cleanPath, uKey, findFil
   function access(user, mod) {
     const c = cfg(), k = uKey(user && user.u), L = a => (a || []).map(uKey);
     if (!k) return null;
-    /* 08.12.: panelde açılan «Bölge Kullanıcıları» → sadece Bölge Hedef + Sevkiyat Planı, kendi bölgesi */
+    /* 08.12.: panelde açılan «Bölge Kullanıcıları» → OPOS + Bölge Hedef + Sevkiyat Planı, kendi bölgesi */
     const pb = typeof bolgeOf === 'function' ? bolgeOf(k) : null;
-    if (pb) { if (mod === 'opos') return null; return { u: k, edit: false, regions: pb === '*' ? null : [normReg(pb)] }; }
+    if (pb) { return { u: k, edit: false, regions: pb === '*' ? null : [normReg(pb)] }; }
     const own = c.moduller && c.moduller[mod] && c.moduller[mod].duzenle;
     /* modüle özel düzenleyici (ör. sevk → mustafa): paneldeki «sadece görür» ayarından bağımsız */
     const edit = own ? L(own).includes(k) : (L(c.duzenle).includes(k) && !(user && user.ro));
