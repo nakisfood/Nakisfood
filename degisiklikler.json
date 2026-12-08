@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 14:53",
+  "tr": "Yetki: ürün kartında kullanıcı sadece yetkisi olan fiyat alanlarını görür (diğerleri gizli). «Şube Vakıf-Market Fiyat Karşılaştırma» menüsü sadece Fatura yükle yetkisi olanlara.",
+  "de": "Rechte: In der Artikelkarte sieht der Benutzer nur Preisfelder mit Berechtigung. «Filial-Preisvergleich» nur mit Recht «Rechnung hochladen»."
+ },
+ {
   "id": "2026-12-08 14:44",
   "tr": "Afiş kullanıcısı: başka yetkileri de varsa normal programı (verilen yetkilerle) ve Afişler'i görür; sadece Afiş yetkisi varsa yalnız Afişler.",
   "de": "Plakat-Benutzer mit weiteren Rechten sieht das normale Programm plus Plakate; nur mit Plakat-Recht nur die Plakate."

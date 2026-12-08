@@ -3472,7 +3472,18 @@ const canRaw = perm => !!me && perm!=='mof' && !['tedarik','stokgor','stokduz'].
 const EDIT_F = ['barkod','stok','ad','grup','koli','kdv','img','alis','maliyet','hedef','f1','f2','f3','f4','f5','f6','mof','son','tedarik','stokduz'];
 const canEdit = () => EDIT_F.some(can) || can('ekle');
 
-function lockModal(isEdit){
+/* 08.12.: ürün kartında yetkisi olmayan fiyat alanları hiç görünmez (admin ve «sadece görüntüleme» hepsini görür) */
+function npCardHide(){ try{ const all = !me || uKey(me.u)==='admin' || window.NP_RO;
+  const box = el => el ? (el.closest('tr') && el.closest('#overlay table') ? el.closest('tr') : (el.closest('label') || el)) : null;
+  const set = (id, on) => { const b = box($(id)); if(b) b.style.display = on ? '' : 'none'; };
+  set('f_alis', all || can('alis')); set('f_maliyet', all || can('maliyet')); set('f_son', all || can('son')); set('f_sonNet', all || can('son'));
+  if($('f_mof')) set('f_mof', all || can('mof'));
+  for(let i=1;i<=6;i++) set('fp'+i, all || can('f'+i));
+  const bb = $('npBasBox'); if(bb) bb.style.display = (all || can('maliyet') || can('hedef')) ? '' : 'none';
+  const ph = $('btnPHist'); if(ph) ph.style.display = (all || (can('alis') && can('maliyet') && [1,2,3,4,5,6].some(i=>can('f'+i)))) ? '' : 'none';
+  const anyP = all || ['alis','maliyet','son','f1','f2','f3','f4','f5','f6'].some(k=>can(k)); document.querySelectorAll('#overlay .section').forEach(h=>{ if(/Satış Fiyatları|Verkaufspreise/i.test(h.textContent)){ const t = h.nextElementSibling; if(!(all || [1,2,3,4,5,6].some(i=>can('f'+i)))){ h.style.display='none'; if(t) t.style.display='none'; } else { h.style.display=''; if(t) t.style.display=''; } } });
+}catch(e){} }
+function lockModal(isEdit){ setTimeout(npCardHide, 0);
   const isNew = !isEdit, ok = f => isNew ? can('ekle') : can(f);
   ['barkod','stok','ad','grup','koli','kdv','alis','maliyet','hedef','son'].forEach(f=>{ $('f_'+f).disabled = !ok(f); });
   $('f_basMal').disabled = !ok('maliyet'); $('f_hedefL').disabled = !ok('hedef');
@@ -10759,7 +10770,7 @@ i18nAdd({
       const prd = s.find(x=>x[0]==='prd'); if(prd){ prd[3] = prd[3].concat(dg); return s.filter(x=>x[3].length); }
       return s.filter(x=>x[3].length).concat([['diger','Diğer','c-gray',dg]]); }; }
   { const _hs4 = homeSections; homeSections = function(){ const s = _hs4.apply(this, arguments);
-      try{ const m = s.find(x=>x[0]==='mus'); if(m && !m[3].some(t=>t[1]==='Şube Vakıf-Market Fiyat Karşılaştırma')){ const i = m[3].findIndex(t=>t[1]==='Fiyat Karşılaştırma'); m[3].splice(i>=0 ? i+1 : m[3].length, 0, ['updown','Şube Vakıf-Market Fiyat Karşılaştırma',null,()=>openSubeVM()]); } }catch(e){}
+      try{ const m = s.find(x=>x[0]==='mus'); if(m && !m[3].some(t=>t[1]==='Şube Vakıf-Market Fiyat Karşılaştırma')){ const i = m[3].findIndex(t=>t[1]==='Fiyat Karşılaştırma'); m[3].splice(i>=0 ? i+1 : m[3].length, 0, ['updown','Şube Vakıf-Market Fiyat Karşılaştırma','fatyukle',()=>openSubeVM()]); } }catch(e){}
       return s; }; }
   /* 25.11.: Şube kullanıcısı (yetki «sube», admin değil): sadece Nakis Food logosu, (yetkiliyse) arama, dil, kullanıcı adı, Çıkış ve Şube ekranı */
   document.addEventListener('input', e=>{ const t = e.target; if(!t || !t.matches || !t.matches('[data-subeq]')) return; CMP.subeQ = t.value; const pos = t.selectionStart; TOOL.render(); const n = document.getElementById('subeQ'); if(n){ n.focus(); try{ n.setSelectionRange(pos, pos); }catch(_){} } }, true);
