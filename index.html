@@ -112,6 +112,7 @@
     const title = (html.match(/<title>([^<]*)<\/title>/i)||[])[1] || 'NakisPanel';
     const prev = html.replace(/<script>\s*window\.onload\s*=\s*(function\(\)\s*\{[\s\S]*?print\(\)[\s\S]*?\}|\(\)\s*=>[\s\S]*?print\(\)[^<]*?);?\s*<\/script>/gi, '');
     pr.innerHTML = `<div class="w"><div class="h"><b>${escH(title)}</b><span style="font-size:12px;color:#6b7785">${escH(t('printHint'))}</span><button class="p" data-pr="pdf">${t('dlpdf')}</button><button data-pr="dl">${t('dlhtml')}</button><button data-pr="x">${t('close')}</button></div><iframe sandbox="allow-same-origin allow-scripts"></iframe></div>`;
+    { const fr0 = pr.querySelector('iframe'); fr0.onload = () => { try{ (window.npAlignTh||function(){})(fr0.contentDocument); }catch(_){} }; }
     pr.querySelector('iframe').srcdoc = prev; pr.classList.add('open');
     pr.onclick = async e => { const b = e.target.closest('[data-pr]'); if(!b) return; if(b.dataset.pr==='x'){ pr.classList.remove('open'); return; }
       if(b.dataset.pr==='pdf'){ if(b.disabled) return; b.disabled = true; const old = b.textContent; b.textContent = t('pdfbusy'); setBadge(t('pdfbusy'));
@@ -130,6 +131,7 @@
     try{
       await new Promise(r=>{ fr.onload = r; fr.srcdoc = clean; });
       const w = fr.contentWindow, d = fr.contentDocument;
+      try{ (window.npAlignTh||function(){})(d); }catch(_){}
       ['npLibH2C','npLibPdf'].forEach(id=>{ const src = document.getElementById(id); if(src){ const sc = d.createElement('script'); sc.text = src.textContent; d.head.appendChild(sc); } });
       if(!w.html2canvas || !w.jspdf) throw new Error('PDF kütüphanesi yüklenemedi');
       try{ await d.fonts.ready; }catch(e){}
@@ -3134,10 +3136,18 @@ function reportPdf(){
   if(!w){ alert('Açılır pencere engellendi. Lütfen tarayıcıda bu sayfa için açılır pencerelere izin verin.'); return; }
   w.document.open(); w.document.write(html); w.document.close();
 }
+
+/* 08.12.: tüm çıktılarda başlık, altındaki verinin hizasına uyar (sayı sağda ise başlık da sağda) */
+function npAlignTh(d){ try{ if(!d || !d.querySelectorAll) return; const w = d.defaultView || window;
+  d.querySelectorAll('table').forEach(t=>{ const hr = t.tHead ? [...t.tHead.rows].pop() : null; if(!hr) return; if([...hr.cells].some(c=>c.colSpan>1)) return;
+    const body = [...(t.tBodies[0]?.rows||[])].filter(r=>r.cells.length===hr.cells.length).slice(0,30); if(!body.length) return;
+    [...hr.cells].forEach((th,i)=>{ const cnt = {}; body.forEach(r=>{ const td = r.cells[i]; if(!td || !String(td.textContent).trim()) return; let a = w.getComputedStyle(td).textAlign; if(a==='end') a='right'; if(a==='start'||a==='justify') a='left'; cnt[a] = (cnt[a]||0)+1; });
+      const best = Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]; if(best==='right' || best==='center') th.style.setProperty('text-align', best, 'important'); }); }); }catch(_){} }
 /* ---- ortak ön izleme penceresi: Excel / PDF indirmeden önce gösterilir ---- */
 function openPreview(o){
   $('prevTtl').textContent = o.title || tr('Ön İzleme');
   $('prevInfo').textContent = o.info || '';
+  $('prevFrame').onload = function(){ try{ npAlignTh(this.contentDocument); }catch(_){} };
   $('prevFrame').srcdoc = o.html;
   const bx = $('prevXlsx'), bp = $('prevPdf'), bb = $('prevBack');
   bx.hidden = !o.xlsx || (o.xlsxPerm && !can(o.xlsxPerm));
