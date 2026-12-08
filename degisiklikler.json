@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 19:38",
+  "tr": "Raporlar: «Ürün kontrolü» → «Eksik ürünler»; eksik türüne göre ayrı satırlar (satış fiyatı, barkod, grup, resim, başlangıç Vakıf) + Hepsi. «Satılmayan ürünler» Satış kârı'na taşındı.",
+  "de": "Berichte: «Fehlende Angaben» mit Zeilen je Art + Alle; «Nicht verkaufte Artikel» unter Verkaufsgewinn."
+ },
+ {
   "id": "2026-12-08 19:33",
   "tr": "Ürün Listesi seçim ekranında gruplar üstündeki arama kutusu kaldırıldı.",
   "de": "Suchfeld über den Gruppen in der Produktlisten-Auswahl entfernt."
