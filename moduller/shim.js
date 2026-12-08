@@ -131,16 +131,19 @@
     who.textContent = '👤 ' + (C.u || '?') + (C.regions ? ' · ' + C.regions.join(', ') : ' · tüm Bölgeler');
     who.style.cssText = 'position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483000;background:rgba(15,23,36,.85);color:#fff;font:600 12px system-ui,sans-serif;padding:6px 12px;border-radius:999px;pointer-events:none';
     document.body.appendChild(who);
-    /* kırmızı «Ana sayfa» düğmesi (OPOS) → portal ana sayfası */
-    const back = document.getElementById('ptBack');
-    if (back) { back.onclick = home; back.title = 'NakisPanel'; }
-    else if (!document.querySelector('.nf-home')) {
-      /* Hedef'te böyle bir düğme yok: aynı görünümde sol üstte ekle */
-      const a = document.createElement('a');
-      a.href = '/'; a.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Ana sayfa';
-      a.style.cssText = 'position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#e32a31,#b5121a);color:#fff;font:700 13.5px/1 Montserrat,system-ui,sans-serif;padding:10px 18px 10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(217,35,43,.35)';
-      document.body.appendChild(a);
-    }
+    /* 08.12.: üç sayfada aynı: altta ortada «← Geri» + «⌂ Ana sayfa»; Ana sayfa → Bölge ekranı (admin: Bölge Kullanıcıları) */
+    const ph = document.getElementById('ptBack'); if (ph) ph.style.display = 'none';
+    document.querySelectorAll('.nf-home').forEach(x => { x.style.display = 'none'; });
+    const goHome = () => { location.href = (String(C.u || '').toLowerCase() === 'admin') ? '/#bolge' : '/'; };
+    const bar = document.createElement('div'); bar.id = 'npModBar';
+    bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;gap:10px;padding:8px;background:rgba(255,255,255,.92);border:1px solid #e3e8f0;border-radius:999px;box-shadow:0 6px 20px rgba(15,23,42,.18);backdrop-filter:blur(6px)';
+    const mk = (txt, fn, red) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.onclick = e => { e.preventDefault(); fn(); };
+      b.style.cssText = 'border:0;border-radius:999px;padding:10px 20px;font:700 14px/1 Montserrat,system-ui,sans-serif;cursor:pointer;' + (red ? 'background:linear-gradient(135deg,#e32a31,#b5121a);color:#fff' : 'background:#fff;color:#1e293b;border:2px solid #cbd3df'); return b; };
+    bar.appendChild(mk('← Geri', () => { if (history.length > 1) history.back(); else goHome(); }, false));
+    bar.appendChild(mk('⌂ Ana sayfa', goHome, true));
+    document.body.appendChild(bar);
+    /* alttaki çubuk hiçbir yazının üstüne binmesin: sayfanın altına boşluk */
+    const pad = document.createElement('style'); pad.textContent = 'body{padding-bottom:90px!important}'; document.head.appendChild(pad);
     if (C.mod === 'opos' && !location.hash) { /* doğrudan konsola */ const b = document.getElementById('ptAcik'); if (b) b.click(); }
   };
 })();
