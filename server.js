@@ -129,8 +129,8 @@ app.post('/login', express.json({ limit: '10kb' }), async (req, res) => {
       if (u && (u.h === pwHash(u.u, pw) || (u.np && uKey(u.u) === 'admin' && !pw))) ok = { u: u.u, ro: !!u.ro };
     }
     if (!ok) { await new Promise(r => setTimeout(r, 600)); return res.status(401).json({ ok: false }); }
-    refreshBolge();
-    setSession(res, makeToken(ok.u, ok.ro)); res.json({ ok: true, u: uKey(ok.u) });
+    await refreshBolge();
+    setSession(res, makeToken(ok.u, ok.ro)); res.json({ ok: true, u: uKey(ok.u), b: BOLGE.has(uKey(ok.u)) });
   } catch (e) { console.error(e); res.status(500).json({ ok: false }); }
 });
 app.get('/logout', (req, res) => { res.setHeader('Set-Cookie', `np_s=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure() ? '; Secure' : ''}`); res.redirect('/login'); });

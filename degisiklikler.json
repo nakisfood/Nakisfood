@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 11:42",
+  "tr": "Bölge kullanıcıları girişte programı bir an bile görmeden doğrudan kendi ekranına geçer.",
+  "de": "Regionsbenutzer sehen beim Anmelden das Programm nicht mehr kurz aufblitzen."
+ },
+ {
   "id": "2026-12-08 11:37",
   "tr": "Özel ve Bölge Kullanıcıları: şifre her satırda görünür (👁); ✏️ Düzenle (ad değiştir), 🔑 Şifre değiştir, 🗑 Sil.",
   "de": "Spezielle und Regionsbenutzer: Passwort sichtbar (👁); ✏️ Bearbeiten, 🔑 Passwort ändern, 🗑 Löschen."

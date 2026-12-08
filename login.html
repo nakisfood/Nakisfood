@@ -31,7 +31,7 @@ eye.onmousedown=ev=>ev.preventDefault();eye.onclick=()=>{const sh=p.type==='pass
 f.onsubmit=async ev=>{ev.preventDefault();b.disabled=true;e.textContent='';
  try{const r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:u.value,p:p.value})});
   const j=await r.json().catch(()=>({}));
-  if(r.ok&&j.ok){try{sessionStorage.setItem('nakis_oturum_v1',j.u)}catch(x){}location.href='/';return;}
+  if(r.ok&&j.ok){try{sessionStorage.setItem('nakis_oturum_v1',j.u);if(j.b)localStorage.setItem('np_bgflag','1');else localStorage.removeItem('np_bgflag')}catch(x){}location.href='/';return;}
   e.textContent=T[L].bad;p.value='';p.focus();}
  catch(x){e.textContent=T[L].net;}b.disabled=false;};
 </script></body></html>
