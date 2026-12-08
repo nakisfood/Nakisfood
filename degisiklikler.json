@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 11:29",
+  "tr": "Bölge Kullanıcıları: şifre satırda görünür (👁), «Şifre değiştir» ve «Sil» açıkça yanında.",
+  "de": "Regionsbenutzer: Passwort in der Zeile sichtbar (👁), «Passwort ändern» und «Löschen» direkt daneben."
+ },
+ {
   "id": "2026-12-08 11:03",
   "tr": "Bölge kullanıcıları veri yükleyici (bölge seçimi yok, hepsini görür). OPOS, Bölge Hedef ve Sevkiyat Planı'nda altta ortada «← Geri» ve «⌂ Ana sayfa»; Ana sayfa bölge ekranına döner.",
   "de": "Regionsbenutzer = Daten-Uploader (alle Regionen). In OPOS, Bölge-Ziele und Lieferplan unten mittig «← Zurück» und «⌂ Startseite»."
