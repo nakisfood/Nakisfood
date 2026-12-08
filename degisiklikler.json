@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 18:24",
+  "tr": "Ürün kartında Stok alanı (yetki: «Stok (görme / girme)»), Ürün Listesi'nde Stok sütunu. Satış birimi: Adet, Kg, Karton, Palet.",
+  "de": "Bestandsfeld in der Artikelkarte (Recht «Bestand»), Spalte in der Liste. Verkaufseinheit: Stück, kg, Karton, Palette."
+ },
+ {
   "id": "2026-12-08 17:57",
   "tr": "Tarayıcı geri (←) tuşu: açık pencereleri (Afişler dahil) adım adım kapatır; ana sayfada «Programdan çıkmak istiyor musunuz?» diye sorar. Afiş klasör kartlarında adlar düzgün görünür.",
   "de": "Browser-Zurück: schließt Fenster schrittweise; auf der Startseite Rückfrage «Programm verlassen?». Ordnernamen bei Plakaten wieder lesbar."
