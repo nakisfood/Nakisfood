@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 10:46",
+  "tr": "Şikayet ve Öneri tek yerde: kullanıcıda «Şikayet ve Önerileriniz», adminde «Şikayet ve Öneriler». Admin her kaydı 🗑 ile silebilir; Özel Kullanıcılar'da «🧹 Verilerini temizle».",
+  "de": "Beschwerden & Vorschläge zusammengeführt. Admin kann Einträge löschen; «🧹 Daten leeren» je Benutzer."
+ },
+ {
   "id": "2026-12-08 10:32",
   "tr": "b1…b7 Özel Kullanıcılar'a geri döndü. Özel Kullanıcılar kutuları büyük ve ortada. Bölge kullanıcıları OPOS'u da görür; admin üç ekrana Bölge Kullanıcıları'ndan girer.",
   "de": "b1…b7 wieder bei Speziellen Benutzern. Kacheln größer und zentriert. Regionsbenutzer sehen auch OPOS; Admin öffnet die drei Ansichten über Regionsbenutzer."
