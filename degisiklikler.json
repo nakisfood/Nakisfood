@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 15:02",
+  "tr": "Ürün Listesi ve kartta yetkisiz fiyat sütunları gizli; Son Satış herkese görünür. Grafik: sadece resim değiştirir + Afişler.",
+  "de": "Produktliste und -karte zeigen nur berechtigte Preise; Endpreis für alle sichtbar. Grafik: nur Bilder ändern + Plakate."
+ },
+ {
   "id": "2026-12-08 14:53",
   "tr": "Yetki: ürün kartında kullanıcı sadece yetkisi olan fiyat alanlarını görür (diğerleri gizli). «Şube Vakıf-Market Fiyat Karşılaştırma» menüsü sadece Fatura yükle yetkisi olanlara.",
   "de": "Rechte: In der Artikelkarte sieht der Benutzer nur Preisfelder mit Berechtigung. «Filial-Preisvergleich» nur mit Recht «Rechnung hochladen»."

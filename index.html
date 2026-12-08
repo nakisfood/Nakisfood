@@ -166,7 +166,7 @@
   window.print = function(){};
 
   /* ---------------- 3) GEMEINSAME DATEN ---------------- */
-  const SH = /^nakis_(urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
+  const SH = /^nakis_(urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_grafik_0812|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
   const isSh = k => SH.test(String(k)); window.npIsSh = isSh;
   const RAW_SET = Storage.prototype.setItem, RAW_REM = Storage.prototype.removeItem, RAW_GET = Storage.prototype.getItem;
   const LS = (()=>{ try{ const s = window.localStorage; RAW_SET.call(s,'np_t','1'); RAW_REM.call(s,'np_t'); return s; }catch(e){ return null; } })();
@@ -1964,7 +1964,14 @@ function lvPopRender(){
 function lvChip(){ const tr = x => typeof window.tr==='function' ? window.tr(x) : x; const r = LV.rng, on = r && r.k && (num(r.min)!=null || num(r.max)!=null);
   $('lvRngChip').innerHTML = on ? `<span class="lvchip" title="${esc(tr('Fiyat aralığı filtresi'))}">${esc(tr(rngLab(r.k)))}: ${r.min?esc(r.min):'…'} – ${r.max?esc(r.max):'…'} ${/^m\d$/.test(r.k)?'%':'€'} <b data-lva="rngclr">✕</b></span>` : '';
   $('btnLv').textContent = `⚙ ${tr('Fiyatlar & sütunlar')} (${LV.lv.length})`; }
-function listCols(){
+/* 08.12.: Ürün Listesi – kullanıcı sadece yetkisi olan fiyat sütunlarını görür (admin / sadece görüntüleme hepsini) */
+function npColOk(c){ try{ if(!me || uKey(me.u)==='admin' || window.NP_RO) return true; const k = c.k;
+  if(k==='alis') return can('alis'); if(k==='maliyet') return can('maliyet'); if(k==='son' || k==='sonnet') return true;   /* Son Satış herkes görür; değiştirmek «Son Satış» yetkisiyle */
+  if(['hedef','hedefm','basmal','hedefl','hpk','hpm','hgk','hgm','hdk','hdm','hneed'].includes(k)) return can('hedef') && can('maliyet');
+  if(c.L!=null){ const pOk = c.L===7 ? true : can('f'+c.L); return c.m==='p' ? pOk : (pOk && can('maliyet')); }
+  return true; }catch(e){ return true; } }
+function listCols(){ return listCols0().filter(npColOk); }
+function listCols0(){
   const L = lvPick(), has = m => LV.met.includes(m), B = new Set(LV.base||[]), lab = k => (LV_BASE.find(x=>x[0]===k)||[k,k])[1];
   const out = [];
   if(B.has('akt')) out.push({k:'akt'}); if(B.has('img')) out.push({k:'img'});
@@ -1989,7 +1996,7 @@ function listCols(){
   return out;
 }
 function renderHead(){
-  const sig = [JSON.stringify(LV.lv)+LV.met.join('')+(LV.base||[]).join(','),discBase,levelNames.join('|'),(typeof LANG!=='undefined'?LANG:'')].join('#');
+  const sig = [JSON.stringify(LV.lv)+LV.met.join('')+(LV.base||[]).join(','),discBase,levelNames.join('|'),(typeof LANG!=='undefined'?LANG:''),(typeof me!=='undefined' && me ? me.u + ':' + (me.p||[]).join(',') : '')].join('#');
   if(sig===headSig) return; headSig = sig;
   const H = listCols().map(c=>{ const n = c.L ? esc(lvNm(c.L)) : '';
     if(c.x) return [c.k, esc(c.h), c.n ? 'num' : ''];
@@ -2077,8 +2084,8 @@ function render(){
   $('stats').innerHTML = `
     <div class="stat"><b>${list.length}</b><span>Ürün (filtreli)</span></div>
     <div class="stat"><b>${products.length-nP} <span style="color:var(--muted);font-weight:400">/</span> <span style="color:#8a939c">${nP}</span></b><span>Aktif / Pasif ürün</span></div>
-    ${LV.met.includes('m') || !LV.met.includes('c') ? LL.map(L=>`<div class="stat"><b>${fmtP(avg(col(L,'myMargin')))}</b><span title="Ort. Nakset Kar Marjı (${esc(L===7?'Son Satış':dan(lvName(L)))})">${esc(L===7?tr('Son Satış'):lvName(L))} · ${esc(tr('Nakset marjı'))}</span></div>`).join('') : ''}
-    ${LV.met.includes('c') ? LL.filter(L=>L!==7).map(L=>`<div class="stat"><b>${fmtP(avg(col(L,'cuMargin')))}</b><span title="Ort. ${esc(lvName(L))} kar marjı (son satışa göre)">${esc(lvName(L))} · ${esc(tr('müşteri marjı'))}</span></div>`).join('') : ''}
+    ${LV.met.includes('m') || !LV.met.includes('c') ? LL.filter(L=>npColOk({L, m:'m'})).map(L=>`<div class="stat"><b>${fmtP(avg(col(L,'myMargin')))}</b><span title="Ort. Nakset Kar Marjı (${esc(L===7?'Son Satış':dan(lvName(L)))})">${esc(L===7?tr('Son Satış'):lvName(L))} · ${esc(tr('Nakset marjı'))}</span></div>`).join('') : ''}
+    ${LV.met.includes('c') ? LL.filter(L=>L!==7 && npColOk({L, m:'c'})).map(L=>`<div class="stat"><b>${fmtP(avg(col(L,'cuMargin')))}</b><span title="Ort. ${esc(lvName(L))} kar marjı (son satışa göre)">${esc(lvName(L))} · ${esc(tr('müşteri marjı'))}</span></div>`).join('') : ''}
     <div class="stat lossbtn${lossOnly?' on':''}" id="statLoss" title="Tıklayın: sadece zararına satılan ürünleri göster"><b style="color:${negs?'var(--bad)':'inherit'}">${negs}</b><span>Zararına satılan ürün ${lossOnly?'· filtre açık ✕':'· göster'}</span></div>`;
   requestAnimationFrame(fitTable);
 }
@@ -3476,7 +3483,7 @@ const canEdit = () => EDIT_F.some(can) || can('ekle');
 function npCardHide(){ try{ const all = !me || uKey(me.u)==='admin' || window.NP_RO;
   const box = el => el ? (el.closest('tr') && el.closest('#overlay table') ? el.closest('tr') : (el.closest('label') || el)) : null;
   const set = (id, on) => { const b = box($(id)); if(b) b.style.display = on ? '' : 'none'; };
-  set('f_alis', all || can('alis')); set('f_maliyet', all || can('maliyet')); set('f_son', all || can('son')); set('f_sonNet', all || can('son'));
+  set('f_alis', all || can('alis')); set('f_maliyet', all || can('maliyet')); set('f_son', true); set('f_sonNet', true);
   if($('f_mof')) set('f_mof', all || can('mof'));
   for(let i=1;i<=6;i++) set('fp'+i, all || can('f'+i));
   const bb = $('npBasBox'); if(bb) bb.style.display = (all || can('maliyet') || can('hedef')) ? '' : 'none';
@@ -13495,6 +13502,10 @@ window.NP_TUR_SEED = [["2026-12-02","TUR YOK","Bendi GmbH, Nakset Duisburg, Roqq
   /* modül sayfalarındaki «Ana sayfa» → admin için Bölge Kullanıcıları ekranı (/#bolge) */
   { const t = setInterval(()=>{ try{ if(location.hash!=='#bolge'){ clearInterval(t); return; } if(typeof me==='undefined' || !me || document.body.classList.contains('locked')) return; clearInterval(t);
       history.replaceState(null, '', location.pathname + location.search); if(uKey(me.u)==='admin') setTimeout(()=>window.openBolgeUsers(), 300); }catch(_){} }, 400); }
+  /* tek seferlik (08.12., Sedat'ın isteği): Grafik → sadece Afişler + ürün resmi; Son Satış'ı görür, başka hiçbir şeyi değiştiremez */
+  setInterval(()=>{ try{ if(typeof me==='undefined' || !me || uKey(me.u)!=='admin' || document.body.classList.contains('locked') || window.NP_RO) return;
+    if(typeof npSyncState==='function' && !(npSyncState()||{}).db) return; if(localStorage.getItem('nakis_mig_grafik_0812')) return;
+    const g = users.find(x=>uKey(x.u)==='grafik'); if(g){ g.p = ['afis','img']; delete g.ro; persistUsers(); } localStorage.setItem('nakis_mig_grafik_0812', new Date().toISOString()); }catch(e){} }, 3000);
   /* ---- tek seferlik geri alma: b1…b7 özel kullanıcı olarak kalır (08.12. taşıma hatası) ---- */
   setInterval(()=>{ try{ if(typeof me==='undefined' || !me || uKey(me.u)!=='admin' || document.body.classList.contains('locked') || window.NP_RO) return;
     if(typeof npSyncState==='function' && !(npSyncState()||{}).db) return; if(localStorage.getItem('nakis_mig_bolgegeri_0812')) return;
