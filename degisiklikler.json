@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 12:21",
+  "tr": "Tur: manuel müşteri eklerken yazmaya başlayınca mevcut müşteriler listelenir; listede yoksa yazdığınız ad eklenir.",
+  "de": "Tour: beim manuellen Kunden erscheinen beim Tippen vorhandene Kunden; sonst wird der getippte Name übernommen."
+ },
+ {
   "id": "2026-12-08 12:14",
   "tr": "Tur: Nafia Market 14.12.2026 haftasından itibaren (Çar + Cmt); Köln Divan Imbis 10.12'den de kaldırıldı.",
   "de": "Tour: Nafia Market ab Woche 14.12.2026 (Mi + Sa); Köln Divan Imbis auch am 10.12. entfernt."
