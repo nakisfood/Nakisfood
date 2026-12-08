@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 19:47",
+  "tr": "Ürün Listesi → PDF / Excel: önce hangi sütunların olacağı mavi aç/kapa ile seçilir (hatırlanır), sonra Görünüm, PDF veya Excel.",
+  "de": "Produktliste → PDF / Excel: zuerst Spalten wählen (gemerkt), dann Ansicht, PDF oder Excel."
+ },
+ {
   "id": "2026-12-08 19:38",
   "tr": "Raporlar: «Ürün kontrolü» → «Eksik ürünler»; eksik türüne göre ayrı satırlar (satış fiyatı, barkod, grup, resim, başlangıç Vakıf) + Hepsi. «Satılmayan ürünler» Satış kârı'na taşındı.",
   "de": "Berichte: «Fehlende Angaben» mit Zeilen je Art + Alle; «Nicht verkaufte Artikel» unter Verkaufsgewinn."
