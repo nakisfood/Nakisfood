@@ -13015,14 +13015,15 @@ window.NP_TUR_SEED = [["2026-12-02","TUR YOK","Bendi GmbH, Nakset Duisburg, Roqq
     const rows = keep(build(window.NP_TUR_SEED||[]), old); tSet({v:2, at:new Date().toISOString(), rows, reps:(D && D.reps) || {}}); }
   setInterval(()=>{ try{ if(!document.body.classList.contains('locked')) seed(); }catch(_){} }, 4000);
   document.addEventListener('change', e=>{ const t = e.target; if(t && t.dataset && t.dataset.tumd) TU.md = t.value; }, true);
-  /* 08.12.: Köln Divan Imbis sadece Fortuna Eck olan günlerde; Nafia Market her Çarşamba + Cumartesi (her hafta) */
-  const REC = [{m:'Nafia Market', wd:[3,6]}];
+  /* 08.12.: Köln Divan Imbis sadece Fortuna Eck olan günlerde; Nafia Market 14.12.2026'dan itibaren her Çarşamba + Cumartesi */
+  const REC = [{m:'Nafia Market', wd:[3,6], from:'2026-12-14'}];
   function fix(){ if(!adm()) return; try{ const ss = window.npSyncState && window.npSyncState(); if(window.NP_RAILWAY && ss && !ss.db) return; }catch(_){}
     const D = tGet(); if(!D || D.v!==2) return; let ch = false;
     { const fd = new Set(D.rows.filter(r=>r.cat==='dis' && /fortuna\s*eck/i.test(r.m)).map(r=>r.d)); const n0 = D.rows.length;   /* Excel'le yeni plan gelse de kural geçerli; elle eklenenlere dokunulmaz */
-      D.rows = D.rows.filter(r=>!(r.cat==='dis' && /k(ö|o)ln\s*divan/i.test(r.m) && !fd.has(r.d) && !r.ar && !r.s && !r.a && !r.man)); if(D.rows.length!==n0) ch = true; }
+      D.rows = D.rows.filter(r=>!(r.cat==='dis' && /k(ö|o)ln\s*divan/i.test(r.m) && !fd.has(r.d) && ((!r.ar && !r.s && !r.a) || r.d==='2026-12-10') && !r.man)); if(D.rows.length!==n0) ch = true; }
     const end = addD(today(), 400), have = new Set(D.rows.map(keyOf));
-    REC.forEach(x=>{ for(let d = START; d <= end; d = addD(d, 1)){ const wd = new Date(d + 'T12:00:00').getDay(); if(!x.wd.includes(wd)) continue; const r = {id:rid(), d, cat:'dis', tur:'', m:x.m, ar:false, s:'', a:'', rec:true}; if(have.has(keyOf(r))) continue; D.rows.push(r); have.add(keyOf(r)); ch = true; } });
+    REC.forEach(x=>{ const n0 = D.rows.length; D.rows = D.rows.filter(r=>!(r.rec && norm(r.m)===norm(x.m) && r.d < x.from && !r.ar && !r.s && !r.a)); if(D.rows.length!==n0) ch = true; });
+    REC.forEach(x=>{ for(let d = x.from || START; d <= end; d = addD(d, 1)){ const wd = new Date(d + 'T12:00:00').getDay(); if(!x.wd.includes(wd)) continue; const r = {id:rid(), d, cat:'dis', tur:'', m:x.m, ar:false, s:'', a:'', rec:true}; if(have.has(keyOf(r))) continue; D.rows.push(r); have.add(keyOf(r)); ch = true; } });
     if(ch) tSet(D); }
   setInterval(()=>{ try{ if(!document.body.classList.contains('locked')) fix(); }catch(_){} }, 5000);
 
