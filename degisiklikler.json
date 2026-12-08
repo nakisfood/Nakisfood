@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-08 14:05",
+  "tr": "Afiş kullanıcısı girişte menüyü bir an bile görmeden doğrudan Afişler'e geçer.",
+  "de": "Plakat-Benutzer sehen beim Anmelden das Menü nicht mehr kurz aufblitzen."
+ },
+ {
   "id": "2026-12-08 13:54",
   "tr": "Yeni yetki «Afiş kullanıcısı»: girince sadece Afişler açılır, afiş ve video yükler; programın başka yerini görmez.",
   "de": "Neues Recht «Plakat-Benutzer»: sieht nach der Anmeldung nur Plakate, lädt Plakate und Videos hoch; sonst nichts."

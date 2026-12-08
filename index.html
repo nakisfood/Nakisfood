@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr" translate="no">
-<head><script src="/shim.js"></script><script>try{if(localStorage.getItem('np_bgflag')==='1')document.documentElement.classList.add('npbgpre')}catch(e){}</script><style>html.npbgpre body>*:not(#npBgHome){visibility:hidden!important}html.npbgpre body{background:#f4f7fb!important}</style>
+<head><script src="/shim.js"></script><script>try{if(localStorage.getItem('np_bgflag')==='1')document.documentElement.classList.add('npbgpre');if(localStorage.getItem('np_afflag')==='1')document.documentElement.classList.add('npafpre')}catch(e){}</script><style>html.npafpre #sNav,html.npafpre #sbTog,html.npafpre #home,html.npafpre header .naksetmark{display:none!important}html.npafpre body{--sbw:0px}html.npafpre main{margin-left:0!important}</style><style>html.npbgpre body>*:not(#npBgHome){visibility:hidden!important}html.npbgpre body{background:#f4f7fb!important}</style>
 <meta name="google" content="notranslate">
 <style id="npBootCss">
 #npLoad{position:fixed;inset:0;z-index:2147483000;background:#f5f6f9;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;font:15px "Segoe UI",system-ui,sans-serif;color:#4a5568}
@@ -13418,7 +13418,9 @@ window.NP_TUR_SEED = [["2026-12-02","TUR YOK","Bendi GmbH, Nakset Duisburg, Roqq
   const afApply = () => { const on = afisOnly(); document.body.classList.toggle('afisonly', on); if(on && !(typeof _toolTitle!=='undefined' && _toolTitle===tr('Afişler') && $('toolOv') && $('toolOv').classList.contains('open'))){ try{ openAfis(); }catch(_){} } };
   { const _sh = showHome; showHome = function(){ if(afisOnly()){ document.body.classList.add('afisonly'); try{ return openAfis(); }catch(_){ } } return _sh.apply(this, arguments); }; }
   { const _ss2 = startSession; startSession = function(){ const r = _ss2.apply(this, arguments); try{ setTimeout(afApply, 50); }catch(_){} return r; }; }
-  setInterval(()=>{ try{ if(document.body.classList.contains('locked')) { document.body.classList.remove('afisonly'); return; } if(afisOnly()) afApply(); else document.body.classList.remove('afisonly'); }catch(_){} }, 1200);
+  { const t0 = Date.now(); setInterval(()=>{ try{ const H = document.documentElement, hasMe = typeof me!=='undefined' && !!me;
+      if(document.body.classList.contains('locked')) { document.body.classList.remove('afisonly'); if(Date.now()-t0 > 6000) H.classList.remove('npafpre'); return; }
+      if(afisOnly()) afApply(); else { document.body.classList.remove('afisonly'); if(hasMe && (uKey(me.u)==='admin' || (me.p||[]).length || Date.now()-t0 > 2500)){ H.classList.remove('npafpre'); try{ localStorage.removeItem('np_afflag'); }catch(_){} } } }catch(_){} }, 200); }
   const REG = ['B1','B2','B3','B4','B5','B6','B7'];
   const isBolge = u => !!(u && u.bolge && uKey(u.u)!=='admin');
   window.npIsBolge = () => typeof me!=='undefined' && isBolge(me);
@@ -13471,7 +13473,7 @@ window.NP_TUR_SEED = [["2026-12-02","TUR YOK","Bendi GmbH, Nakset Duisburg, Roqq
   box.addEventListener('click', e=>{ const g = e.target.closest('[data-bggo]'); if(g){ location.href = g.dataset.bggo; return; } if(e.target.closest('[data-bgout]')){ const lo = $('btnLogout'); if(lo) lo.click(); else location.href = '/logout'; } });
   const apply = () => { const on = window.npIsBolge(); document.body.classList.toggle('bolgeonly', on); if(on){ bgRender(); try{ document.querySelectorAll('.overlay.open').forEach(o=>o.classList.remove('open')); }catch(_){} } };
   const _ss = startSession; startSession = function(u){ const r = _ss.apply(this, arguments); try{ apply(); }catch(e){} return r; };
-  const _lo = logout; logout = function(){ document.body.classList.remove('bolgeonly'); document.documentElement.classList.remove('npbgpre'); try{ localStorage.removeItem('np_bgflag'); }catch(_){} return _lo.apply(this, arguments); };
+  const _lo = logout; logout = function(){ document.body.classList.remove('bolgeonly'); document.documentElement.classList.remove('npbgpre','npafpre'); try{ localStorage.removeItem('np_bgflag'); localStorage.removeItem('np_afflag'); }catch(_){} return _lo.apply(this, arguments); };
   { const t0 = Date.now(); setInterval(()=>{ try{ const on = window.npIsBolge(); if(document.body.classList.contains('bolgeonly') !== on) apply();
       const H = document.documentElement; if(H.classList.contains('npbgpre')){ const hasMe = typeof me!=='undefined' && !!me;
         if(hasMe && !on && (Date.now()-t0 > 2500 || (me.p||[]).length || uKey(me.u)==='admin')){ H.classList.remove('npbgpre'); try{ localStorage.removeItem('np_bgflag'); }catch(_){} }
