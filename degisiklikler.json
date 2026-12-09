@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-09 14:00",
+  "tr": "Cariler: ⧉ Kopyala (listede, kartta) ve yeni caride «Başka cariden kopyala». Kartta ← Geri cari listesine döner. Listede Yorum ayrı sütun. İç kimlik hatası düzeltildi.",
+  "de": "Partner: ⧉ Kopieren und «Von anderem Partner kopieren». ← Zurück in der Karte führt zur Partnerliste. Kommentar als eigene Spalte. Interner ID-Fehler behoben."
+ },
+ {
   "id": "2026-12-09 13:00",
   "tr": "Cariler: Önizle / PDF / Excel – sütun seçimi, Hepsi, hazır şablonlar (adını siz verirsiniz, Excel'den de alınır). Ürün Listesi PDF/Excel'de de hazır şablon. Almanca çeviri eksikleri tamamlandı.",
   "de": "Partner: Vorschau / PDF / Excel – Spaltenauswahl, Alle, Vorlagen (eigener Name, auch aus Excel). Vorlagen auch in der Produktliste. Fehlende deutsche Übersetzungen ergänzt."
