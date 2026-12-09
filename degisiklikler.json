@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-09 15:55",
+  "tr": "Cariler: karttan listeye dönünce en son açılan cari sarı renkle işaretli ve ekranın ortasında.",
+  "de": "Partner: Nach Rückkehr aus der Karte ist der zuletzt geöffnete Partner gelb markiert und sichtbar."
+ },
+ {
   "id": "2026-12-09 15:40",
   "tr": "Cariler: üstteki bir seçim değişince sütun filtreleri «Hepsi»ye döner; raporlardan açılınca diğer filtreler sıfırlanır.",
   "de": "Partner: Bei Wechsel einer Auswahl oben werden die Spaltenfilter zurückgesetzt."
