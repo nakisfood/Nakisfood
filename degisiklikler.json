@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-09 15:20",
+  "tr": "Cariler: başlık altında sütun filtreleri, başlıklar sabit. Programın bütün büyük tablolarında başlık sabit ve sütun filtresi.",
+  "de": "Partner: Spaltenfilter unter der Kopfzeile, Kopfzeile fixiert. In allen großen Tabellen Kopfzeile fixiert und Spaltenfilter."
+ },
+ {
   "id": "2026-12-09 14:50",
   "tr": "B-07 bölgesindeki carilerde şehre göre İletişim Personeli ve Telefon güncellendi (Sedat'ın listesi).",
   "de": "Region B-07: Ansprechpartner und Telefon nach Stadt aktualisiert."
