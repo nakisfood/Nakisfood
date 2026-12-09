@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-09 11:00",
+  "tr": "Yeni «Cariler» (Müşteri / Tedarikçi kartları, sadece admin): muhasebe programındaki alanlar, Excel'den al, ⚙ Tanımlar, belgeler, Raporlar → «Cari eksikleri». «Faturalardan müşteri al» kaldırıldı.",
+  "de": "Neu «Geschäftspartner» (Kunden / Lieferanten, nur Admin): Felder wie in der Buchhaltung, Import aus Excel, Definitionen, Dokumente, Berichte → «Fehlende Partnerdaten»."
+ },
+ {
   "id": "2026-12-09 10:30",
   "tr": "Ürün Listesi seçim ekranı: «Hepsini aktif / pasif yap» ve her grubun yanında ✅ / ⛔. Veri değişince ekran hemen yenilenir, yeni gruplar seçili gelir.",
   "de": "Auswahl der Produktliste: «Alle aktivieren / deaktivieren» und ✅ / ⛔ je Gruppe. Bildschirm aktualisiert sich sofort."

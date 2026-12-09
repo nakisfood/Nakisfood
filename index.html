@@ -168,7 +168,7 @@
   window.print = function(){};
 
   /* ---------------- 3) GEMEINSAME DATEN ---------------- */
-  const SH = /^nakis_(urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_grafik_0812|mig_delta_0812|mig_delta2_0812|mig_delta3_0812|mig_delta4_0812|mig_gir_0812|mig_unlu_0812|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
+  const SH = /^nakis_(urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|cariler_v1|cari_tanim_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_grafik_0812|mig_delta_0812|mig_delta2_0812|mig_delta3_0812|mig_delta4_0812|mig_gir_0812|mig_unlu_0812|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
   const isSh = k => SH.test(String(k)); window.npIsSh = isSh;
   const RAW_SET = Storage.prototype.setItem, RAW_REM = Storage.prototype.removeItem, RAW_GET = Storage.prototype.getItem;
   const LS = (()=>{ try{ const s = window.localStorage; RAW_SET.call(s,'np_t','1'); RAW_REM.call(s,'np_t'); return s; }catch(e){ return null; } })();
@@ -251,7 +251,7 @@
   // Uzaktaki değişiklikler: OTOMATİK YENİLEME YOK. Kullanıcı neyin değiştiğini görür, onaylarsa yenilenir.
   const pendRemote = new Map();   // key -> {m, diff}
   const KEYLAB = {nakis_kampanyalar_v1:['Kampanyalar','Aktionen'], nakis_urun_kar_v1:['Ürünler','Artikel'], nakis_urun_kar_gruplar_v1:['Ürün grupları','Warengruppen'], nakis_urun_kar_fiyat_adlari_v1:['Fiyat adları','Preisnamen'], nakis_urun_kar_indirim_baz_v1:['İndirim baz fiyatı','Rabattbasis'],
-    nakis_faturalar_v1:['Faturalar','Rechnungen'], nakis_fatura_eslesme_v1:['Fatura eşleştirme','Rechnungszuordnung'], nakis_teklifler_v1:['Teklifler','Angebote'], nakis_teklif_ayar_v1:['Teklif ayarları','Angebotseinstellungen'], nakis_musteriler_v1:['Müşteriler','Kunden'],
+    nakis_faturalar_v1:['Faturalar','Rechnungen'], nakis_fatura_eslesme_v1:['Fatura eşleştirme','Rechnungszuordnung'], nakis_teklifler_v1:['Teklifler','Angebote'], nakis_teklif_ayar_v1:['Teklif ayarları','Angebotseinstellungen'], nakis_musteriler_v1:['Müşteriler','Kunden'], nakis_cariler_v1:['Cariler','Geschäftspartner'], nakis_cari_tanim_v1:['Cari tanımları','Partner-Definitionen'],
     nakis_musteri_gruplari_v1:['Müşteri grupları','Kundengruppen'], nakis_musteri_fiyat_v1:['Müşteri fiyatları','Kundenpreise'], nakis_fatura_fiyat_v1:['Faturadaki fiyat (müşteri)','Rechnungspreis (Kunde)'], nakis_sablonlar_v1:['Ürün şablonları','Artikelvorlagen'], nakis_receteler_v1:['Reçeteler','Rezepturen'], nakis_uretimler_v1:['Üretimler','Produktionen'],
     nakis_kullanicilar_v1:['Kullanıcılar','Benutzer'], nakis_ozel_klasor_v1:['Özel kullanıcı klasörleri','Ordner (spezielle Benutzer)'], nakis_iade_v1:['İade formları','Retourenformulare'], nakis_iade_sebep_v1:['İade sebepleri','Retourengründe'], nakis_kar_hedef_v1:['Kâr hedefleri','Gewinnziele'], nakis_tur_v1:['Tur ve sipariş takibi','Touren- und Bestellverfolgung'], nakis_denetci_not_v1:['Denetçi notları','Prüfer-Notizen'], nakis_degisiklik_log_v1:['Değişiklik kaydı','Änderungsprotokoll'], nakis_hedef_marj_v1:['Hedef marjlar','Zielmargen'], nakis_afisler_v1:['Afişler','Plakate'], nakis_afis_klasor_v1:['Afiş klasörleri','Plakat-Ordner'], nakis_hazir_katalog_v1:['Hazır kataloglar','Fertige Kataloge'], nakis_katalog_pdf_v1:['Yüklenen PDF kataloglar','Hochgeladene PDF-Kataloge']};
   const keyLab = k => { const l = KEYLAB[k]; return l ? l[L()==='de'?1:0] : k.replace(/^nakis_/,''); };
@@ -6204,6 +6204,7 @@ function ofCustSources(){
   const out = [], seen = new Set(), key = c => norm((c.ad||'')+'|'+(c.no||''));
   const add = (grp, o, c) => { if(!c || !String(c.ad||'').trim()) return; const k = key(c); if(seen.has(k)) return; seen.add(k); out.push({grp, o, c}); };
   let ml = []; try{ ml = JSON.parse(localStorage.getItem(KEY_CUSTLIST)||'[]'); }catch(e){}
+  /* 09.12.: Cariler (sadece Müşteri, aktif) */ try{ (JSON.parse(localStorage.getItem('nakis_cariler_v1')||'[]')||[]).filter(c=>c && !c.pasif && c.tur!=='T').forEach(c=>add('Müşteriler', 0, {ad:c.sirket||'', yetkili:c.ilet||[c.isim,c.soyisim].filter(Boolean).join(' '), adres:[c.cadde,c.kapi].filter(Boolean).join(' '), plz:[c.plz,c.sehir].filter(Boolean).join(' '), ulke:c.ulke||'', no:c.no||'', tel:c.tel||c.mobil||'', eposta:c.eposta||''})); }catch(_){}
   (Array.isArray(ml)?ml:[]).filter(m=>m && !m.pasif).forEach(m=>add('Müşteriler', 0, {ad:m.ad||m.kisaAd||'', yetkili:m.yetkili||'', adres:m.adres||'', plz:[m.plz,m.sehir].filter(Boolean).join(' '), ulke:m.ulke||'', no:m.musteriNo||'', tel:m.tel||'', eposta:m.eposta||''}));
   [...faturalar].sort((a,b)=>String(b.tarih).localeCompare(String(a.tarih))).forEach(f=>add('Faturalardaki müşteriler', 1, {...ofEmptyCust(), ad:f.musteri||'', no:f.musteriNo||''}));
   [...teklifler].reverse().forEach(t=>add('Önceki teklifler', 2, {...ofEmptyCust(), ...(t.cust||{})}));
@@ -9757,7 +9758,7 @@ i18nAdd({
         ${grpSel(MU.f.g, 'data-mf="g"', true)}
         <select data-mf="akt"><option value="aktif" ${MU.f.akt==='aktif'?'selected':''}>${esc(T('Aktif müşteriler'))}</option><option value="pasif" ${MU.f.akt==='pasif'?'selected':''}>${esc(T('Pasif müşteriler'))}</option><option value="hepsi" ${MU.f.akt==='hepsi'?'selected':''}>${esc(T('Hepsi'))}</option></select>
         <span class="grow" style="flex:1"></span>
-        ${canE()&&nInv?`<button data-ma="frominv">🧾 ${esc(T('Faturalardan müşteri al'))} (${nInv})</button>`:''}
+        ${false&&nInv?`<button data-ma="frominv">🧾 ${esc(T('Faturalardan müşteri al'))} (${nInv})</button>`:''}
         ${false&&nTed?`<button data-ma="fromted">🚚 ${esc(T('Ürünlerdeki tedarikçileri al'))} (${nTed})</button>`:''}
         ${MU.f.rol==='satici'&&can('tedarik')?`<button data-ma="tedscr">📦 ${esc(T('Ürün tedarikçileri ekranı'))}</button>`:''}
         ${canE()?`<label class="fbtn" style="cursor:pointer;border:1px solid #cbd3db;border-radius:6px;padding:7px 12px;background:#fff">📥 ${esc(T("Excel'den İçe Aktar"))}<input type="file" id="muFile" accept=".xlsx,.csv,.txt" hidden></label>`:''}
@@ -10188,7 +10189,7 @@ i18nAdd({
          işlem yapıldıysa (kayıt) ya da kaydedilmemiş değişiklik varsa bölüm açık kalır ---- */
   const snSave = () => { try{ localStorage.setItem(KEY_SN, JSON.stringify([...snOpen])); }catch(_){} };
   let curSec = null, worked = false;
-  const DATA_RX = /^nakis_(urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|musteriler_v1|musteri_gruplari_v1|musteri_fiyat_v1|teklifler_v1|faturalar_v1|fatura_eslesme_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1)$/;
+  const DATA_RX = /^nakis_(urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|musteriler_v1|cariler_v1|cari_tanim_v1|musteri_gruplari_v1|musteri_fiyat_v1|teklifler_v1|faturalar_v1|fatura_eslesme_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1)$/;
   { const _si = Storage.prototype.setItem; Storage.prototype.setItem = function(k){ if(curSec && !window.v49Quiet && DATA_RX.test(String(k))) worked = true; return _si.apply(this, arguments); }; }
   const anyOpen = () => !!document.querySelector('.overlay.open');
   const dirtyNow = () => { try{ if($('overlay').classList.contains('open') && JSON.stringify(readForm())!==snapshot) return true; }catch(e){} try{ if($('toolOv').classList.contains('open') && TOOL.dirty && TOOL.dirty()) return true; }catch(e){} return false; };
@@ -13723,6 +13724,286 @@ window.NP_TUR_SEED = [["2026-12-02","TUR YOK","Bendi GmbH, Nakset Duisburg, Roqq
   document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('#spaTabs > button[data-spa-tab="iade"]'); if(!b) return; e.preventDefault(); e.stopImmediatePropagation(); window.__npIadeFromSpa = true; window.openIadeAdmin ? window.openIadeAdmin() : window.openIadeAdm0(); }, true);
   new MutationObserver(()=>{ try{ const f = $('toolFoot'); if(!f || !window.__npIadeFromSpa) return; if(typeof _toolTitle==='undefined' || _toolTitle!==tr('İade Formları')){ if(_toolTitle && _toolTitle!==tr('Özel Kullanıcılar')) window.__npIadeFromSpa = false; return; }
     if(f.querySelector('[data-iaback]')) return; const bb = document.createElement('button'); bb.dataset.iaback = '1'; bb.textContent = tr('← Özel Kullanıcılar'); bb.style.fontWeight = '700'; bb.onclick = ev=>{ ev.preventDefault(); window.__npIadeFromSpa = false; openSpecAdmin(); }; f.prepend(bb); }catch(_){} }).observe(document.body, {childList:true, subtree:true});
+})();
+</script>
+<script type="text/x-np">
+/* =========================================================
+   09.12. (Sedat): CARİLER – Müşteri (Kunde) ve Tedarikçi (Lieferant) kartları
+   - Sadece admin görür / değiştirir
+   - Müşteri No = DATEV no (elle verilir, otomatik yok; aynı numara varsa uyarır)
+   - Debitör (CSB) arşiv: kilitli, değiştirilemez
+   - Bölge / Büyüklük / Ödeme planı / Satış temsilcisi / Firma türü / Kategori listeleri ⚙ Tanımlar'dan
+   - Excel'den al (Business Partner listesi) – formül hücreleri boş alınır
+   - Faturalardaki isimler ASLA cari olarak kaydedilmez
+   Veri: localStorage 'nakis_cariler_v1', 'nakis_cari_tanim_v1'
+   ========================================================= */
+i18nAdd({"Cariler":"Geschäftspartner","Yeni cari":"Neuer Partner","Cari kartı":"Partnerkarte","Müşteri":"Kunde","Tedarikçi":"Lieferant","Müşteri No":"Kundennr.","Tedarikçi No":"Lieferantennr.",
+  "Debitör (CSB)":"Debitor (CSB)","Kreditör (CSB)":"Kreditor (CSB)","arşiv · değiştirilemez":"Archiv · nicht änderbar","Partner ID":"Partner-ID","Satış temsilcisi":"Vertriebsmitarbeiter","Alacaklı hesap":"Kreditorenkonto",
+  "Küresel tedarikçi":"Globaler Lieferant","Şube":"Filiale","Genel":"Allgemein","Firma ve kişi":"Firma und Person","Şirket":"Firma","İsim":"Vorname","Soyisim":"Nachname","İletişim personeli":"Ansprechpartner",
+  "Firma türü":"Rechtsform","Müşteri kategorisi":"Kundenkategorie","Büyüklük":"Größe","İç organizasyon":"Interne Organisation","Dahili / Harici":"Intern / Extern","Dahili":"Intern","Harici":"Extern","Yorum":"Kommentar",
+  "İletişim":"Kontakt","Mobil":"Mobil","Fax":"Fax","Cadde":"Straße","Kapı no":"Hausnr.","Posta kodu":"PLZ","Bölge":"Region","Bölge kodu":"Regionscode","Yurt dışı":"Ausland",
+  "Fatura adresi":"Rechnungsadresse","Teslimat adresi":"Lieferadresse","Ayrı":"Abweichend","Aynı":"Gleich","Ödeme ve vergi":"Zahlung und Steuer","Para birimi":"Währung","Limit":"Limit","Vade (gün)":"Zahlungsziel (Tage)",
+  "Ödeme planı":"Zahlungsplan","Açık hesaplar":"Offene Posten","Varsayılan":"Standard","Vergi no":"Steuernr.","Vergisiz müşteri":"Steuerfreier Kunde","Fatura genel indirim":"Rechnungsrabatt allgemein","Uygula":"Anwenden",
+  "Sigorta ve faktoring":"Versicherung und Factoring","Sigorta no":"Versicherungsnr.","Sigorta şirketi":"Versicherung","Faktoring no":"Factoring-Nr.","Faktoring şirketi":"Factoring-Gesellschaft",
+  "Fatura üst ve alt bilgi":"Rechnung Kopf- und Fußtext","Başlık metni":"Kopftext","Altbilgi metni":"Fußtext","Belgeler":"Dokumente","Belge ekle":"Dokument hinzufügen","Market hesabı":"Marktkonto","Logo":"Logo",
+  "Evet":"Ja","Hayır":"Nein","Tanımlar":"Definitionen","Excel'den al":"Aus Excel übernehmen","Excel'e ver":"Nach Excel","Şablon olarak kaydet":"Als Vorlage speichern","Şablondan doldur":"Aus Vorlage füllen",
+  "Bu numara başka bir caride kayıtlı":"Diese Nummer ist bereits vergeben bei","Yine de kaydedilsin mi?":"Trotzdem speichern?","Şirket adı boş":"Firmenname fehlt","Kaydedildi":"Gespeichert",
+  "Cari eksikleri":"Fehlende Partnerdaten","Adres eksik":"Adresse fehlt","Ülke eksik":"Land fehlt","Telefon eksik":"Telefon fehlt","E-posta eksik":"E-Mail fehlt","Fiyat seviyesi eksik":"Preisstufe fehlt","Hepsi – tüm eksik cariler":"Alle – alle unvollständigen Partner",
+  "Eksik":"Fehlt","kayıt":"Einträge","Kayıt bulunamadı.":"Keine Einträge gefunden.","Ara: no, şirket, şehir, telefon…":"Suche: Nr., Firma, Ort, Telefon…","Tüm bölgeler":"Alle Regionen",
+  "yeni cari eklenecek":"neue Partner werden hinzugefügt","zaten var (atlanır)":"bereits vorhanden (übersprungen)","İçe aktar":"Importieren","Dosyada «Şirket» sütunu bulunamadı.":"Spalte «Firma» nicht gefunden.",
+  "Liste":"Liste","Yeni değer":"Neuer Wert","Silinsin mi?":"Löschen?","Belge silinsin mi?":"Dokument entfernen?","Yükleniyor…":"Wird hochgeladen…","Dosya yüklenemedi.":"Datei konnte nicht hochgeladen werden.",
+  "Cari silinsin mi?":"Partner löschen?","Sadece admin":"Nur Admin","Fatura adresi (ayrı)":"Rechnungsadresse (abweichend)","Teslimat adresi (ayrı)":"Lieferadresse (abweichend)","Aktif":"Aktiv","Pasif":"Passiv","Hepsi":"Alle"});
+(function(){
+  const KC = 'nakis_cariler_v1', KD = 'nakis_cari_tanim_v1';
+  const T = s => tr(s), tm = v => String(v??'').trim();
+  const isAdm = () => { try{ return !!me && uKey(me.u)==='admin' && !window.NP_RO; }catch(_){ return false; } };
+  const ld = (k, d) => { try{ const v = JSON.parse(localStorage.getItem(k)||'null'); return v==null ? d : v; }catch(_){ return d; } };
+  let CL = ld(KC, []); if(!Array.isArray(CL)) CL = [];
+  let DF = ld(KD, {}); if(!DF || typeof DF!=='object') DF = {};
+  const DFK = [['bolge','Bölge'],['buyukluk','Büyüklük'],['odeme','Ödeme planı'],['temsilci','Satış temsilcisi'],['firmaTuru','Firma türü'],['kategori','Müşteri kategorisi']];
+  DFK.forEach(([k])=>{ if(!Array.isArray(DF[k])) DF[k] = []; });
+  const reload = () => { const a = ld(KC, null); if(Array.isArray(a)) CL = a; const d = ld(KD, null); if(d && typeof d==='object'){ DF = d; DFK.forEach(([k])=>{ if(!Array.isArray(DF[k])) DF[k] = []; }); } };
+  const save = () => { try{ localStorage.setItem(KC, JSON.stringify(CL)); localStorage.setItem(KD, JSON.stringify(DF)); return true; }catch(e){ alert(T('Kaydedilemedi') + ': ' + (e.message||e)); return false; } };
+  const nid = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+  const ULKE = {D:'Almanya',NL:'Hollanda',PL:'Polonya',FR:'Fransa',BE:'Belçika',TR:'Türkiye',DK:'Danimarka',H:'Macaristan',IRL:'İrlanda',S:'İsveç',AT:'Avusturya',USA:'ABD',RO:'Romanya',CH:'İsviçre',AUS:'Avustralya',GR:'Yunanistan',GB:'Birleşik Krallık',IL:'İsrail',IT:'İtalya',ES:'İspanya',N:'Norveç',FIN:'Finlandiya',L:'Lüksemburg',CZ:'Çekya',BG:'Bulgaristan'};
+  const UFIX = {B:'BE', F:'FR', A:'AT'};
+  const ulkeTxt = c => c ? c + (ULKE[c] ? ' · ' + ULKE[c] : '') : '';
+  const FIY = () => [['',  '—'], ['VKF1', 'VKF1 · ' + lvName(1)], ['VKF2', 'VKF2 · ' + lvName(2)]];
+  const fiyTxt = v => (FIY().find(x=>x[0]===v)||['', v||''])[1];
+  const PARA = ['EUR','CHF','TRY','USD'];
+  const blank = tur => ({id:null, tur:tur||'M', no:'', csb:'', pid:'', temsilci:'', alacakli:'', kuresel:'', sube:'Nakis Food', sirket:'', isim:'', soyisim:'', ilet:'', firmaTuru:'', kategori:'', buyukluk:'', icOrg:false, dahili:false, yorum:'',
+    tel:'', mobil:'', eposta:'', fax:'', cadde:'', kapi:'', plz:'', sehir:'', ulke:'D', yd:false, ydMan:false, bolge:'', bolgeKod:'', fAyri:false, fA:{}, tAyri:false, tA:{},
+    fiyat:'', para:'EUR', limit:tur==='T'?'':'5000', vade:tur==='T'?'':'14', odeme:'', acik:'Varsayılan', vergiNo:'', ustId:'', vergisiz:false, indUyg:false, indOran:'', iban:'', bic:'',
+    sigNo:'', sigSirket:'', fakNo:'', fakSirket:'', ustBilgi:'', altBilgi:'', marketHesap:'', logo:'', belgeler:[], pasif:false});
+  const nextPid = () => String(CL.reduce((m,c)=>Math.max(m, +c.pid||0), 0) + 1);
+  /* eksikler (Cari eksikleri raporu) */
+  const EK = {adres:['Adres eksik', c=>!tm(c.cadde) || !tm(c.plz) || !tm(c.sehir)], ulke:['Ülke eksik', c=>!tm(c.ulke)], tel:['Telefon eksik', c=>!tm(c.tel) && !tm(c.mobil)], mail:['E-posta eksik', c=>!tm(c.eposta)], fiyat:['Fiyat seviyesi eksik', c=>c.tur==='M' && !tm(c.fiyat)]};
+  const eksOf = c => Object.keys(EK).filter(k=>EK[k][1](c));
+  window.npCariEks = k => CL.filter(c=>!c.pasif && (k==='hepsi' ? eksOf(c).length : EK[k] && EK[k][1](c))).length;
+
+  const CU = {view:'list', f:{q:'', tur:'', akt:'aktif', bolge:'', eks:''}, ed:null, dirty:false, imp:null, sort:'no'};
+  const esc2 = v => esc(v==null ? '' : String(v));
+
+  /* ---------- liste ---------- */
+  function listRows(){ const q = norm(CU.f.q.trim());
+    let L = CL.filter(c=>(!CU.f.tur || c.tur===CU.f.tur) && (CU.f.akt==='hepsi' || (CU.f.akt==='pasif' ? c.pasif : !c.pasif)) && (!CU.f.bolge || c.bolge===CU.f.bolge)
+      && (!CU.f.eks || (CU.f.eks==='hepsi' ? eksOf(c).length : EK[CU.f.eks] && EK[CU.f.eks][1](c)))
+      && (!q || norm([c.no,c.csb,c.sirket,c.isim,c.soyisim,c.ilet,c.sehir,c.plz,c.tel,c.mobil,c.eposta,c.bolge,c.yorum].join(' ')).includes(q)));
+    const k = CU.sort; L.sort((a,b)=> k==='sirket' ? String(a.sirket).localeCompare(String(b.sirket),'tr') : k==='sehir' ? String(a.sehir).localeCompare(String(b.sehir),'tr') : k==='bolge' ? String(a.bolge).localeCompare(String(b.bolge),'tr') : (+a.no||0)-(+b.no||0));
+    return L; }
+  function renderList(){
+    const L = listRows(), V = L.slice(0, 600), nM = CL.filter(c=>c.tur==='M').length, nT = CL.length - nM, bol = [...new Set(CL.map(c=>c.bolge).filter(Boolean).concat(DF.bolge))].sort((a,b)=>a.localeCompare(b,'tr'));
+    const seg = (k, v, lab) => `<button type="button" data-cf="${k}" data-v="${v}" class="${CU.f[k]===v?'on':''}">${lab}</button>`;
+    const th = (k, lab, cls) => `<th class="${cls||''}" data-cs="${k}" style="cursor:pointer">${esc(T(lab))}${CU.sort===k?' ▾':''}</th>`;
+    $('toolBody').innerHTML = `<div class="cuTop">
+        <span class="cuSeg">${seg('tur','',esc(T('Hepsi'))+` <small>${CL.length}</small>`)}${seg('tur','M',esc(T('Müşteri'))+` <small>${nM}</small>`)}${seg('tur','T',esc(T('Tedarikçi'))+` <small>${nT}</small>`)}</span>
+        <span class="cuSeg">${seg('akt','aktif',esc(T('Aktif')))}${seg('akt','pasif',esc(T('Pasif')))}${seg('akt','hepsi',esc(T('Hepsi')))}</span>
+        <select data-cfs="bolge"><option value="">${esc(T('Tüm bölgeler'))}</option>${bol.map(b=>`<option ${CU.f.bolge===b?'selected':''}>${esc(b)}</option>`).join('')}</select>
+        <select data-cfs="eks"><option value="">— ${esc(T('Cari eksikleri'))} —</option>${Object.keys(EK).map(k=>`<option value="${k}" ${CU.f.eks===k?'selected':''}>${esc(T(EK[k][0]))}</option>`).join('')}<option value="hepsi" ${CU.f.eks==='hepsi'?'selected':''}>${esc(T('Hepsi – tüm eksik cariler'))}</option></select>
+        <input data-cfq value="${esc2(CU.f.q)}" placeholder="${esc(T('Ara: no, şirket, şehir, telefon…'))}" style="flex:1;min-width:220px">
+        <span style="flex:1"></span>
+        <button type="button" data-ca="new" class="primary">＋ ${esc(T('Yeni cari'))}</button>
+        <button type="button" data-ca="defs">⚙ ${esc(T('Tanımlar'))}</button>
+        <label class="cuBtn">📥 ${esc(T("Excel'den al"))}<input type="file" id="cuFile" accept=".xlsx" hidden></label>
+        <button type="button" data-ca="xls">📊 ${esc(T("Excel'e ver"))}</button></div>
+      <div class="na" style="margin:6px 0 4px;font-size:12.5px"><b>${L.length}</b> ${esc(T('kayıt'))}${L.length>V.length?` · ${esc(T('ilk'))} ${V.length}`:''}</div>
+      ${L.length ? `<div style="overflow:auto"><table class="cuT"><thead><tr>${th('no','Müşteri No','n')}<th class="n">${esc(T('Debitör (CSB)'))}</th>${th('sirket','Şirket')}<th>${esc(T('Tür'))}</th>${th('bolge','Bölge')}${th('sehir','Şehir')}<th>${esc(T('Ülke'))}</th><th>${esc(T('Telefon'))}</th><th>${esc(T('Fiyat seviyesi'))}</th><th>${esc(T('Eksik'))}</th><th>${esc(T('Durum'))}</th></tr></thead><tbody>
+        ${V.map(c=>{ const ek = eksOf(c); return `<tr data-cc="${c.id}" style="${c.pasif?'opacity:.55':''}"><td class="n"><b>${esc2(c.no)}</b></td><td class="n na">${esc2(c.csb)}</td><td><b>${esc2(c.sirket)}</b>${c.yorum?`<div class="na" style="font-size:11.5px">${esc2(c.yorum)}</div>`:''}</td>
+          <td><span class="cuTag ${c.tur==='T'?'t':'m'}">${esc(T(c.tur==='T'?'Tedarikçi':'Müşteri'))}</span></td><td>${esc2(c.bolge)}</td><td>${esc2([c.plz,c.sehir].filter(Boolean).join(' '))}</td><td>${esc2(c.ulke)}</td><td>${esc2(c.tel||c.mobil)}</td><td>${esc2(c.fiyat)}</td>
+          <td>${ek.map(k=>`<span class="cuEk">${esc(T(EK[k][0]).replace(/ eksik$| fehlt$/,''))}</span>`).join('')}</td><td>${esc(T(c.pasif?'Pasif':'Aktif'))}</td></tr>`; }).join('')}</tbody></table></div>`
+        : `<div class="na" style="padding:30px;text-align:center">${esc(T('Kayıt bulunamadı.'))}</div>`}`;
+    $('toolFoot').innerHTML = `<button type="button" data-ca="close">← ${esc(T('Kapat'))}</button>`; }
+
+  /* ---------- kart ---------- */
+  const F = (k, lab, o) => { o = o||{}; const c = CU.ed, v = o.v!=null ? o.v : c[k], ro = o.ro, w = o.w ? ' cuW' : '';
+    if(o.sel){ const opts = typeof o.sel==='function' ? o.sel() : o.sel, has = opts.some(x=>x[0]===String(v??''));
+      return `<label class="cuF${w}"><span>${o.ic||''}${esc(T(lab))}${o.def?` <i data-cdef="${o.def}" title="${esc(T('Tanımlar'))}">⚙</i>`:''}</span><select data-ck="${k}">${opts.map(x=>`<option value="${esc(x[0])}" ${String(v??'')===x[0]?'selected':''}>${esc(x[1])}</option>`).join('')}${!has && v ? `<option selected value="${esc2(v)}">${esc2(v)}</option>` : ''}</select></label>`; }
+    if(o.tg) return `<label class="cuF${w}"><span>${o.ic||''}${esc(T(lab))}</span><span class="cuTg" data-ctg="${k}"><i class="${v?'on':''}" data-tv="1">${esc(T(o.tg[0]))}</i><i class="${v?'':'on'}" data-tv="0">${esc(T(o.tg[1]))}</i></span></label>`;
+    if(o.ta) return `<label class="cuF cuW"><span>${esc(T(lab))}</span><textarea data-ck="${k}" rows="2">${esc2(v)}</textarea></label>`;
+    return `<label class="cuF${w}"><span>${o.ic||''}${esc(T(lab))}${ro?` <i title="${esc(T('arşiv · değiştirilemez'))}">🔒</i>`:''}</span><input data-ck="${k}" value="${esc2(v)}" ${ro?'readonly tabindex="-1" class="ro"':''} ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.num?'inputmode="decimal"':''} autocomplete="off"></label>`; };
+  const dfOpts = k => () => [['','—']].concat(DF[k].map(x=>[x,x]));
+  const sec = (ic, t, body, id) => `<section class="cuSec"${id?` id="${id}"`:''}><h3>${ic} ${esc(T(t))}</h3><div class="cuG">${body}</div></section>`;
+  const adrBlock = (p) => { const a = CU.ed[p] || {}; const f = (k, lab, ph) => `<label class="cuF"><span>${esc(T(lab))}</span><input data-cad="${p}.${k}" value="${esc2(a[k])}" autocomplete="off" ${ph?`placeholder="${esc(ph)}"`:''}></label>`;
+    return f('ad','Şirket') + f('cadde','Cadde') + f('kapi','Kapı no') + f('plz','Posta kodu') + f('sehir','Şehir') + f('ulke','Ülke','D'); };
+  function renderCard(){ const c = CU.ed, isT = c.tur==='T', NoL = isT ? 'Tedarikçi No' : 'Müşteri No';
+    const ek = eksOf(c);
+    $('toolBody').innerHTML = `<div class="cuHd">
+        <label class="cuLogo" title="${esc(T('Logo'))}">${c.logo?`<img src="${esc2(c.logo)}">`:`<span>🖼<br>${esc(T('Logo'))}</span>`}<input type="file" id="cuLogo" accept="image/*" hidden></label>
+        <div style="flex:1;min-width:0"><div class="cuBadges"><span class="cuTag ${isT?'t':'m'}">${esc(T(isT?'Tedarikçi':'Müşteri'))}</span>${c.bolge?`<span class="cuTag g">${esc2(c.bolge)}</span>`:''}${c.fiyat?`<span class="cuTag v">${esc(fiyTxt(c.fiyat))}</span>`:''}${c.yd?`<span class="cuTag y">${esc(T('Yurt dışı'))}</span>`:''}${ek.map(k=>`<span class="cuEk">${esc(T(EK[k][0]))}</span>`).join('')}</div>
+          <div class="cuName">${esc2(c.sirket) || '<span class="na">' + esc(T('Yeni cari')) + '</span>'}</div>
+          <div class="na" style="font-size:13px">${esc(T(NoL))} <b>${esc2(c.no)||'—'}</b> · ${esc(T(isT?'Kreditör (CSB)':'Debitör (CSB)'))} ${esc2(c.csb)||'—'}${c.sehir?' · '+esc2(c.sehir):''}</div></div>
+        <div class="cuHdR"><span class="cuTg big" data-ctg="_akt"><i class="${c.pasif?'':'on a'}" data-tv="1">${esc(T('Aktif'))}</i><i class="${c.pasif?'on p':''}" data-tv="0">${esc(T('Pasif'))}</i></span>
+          <button type="button" data-ca="tplSave">📋 ${esc(T('Şablon olarak kaydet'))}</button>${!c.id && DF._tpl ? `<button type="button" data-ca="tplUse">⤵ ${esc(T('Şablondan doldur'))}</button>` : ''}</div></div>
+      ${sec('🪪','Genel', F('tur','Tür',{sel:[['M',T('Müşteri')],['T',T('Tedarikçi')]]}) + F('no', NoL, {num:1}) + F('csb', isT?'Kreditör (CSB)':'Debitör (CSB)', {ro: !!c.id && !!tm(c.csbOrig)}) + F('pid','Partner ID',{ro:true})
+        + F('temsilci','Satış temsilcisi',{sel:dfOpts('temsilci'), def:'temsilci'}) + F('alacakli','Alacaklı hesap') + F('kuresel','Küresel tedarikçi') + F('sube','Şube',{ro:true}))}
+      ${sec('🏢','Firma ve kişi', F('sirket','Şirket',{w:1}) + F('isim','İsim') + F('soyisim','Soyisim') + F('ilet','İletişim personeli') + F('firmaTuru','Firma türü',{sel:dfOpts('firmaTuru'), def:'firmaTuru'})
+        + F('kategori','Müşteri kategorisi',{sel:dfOpts('kategori'), def:'kategori'}) + F('buyukluk','Büyüklük',{sel:dfOpts('buyukluk'), def:'buyukluk'}) + F('icOrg','İç organizasyon',{tg:['Evet','Hayır']}) + F('dahili','Dahili / Harici',{tg:['Dahili','Harici']}) + F('yorum','Yorum',{w:1}))}
+      ${sec('📞','İletişim', F('tel','Telefon',{ic:'☎ '}) + F('mobil','Mobil',{ic:'📱 '}) + F('eposta','E-posta',{ic:'✉ '}) + F('fax','Fax',{ic:'📠 '}))}
+      ${sec('📍','Adres', F('cadde','Cadde') + F('kapi','Kapı no') + F('plz','Posta kodu') + F('sehir','Şehir') + F('ulke','Ülke',{sel:()=>[['','—']].concat(Object.keys(ULKE).map(k=>[k, ulkeTxt(k)]))}) + F('yd','Yurt dışı',{tg:['Evet','Hayır']})
+        + F('bolge','Bölge',{sel:dfOpts('bolge'), def:'bolge'}) + F('bolgeKod','Bölge kodu') + F('fAyri','Fatura adresi',{tg:['Ayrı','Aynı']}) + F('tAyri','Teslimat adresi',{tg:['Ayrı','Aynı']}))}
+      ${c.fAyri ? sec('🧾','Fatura adresi (ayrı)', adrBlock('fA')) : ''}${c.tAyri ? sec('🚚','Teslimat adresi (ayrı)', adrBlock('tA')) : ''}
+      ${sec('💶','Ödeme ve vergi', F('fiyat','Fiyat seviyesi',{sel:FIY}) + F('para','Para birimi',{sel:PARA.map(x=>[x, x==='EUR'?'EUR (€)':x])}) + F('limit','Limit',{num:1, ph:'€'}) + F('vade','Vade (gün)',{num:1})
+        + F('odeme','Ödeme planı',{sel:dfOpts('odeme'), def:'odeme'}) + F('acik','Açık hesaplar',{sel:[['Varsayılan',T('Varsayılan')]]}) + F('vergiNo','Vergi no') + F('ustId','USt.-Id.-Nr.')
+        + F('vergisiz','Vergisiz müşteri',{tg:['Evet','Hayır']}) + F('indUyg','Fatura genel indirim',{tg:['Uygula','Hayır']}) + (c.indUyg ? F('indOran','İndirim %',{num:1}) : '') + F('iban','IBAN',{ph:'DE00 0000 0000 0000 0000 00'}) + F('bic','BIC') + F('marketHesap','Market hesabı'))}
+      ${sec('🛡','Sigorta ve faktoring', F('sigNo','Sigorta no') + F('sigSirket','Sigorta şirketi') + F('fakNo','Faktoring no') + F('fakSirket','Faktoring şirketi'))}
+      ${sec('📄','Fatura üst ve alt bilgi', F('ustBilgi','Başlık metni',{ta:1}) + F('altBilgi','Altbilgi metni',{ta:1}))}
+      <section class="cuSec"><h3>📎 ${esc(T('Belgeler'))}</h3><div class="cuDocs">${(c.belgeler||[]).map((b,i)=>`<span class="cuDoc"><a data-cdoc="${i}">${/pdf/.test(b.type)?'📄':'🖼'} ${esc2(b.ad)}</a> <i data-cdocdel="${i}" title="${esc(T('Sil'))}">✕</i></span>`).join('')}
+        <label class="cuDoc add">⤴ ${esc(T('Belge ekle'))} (PDF, ${esc(T('resim'))})<input type="file" id="cuDocF" accept="application/pdf,image/*" multiple hidden></label></div></section>`;
+    $('toolFoot').innerHTML = `<button type="button" data-ca="back">← ${esc(T('Geri'))}</button>${c.id?`<button type="button" data-ca="del" style="color:#b3261e">🗑 ${esc(T('Sil'))}</button>`:''}<span style="flex:1"></span><span class="dirty na" ${CU.dirty?'':'hidden'}>● ${esc(T('Kaydedilmedi'))}</span>
+      <button type="button" data-ca="save" class="cuSave">💾 ${esc(T('Kaydet'))}</button><button type="button" data-ca="close" class="cuClose">✕ ${esc(T('Kapat'))}</button>`; }
+  const markDirty = () => { CU.dirty = true; const d = $('toolFoot').querySelector('.dirty'); if(d) d.hidden = false; };
+  function saveCard(){ const c = CU.ed; c.sirket = tm(c.sirket); c.no = tm(c.no);
+    if(!c.sirket){ alert(T('Şirket adı boş')); return false; }
+    if(c.no){ const d = CL.find(x=>x.id!==c.id && tm(x.no)===c.no); if(d && !confirm(`${T('Bu numara başka bir caride kayıtlı')}: ${d.sirket}\n${T('Yine de kaydedilsin mi?')}`)) return false; }
+    const now = new Date().toISOString(); c.updated = now; c.by = me ? me.u : '';
+    if(!c.id){ c.id = nid(); c.created = now; if(!c.pid) c.pid = nextPid(); if(tm(c.csb)) c.csbOrig = tm(c.csb); CL.push(c); } else { const i = CL.findIndex(x=>x.id===c.id); if(i>=0){ if(tm(CL[i].csbOrig)) c.csb = CL[i].csbOrig; CL[i] = c; } else CL.push(c); }
+    if(!save()) return false; CU.dirty = false; try{ ssToastSafe('✔ ' + T('Kaydedildi')); }catch(_){} return true; }
+
+  /* ---------- tanımlar ---------- */
+  function renderDefs(){ $('toolBody').innerHTML = `<div class="na" style="margin-bottom:10px">${esc(T('Seçim listelerini buradan tanımlarsınız. Bir değeri silince o değeri kullanan carilerde alan boş kalmaz, sadece listeden çıkar.'))}</div>
+      <div class="cuDefs">${DFK.map(([k, lab])=>`<div class="cuDef${CU.defK===k?' hl':''}"><h3>${esc(T(lab))} <small class="na">${DF[k].length}</small></h3>
+        ${DF[k].map((v,i)=>`<div class="cuDv"><input data-cdv="${k}:${i}" value="${esc2(v)}"><small class="na">${CL.filter(c=>c[k]===v).length}</small><i data-cdvdel="${k}:${i}" title="${esc(T('Sil'))}">✕</i></div>`).join('')}
+        <div class="cuDv"><input data-cdvnew="${k}" placeholder="＋ ${esc(T('Yeni değer'))}"></div></div>`).join('')}</div>`;
+    $('toolFoot').innerHTML = `<button type="button" data-ca="${CU.defFrom==='card'?'toCard':'toList'}">← ${esc(T('Geri'))}</button><span style="flex:1"></span><button type="button" data-ca="close">✕ ${esc(T('Kapat'))}</button>`; }
+
+  /* ---------- Excel'den al ---------- */
+  async function readX(buf){ const z = await unzipEntries(buf), X = s => new DOMParser().parseFromString(s, 'application/xml');
+    const ss = z['xl/sharedStrings.xml'] ? [...X(await z['xl/sharedStrings.xml']()).getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')) : [];
+    let sheet = Object.keys(z).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort()[0];
+    try{ const wb = X(await z['xl/workbook.xml']()), first = wb.getElementsByTagName('sheet')[0], rid = first.getAttribute('r:id') || first.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+      const rels = X(await z['xl/_rels/workbook.xml.rels']()), r = [...rels.getElementsByTagName('Relationship')].find(x=>x.getAttribute('Id')===rid);
+      if(r){ const tg = r.getAttribute('Target').replace(/^\//,''), p = tg.startsWith('xl/') ? tg : 'xl/'+tg; if(z[p]) sheet = p; } }catch(_){}
+    const doc = X(await z[sheet]()), rows = [], ci = ref => { const m = /^([A-Z]+)/.exec(ref||''); if(!m) return null; let n = 0; for(const ch of m[1]) n = n*26 + ch.charCodeAt(0)-64; return n-1; };
+    [...doc.getElementsByTagName('row')].forEach(r=>{ const row = []; let auto = 0;
+      [...r.getElementsByTagName('c')].forEach(c=>{ let i = ci(c.getAttribute('r')); if(i==null) i = auto; auto = i+1;
+        if(c.getElementsByTagName('f').length){ row[i] = ''; return; }   /* formül hücresi: boş alınır (Sedat) */
+        const t = c.getAttribute('t'), v = c.getElementsByTagName('v')[0]?.textContent; let val = '';
+        if(t==='s') val = ss[+v] ?? ''; else if(t==='inlineStr') val = [...c.getElementsByTagName('t')].map(x=>x.textContent).join(''); else if(v!=null) val = v;
+        row[i] = String(val).trim(); });
+      rows.push(Array.from(row, v=>v??'')); });
+    return rows; }
+  const hk = s => norm(String(s||'')).replace(/[^a-z0-9]/g,'');
+  function mapRows(rows){ const H = (rows[0]||[]).map(hk), col = (...names) => { for(const n of names){ const i = H.indexOf(hk(n)); if(i>=0) return i; } return -1; };
+    const I = {tur:col('Tür'), csb:col('Debitör (CSB)','Debitor (CSB)'), no:col('Müşteri No(DATEV)','Müşteri No (DATEV)','Müşteri No'), sirket:col('Şirket','Firma'), isim:col('İsim','Isim'), soyisim:col('Soyisim'), ilet:col('İletişim Personeli'),
+      tel:col('Telefon'), fax:col('Fax'), mobil:col('Mobil'), yorum:col('yorum'), eposta:col('E-Posta'), fiyat:col('Fiyat Seviyesi'), cadde:col('Sokak','Cadde'), kapi:col('Ev No','Kapı No'), sehir:col('Şehir'), bolge:col('Bölge'), bolgeKod:col('Bölge Kodu'),
+      plz:col('Posta kodu'), ulke:col('Ülke'), yd:col('Yurt Dışı Müşterisi'), buyukluk:col('Büyüklük'), para:col('Para birimi'), limit:col('Limit'), vade:col('Vade'), vergiNo:col('Vergi No'), odeme:col('Ödeme Planı'), marketHesap:col('Market hesabı'),
+      ustId:col('USt.-Id.-Nr.'), akt:col('AKTİF-PASİF','Aktif-Pasif'), temsilci:col('Satış Temsilcisi')};
+    if(I.sirket<0) return null;
+    const g = (r, k) => I[k]>=0 ? tm(r[I[k]]) : '', out = [];
+    rows.slice(1).forEach(r=>{ if(!r.some(v=>tm(v))) return; const sirket = g(r,'sirket'); if(!sirket) return;
+      const tur = /tedar|liefer|kredit/i.test(g(r,'tur')) ? 'T' : 'M', c = blank(tur);
+      ['csb','no','sirket','isim','soyisim','ilet','tel','fax','mobil','yorum','eposta','cadde','kapi','sehir','bolge','bolgeKod','plz','buyukluk','vergiNo','odeme','marketHesap','ustId','temsilci'].forEach(k=>{ c[k] = g(r,k).replace(/\.0$/,''); });
+      ['csb','no','plz','kapi'].forEach(k=>{ c[k] = c[k].replace(/\.0$/,''); });
+      const f = g(r,'fiyat').toUpperCase(); c.fiyat = f==='VKF1' || f==='VKF2' ? f : '';
+      let u = g(r,'ulke').toUpperCase(); u = UFIX[u] || u; c.ulke = u;
+      c.yd = u ? (u!=='D') : false; if(g(r,'yd') && /x|evet|ja|1/i.test(g(r,'yd')) !== c.yd){ c.yd = /x|evet|ja|1/i.test(g(r,'yd')); c.ydMan = true; }
+      const p = g(r,'para'); c.para = !p || p==='€' ? 'EUR' : p.toUpperCase();
+      if(g(r,'limit')) c.limit = g(r,'limit'); if(g(r,'vade')) c.vade = g(r,'vade');
+      c.pasif = /^p/i.test(g(r,'akt')); c.csbOrig = c.csb; c.src = 'excel-0912';
+      out.push(c); });
+    return out; }
+  async function importFile(file){ try{ const rows = await readX(await file.arrayBuffer()), L = mapRows(rows); if(!L) return alert(T('Dosyada «Şirket» sütunu bulunamadı.'));
+      const have = new Set(CL.map(c=>tm(c.csb)).filter(Boolean)), haveNo = new Set(CL.map(c=>c.tur+'|'+tm(c.no)).filter(x=>!/\|$/.test(x)));
+      const add = L.filter(c=>tm(c.csb) ? !have.has(tm(c.csb)) : !haveNo.has(c.tur+'|'+tm(c.no)));
+      CU.imp = {file:file.name, all:L, add, skip:L.length-add.length}; CU.view = 'imp'; TOOL.render(); }catch(e){ alert('Excel: ' + (e.message||e)); } }
+  function renderImp(){ const I = CU.imp, M = I.add.filter(c=>c.tur==='M').length, cnt = k => { const o = {}; I.add.forEach(c=>{ const v = c[k]||'—'; o[v] = (o[v]||0)+1; }); return Object.entries(o).sort((a,b)=>b[1]-a[1]); };
+    $('toolBody').innerHTML = `<h3 style="margin:0 0 8px">📥 ${esc2(I.file)}</h3>
+      <div class="cuImpS"><div><b>${I.add.length}</b> ${esc(T('yeni cari eklenecek'))}<br><small class="na">${M} ${esc(T('Müşteri'))} · ${I.add.length-M} ${esc(T('Tedarikçi'))}</small></div><div><b>${I.skip}</b> ${esc(T('zaten var (atlanır)'))}</div></div>
+      <div class="cuImpG">${[['bolge','Bölge'],['fiyat','Fiyat seviyesi'],['ulke','Ülke'],['buyukluk','Büyüklük']].map(([k,l])=>`<div><h4>${esc(T(l))}</h4>${cnt(k).slice(0,30).map(([v,n])=>`<div class="cuImpR"><span>${esc2(v)}</span><b>${n}</b></div>`).join('')}</div>`).join('')}</div>
+      <div class="na" style="font-size:12.5px;margin-top:8px">${esc(T('Faturalardaki isimler cari olarak kaydedilmez; sadece bu Excel listesi alınır. Müşterilere Limit 5.000 € ve Vade 14 gün yazılır.'))}</div>`;
+    $('toolFoot').innerHTML = `<button type="button" data-ca="toList">← ${esc(T('Vazgeç'))}</button><span style="flex:1"></span><button type="button" data-ca="impGo" class="cuSave" ${I.add.length?'':'disabled'}>✔ ${esc(T('İçe aktar'))} (${I.add.length})</button>`; }
+  function impGo(){ const I = CU.imp; if(!I || !I.add.length) return; let pid = +nextPid(); const now = new Date().toISOString();
+    I.add.forEach(c=>{ c.id = nid(); c.pid = String(pid++); c.created = c.updated = now; c.by = me ? me.u : ''; CL.push(c);
+      [['bolge'],['buyukluk'],['odeme'],['temsilci']].forEach(([k])=>{ const v = tm(c[k]); if(v && !DF[k].includes(v)) DF[k].push(v); }); });
+    DFK.forEach(([k])=>DF[k].sort((a,b)=>a.localeCompare(b,'tr')));
+    if(save()){ try{ ssToastSafe('✔ ' + I.add.length + ' ' + T('cari eklendi')); }catch(_){} } CU.imp = null; CU.view = 'list'; TOOL.render(); }
+  function exportX(){ const L = listRows(), H = [['no','Müşteri No'],['csb','Debitör (CSB)'],['tur','Tür'],['sirket','Şirket'],['isim','İsim'],['soyisim','Soyisim'],['ilet','İletişim personeli'],['tel','Telefon'],['mobil','Mobil'],['fax','Fax'],['eposta','E-posta'],['cadde','Cadde'],['kapi','Kapı no'],['plz','Posta kodu'],['sehir','Şehir'],['ulke','Ülke'],['yd','Yurt dışı'],['bolge','Bölge'],['bolgeKod','Bölge kodu'],['buyukluk','Büyüklük'],['fiyat','Fiyat seviyesi'],['para','Para birimi'],['limit','Limit'],['vade','Vade (gün)'],['odeme','Ödeme planı'],['vergiNo','Vergi no'],['ustId','USt.-Id.-Nr.'],['iban','IBAN'],['bic','BIC'],['yorum','Yorum'],['pasif','Durum']];
+    npXlsx(T('Cariler'), H.map(h=>T(h[1])), L.map(c=>H.map(([k])=> k==='tur' ? T(c.tur==='T'?'Tedarikçi':'Müşteri') : k==='yd' ? (c.yd?'X':'') : k==='pasif' ? T(c.pasif?'Pasif':'Aktif') : (c[k]??''))), 'Cariler'); }
+
+  /* ---------- pencere ---------- */
+  function openCari(view, id, o){ if(!isAdm()) return alert(T('Bu işlem için yetkiniz yok.') + ' (' + T('Sadece admin') + ')'); reload();
+    if(o && o.eks!=null){ CU.f.eks = o.eks; CU.f.akt = 'aktif'; }
+    CU.view = view==='new' ? 'card' : (view==='card' ? 'card' : 'list'); CU.dirty = false; CU.imp = null;
+    CU.ed = view==='new' ? Object.assign(blank(o && o.tur || 'M'), {pid:nextPid()}) : view==='card' ? JSON.parse(JSON.stringify(CL.find(c=>c.id===id)||blank('M'))) : null;
+    openTool(T('Cariler'), 1400, {
+      dirty: () => (CU.view==='card' && CU.dirty) || CU.view==='imp',
+      render(){ ({list:renderList, card:renderCard, defs:renderDefs, imp:renderImp})[CU.view](); },
+      input(e){ const t = e.target;
+        if(t.dataset.cfq!=null){ CU.f.q = t.value; clearTimeout(CU._qt); CU._qt = setTimeout(()=>{ const p = t.selectionStart; TOOL.render(); const n = $('toolBody').querySelector('[data-cfq]'); if(n){ n.focus(); try{ n.setSelectionRange(p,p); }catch(_){} } }, 200); return; }
+        if(t.dataset.ck && t.tagName!=='SELECT'){ CU.ed[t.dataset.ck] = t.value; markDirty(); return; }
+        if(t.dataset.cad){ const [p,k] = t.dataset.cad.split('.'); (CU.ed[p] ||= {})[k] = t.value; markDirty(); return; } },
+      change(e){ const t = e.target;
+        if(t.dataset.cfs){ CU.f[t.dataset.cfs] = t.value; TOOL.render(); return; }
+        if(t.dataset.ck){ const k = t.dataset.ck; CU.ed[k] = t.value; markDirty();
+          if(k==='ulke' && !CU.ed.ydMan){ CU.ed.yd = !!t.value && t.value!=='D'; }
+          if(k==='tur' && !CU.ed.id){ if(t.value==='M'){ if(!tm(CU.ed.limit)) CU.ed.limit = '5000'; if(!tm(CU.ed.vade)) CU.ed.vade = '14'; } }
+          if(['ulke','tur','fiyat','bolge'].includes(k)) TOOL.render(); return; }
+        if(t.dataset.cdv){ const [k,i] = t.dataset.cdv.split(':'), old = DF[k][+i], v = tm(t.value); if(!v || (v!==old && DF[k].includes(v))){ TOOL.render(); return; }
+          DF[k][+i] = v; let n = 0; CL.forEach(c=>{ if(c[k]===old){ c[k] = v; n++; } }); save(); TOOL.render(); return; }
+        if(t.dataset.cdvnew){ const k = t.dataset.cdvnew, v = tm(t.value); if(v && !DF[k].includes(v)){ DF[k].push(v); DF[k].sort((a,b)=>a.localeCompare(b,'tr')); save(); } TOOL.render(); return; }
+        if(t.id==='cuFile' && t.files[0]){ importFile(t.files[0]); t.value = ''; return; }
+        if(t.id==='cuLogo' && t.files[0]){ const f = t.files[0], rd = new FileReader(); rd.onload = ev=>{ const im = new Image(); im.onload = ()=>{ const mx = 240, sc = Math.min(1, mx/Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = Math.round(im.width*sc); cv.height = Math.round(im.height*sc); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); CU.ed.logo = cv.toDataURL('image/png'); markDirty(); TOOL.render(); }; im.src = ev.target.result; }; rd.readAsDataURL(f); t.value = ''; return; }
+        if(t.id==='cuDocF' && t.files.length){ const fs = [...t.files]; t.value = ''; (async()=>{ const ns = (typeof afNs!=='undefined' && afNs) || (typeof afNsP!=='undefined' ? await afNsP : null); if(!ns) return alert(T('Dosya yüklenemedi.'));
+            for(const f of fs){ try{ try{ ssToastSafe('⏳ ' + T('Yükleniyor…')); }catch(_){} const r = await ns.upload(f, {type:f.type||'application/octet-stream'}); (CU.ed.belgeler ||= []).push({aid:r.id, ad:f.name, type:f.type||'', size:f.size, t:new Date().toISOString()}); markDirty(); }catch(err){ alert(T('Dosya yüklenemedi.') + ' ' + (err.message||err)); } }
+            TOOL.render(); })(); return; } },
+      click(e){ const t = e.target;
+        const cf = t.closest('[data-cf]'); if(cf){ CU.f[cf.dataset.cf] = cf.dataset.v; TOOL.render(); return; }
+        const cs = t.closest('[data-cs]'); if(cs){ CU.sort = cs.dataset.cs; TOOL.render(); return; }
+        const tg = t.closest('[data-ctg] i[data-tv]'); if(tg){ const k = tg.closest('[data-ctg]').dataset.ctg, v = tg.dataset.tv==='1';
+          if(k==='_akt') CU.ed.pasif = !v; else { CU.ed[k] = v; if(k==='yd') CU.ed.ydMan = true; } markDirty(); TOOL.render(); return; }
+        const df = t.closest('[data-cdef]'); if(df){ e.preventDefault(); CU.defK = df.dataset.cdef; CU.defFrom = 'card'; CU.view = 'defs'; TOOL.render(); return; }
+        const dd = t.closest('[data-cdvdel]'); if(dd){ const [k,i] = dd.dataset.cdvdel.split(':'); if(confirm(`«${DF[k][+i]}» ${T('Silinsin mi?')}`)){ DF[k].splice(+i, 1); save(); TOOL.render(); } return; }
+        const doc = t.closest('[data-cdoc]'); if(doc){ const b = CU.ed.belgeler[+doc.dataset.cdoc]; if(b) window.open(location.origin + '/_blob/' + encodeURIComponent(b.aid), '_blank'); return; }
+        const ddl = t.closest('[data-cdocdel]'); if(ddl){ const i = +ddl.dataset.cdocdel, b = CU.ed.belgeler[i]; if(b && confirm(`${T('Belge silinsin mi?')}\n${b.ad}`)){ CU.ed.belgeler.splice(i, 1); markDirty(); TOOL.render(); } return; }
+        const r = t.closest('[data-cc]'); if(r){ CU.ed = JSON.parse(JSON.stringify(CL.find(c=>c.id===r.dataset.cc))); CU.view = 'card'; CU.dirty = false; TOOL.render(); $('toolOv').scrollTop = 0; return; }
+        const a = t.closest('[data-ca]'); if(!a) return;
+        switch(a.dataset.ca){
+          case 'close': toolClose(); break;
+          case 'new': CU.ed = Object.assign(blank(CU.f.tur || 'M'), {pid:nextPid()}); CU.view = 'card'; CU.dirty = false; TOOL.render(); $('toolOv').scrollTop = 0; break;
+          case 'back': if(CU.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Kapatılsın mı?'))) return; CU.view = 'list'; CU.dirty = false; TOOL.render(); break;
+          case 'save': if(saveCard()){ CU.view = 'list'; TOOL.render(); } break;
+          case 'del': if(CU.ed.id && confirm(`${T('Cari silinsin mi?')}\n${CU.ed.sirket}`)){ CL = CL.filter(c=>c.id!==CU.ed.id); save(); CU.dirty = false; CU.view = 'list'; TOOL.render(); } break;
+          case 'defs': CU.defK = ''; CU.defFrom = 'list'; CU.view = 'defs'; TOOL.render(); break;
+          case 'toCard': CU.view = 'card'; TOOL.render(); break;
+          case 'toList': CU.imp = null; CU.view = 'list'; TOOL.render(); break;
+          case 'impGo': impGo(); break;
+          case 'xls': exportX(); break;
+          case 'tplSave': { const x = JSON.parse(JSON.stringify(CU.ed)); ['id','no','csb','csbOrig','pid','sirket','isim','soyisim','ilet','tel','mobil','fax','eposta','cadde','kapi','plz','sehir','logo','belgeler','created','updated','by','src','vergiNo','ustId','iban','bic'].forEach(k=>delete x[k]); DF._tpl = x; save(); try{ ssToastSafe('✔ ' + T('Şablon olarak kaydet')); }catch(_){} break; }
+          case 'tplUse': if(DF._tpl){ Object.assign(CU.ed, JSON.parse(JSON.stringify(DF._tpl))); markDirty(); TOOL.render(); } break;
+        } } }); }
+  window.openCari = openCari;
+  window.npCariList = () => CL;
+
+  /* ---------- stil ---------- */
+  { const st = document.createElement('style'); st.textContent = `
+    .cuTop{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cuSeg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.cuSeg button{border:0;border-radius:0;padding:7px 13px;background:#fff;font-weight:600}.cuSeg button.on{background:#b5121b;color:#fff}.cuSeg small{opacity:.75}
+    .cuBtn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600;background:#fff}
+    .cuT{width:100%;border-collapse:collapse;font-size:13.5px}.cuT th{background:#b5121b;color:#fff;padding:7px 8px;text-align:left;font-size:12.5px;position:sticky;top:0}.cuT th.n,.cuT td.n{text-align:right}.cuT td{padding:6px 8px;border-bottom:1px solid #eef1f5;vertical-align:top}.cuT tbody tr{cursor:pointer}.cuT tbody tr:hover{background:#fff6f6}
+    .cuTag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;margin-right:4px}.cuTag.m{background:#e6f1fb;color:#0c447c}.cuTag.t{background:#f1efe8;color:#444441}.cuTag.g{background:#eef2f7;color:#334155}.cuTag.v{background:#eaf3de;color:#27500a}.cuTag.y{background:#faeeda;color:#633806}
+    .cuEk{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;background:#fff1e6;color:#b45309;margin:1px 3px 1px 0}
+    .cuHd{display:flex;gap:14px;align-items:center;padding:4px 2px 14px;border-bottom:3px solid #b5121b;margin-bottom:12px}.cuLogo{width:72px;height:72px;border:1.5px dashed #cbd5e1;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#64748b;cursor:pointer;overflow:hidden;flex:0 0 auto}.cuLogo img{max-width:100%;max-height:100%}
+    .cuName{font-size:22px;font-weight:800;color:#1d2733;margin:2px 0}.cuBadges{display:flex;flex-wrap:wrap;gap:2px}.cuHdR{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+    .cuTg{display:inline-flex;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;cursor:pointer;user-select:none}.cuTg i{font-style:normal;padding:5px 12px;font-size:13px;font-weight:600;color:#475569}.cuTg i.on{background:#1d2733;color:#fff}.cuTg.big i{padding:8px 18px;font-size:14px}.cuF>.cuTg{justify-self:start}.cuTg i.on.a{background:#1a7f3c}.cuTg i.on.p{background:#b3261e}
+    .cuSec{border:1px solid #e3e7ee;border-radius:12px;padding:10px 14px 12px;margin-bottom:12px;background:#fff}.cuSec h3{margin:0 0 10px;font-size:15px;color:#b5121b;font-weight:800}
+    .cuG{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 18px}.cuF{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:8px;font-size:14px}.cuF>span{font-size:13px;color:#475569;font-weight:600}.cuF>span i{font-style:normal;cursor:pointer;color:#94a3b8}.cuF>span i:hover{color:#b5121b}
+    .cuF input,.cuF select,.cuF textarea{width:100%;font-size:14.5px;padding:7px 9px;box-sizing:border-box}.cuF input.ro{background:#f1f5f9;color:#475569}.cuW{grid-column:1/-1}.cuW.cuF{grid-template-columns:150px minmax(0,1fr)}
+    .cuDocs{display:flex;flex-wrap:wrap;gap:8px}.cuDoc{border:1px solid #e3e7ee;border-radius:8px;padding:6px 10px;font-size:13.5px;display:inline-flex;gap:6px;align-items:center}.cuDoc a{cursor:pointer;color:#185fa5}.cuDoc i{font-style:normal;cursor:pointer;color:#b3261e}.cuDoc.add{border-style:dashed;cursor:pointer;color:#475569}
+    .cuSave{background:#1a7f3c!important;color:#fff!important;border-color:#1a7f3c!important;font-weight:800;padding:8px 26px}.cuClose{background:#c8102e!important;color:#fff!important;border-color:#c8102e!important;font-weight:800;padding:8px 22px}
+    .cuDefs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.cuDef{border:1px solid #e3e7ee;border-radius:12px;padding:10px 12px;max-height:420px;overflow:auto}.cuDef.hl{border:2px solid #b5121b}.cuDef h3{margin:0 0 8px;font-size:14.5px}.cuDv{display:flex;align-items:center;gap:6px;margin:3px 0}.cuDv input{flex:1}.cuDv i{font-style:normal;cursor:pointer;color:#b3261e;padding:0 4px}
+    .cuImpS{display:flex;gap:14px;margin-bottom:10px}.cuImpS>div{background:#f7f9fc;border:1px solid #e3e7ee;border-radius:10px;padding:10px 16px;font-size:14px}.cuImpS b{font-size:22px}.cuImpG{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.cuImpG h4{margin:0 0 6px}.cuImpR{display:flex;justify-content:space-between;font-size:13px;border-bottom:1px solid #f1f5f9;padding:2px 0}
+    @media (max-width:760px){.cuF{grid-template-columns:1fr}.cuHd{flex-wrap:wrap}}`; document.head.appendChild(st); }
+
+  /* ---------- menü: Müşteriler bölümünde Cariler ---------- */
+  { const _hs = homeSections; homeSections = function(){ const s = _hs.apply(this, arguments); const m = s.find(x=>x[0]==='mus');
+      if(m){ m[3] = m[3].filter(t=>!['Müşteri Listesi','Yeni Müşteri','Müşteri Grupları','Müşteri Fiyat Seviyeleri'].includes(t[1]));
+        m[3].unshift(['users','Cariler','cari',()=>openCari('list'),()=>0], ['plus','Yeni cari','cari',()=>openCari('new')]); }
+      return s; }; }
+  try{ if(me && typeof v49Side==='function') v49Side(); }catch(_){}
+
+  /* ---------- raporlar: Cari eksikleri ---------- */
+  { const _s = window.npKarSecs; window.npKarSecs = () => { const a = _s ? _s() : []; if(isAdm()) a.push(['cari','Cari eksikleri','#0F6E56','users',[['@cari_adres'],['@cari_ulke'],['@cari_tel'],['@cari_mail'],['@cari_fiyat'],['@cari_hepsi']]]); return a; };
+    try{ Object.assign(NKT, {'@cari_adres':['Adres eksik','Cadde, posta kodu veya şehir boş'], '@cari_ulke':['Ülke eksik','Ülke boş'], '@cari_tel':['Telefon eksik','Telefon ve mobil boş'], '@cari_mail':['E-posta eksik','E-posta boş'], '@cari_fiyat':['Fiyat seviyesi eksik','Sadece müşteriler'], '@cari_hepsi':['Hepsi – tüm eksik cariler','Tıklayın, kartından tamamlayın']}); }catch(_){}
+    const _g = window.npKarGo; window.npKarGo = v => { if(String(v).startsWith('@cari_')){ const k = {adres:'adres', ulke:'ulke', tel:'tel', mail:'mail', fiyat:'fiyat', hepsi:'hepsi'}[String(v).slice(6)]; return openCari('list', null, {eks:k}); } return _g ? _g(v) : undefined; }; }
 })();
 </script>
 </body>
