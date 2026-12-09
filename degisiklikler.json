@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-09 17:30",
+  "tr": "B-06 carilerinde İletişim Personeli ve Telefon güncel listeye göre güncellendi (değişenler: Raporlar → Cari değişiklikleri).",
+  "de": "B-06: Ansprechpartner und Telefon gemäß aktueller Liste aktualisiert."
+ },
+ {
   "id": "2026-12-09 16:45",
   "tr": "Cari değişikliklerinde Müşteri No ile birlikte Alacaklı Hesap (CSB) kodu da görünür.",
   "de": "Partner-Änderungen: Kundennr. und Kreditorenkonto (CSB) sichtbar."
