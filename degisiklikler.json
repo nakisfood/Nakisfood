@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-09 10:30",
+  "tr": "Ürün Listesi seçim ekranı: «Hepsini aktif / pasif yap» ve her grubun yanında ✅ / ⛔. Veri değişince ekran hemen yenilenir, yeni gruplar seçili gelir.",
+  "de": "Auswahl der Produktliste: «Alle aktivieren / deaktivieren» und ✅ / ⛔ je Gruppe. Bildschirm aktualisiert sich sofort."
+ },
+ {
   "id": "2026-12-09 10:00",
   "tr": "Ürün Listesi: «🔄 Aktif / Pasif» düğmesi – ekranda görünen ürünlerin hepsi tek seferde aktif ya da pasif yapılır.",
   "de": "Produktliste: Schaltfläche «🔄 Aktiv / Passiv» – alle angezeigten Produkte auf einmal aktivieren oder deaktivieren."
