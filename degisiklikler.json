@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-09 15:40",
+  "tr": "Cariler: üstteki bir seçim değişince sütun filtreleri «Hepsi»ye döner; raporlardan açılınca diğer filtreler sıfırlanır.",
+  "de": "Partner: Bei Wechsel einer Auswahl oben werden die Spaltenfilter zurückgesetzt."
+ },
+ {
   "id": "2026-12-09 15:20",
   "tr": "Cariler: başlık altında sütun filtreleri, başlıklar sabit. Programın bütün büyük tablolarında başlık sabit ve sütun filtresi.",
   "de": "Partner: Spaltenfilter unter der Kopfzeile, Kopfzeile fixiert. In allen großen Tabellen Kopfzeile fixiert und Spaltenfilter."

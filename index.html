@@ -14049,7 +14049,7 @@ i18nAdd({"Cari listesi oluştur":"Partnerliste erstellen","Cari Listesi":"Partne
 
   /* ---------- pencere ---------- */
   function openCari(view, id, o){ if(!isAdm()) return alert(T('Bu işlem için yetkiniz yok.') + ' (' + T('Sadece admin') + ')'); reload(); try{ dedupe(); }catch(_){} CU.keep = new Set();
-    if(o && o.eks!=null){ CU.f.eks = o.eks; CU.f.akt = 'aktif'; }
+    if(o && o.eks!=null){ CU.f = {q:'', tur:'', akt:'aktif', bolge:'', eks:o.eks, fiy:''}; CU.cf = {}; }
     CU.view = view==='new' ? 'card' : (view==='card' ? 'card' : 'list'); CU.dirty = false; CU.imp = null;
     CU.ed = view==='new' ? Object.assign(blank(o && o.tur || 'M'), {pid:nextPid()}) : view==='card' ? JSON.parse(JSON.stringify(CL.find(c=>c.id===id)||blank('M'))) : null;
     openTool(T('Cariler'), 1400, {
@@ -14061,7 +14061,7 @@ i18nAdd({"Cari listesi oluştur":"Partnerliste erstellen","Cari Listesi":"Partne
         if(t.dataset.ck && t.tagName!=='SELECT'){ CU.ed[t.dataset.ck] = t.value; markDirty(); return; }
         if(t.dataset.cad){ const [p,k] = t.dataset.cad.split('.'); (CU.ed[p] ||= {})[k] = t.value; markDirty(); return; } },
       change(e){ const t = e.target;
-        if(t.dataset.cfs){ CU.f[t.dataset.cfs] = t.value; CU.keep.clear(); TOOL.render(); return; }
+        if(t.dataset.cfs){ CU.f[t.dataset.cfs] = t.value; CU.keep.clear(); CU.cf = {}; TOOL.render(); return; }
         if(t.dataset.ccf && t.tagName==='SELECT'){ CU.cf[t.dataset.ccf] = t.value; CU.keep.clear(); TOOL.render(); return; }
         if(t.dataset.ccp!=null){ const v = tm(t.value), src = CL.find(x=>((x.no||'') + ' · ' + x.sirket)===v); if(!src) return; if(CU.dirty && !confirm(T('Kartta yazdıklarınız kopyalanan carinin bilgileriyle değişecek. Devam edilsin mi?'))){ t.value = ''; return; }
           CU.ed = copyFrom(src); CU.dirty = true; TOOL.render(); try{ ssToastSafe('⧉ ' + src.sirket + ' ' + T('kopyalandı – bilgileri değiştirip kaydedin')); }catch(_){} return; }
@@ -14081,7 +14081,7 @@ i18nAdd({"Cari listesi oluştur":"Partnerliste erstellen","Cari Listesi":"Partne
       click(e){ const t = e.target;
         if(t.closest('[data-ccfx]')){ CU.cf = {}; TOOL.render(); return; }
         if(t.closest('.cuCF')) return;
-        const cf = t.closest('[data-cf]'); if(cf){ CU.f[cf.dataset.cf] = cf.dataset.v; CU.keep.clear(); TOOL.render(); return; }
+        const cf = t.closest('[data-cf]'); if(cf){ CU.f[cf.dataset.cf] = cf.dataset.v; CU.keep.clear(); CU.cf = {}; TOOL.render(); return; }
         const cs = t.closest('[data-cs]'); if(cs){ CU.sort = cs.dataset.cs; TOOL.render(); return; }
         const swc = t.closest('[data-csw]'); if(swc){ const k = swc.dataset.csw; CU.ed[k] = !CU.ed[k]; if(k==='yd') CU.ed.ydMan = true; markDirty(); TOOL.render(); return; }
         const tg = t.closest('[data-ctg] i[data-tv]'); if(tg){ const k = tg.closest('[data-ctg]').dataset.ctg, v = tg.dataset.tv==='1';
