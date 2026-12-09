@@ -12853,6 +12853,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if(v==='@hedef'){ const n = window.npKhBelow ? window.npKhBelow() : null; return n==null ? null : [n, 'altında', n ? 'bad' : '']; }
     if(v==='fseviye'){ const n = bosCnt(); return n==null ? null : [n, '', n ? 'warn' : '']; }
     if(v==='top'){ const ms = products.filter(p=>!p.pasif).map(p=>lvl(p,1).margin).filter(okN); return ms.length ? [Math.round(ms.reduce((a,b)=>a+b,0)/ms.length) + ' %', '', ''] : null; }
+    if(String(v).startsWith('@cari_') && window.npCariEks){ const n = window.npCariEks({adres:'adres',ulke:'ulke',tel:'tel',mail:'mail',fiyat:'fiyat',hepsi:'hepsi'}[String(v).slice(6)]); return [n, '', n ? 'warn' : '']; }
     if(EKS[v]){ const n = products.filter(EKS[v][2]).length; return [n, '', n ? 'warn' : '']; }
     if(v==='eksik'){ const n = products.filter(p=>Object.values(EKS).some(x=>x[2](p))).length; return [n, '', n ? 'warn' : '']; }
     if(v==='zarar' || v==='guncel' || v==='eksik'){ const n = karCnt(v); return n ? [n[0], '', n[0] ? (v==='zarar' ? 'bad' : 'warn') : ''] : null; }
@@ -13737,7 +13738,7 @@ window.NP_TUR_SEED = [["2026-12-02","TUR YOK","Bendi GmbH, Nakset Duisburg, Roqq
    - Faturalardaki isimler ASLA cari olarak kaydedilmez
    Veri: localStorage 'nakis_cariler_v1', 'nakis_cari_tanim_v1'
    ========================================================= */
-i18nAdd({"Cariler":"Geschäftspartner","Yeni cari":"Neuer Partner","Cari kartı":"Partnerkarte","Müşteri":"Kunde","Tedarikçi":"Lieferant","Müşteri No":"Kundennr.","Tedarikçi No":"Lieferantennr.",
+i18nAdd({"Şablon olarak kabul et":"Als Vorlage übernehmen","Küresel tedarikçinin adı":"Name des globalen Lieferanten","Alacaklı Hesap":"Kreditorenkonto","Açık hesapları listele":"Offene Posten auflisten","Ödeme Seçenekleri":"Zahlungsoptionen","Faktura genel indirim":"Allgemeiner Rechnungsrabatt","Sigorta Bilgileri":"Versicherungsdaten","Faktura Altbilgi - Üstbilgi":"Rechnung Fuß- / Kopfzeile","Nakis ek bilgiler":"Nakis Zusatzinfos","Seçiniz":"Bitte wählen","Logo seç":"Logo wählen","Adres":"Adresse","Durum":"Status","Firma Türü":"Rechtsform","Vergisiz Müşteri":"Steuerfreier Kunde","Cariler":"Geschäftspartner","Yeni cari":"Neuer Partner","Cari kartı":"Partnerkarte","Müşteri":"Kunde","Tedarikçi":"Lieferant","Müşteri No":"Kundennr.","Tedarikçi No":"Lieferantennr.",
   "Debitör (CSB)":"Debitor (CSB)","Kreditör (CSB)":"Kreditor (CSB)","arşiv · değiştirilemez":"Archiv · nicht änderbar","Partner ID":"Partner-ID","Satış temsilcisi":"Vertriebsmitarbeiter","Alacaklı hesap":"Kreditorenkonto",
   "Küresel tedarikçi":"Globaler Lieferant","Şube":"Filiale","Genel":"Allgemein","Firma ve kişi":"Firma und Person","Şirket":"Firma","İsim":"Vorname","Soyisim":"Nachname","İletişim personeli":"Ansprechpartner",
   "Firma türü":"Rechtsform","Müşteri kategorisi":"Kundenkategorie","Büyüklük":"Größe","İç organizasyon":"Interne Organisation","Dahili / Harici":"Intern / Extern","Dahili":"Intern","Harici":"Extern","Yorum":"Kommentar",
@@ -13779,7 +13780,7 @@ i18nAdd({"Cariler":"Geschäftspartner","Yeni cari":"Neuer Partner","Cari kartı"
   /* eksikler (Cari eksikleri raporu) */
   const EK = {adres:['Adres eksik', c=>!tm(c.cadde) || !tm(c.plz) || !tm(c.sehir)], ulke:['Ülke eksik', c=>!tm(c.ulke)], tel:['Telefon eksik', c=>!tm(c.tel) && !tm(c.mobil)], mail:['E-posta eksik', c=>!tm(c.eposta)], fiyat:['Fiyat seviyesi eksik', c=>c.tur==='M' && !tm(c.fiyat)]};
   const eksOf = c => Object.keys(EK).filter(k=>EK[k][1](c));
-  window.npCariEks = k => CL.filter(c=>!c.pasif && (k==='hepsi' ? eksOf(c).length : EK[k] && EK[k][1](c))).length;
+  window.npCariEks = k => (reload(), CL).filter(c=>!c.pasif && (k==='hepsi' ? eksOf(c).length : EK[k] && EK[k][1](c))).length;
 
   const CU = {view:'list', f:{q:'', tur:'', akt:'aktif', bolge:'', eks:''}, ed:null, dirty:false, imp:null, sort:'no'};
   const esc2 = v => esc(v==null ? '' : String(v));
@@ -13825,32 +13826,64 @@ i18nAdd({"Cariler":"Geschäftspartner","Yeni cari":"Neuer Partner","Cari kartı"
   const sec = (ic, t, body, id) => `<section class="cuSec"${id?` id="${id}"`:''}><h3>${ic} ${esc(T(t))}</h3><div class="cuG">${body}</div></section>`;
   const adrBlock = (p) => { const a = CU.ed[p] || {}; const f = (k, lab, ph) => `<label class="cuF"><span>${esc(T(lab))}</span><input data-cad="${p}.${k}" value="${esc2(a[k])}" autocomplete="off" ${ph?`placeholder="${esc(ph)}"`:''}></label>`;
     return f('ad','Şirket') + f('cadde','Cadde') + f('kapi','Kapı no') + f('plz','Posta kodu') + f('sehir','Şehir') + f('ulke','Ülke','D'); };
-  function renderCard(){ const c = CU.ed, isT = c.tur==='T', NoL = isT ? 'Tedarikçi No' : 'Müşteri No';
-    const ek = eksOf(c);
-    $('toolBody').innerHTML = `<div class="cuHd">
-        <label class="cuLogo" title="${esc(T('Logo'))}">${c.logo?`<img src="${esc2(c.logo)}">`:`<span>🖼<br>${esc(T('Logo'))}</span>`}<input type="file" id="cuLogo" accept="image/*" hidden></label>
-        <div style="flex:1;min-width:0"><div class="cuBadges"><span class="cuTag ${isT?'t':'m'}">${esc(T(isT?'Tedarikçi':'Müşteri'))}</span>${c.bolge?`<span class="cuTag g">${esc2(c.bolge)}</span>`:''}${c.fiyat?`<span class="cuTag v">${esc(fiyTxt(c.fiyat))}</span>`:''}${c.yd?`<span class="cuTag y">${esc(T('Yurt dışı'))}</span>`:''}${ek.map(k=>`<span class="cuEk">${esc(T(EK[k][0]))}</span>`).join('')}</div>
-          <div class="cuName">${esc2(c.sirket) || '<span class="na">' + esc(T('Yeni cari')) + '</span>'}</div>
-          <div class="na" style="font-size:13px">${esc(T(NoL))} <b>${esc2(c.no)||'—'}</b> · ${esc(T(isT?'Kreditör (CSB)':'Debitör (CSB)'))} ${esc2(c.csb)||'—'}${c.sehir?' · '+esc2(c.sehir):''}</div></div>
-        <div class="cuHdR"><span class="cuTg big" data-ctg="_akt"><i class="${c.pasif?'':'on a'}" data-tv="1">${esc(T('Aktif'))}</i><i class="${c.pasif?'on p':''}" data-tv="0">${esc(T('Pasif'))}</i></span>
-          <button type="button" data-ca="tplSave">📋 ${esc(T('Şablon olarak kaydet'))}</button>${!c.id && DF._tpl ? `<button type="button" data-ca="tplUse">⤵ ${esc(T('Şablondan doldur'))}</button>` : ''}</div></div>
-      ${sec('🪪','Genel', F('tur','Tür',{sel:[['M',T('Müşteri')],['T',T('Tedarikçi')]]}) + F('no', NoL, {num:1}) + F('csb', isT?'Kreditör (CSB)':'Debitör (CSB)', {ro: !!c.id && !!tm(c.csbOrig)}) + F('pid','Partner ID',{ro:true})
-        + F('temsilci','Satış temsilcisi',{sel:dfOpts('temsilci'), def:'temsilci'}) + F('alacakli','Alacaklı hesap') + F('kuresel','Küresel tedarikçi') + F('sube','Şube',{ro:true}))}
-      ${sec('🏢','Firma ve kişi', F('sirket','Şirket',{w:1}) + F('isim','İsim') + F('soyisim','Soyisim') + F('ilet','İletişim personeli') + F('firmaTuru','Firma türü',{sel:dfOpts('firmaTuru'), def:'firmaTuru'})
-        + F('kategori','Müşteri kategorisi',{sel:dfOpts('kategori'), def:'kategori'}) + F('buyukluk','Büyüklük',{sel:dfOpts('buyukluk'), def:'buyukluk'}) + F('icOrg','İç organizasyon',{tg:['Evet','Hayır']}) + F('dahili','Dahili / Harici',{tg:['Dahili','Harici']}) + F('yorum','Yorum',{w:1}))}
-      ${sec('📞','İletişim', F('tel','Telefon',{ic:'☎ '}) + F('mobil','Mobil',{ic:'📱 '}) + F('eposta','E-posta',{ic:'✉ '}) + F('fax','Fax',{ic:'📠 '}))}
-      ${sec('📍','Adres', F('cadde','Cadde') + F('kapi','Kapı no') + F('plz','Posta kodu') + F('sehir','Şehir') + F('ulke','Ülke',{sel:()=>[['','—']].concat(Object.keys(ULKE).map(k=>[k, ulkeTxt(k)]))}) + F('yd','Yurt dışı',{tg:['Evet','Hayır']})
-        + F('bolge','Bölge',{sel:dfOpts('bolge'), def:'bolge'}) + F('bolgeKod','Bölge kodu') + F('fAyri','Fatura adresi',{tg:['Ayrı','Aynı']}) + F('tAyri','Teslimat adresi',{tg:['Ayrı','Aynı']}))}
-      ${c.fAyri ? sec('🧾','Fatura adresi (ayrı)', adrBlock('fA')) : ''}${c.tAyri ? sec('🚚','Teslimat adresi (ayrı)', adrBlock('tA')) : ''}
-      ${sec('💶','Ödeme ve vergi', F('fiyat','Fiyat seviyesi',{sel:FIY}) + F('para','Para birimi',{sel:PARA.map(x=>[x, x==='EUR'?'EUR (€)':x])}) + F('limit','Limit',{num:1, ph:'€'}) + F('vade','Vade (gün)',{num:1})
-        + F('odeme','Ödeme planı',{sel:dfOpts('odeme'), def:'odeme'}) + F('acik','Açık hesaplar',{sel:[['Varsayılan',T('Varsayılan')]]}) + F('vergiNo','Vergi no') + F('ustId','USt.-Id.-Nr.')
-        + F('vergisiz','Vergisiz müşteri',{tg:['Evet','Hayır']}) + F('indUyg','Fatura genel indirim',{tg:['Uygula','Hayır']}) + (c.indUyg ? F('indOran','İndirim %',{num:1}) : '') + F('iban','IBAN',{ph:'DE00 0000 0000 0000 0000 00'}) + F('bic','BIC') + F('marketHesap','Market hesabı'))}
-      ${sec('🛡','Sigorta ve faktoring', F('sigNo','Sigorta no') + F('sigSirket','Sigorta şirketi') + F('fakNo','Faktoring no') + F('fakSirket','Faktoring şirketi'))}
-      ${sec('📄','Fatura üst ve alt bilgi', F('ustBilgi','Başlık metni',{ta:1}) + F('altBilgi','Altbilgi metni',{ta:1}))}
-      <section class="cuSec"><h3>📎 ${esc(T('Belgeler'))}</h3><div class="cuDocs">${(c.belgeler||[]).map((b,i)=>`<span class="cuDoc"><a data-cdoc="${i}">${/pdf/.test(b.type)?'📄':'🖼'} ${esc2(b.ad)}</a> <i data-cdocdel="${i}" title="${esc(T('Sil'))}">✕</i></span>`).join('')}
-        <label class="cuDoc add">⤴ ${esc(T('Belge ekle'))} (PDF, ${esc(T('resim'))})<input type="file" id="cuDocF" accept="application/pdf,image/*" multiple hidden></label></div></section>`;
-    $('toolFoot').innerHTML = `<button type="button" data-ca="back">← ${esc(T('Geri'))}</button>${c.id?`<button type="button" data-ca="del" style="color:#b3261e">🗑 ${esc(T('Sil'))}</button>`:''}<span style="flex:1"></span><span class="dirty na" ${CU.dirty?'':'hidden'}>● ${esc(T('Kaydedilmedi'))}</span>
-      <button type="button" data-ca="save" class="cuSave">💾 ${esc(T('Kaydet'))}</button><button type="button" data-ca="close" class="cuClose">✕ ${esc(T('Kapat'))}</button>`; }
+  /* 09.12.: kart muhasebe programındaki düzende – iki sütun, etiket solda; muhasebede olmayanlar en altta «Nakis ek bilgiler» */
+  const inp = (k, o) => { o = o||{}; const c = CU.ed, v = c[k]; if(o.ro) return `<input data-ck="${k}" value="${esc2(v)}" readonly tabindex="-1" class="ro">`;
+    return `<input data-ck="${k}" value="${esc2(v)}" placeholder="${esc(o.ph!=null ? o.ph : T(o.lab||'').toLocaleLowerCase('tr'))}" ${o.num?'inputmode="decimal"':''} autocomplete="off">`; };
+  const sel = (k, opts, def) => { const c = CU.ed, v = String(c[k]??''), L = typeof opts==='function' ? opts() : opts, has = L.some(x=>x[0]===v);
+    return `<span class="cuSelW"><select data-ck="${k}">${L.map(x=>`<option value="${esc(x[0])}" ${v===x[0]?'selected':''}>${esc(x[1])}</option>`).join('')}${!has && v ? `<option selected value="${esc(v)}">${esc(v)}</option>` : ''}</select>${def?`<i data-cdef="${def}" title="${esc(T('Tanımlar'))}">⚙</i>`:''}</span>`; };
+  const sw = (k, on, off) => { const v = !!CU.ed[k]; return `<span class="cuSw ${v?'on':''}" data-csw="${k}"><b></b><em>${esc(T(v ? on : off))}</em></span>`; };
+  const R = (lab, html, o) => `<div class="cuR${o&&o.w?' w':''}"><label>${esc(T(lab))}${o&&o.lock?' 🔒':''}</label>${html}</div>`;
+  const H = t => `<div class="cuH">${esc(T(t))}</div>`;
+  const adrBlock2 = p => { const a = CU.ed[p] || {}, f = (k, lab) => R(lab, `<input data-cad="${p}.${k}" value="${esc2(a[k])}" placeholder="${esc(T(lab).toLocaleLowerCase('tr'))}" autocomplete="off">`);
+    return f('ad','Şirket') + f('cadde','Cadde') + f('kapi','Kapı no') + f('plz','Posta kodu') + f('sehir','Şehir') + f('ulke','Ülke'); };
+  function renderCard(){ const c = CU.ed, isT = c.tur==='T', ek = eksOf(c);
+    const ulk = () => [['', T('Seçiniz')]].concat(Object.keys(ULKE).map(k=>[k, ulkeTxt(k)]));
+    $('toolBody').innerHTML = `<div class="cuMk">
+      <div class="cuTi"><b>${esc2(c.sirket) || esc(T('Yeni cari'))}</b><span>${esc(T(isT?'Tedarikçi':'Müşteri'))}${c.no?' · '+esc2(c.no):''}${c.sehir?' · '+esc2(c.sehir):''}</span>${ek.map(k=>`<span class="cuEk">${esc(T(EK[k][0]))}</span>`).join('')}</div>
+      <div class="cuGr">
+        ${R('Küresel tedarikçinin adı', inp('kuresel',{lab:'Küresel tedarikçinin adı'}))}
+        <div class="cuR"><button type="button" class="cuTpl" data-ca="tplSave">${esc(T('Şablon olarak kabul et'))}</button>${!c.id && DF._tpl ? `<button type="button" class="cuTpl2" data-ca="tplUse" title="${esc(T('Şablondan doldur'))}">⤵</button>` : ''}</div>
+        ${R('Satış Temsilcisi', sel('temsilci', dfOpts('temsilci'), 'temsilci'))}
+        ${R('Alacaklı Hesap', `<span class="cuSelW"><input data-ck="csb" value="${esc2(c.csb)}" ${c.id && tm(c.csbOrig) ? 'readonly tabindex="-1" class="ro"' : ''} placeholder="${esc(T(isT?'Kreditör (CSB)':'Debitör (CSB)'))}" autocomplete="off"><small class="na">${esc(T(isT?'Kreditör (CSB)':'Debitör (CSB)'))}</small></span>`, {lock: !!(c.id && tm(c.csbOrig))})}
+        ${R('Partner ID', inp('pid',{ro:1}))}
+        ${R('Tür', sel('tur', [['M',T('Müşteri')],['T',T('Tedarikçi')]]))}
+        ${R('İsim', inp('isim',{lab:'İsim'}))}${R('Soyisim', inp('soyisim',{lab:'Soyisim'}))}
+        ${R('Şirket', inp('sirket',{lab:'Şirket'}))}${R('İletişim Personeli', inp('ilet',{lab:'İletişim Personeli'}))}
+        ${R('E-Posta', inp('eposta',{lab:'E-Posta'}))}${R(isT?'Tedarikçi No':'Müşteri No', inp('no',{lab:isT?'Tedarikçi No':'Müşteri No', num:1}))}
+        ${R('Telefon', inp('tel',{lab:'Telefon'}))}${R('Mobil', inp('mobil',{lab:'Mobil'}))}
+        ${R('Cadde', inp('cadde',{lab:'Cadde'}))}${R('Fax', inp('fax',{lab:'Fax'}))}
+        ${R('Kapı No', inp('kapi',{lab:'Kapı No'}))}${R('Posta Kodu', inp('plz',{lab:'Posta Kodu'}))}
+        ${R('Şehir', inp('sehir',{lab:'Şehir'}))}${R('Ülke', sel('ulke', ulk))}
+        ${R('Bölge Kodu', inp('bolgeKod',{lab:'Bölge Kodu'}))}${R('Para birimi', sel('para', PARA.map(x=>[x, x==='EUR'?'EUR(€)':x])))}
+        ${R('Büyüklük', sel('buyukluk', dfOpts('buyukluk'), 'buyukluk'))}${R('Fiyat Seviyesi', sel('fiyat', FIY))}
+        ${R('Durum', `<span class="cuSelW"><select data-ck="_durum"><option value="A" ${c.pasif?'':'selected'}>A</option><option value="P" ${c.pasif?'selected':''}>P</option></select><small class="na">${esc(T(c.pasif?'Pasif':'Aktif'))}</small></span>`)}${R('Yorum', inp('yorum',{lab:'Yorum'}))}
+        ${R('İç Organizasyon', sw('icOrg','Evet','Hayır'))}${R('Şube', inp('sube',{ro:1}))}
+        ${R('Bölge', sel('bolge', dfOpts('bolge'), 'bolge'))}${R('Dahili / Harici', sw('dahili','Dahili','Harici'))}
+        ${R('Müşteri kategorisi', sel('kategori', dfOpts('kategori'), 'kategori'))}${R('Firma Türü', sel('firmaTuru', dfOpts('firmaTuru'), 'firmaTuru'))}
+      </div>
+      <div class="cuBand">${R('Fatura Adresi', sw('fAyri','Evet','Hayır'))}</div>${c.fAyri ? `<div class="cuGr">${adrBlock2('fA')}</div>` : ''}
+      <div class="cuBand">${R('Teslimat Adresi', sw('tAyri','Evet','Hayır'))}</div>${c.tAyri ? `<div class="cuGr">${adrBlock2('tA')}</div>` : ''}
+      <div class="cuGr">${R('Açık hesapları listele', sel('acik', [['Varsayılan',T('Varsayılan')]]), {w:1})}</div>
+      ${H('Ödeme Seçenekleri')}
+      <div class="cuGr">${R('Limit', inp('limit',{lab:'Limit', num:1}))}${R('Ödeme Planı', sel('odeme', dfOpts('odeme'), 'odeme'))}
+        ${R('Vade', inp('vade',{lab:'Vade', num:1}))}${R('Vergi No', inp('vergiNo',{lab:'Vergi No'}))}
+        ${R('Vergisiz Müşteri', sw('vergisiz','Evet','Hayır'))}${R('USt.-Id.-Nr.', inp('ustId',{lab:'USt.-Id.-Nr.'}))}
+        ${R('IBAN', inp('iban',{ph:'DE00 0000 0000 0000 0000 00'}))}${R('BIC', inp('bic',{ph:'BIC'}))}</div>
+      ${H('Faktura genel indirim')}
+      <div class="cuBand">${R('Uygula', sw('indUyg','Evet','Hayır'))}${c.indUyg ? R('İndirim %', inp('indOran',{ph:'%', num:1})) : ''}</div>
+      ${H('Sigorta Bilgileri')}
+      <div class="cuGr">${R('Sigorta No', inp('sigNo',{lab:'Sigorta No'}))}${R('Sigorta Şirketi', inp('sigSirket',{lab:'Sigorta Şirketi'}))}${R('Faktoring No', inp('fakNo',{lab:'Faktoring No'}))}${R('Faktoring Şirketi', inp('fakSirket',{lab:'Faktoring Şirketi'}))}</div>
+      ${H('Faktura Altbilgi - Üstbilgi')}
+      <div class="cuTx"><label>${esc(T('Başlık Metni'))}</label><textarea data-ck="ustBilgi" rows="2" placeholder="${esc(T('Adres'))}">${esc2(c.ustBilgi)}</textarea>
+        <label>${esc(T('Altbilgi Metni'))}</label><textarea data-ck="altBilgi" rows="2" placeholder="${esc(T('Adres'))}">${esc2(c.altBilgi)}</textarea></div>
+      ${H('Nakis ek bilgiler')}
+      <div class="cuGr">${R('Yurt dışı', sw('yd','Evet','Hayır'))}${R('Market hesabı', inp('marketHesap',{lab:'Market hesabı'}))}
+        <div class="cuR"><label>${esc(T('Logo'))}</label><label class="cuLogo2">${c.logo?`<img src="${esc2(c.logo)}">`:`🖼 ${esc(T('Logo seç'))}`}<input type="file" id="cuLogo" accept="image/*" hidden></label></div>
+        <div class="cuR w"><label>${esc(T('Belgeler'))}</label><div class="cuDocs">${(c.belgeler||[]).map((b,i)=>`<span class="cuDoc"><a data-cdoc="${i}">${/pdf/.test(b.type)?'📄':'🖼'} ${esc2(b.ad)}</a> <i data-cdocdel="${i}" title="${esc(T('Sil'))}">✕</i></span>`).join('')}
+          <label class="cuDoc add">⤴ ${esc(T('Belge ekle'))}<input type="file" id="cuDocF" accept="application/pdf,image/*" multiple hidden></label></div></div></div>
+      ${c.id ? `<div style="text-align:right;margin-top:8px"><button type="button" data-ca="del" style="color:#b3261e">🗑 ${esc(T('Sil'))}</button></div>` : ''}
+    </div>`;
+    $('toolFoot').innerHTML = `<button type="button" data-ca="save" class="cuSave">${esc(T('Kaydet'))}</button><button type="button" data-ca="back" class="cuClose">${esc(T('Kapat'))}</button>`; }
   const markDirty = () => { CU.dirty = true; const d = $('toolFoot').querySelector('.dirty'); if(d) d.hidden = false; };
   function saveCard(){ const c = CU.ed; c.sirket = tm(c.sirket); c.no = tm(c.no);
     if(!c.sirket){ alert(T('Şirket adı boş')); return false; }
@@ -13935,6 +13968,7 @@ i18nAdd({"Cariler":"Geschäftspartner","Yeni cari":"Neuer Partner","Cari kartı"
       change(e){ const t = e.target;
         if(t.dataset.cfs){ CU.f[t.dataset.cfs] = t.value; TOOL.render(); return; }
         if(t.dataset.ck){ const k = t.dataset.ck; CU.ed[k] = t.value; markDirty();
+          if(k==='_durum'){ delete CU.ed._durum; CU.ed.pasif = t.value==='P'; TOOL.render(); return; }
           if(k==='ulke' && !CU.ed.ydMan){ CU.ed.yd = !!t.value && t.value!=='D'; }
           if(k==='tur' && !CU.ed.id){ if(t.value==='M'){ if(!tm(CU.ed.limit)) CU.ed.limit = '5000'; if(!tm(CU.ed.vade)) CU.ed.vade = '14'; } }
           if(['ulke','tur','fiyat','bolge'].includes(k)) TOOL.render(); return; }
@@ -13949,6 +13983,7 @@ i18nAdd({"Cariler":"Geschäftspartner","Yeni cari":"Neuer Partner","Cari kartı"
       click(e){ const t = e.target;
         const cf = t.closest('[data-cf]'); if(cf){ CU.f[cf.dataset.cf] = cf.dataset.v; TOOL.render(); return; }
         const cs = t.closest('[data-cs]'); if(cs){ CU.sort = cs.dataset.cs; TOOL.render(); return; }
+        const swc = t.closest('[data-csw]'); if(swc){ const k = swc.dataset.csw; CU.ed[k] = !CU.ed[k]; if(k==='yd') CU.ed.ydMan = true; markDirty(); TOOL.render(); return; }
         const tg = t.closest('[data-ctg] i[data-tv]'); if(tg){ const k = tg.closest('[data-ctg]').dataset.ctg, v = tg.dataset.tv==='1';
           if(k==='_akt') CU.ed.pasif = !v; else { CU.ed[k] = v; if(k==='yd') CU.ed.ydMan = true; } markDirty(); TOOL.render(); return; }
         const df = t.closest('[data-cdef]'); if(df){ e.preventDefault(); CU.defK = df.dataset.cdef; CU.defFrom = 'card'; CU.view = 'defs'; TOOL.render(); return; }
@@ -13991,7 +14026,19 @@ i18nAdd({"Cariler":"Geschäftspartner","Yeni cari":"Neuer Partner","Cari kartı"
     .cuSave{background:#1a7f3c!important;color:#fff!important;border-color:#1a7f3c!important;font-weight:800;padding:8px 26px}.cuClose{background:#c8102e!important;color:#fff!important;border-color:#c8102e!important;font-weight:800;padding:8px 22px}
     .cuDefs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.cuDef{border:1px solid #e3e7ee;border-radius:12px;padding:10px 12px;max-height:420px;overflow:auto}.cuDef.hl{border:2px solid #b5121b}.cuDef h3{margin:0 0 8px;font-size:14.5px}.cuDv{display:flex;align-items:center;gap:6px;margin:3px 0}.cuDv input{flex:1}.cuDv i{font-style:normal;cursor:pointer;color:#b3261e;padding:0 4px}
     .cuImpS{display:flex;gap:14px;margin-bottom:10px}.cuImpS>div{background:#f7f9fc;border:1px solid #e3e7ee;border-radius:10px;padding:10px 16px;font-size:14px}.cuImpS b{font-size:22px}.cuImpG{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.cuImpG h4{margin:0 0 6px}.cuImpR{display:flex;justify-content:space-between;font-size:13px;border-bottom:1px solid #f1f5f9;padding:2px 0}
-    @media (max-width:760px){.cuF{grid-template-columns:1fr}.cuHd{flex-wrap:wrap}}`; document.head.appendChild(st); }
+    .cuMk{background:#e3e5e9;border-radius:6px;padding:14px 18px 18px;color:#1d2733}.cuTi{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #b5121b}.cuTi b{font-size:19px}.cuTi>span:not(.cuEk){color:#475569;font-size:13.5px}
+    .cuGr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 26px;margin:6px 0}.cuR{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:10px;min-height:40px}.cuR.w{grid-column:1/-1}.cuR>label:first-child{font-size:14.5px;color:#1d2733}
+    .cuR input,.cuR select,.cuSelW input{width:100%;box-sizing:border-box;height:38px;font-size:15px;padding:6px 10px;background:#fff;border:1px solid #cfd4da;border-radius:2px}.cuR input.ro,.cuSelW input.ro{background:#e9ecef;color:#334155}
+    .cuSelW{display:flex;align-items:center;gap:6px}.cuSelW select{flex:1;width:auto;height:38px;font-size:15px;background:#fff;border:1px solid #cfd4da;border-radius:2px}.cuSelW i{font-style:normal;cursor:pointer;color:#64748b;font-size:16px}.cuSelW i:hover{color:#b5121b}.cuSelW small{white-space:nowrap;font-size:11.5px}
+    .cuTpl{grid-column:1/-1;width:100%;height:40px;background:#f0c419;border:0;color:#fff;font-weight:700;font-size:15px;border-radius:2px;cursor:pointer}.cuTpl:hover{background:#e0b40a}.cuTpl2{margin-left:6px}
+    .cuR:has(.cuTpl){grid-template-columns:minmax(0,1fr) auto}
+    .cuSw{display:inline-flex;width:220px;height:36px;border:2px solid #3d4752;cursor:pointer;user-select:none;justify-self:start}.cuSw b{flex:1;background:#a9adb3}.cuSw em{flex:1;background:#3d4752;color:#fff;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14.5px}
+    .cuSw.on{flex-direction:row-reverse}.cuSw.on b{background:#fff}.cuSw.on em{background:#1a7f3c}
+    .cuBand{background:#d5d8dd;margin:6px -18px;padding:4px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 26px}
+    .cuH{text-align:center;font-size:15px;margin:16px 0 6px;color:#1d2733}.cuTx{display:flex;flex-direction:column;gap:6px}.cuTx textarea{width:100%;box-sizing:border-box;font-size:15px;padding:8px 10px;border:1px solid #cfd4da;border-radius:4px;min-height:56px}
+    .cuLogo2{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:4px 12px;background:#fff;border:1px dashed #94a3b8;cursor:pointer;justify-self:start}.cuLogo2 img{max-height:60px}
+    #toolFoot .cuSave,#toolFoot .cuClose{flex:1;height:44px;font-size:16px;border-radius:2px!important}#toolFoot .cuSave{background:#5f9c63!important;border-color:#5f9c63!important}#toolFoot .cuClose{background:#d0021b!important;border-color:#d0021b!important}
+    @media (max-width:760px){.cuF{grid-template-columns:1fr}.cuGr,.cuBand{grid-template-columns:1fr}.cuR{grid-template-columns:120px minmax(0,1fr)}.cuHd{flex-wrap:wrap}}`; document.head.appendChild(st); }
 
   /* ---------- menü: Müşteriler bölümünde Cariler ---------- */
   { const _hs = homeSections; homeSections = function(){ const s = _hs.apply(this, arguments); const m = s.find(x=>x[0]==='mus');
