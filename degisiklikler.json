@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-09 16:45",
+  "tr": "Cari değişikliklerinde Müşteri No ile birlikte Alacaklı Hesap (CSB) kodu da görünür.",
+  "de": "Partner-Änderungen: Kundennr. und Kreditorenkonto (CSB) sichtbar."
+ },
+ {
   "id": "2026-12-09 16:30",
   "tr": "B-03 (Fransa) carilerinde iletişim personeli ve telefon listeye göre kontrol edildi, farklı olanlar düzeltildi. Raporlar → «Cari değişiklikleri»: her değişiklik eski / yeni, kim, ne zaman.",
   "de": "B-03: Ansprechpartner und Telefon gemäß Liste geprüft und korrigiert. Berichte → «Partner-Änderungen»: alt / neu, wer, wann."

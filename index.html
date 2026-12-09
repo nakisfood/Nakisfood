@@ -13797,13 +13797,13 @@ i18nAdd({"Cari listesi oluştur":"Partnerliste erstellen","Cari Listesi":"Partne
   const logGet = () => { try{ const v = JSON.parse(localStorage.getItem(KL)||'[]'); return Array.isArray(v) ? v : []; }catch(_){ return []; } };
   function logAdd(items){ if(!items.length) return; try{ const L = logGet().concat(items); localStorage.setItem(KL, JSON.stringify(L.slice(-8000))); }catch(_){} }
   function logDiff(o, n, who, why){ const t = new Date().toISOString(), u = who || (me ? me.u : ''), out = [];
-    if(!o){ out.push({t, u, id:n.id, no:n.no||'', s:n.sirket||'', k:'_new', o:'', n:T('Yeni cari'), w:why||''}); return logAdd(out); }
-    if(!n){ out.push({t, u, id:o.id, no:o.no||'', s:o.sirket||'', k:'_del', o:o.sirket||'', n:T('Silindi'), w:why||''}); return logAdd(out); }
-    LOGF.forEach(([k])=>{ const a = lv(k, o[k]), b = lv(k, n[k]); if(a!==b) out.push({t, u, id:n.id, no:n.no||'', s:n.sirket||'', k, o:a, n:b, w:why||''}); });
-    if(JSON.stringify(o.fA||{})!==JSON.stringify(n.fA||{}) || !!o.fAyri!==!!n.fAyri) out.push({t, u, id:n.id, no:n.no||'', s:n.sirket||'', k:'fA', o:'', n:T('değişti'), w:why||''});
-    if(JSON.stringify(o.tA||{})!==JSON.stringify(n.tA||{}) || !!o.tAyri!==!!n.tAyri) out.push({t, u, id:n.id, no:n.no||'', s:n.sirket||'', k:'tA', o:'', n:T('değişti'), w:why||''});
-    if((o.belgeler||[]).length!==(n.belgeler||[]).length) out.push({t, u, id:n.id, no:n.no||'', s:n.sirket||'', k:'belgeler', o:String((o.belgeler||[]).length), n:String((n.belgeler||[]).length), w:why||''});
-    if((o.logo||'')!==(n.logo||'')) out.push({t, u, id:n.id, no:n.no||'', s:n.sirket||'', k:'logo', o:'', n:T('değişti'), w:why||''});
+    if(!o){ out.push({t, u, id:n.id, no:n.no||'', csb:n.csb||'', s:n.sirket||'', k:'_new', o:'', n:T('Yeni cari'), w:why||''}); return logAdd(out); }
+    if(!n){ out.push({t, u, id:o.id, no:o.no||'', csb:o.csb||'', s:o.sirket||'', k:'_del', o:o.sirket||'', n:T('Silindi'), w:why||''}); return logAdd(out); }
+    LOGF.forEach(([k])=>{ const a = lv(k, o[k]), b = lv(k, n[k]); if(a!==b) out.push({t, u, id:n.id, no:n.no||'', csb:n.csb||'', s:n.sirket||'', k, o:a, n:b, w:why||''}); });
+    if(JSON.stringify(o.fA||{})!==JSON.stringify(n.fA||{}) || !!o.fAyri!==!!n.fAyri) out.push({t, u, id:n.id, no:n.no||'', csb:n.csb||'', s:n.sirket||'', k:'fA', o:'', n:T('değişti'), w:why||''});
+    if(JSON.stringify(o.tA||{})!==JSON.stringify(n.tA||{}) || !!o.tAyri!==!!n.tAyri) out.push({t, u, id:n.id, no:n.no||'', csb:n.csb||'', s:n.sirket||'', k:'tA', o:'', n:T('değişti'), w:why||''});
+    if((o.belgeler||[]).length!==(n.belgeler||[]).length) out.push({t, u, id:n.id, no:n.no||'', csb:n.csb||'', s:n.sirket||'', k:'belgeler', o:String((o.belgeler||[]).length), n:String((n.belgeler||[]).length), w:why||''});
+    if((o.logo||'')!==(n.logo||'')) out.push({t, u, id:n.id, no:n.no||'', csb:n.csb||'', s:n.sirket||'', k:'logo', o:'', n:T('değişti'), w:why||''});
     logAdd(out); }
   const LOGLAB = k => ({_new:'Yeni cari', _del:'Silindi', fA:'Fatura adresi', tA:'Teslimat adresi', belgeler:'Belgeler', logo:'Logo'}[k]) || (LOGF.find(x=>x[0]===k)||[k,k])[1];
   let NSEQ = 0; const nid = () => { let id; do{ id = 'c' + Date.now().toString(36) + (++NSEQ).toString(36) + Math.random().toString(36).slice(2,8); }while(CL.some(c=>c.id===id)); return id; };
@@ -14164,8 +14164,8 @@ i18nAdd({"Cari listesi oluştur":"Partnerliste erstellen","Cari Listesi":"Partne
   function renderLog(){ const per = CU.logPer || '30', since = per==='all' ? '' : new Date(Date.now() - (+per)*864e5).toISOString();
     const L = logGet().filter(x=>!since || x.t>=since).reverse(), fmtT = t => { try{ return new Date(t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}); }catch(_){ return t; } };
     $('toolBody').innerHTML = `<div class="cuTop"><b style="font-size:16px">🕘 ${esc(T('Cari değişiklikleri'))}</b><span class="cuSeg">${[['1','Bugün'],['7','7 gün'],['30','30 gün'],['all','Hepsi']].map(([v,l])=>`<button type="button" data-clp="${v}" class="${per===v?'on':''}">${esc(T(l))}</button>`).join('')}</span><span class="na">${L.length} ${esc(T('kayıt'))}</span></div>
-      ${L.length ? `<div class="cuWrap" style="margin-top:8px"><table class="cuT cuLog"><thead><tr><th>${esc(T('Tarih'))}</th><th>${esc(T('Kim'))}</th><th>${esc(T('Müşteri No'))}</th><th>${esc(T('Şirket'))}</th><th>${esc(T('Alan'))}</th><th>${esc(T('Eski'))}</th><th>${esc(T('Yeni'))}</th><th>${esc(T('Not'))}</th></tr></thead><tbody>
-        ${L.slice(0, 3000).map(x=>`<tr data-clo="${esc2(x.id)}"><td style="white-space:nowrap">${esc(fmtT(x.t))}</td><td>${esc2(x.u)}</td><td class="n">${esc2(x.no)}</td><td><b>${esc2(x.s)}</b></td><td>${esc(T(LOGLAB(x.k)))}</td><td style="color:#b3261e">${esc(T(x.o||''))}</td><td style="color:#137333;font-weight:700">${esc(T(x.n||''))}</td><td class="na">${esc2(x.w)}</td></tr>`).join('')}</tbody></table></div>`
+      ${L.length ? `<div class="cuWrap" style="margin-top:8px"><table class="cuT cuLog"><thead><tr><th>${esc(T('Tarih'))}</th><th>${esc(T('Kim'))}</th><th>${esc(T('Müşteri No'))}</th><th>${esc(T('Alacaklı Hesap (CSB)'))}</th><th>${esc(T('Şirket'))}</th><th>${esc(T('Alan'))}</th><th>${esc(T('Eski'))}</th><th>${esc(T('Yeni'))}</th><th>${esc(T('Not'))}</th></tr></thead><tbody>
+        ${L.slice(0, 3000).map(x=>`<tr data-clo="${esc2(x.id)}"><td style="white-space:nowrap">${esc(fmtT(x.t))}</td><td>${esc2(x.u)}</td><td class="n"><b>${esc2(x.no)}</b></td><td class="n">${esc2(x.csb || (CL.find(c=>c.id===x.id)||{}).csb || '')}</td><td><b>${esc2(x.s)}</b></td><td>${esc(T(LOGLAB(x.k)))}</td><td style="color:#b3261e">${esc(T(x.o||''))}</td><td style="color:#137333;font-weight:700">${esc(T(x.n||''))}</td><td class="na">${esc2(x.w)}</td></tr>`).join('')}</tbody></table></div>`
         : `<div class="na" style="padding:30px;text-align:center">${esc(T('Bu dönemde değişiklik yok. (Kayıt bu sürümden itibaren tutulur.)'))}</div>`}`;
     $('toolFoot').innerHTML = `<button type="button" data-ca="toList">← ${esc(T('Cariler'))}</button><span style="flex:1"></span><button type="button" data-ca="close">✕ ${esc(T('Kapat'))}</button>`; }
   window.openCari = openCari;
