@@ -1,5 +1,45 @@
 [
  {
+  "id": "2026-12-10 12:30",
+  "tr": "Bir bölüme girince yan menü kendiliğinden kapanır (☰ ile açılır); Müşteriler listesi sıkılaştırıldı, bütün sütunlar ekrana sığar.",
+  "de": "Beim Öffnen eines Bereichs schließt sich das Seitenmenü (☰ öffnet es); Kundenliste kompakter, alle Spalten passen auf den Bildschirm."
+ },
+ {
+  "id": "2026-12-10 12:20",
+  "tr": "Alt çubukta «Kaydet» bütün programda Ana sayfa'nın yanında; rengi alt çubuk rengine (🎨) uyar.",
+  "de": "«Speichern» steht im ganzen Programm neben «Startseite»; Farbe folgt der Fußleiste (🎨)."
+ },
+ {
+  "id": "2026-12-10 12:10",
+  "tr": "Müşteri kartından listeye dönünce (Kaydet veya Geri) yazılan aramalar temizlenir.",
+  "de": "Nach Rückkehr aus der Kundenkarte werden die Suchfelder geleert."
+ },
+ {
+  "id": "2026-12-10 12:00",
+  "tr": "Müşteriler: üstteki fazla düğmeler kaldırıldı; arama yanında «eksik / boş alana göre bul» seçimi (CSB, Müşteri No, irtibat, telefon, adres, bölge, IBAN …).",
+  "de": "Kunden: überflüssige Knöpfe oben entfernt; neben der Suche «fehlende / leere Felder» (CSB, Kundennr., Ansprechpartner, Telefon, Adresse, Region, IBAN …)."
+ },
+ {
+  "id": "2026-12-10 11:50",
+  "tr": "«Cari» her yerde «Müşteri» oldu; kartta Müşteri No (DATEV) ve Alacaklı Hesap (CSB) aynı satırda yan yana, başlık anında güncellenir; Partner ID karttan kaldırıldı; üstteki Bölge / Fiyat seviyesi seçimleri kaldırıldı (filtreler tablo başlığında).",
+  "de": "«Partner» heißt jetzt «Kunde»; Kundennr. (DATEV) und Kreditorenkonto (CSB) nebeneinander; Partner-ID ausgeblendet; Filter nur im Tabellenkopf."
+ },
+ {
+  "id": "2026-12-10 11:30",
+  "tr": "«Telefon eksik» uyarısı irtibat telefonu varsa çıkmaz; ikinci irtibat boşsa uyarı yok.",
+  "de": "«Telefon fehlt» erscheint nicht, wenn ein Ansprechpartner-Telefon vorhanden ist."
+ },
+ {
+  "id": "2026-12-10 11:15",
+  "tr": "B-06 irtibat listesi programa eklendi: Müşteriler ilk açılışta önizleme gelir, Kaydet ile uygulanır (eşleştirme Alacaklı Hesap (CSB) ile, bulunamazsa isim + posta kodu).",
+  "de": "B-06 Ansprechpartnerliste im Programm: Vorschau beim ersten Öffnen, Übernahme mit Speichern (Abgleich über CSB, sonst Name + PLZ)."
+ },
+ {
+  "id": "2026-12-10 10:30",
+  "tr": "Alacaklı Hesap → «Alacaklı Hesap (CSB)»; müşterilerde baştaki 3 bir kez kaldırıldı (311883 → 11883); listede CSB Müşteri No altında; ikinci irtibat kişisi ve telefonu; «NakisPanel» adı «Nakis Portal» oldu.",
+  "de": "Kreditorenkonto (CSB): führende 3 einmalig entfernt; zweiter Ansprechpartner; «NakisPanel» heißt jetzt «Nakis Portal»."
+ },
+ {
   "id": "2026-12-09 17:30",
   "tr": "B-06 carilerinde İletişim Personeli ve Telefon güncel listeye göre güncellendi (değişenler: Raporlar → Cari değişiklikleri).",
   "de": "B-06: Ansprechpartner und Telefon gemäß aktueller Liste aktualisiert."
