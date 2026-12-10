@@ -1,4 +1,4 @@
-// NakisPanel – Railway sunucusu (Node + PostgreSQL + kalıcı volume)
+// Nakis Portal – Railway sunucusu (Node + PostgreSQL + kalıcı volume)
 'use strict';
 const express = require('express');
 const compression = require('compression');
@@ -274,5 +274,5 @@ app.get('/shim.js', (req, res) => { res.setHeader('Cache-Control', 'no-cache'); 
 const LOGIN_HTML = fs.readFileSync(findFile('views', 'login.html'), 'utf8');
 const IMPORT_HTML = fs.readFileSync(findFile('views', 'import.html'), 'utf8');
 
-initDb().then(() => app.listen(PORT, () => console.log(`NakisPanel :${PORT} · veri klasörü ${DATA_DIR}`)))
+initDb().then(() => app.listen(PORT, () => console.log(`Nakis Portal :${PORT} · veri klasörü ${DATA_DIR}`)))
   .catch(e => { console.error('DB başlatılamadı', e); process.exit(1); });

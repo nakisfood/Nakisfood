@@ -1,4 +1,4 @@
-/* NakisPanel · Railway köprüsü
+/* Nakis Portal · Railway köprüsü
    Program Claude'da çalışırken kullandığı window.claude.use('db' | 'assets' | 'downloads')
    arayüzünü burada kendi sunucumuza (PostgreSQL + volume) bağlarız. Programın geri kalanı değişmez. */
 (function () {
