@@ -13889,11 +13889,20 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     $('toolFoot').innerHTML = `<button type="button" data-ca="close">← ${esc(T('Kapat'))}</button>${nAk ? `<span class="cuAkInfo">⚠ ${nAk} ${esc(T('müşteride Aktif / Pasif değişti – kaydedilmedi'))}</span><button type="button" data-ca="akpX">↶ ${esc(T('Geri al'))}</button><button type="button" data-ca="akpSave" class="cuSave">💾 ${esc(T('Kaydet'))} (${nAk})</button>` : ''}`; cuFit(); }
   /* 10.12. (Sedat): bölge kodları B-01…B-07 → M-01…M-07 (bir kez) ve bölgeye göre satış temsilcisi */
   const BM_RE = /^B-0([1-7])/;
-  function bmRen(){ if(DF._bmRen) return; let n = 0; const now = new Date().toISOString();
+  /* 10.12. (Sedat): vazgeçildi – bölgeler B olarak kalır; daha önce M yapılanlar bir kez B'ye döner */
+  function mbRev(){ if(DF._mbRev) return; const RE = /^M-0([1-7])/; let n = 0; const now = new Date().toISOString();
+    CL.forEach(c=>{ const b = tm(c.bolge); if(!RE.test(b)) return; const o = {...c}; c.bolge = b.replace(RE, 'B-0$1'); c.updated = now; logDiff(o, c, null, T('Bölge kodu M → B (geri alındı)')); n++; });
+    if(Array.isArray(DF.bolge)) DF.bolge = [...new Set(DF.bolge.map(b=>RE.test(b) ? b.replace(RE, 'B-0$1') : b))];
+    DF._mbRev = now; DF._bmRen = DF._bmRen || ('iptal ' + now); save(); if(n){ try{ ssToastSafe('✔ ' + n + ' ' + T('müşterinin bölge kodu yine B yapıldı')); }catch(_){} } }
+  function bmRen(){ if(DF._bmRen2) return; let n = 0; const now = new Date().toISOString();
     CL.forEach(c=>{ const b = tm(c.bolge); if(!BM_RE.test(b)) return; const o = {...c}; c.bolge = b.replace(BM_RE, 'M-0$1'); c.updated = now; logDiff(o, c, null, T('Bölge kodu B → M')); n++; });
     if(Array.isArray(DF.bolge)) DF.bolge = [...new Set(DF.bolge.map(b=>BM_RE.test(b) ? b.replace(BM_RE, 'M-0$1') : b))];
-    DF._bmRen = now; save(); if(n){ try{ ssToastSafe('✔ ' + n + ' ' + T('müşterinin bölge kodu B → M yapıldı')); }catch(_){} } }
+    DF._bmRen = DF._bmRen || now; DF._bmRen2 = now; save(); if(n){ try{ ssToastSafe('✔ ' + n + ' ' + T('müşterinin bölge kodu B → M yapıldı')); }catch(_){} } }
   const TEMS = {'1':'Mustafa Altan', '2':'Burak', '3':'Baki Özkan', '4':'Sinan Bozdağ', '5':'Sırrı Duran', '6':'İbrahim Koyuncu', '7':'Talha Kılıçaslan'};
+  function temsAuto(){ if(DF._tems2) return; const now = new Date().toISOString(); let n = 0;
+    CL.forEach(c=>{ if(c.tur!=='M') return; const m = /^[BM]-0([1-7])/.exec(tm(c.bolge)); if(!m) return; const nv = TEMS[m[1]]; if(tm(c.temsilci)===nv) return; const o = {...c}; c.temsilci = nv; c.updated = now; logDiff(o, c, null, T('Satış temsilcisi (bölgeye göre)')); n++; });
+    if(!Array.isArray(DF.temsilci)) DF.temsilci = []; Object.values(TEMS).forEach(t=>{ if(!DF.temsilci.includes(t)) DF.temsilci.push(t); });
+    DF._tems2 = now; DF._tems1 = DF._tems1 || now; save(); if(n){ try{ ssToastSafe('✔ ' + n + ' ' + T('müşterinin satış temsilcisi güncellendi')); }catch(_){} } }
   function temsOpen(){ const rows = []; CL.forEach(c=>{ if(c.tur!=='M') return; const m = /^[BM]-0([1-7])/.exec(tm(c.bolge)); if(!m) return; const nv = TEMS[m[1]], ch = tm(c.temsilci)!==nv; rows.push({id:c.id, nv, ch, on:ch, k:m[1]}); });
     rows.sort((a,b)=>a.k.localeCompare(b.k) || (b.ch - a.ch)); CU.tems = {rows}; CU.view = 'tems'; }
   function renderTems(){ const R = CU.tems.rows, n = R.filter(r=>r.on && r.ch).length, by = {}; R.forEach(r=>{ by[r.k] = by[r.k] || [0,0]; by[r.k][0]++; if(r.ch) by[r.k][1]++; });
@@ -14160,7 +14169,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
   function irtGo(){ const I = CU.irt; if(!I) return; let n = 0; const now = new Date().toISOString();
     I.rows.filter(r=>r.on && r.ch.length).forEach(r=>{ const c = CL.find(x=>x.id===r.id); if(!c) return; const o = {...c}; r.ch.forEach(k=>{ c[k] = r.nv[k]; }); c.updated = now; logDiff(o, c, null, T("İrtibat (Excel'den)")); n++; });
     if(I.b06) DF._b06irt = now; if(I.flag) DF[I.flag] = now;
-    if(save()){ CU.irt = null; CU.view = 'list'; if(!DF._tems1) temsOpen(); TOOL.render(); try{ ssToastSafe('✔ ' + n + ' ' + T('müşterinin irtibat bilgileri güncellendi')); }catch(_){} } }
+    if(save()){ CU.irt = null; CU.view = 'list'; TOOL.render(); try{ ssToastSafe('✔ ' + n + ' ' + T('müşterinin irtibat bilgileri güncellendi')); }catch(_){} } }
   function exportX(){ const L = listRows(), H = [['no','Müşteri No'],['csb','Alacaklı Hesap (CSB)'],['tur','Tür'],['sirket','Şirket'],['isim','İsim'],['soyisim','Soyisim'],['ilet','İletişim personeli'],['iletTel','İletişim personeli telefon'],['ilet2','İletişim personeli 2'],['ilet2Tel','İletişim personeli 2 telefon'],['tel','Telefon'],['mobil','Mobil'],['fax','Fax'],['eposta','E-posta'],['cadde','Cadde'],['kapi','Kapı no'],['plz','Posta kodu'],['sehir','Şehir'],['ulke','Ülke'],['yd','Yurt dışı'],['bolge','Bölge (Müşteri kategorisi)'],['bolgeKod','Bölge kodu'],['buyukluk','Büyüklük'],['fiyat','Fiyat seviyesi'],['para','Para birimi'],['limit','Limit'],['vade','Vade (gün)'],['odeme','Ödeme planı'],['vergiNo','Vergi no'],['ustId','USt.-Id.-Nr.'],['iban','IBAN'],['bic','BIC'],['yorum','Yorum (arama ismi)'],['pasif','Durum']];
     npXlsx(T('Müşteriler'), H.map(h=>T(h[1])), L.map(c=>H.map(([k])=> k==='tur' ? T(c.tur==='T'?'Tedarikçi':'Müşteri') : k==='yd' ? (c.yd?'X':'') : k==='pasif' ? T(c.pasif?'Pasif':'Aktif') : (c[k]??''))), 'Müşteriler'); }
 
@@ -14179,10 +14188,11 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     try{ csb3(); }catch(_){}
     try{ akPas(); }catch(_){}
     try{ bmRen(); }catch(_){}
+    try{ temsAuto(); }catch(_){}
     try{ if(!DF._eksSet1){ DF._eksSec = EK_DEF.slice(); DF._eksSet1 = new Date().toISOString(); save(); _ekSig = null; ekApply(); } }catch(_){}
     if(o && o.eks!=null){ CU.f = {q:'', tur:'', akt:'hepsi', bolge:'', eks:o.eks, fiy:''}; CU.cf = {}; }
     CU.view = view==='new' ? 'card' : (view==='card' ? 'card' : view==='log' ? 'log' : 'list'); CU.dirty = false; CU.imp = null; CU.akp = {}; CU.f.bolge = ''; CU.f.fiy = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; if(!(o && o.eks!=null)){ CU.cf = {}; CU.f.q = ''; CU.f.eks = ''; CU.keep = new Set(); }
-    if(CU.view==='list' && !DF._b06irt){ try{ b06Open(true); }catch(_){ CU.view = 'list'; } } else if(CU.view==='list' && !DF._b05irt2){ try{ b05Open(true); }catch(_){ CU.view = 'list'; } } else if(CU.view==='list' && !DF._tems1){ try{ temsOpen(); }catch(_){ CU.view = 'list'; } }
+    if(CU.view==='list' && !DF._b06irt){ try{ b06Open(true); }catch(_){ CU.view = 'list'; } } else if(CU.view==='list' && !DF._b05irt2){ try{ b05Open(true); }catch(_){ CU.view = 'list'; } }
     CU.ed = view==='new' ? Object.assign(blank(o && o.tur || 'M'), {pid:nextPid()}) : view==='card' ? JSON.parse(JSON.stringify(CL.find(c=>c.id===id)||blank('M'))) : null;
     openTool(T('Müşteriler'), 1400, {
       dirty: () => (CU.view==='card' && CU.dirty) || CU.view==='imp' || CU.view==='irt' || CU.view==='tems' || Object.keys(CU.akp||{}).length>0,
@@ -14255,7 +14265,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
           case 'eksSave': { const L = Object.keys(EKALL).filter(k=>(CU.eksTmp||[]).includes(k)); DF._eksSec = L; save(); _ekSig = null; ekApply(); CU.view = 'list'; TOOL.render(); try{ ssToastSafe('✔ ' + T('Eksik ayarı kaydedildi') + ' (' + L.length + ')'); }catch(_){} break; }
           case 'akpX': CU.akp = {}; TOOL.render(); break;
           case 'b06': b06Open(); break;
-          case 'irtX': if(CU.irt && CU.irt.b06 && !DF._b06irt){ DF._b06irt = 'atlandı ' + new Date().toISOString(); save(); } if(CU.irt && CU.irt.flag && !DF[CU.irt.flag]){ DF[CU.irt.flag] = 'atlandı ' + new Date().toISOString(); save(); } CU.irt = null; CU.view = 'list'; if(!DF._tems1) temsOpen(); TOOL.render(); break;
+          case 'irtX': if(CU.irt && CU.irt.b06 && !DF._b06irt){ DF._b06irt = 'atlandı ' + new Date().toISOString(); save(); } if(CU.irt && CU.irt.flag && !DF[CU.irt.flag]){ DF[CU.irt.flag] = 'atlandı ' + new Date().toISOString(); save(); } CU.irt = null; CU.view = 'list'; TOOL.render(); break;
           case 'xls': cxDlg(); break;
           case 'tplSave': { const x = JSON.parse(JSON.stringify(CU.ed)); ['id','no','csb','csbOrig','pid','sirket','isim','soyisim','ilet','tel','mobil','fax','eposta','cadde','kapi','plz','sehir','logo','belgeler','created','updated','by','src','vergiNo','ustId','iban','bic'].forEach(k=>delete x[k]); DF._tpl = x; save(); try{ ssToastSafe('✔ ' + T('Şablon olarak kaydet')); }catch(_){} break; }
           case 'tplUse': if(DF._tpl){ Object.assign(CU.ed, JSON.parse(JSON.stringify(DF._tpl))); markDirty(); TOOL.render(); } break;
