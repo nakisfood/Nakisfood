@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-10 23:20",
+  "tr": "Müşteri listesi önizlemesinde başlık satırı kaydırırken sabit kalır; bütün sütunlar yana kaydırılarak görülebilir (sütunlar sıkışmaz).",
+  "de": "Vorschau Kundenliste: Kopfzeile fixiert, alle Spalten horizontal scrollbar."
+ },
+ {
   "id": "2026-12-10 23:05",
   "tr": "«Excel'den şablon al»: her Excel başlığı için eşleştirme penceresi (otomatik eşleşenler yeşil, benzer alan önerisi sarı, karşılığı olmayanlar boş sütun) ve «Tamamla». Çıktıda sütunlar Excel'deki sırayla ve Excel'deki başlık adlarıyla gelir; karşılığı olmayanlar boş kalır.",
   "de": "Vorlage aus Excel: Zuordnungsdialog, Export mit Excel-Spaltennamen, fehlende Felder als leere Spalten."
