@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-10 21:25",
+  "tr": "Menüde Müşteriler altında «Hazır Şablonlar»: bütün şablonlar tek ekranda – 👁 Aç, ✎ Düzenle, 🗑 Sil (müşterilere dokunmaz), ＋ Yeni şablon yap. Müşteriler listesindeki şablon kutusu artık sadece seçim için.",
+  "de": "Menü Kunden → «Vorlagen»: Öffnen, Bearbeiten, Löschen, Neu."
+ },
+ {
   "id": "2026-12-10 21:05",
   "tr": "Müşteriler: Önizle / PDF / Excel artık şablon sormaz; ekrandaki liste alınır, sadece hangi sütunların çıkacağı sorulur. Şablon yaparken kategori seçince müşterileri hemen listelenir, istenmeyen çıkarılabilir.",
   "de": "Export ohne Vorlagenfrage: aktuelle Liste, nur Spaltenauswahl."

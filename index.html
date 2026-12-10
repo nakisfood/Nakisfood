@@ -13875,7 +13875,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
         <span class="cuSeg">${seg('tur','',esc(T('Hepsi'))+` <small>${CL.length}</small>`)}${seg('tur','M',esc(T('Müşteri'))+` <small>${nM}</small>`)}${seg('tur','T',esc(T('Tedarikçi'))+` <small>${nT}</small>`)}</span>
         ${(()=>{ const B = CL.filter(c=>!CU.f.tur || c.tur===CU.f.tur), nP = B.filter(c=>c.pasif).length; return `<span class="cuSeg">${seg('akt','aktif',esc(T('Aktif'))+` <small>${B.length-nP}</small>`)}${seg('akt','pasif',esc(T('Pasif'))+` <small>${nP}</small>`)}${seg('akt','hepsi',esc(T('Hepsi'))+` <small>${B.length}</small>`)}</span>`; })()}
         <input data-cfq value="${esc2(CU.f.q)}" placeholder="${esc(T('Ara: her alanda – ör. kasap köln, vkf1 berlin'))}" style="flex:1;min-width:240px">
-        <select data-cfs="eks" data-multi><option value="">— ${esc(T('Müşteri eksikleri'))} —</option><option value="hepsi" ${CU.f.eks==='hepsi'?'selected':''}>${esc(T('Hepsi – tüm eksik müşteriler'))}</option>${Object.keys(EK).map(k=>`<option value="${k}" ${CU.f.eks===k?'selected':''}>${esc(T(EK[k][0]))}</option>`).join('')}${msTail(CU.f.eks)}</select><select data-ltpl data-nomulti title="${esc(T('Hazır şablonlar'))}" style="font-weight:700"><option value="">📋 ${esc(T('Hazır şablonlar'))}</option>${ltAll().map(t=>`<option value="${t.id}" ${CU.ltSel===t.id?'selected':''}>${esc(t.ad)}${t.b && t.sub ? ' · ' + esc(t.sub) : ''}</option>`).join('')}<option value="__new">＋ ${esc(T('Yeni şablon yap'))}</option>${(Array.isArray(DF._ltpl) ? DF._ltpl : []).some(x=>x.id===CU.ltSel) ? `<option value="__edit">✎ ${esc(T('Bu şablonu düzenle'))}</option>` : ''}<option value="__del">🗑 ${esc(T('Şablon sil'))}</option></select>
+        <select data-cfs="eks" data-multi><option value="">— ${esc(T('Müşteri eksikleri'))} —</option><option value="hepsi" ${CU.f.eks==='hepsi'?'selected':''}>${esc(T('Hepsi – tüm eksik müşteriler'))}</option>${Object.keys(EK).map(k=>`<option value="${k}" ${CU.f.eks===k?'selected':''}>${esc(T(EK[k][0]))}</option>`).join('')}${msTail(CU.f.eks)}</select><select data-ltpl data-nomulti title="${esc(T('Hazır şablonlar'))}" style="font-weight:700"><option value="">📋 ${esc(T('Hazır şablonlar'))}</option>${ltAll().map(t=>`<option value="${t.id}" ${CU.ltSel===t.id?'selected':''}>${esc(t.ad)}${t.b && t.sub ? ' · ' + esc(t.sub) : ''}</option>`).join('')}</select>
         <button type="button" data-ca="eksSet" title="${esc(T('Hangi alanlar eksik sayılsın'))}" style="font-weight:700">⚙ ${esc(T('Eksik ayarı'))}</button>
         <span style="flex:1"></span>
         <button type="button" data-ca="new" class="primary">＋ ${esc(T('Yeni müşteri'))}</button>
@@ -13953,12 +13953,19 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
           <div class="lteM" style="max-height:calc(100vh - 410px);overflow:auto;border:1px solid #d6dde6;border-radius:8px;background:#fff">${L.map(c=>{ const k = inCat(c), on = isOn(c); return `<label style="display:flex;gap:8px;align-items:center;padding:5px 10px;border-bottom:1px solid #f1f3f6;cursor:pointer;${on?'background:#f0faf3':''}${c.pasif?';opacity:.6':''}"><input type="checkbox" data-lti="${c.id}" ${on?'checked':''} style="width:17px;height:17px"><b style="min-width:52px;text-align:right">${esc2(c.no)}</b><span style="flex:1">${esc2(c.sirket)}${tm(c.yorum)?` <small class="na">${esc2(c.yorum)}</small>`:''}</span><small class="na">${esc2(c.bolge)}</small>${k?`<small style="color:${on?'#1a7f3c':'#b3261e'};font-weight:700">${esc(T(on?'kategoriden':'çıkarıldı'))}</small>`:''}</label>`; }).join('') || `<div class="na" style="padding:14px">${esc(T('Kayıt bulunamadı.'))}</div>`}</div></div></div></div>`;
     $('toolFoot').innerHTML = `<button type="button" data-ca="lteX">← ${esc(T('Vazgeç'))}</button><button type="button" data-ca="lteSave" class="cuSave">💾 ${esc(T('Kaydet'))}</button>`;
     const sc2 = $('toolBody').querySelector('.lteC'), sm2 = $('toolBody').querySelector('.lteM'); if(sc2) sc2.scrollTop = st; if(sm2) sm2.scrollTop = stm; }
+  function renderLtList(){ const A = ltAll(), sum = t => { const m = ltMatch(t); if(!m) return T('eski şablon (filtre)'); const c = (t.cats||[]).length, i = (t.ids||[]).length, x = (t.ex||[]).length; return [c ? c + ' ' + T('kategori') : '', i ? i + ' ' + T('tek müşteri') : '', x ? x + ' ' + T('çıkarılan') : ''].filter(Boolean).join(' · '); };
+    $('toolBody').innerHTML = `<div class="cuMk" style="max-width:980px"><div class="cuTi"><b>📋 ${esc(T('Hazır Şablonlar'))}</b><span>${esc(T('Müşteri şablonları'))}</span><span style="flex:1"></span><button type="button" data-ca="ltNew" class="primary" style="font-weight:800">＋ ${esc(T('Yeni şablon yap'))}</button></div>
+      <div class="na" style="font-size:12.5px;margin:6px 0 10px">${esc(T('Şablonu açınca Müşteriler listesi sadece o müşterilerle gelir; oradan Önizle / PDF / Excel alırsınız. M-01 … M-07 hazırdır, değiştirilemez.'))}</div>
+      <div class="cuWrap"><table class="cuT"><thead><tr><th>${esc(T('Şablon'))}</th><th>${esc(T('İçerik'))}</th><th class="n">${esc(T('Müşteri'))}</th><th></th></tr></thead><tbody>
+      ${A.map(t=>`<tr><td><b>${esc(t.ad)}</b>${t.b && t.sub ? ` <span class="na">${esc(t.sub)}</span>` : ''}</td><td class="na" style="font-size:12.5px">${t.b ? esc(T('hazır (bölge)')) : esc(sum(t))}</td><td class="n"><b>${ltCount(t)}</b></td>
+        <td style="white-space:nowrap;text-align:right"><button type="button" data-lto="${t.id}" style="font-weight:700">👁 ${esc(T('Aç'))}</button>${t.b ? '' : ` <button type="button" data-lted="${t.id}">✎ ${esc(T('Düzenle'))}</button> <button type="button" data-ltdel="${t.id}" style="color:#c62828">🗑 ${esc(T('Sil'))}</button>`}</td></tr>`).join('')}</tbody></table></div></div>`;
+    $('toolFoot').innerHTML = `<button type="button" data-ca="close">← ${esc(T('Kapat'))}</button>`; }
   function lteSave(){ const E = CU.lte, ad = tm(E.ad); if(!ad){ alert(T('Şablon adı yazın.')); const i = $('toolBody').querySelector('[data-lte="ad"]'); if(i) i.focus(); return; }
     if(!E.cats.size && !E.ids.size) return alert(T('En az bir kategori ya da müşteri seçin.'));
     if(!Array.isArray(DF._ltpl)) DF._ltpl = []; if(/^M-0\d$/i.test(ad)) return alert(T('Bu ad hazır şablonlara ayrılmış, başka bir ad yazın.'));
     const dup = DF._ltpl.find(x=>norm(x.ad)===norm(ad) && x.id!==E.id); if(dup && !confirm(`«${ad}» ${T('zaten var. Üzerine yazılsın mı?')}`)) return;
     const t = {id: E.id || (dup && dup.id) || 'u' + Date.now().toString(36), ad, cats:[...E.cats], ids:[...E.ids], ex:[...E.ex]};
-    DF._ltpl = DF._ltpl.filter(x=>x.id!==t.id && !(dup && x.id===dup.id)); DF._ltpl.push(t); save(); CU.lte = null; ltApply(t); CU.view = 'list'; TOOL.render(); try{ ssToastSafe('✔ ' + T('Şablon kaydedildi') + ': ' + ad); }catch(_){} }
+    DF._ltpl = DF._ltpl.filter(x=>x.id!==t.id && !(dup && x.id===dup.id)); DF._ltpl.push(t); save(); const from = CU.lte.from; CU.lte = null; if(from==='ltlist') CU.view = 'ltlist'; else { ltApply(t); CU.view = 'list'; } TOOL.render(); try{ ssToastSafe('✔ ' + T('Şablon kaydedildi') + ': ' + ad); }catch(_){} }
   function ltDel(){ const L = Array.isArray(DF._ltpl) ? DF._ltpl : []; if(!L.length) return alert(T('Kaydedilmiş şablon yok. (M-01 … M-07 hazır şablonları silinmez.)'));
     const cur = L.find(x=>x.id===CU.ltSel); const ad = cur ? cur.ad : tm(prompt(T('Silinecek şablonun adı:') + '\n' + L.map(x=>'• ' + x.ad).join('\n'), '') || ''); if(!ad) return; const i = L.findIndex(x=>norm(x.ad)===norm(ad)); if(i<0) return alert(T('Bu adda şablon yok.'));
     if(!confirm(`«${L[i].ad}» ${T('şablonu silinsin mi?')}`)) return; L.splice(i,1); save(); ltClear(); }
@@ -14249,12 +14256,12 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     try{ addKocer(); }catch(_){}
     try{ if(!DF._eksSet1){ DF._eksSec = EK_DEF.slice(); DF._eksSet1 = new Date().toISOString(); save(); _ekSig = null; ekApply(); } }catch(_){}
     if(o && o.eks!=null){ CU.f = {q:'', tur:'', akt:'hepsi', bolge:'', eks:o.eks, fiy:''}; CU.cf = {}; }
-    CU.view = view==='new' ? 'card' : (view==='card' ? 'card' : view==='log' ? 'log' : 'list'); CU.dirty = false; CU.imp = null; CU.akp = {}; CU.f.bolge = ''; CU.f.fiy = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; if(!(o && o.eks!=null)){ CU.cf = {}; CU.f.q = ''; CU.f.eks = ''; CU.keep = new Set(); } CU.ltSel = ''; CU.ltFn = null;
+    CU.view = view==='new' ? 'card' : (view==='card' ? 'card' : view==='log' ? 'log' : view==='tpl' ? 'ltlist' : 'list'); CU.dirty = false; CU.imp = null; CU.akp = {}; CU.f.bolge = ''; CU.f.fiy = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; if(!(o && o.eks!=null)){ CU.cf = {}; CU.f.q = ''; CU.f.eks = ''; CU.keep = new Set(); } CU.ltSel = ''; CU.ltFn = null;
     if(CU.view==='list' && !DF._b06irt){ try{ b06Open(true); }catch(_){ CU.view = 'list'; } } else if(CU.view==='list' && !DF._b05irt2){ try{ b05Open(true); }catch(_){ CU.view = 'list'; } }
     CU.ed = view==='new' ? Object.assign(blank(o && o.tur || 'M'), {pid:nextPid()}) : view==='card' ? JSON.parse(JSON.stringify(CL.find(c=>c.id===id)||blank('M'))) : null;
     openTool(T('Müşteriler'), 1400, {
       dirty: () => (CU.view==='card' && CU.dirty) || CU.view==='imp' || CU.view==='irt' || CU.view==='tems' || CU.view==='ltedit' || Object.keys(CU.akp||{}).length>0,
-      render(){ ({list:renderList, card:renderCard, defs:renderDefs, imp:renderImp, irt:renderIrt, log:renderLog, eksset:renderEksSet, tems:renderTems, ltedit:renderLtEdit})[CU.view](); },
+      render(){ ({list:renderList, card:renderCard, defs:renderDefs, imp:renderImp, irt:renderIrt, log:renderLog, eksset:renderEksSet, tems:renderTems, ltedit:renderLtEdit, ltlist:renderLtList})[CU.view](); },
       input(e){ const t = e.target;
         if(t.dataset.lte && CU.lte){ const k = t.dataset.lte; CU.lte[k] = t.value; if(k==='q'){ clearTimeout(CU._lteT); CU._lteT = setTimeout(()=>{ const p = t.selectionStart; TOOL.render(); const n = $('toolBody').querySelector('[data-lte="q"]'); if(n){ n.focus(); try{ n.setSelectionRange(p,p); }catch(_){} } }, 200); } return; }
         if(t.dataset.ccf && t.tagName==='INPUT'){ CU.cf[t.dataset.ccf] = t.value; CU.keep.clear(); clearTimeout(CU._ft); const k = t.dataset.ccf; CU._ft = setTimeout(()=>{ const p = t.selectionStart; TOOL.render(); const n = $('toolBody').querySelector(`input[data-ccf="${k}"]`); if(n){ n.focus(); try{ n.setSelectionRange(p,p); }catch(_){} } }, 250); return; }
@@ -14284,6 +14291,10 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
             for(const f of fs){ try{ try{ ssToastSafe('⏳ ' + T('Yükleniyor…')); }catch(_){} const r = await ns.upload(f, {type:f.type||'application/octet-stream'}); (CU.ed.belgeler ||= []).push({aid:r.id, ad:f.name, type:f.type||'', size:f.size, t:new Date().toISOString()}); markDirty(); }catch(err){ alert(T('Dosya yüklenemedi.') + ' ' + (err.message||err)); } }
             TOOL.render(); })(); return; } },
       click(e){ const t = e.target;
+        { const o = t.closest && t.closest('[data-lto],[data-lted],[data-ltdel]'); if(o){ const id = o.dataset.lto || o.dataset.lted || o.dataset.ltdel, x = ltAll().find(z=>z.id===id); if(!x) return;
+            if(o.dataset.lto){ ltApply(x); CU.view = 'list'; TOOL.render(); return; }
+            if(o.dataset.lted){ lteOpen(x); CU.lte.from = 'ltlist'; TOOL.render(); return; }
+            if(confirm(`«${x.ad}» ${T('şablonu silinsin mi?')}\n${T('Müşterilere dokunulmaz, sadece şablon silinir.')}`)){ DF._ltpl = (DF._ltpl||[]).filter(z=>z.id!==id); save(); if(CU.ltSel===id) ltClear(); TOOL.render(); try{ ssToastSafe('🗑 ' + T('Şablon silindi') + ': ' + x.ad); }catch(_){} } return; } }
         if(t.dataset && t.dataset.ltc!=null){ const v = t.dataset.ltc; if(t.checked) CU.lte.cats.add(v); else { CU.lte.cats.delete(v); CL.forEach(c=>{ if(tm(c.bolge)===v) CU.lte.ex.delete(c.id); }); } TOOL.render(); return; }
         if(t.dataset && t.dataset.lti!=null){ const v = t.dataset.lti, c = CL.find(x=>x.id===v), k = c && CU.lte.cats.has(tm(c.bolge)); if(t.checked){ if(k) CU.lte.ex.delete(v); else CU.lte.ids.add(v); } else { CU.lte.ids.delete(v); if(k) CU.lte.ex.add(v); } TOOL.render(); return; }
         if(t.dataset && t.dataset.tmr!=null){ const r = CU.tems.rows[+t.dataset.tmr]; if(r) r.on = t.checked; TOOL.render(); return; }
@@ -14322,7 +14333,8 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
           case 'akpSave': akpSave(); break;
           case 'temsGo': temsGo(); break;
           case 'lteSave': lteSave(); break;
-          case 'lteX': CU.lte = null; CU.view = 'list'; TOOL.render(); break;
+          case 'ltNew': lteOpen(null); CU.lte.from = 'ltlist'; TOOL.render(); break;
+          case 'lteX': { const from = CU.lte && CU.lte.from; CU.lte = null; CU.view = from==='ltlist' ? 'ltlist' : 'list'; TOOL.render(); break; }
           case 'lteAllC': [...new Set(CL.map(c=>tm(c.bolge)).filter(Boolean))].forEach(b=>CU.lte.cats.add(b)); TOOL.render(); break;
           case 'lteClrC': CU.lte.cats.clear(); TOOL.render(); break;
           case 'temsAdd': { const v = prompt(T('Yeni satış temsilcisinin adı:'), ''); const n = tm(v||'').replace(/\s+/g,' '); if(!n) break; if(!Array.isArray(DF.temsilci)) DF.temsilci = []; const ex = DF.temsilci.find(x=>norm(x)===norm(n)); if(!ex){ DF.temsilci.push(n); save(); } CU.ed.temsilci = ex || n; CU.dirty = true; TOOL.render(); try{ ssToastSafe(ex ? '"' + ex + '" ' + T('zaten listede, seçildi') : '✔ "' + n + '" ' + T('satış temsilcisi listesine eklendi ve seçildi')); }catch(_){} break; }
@@ -14421,7 +14433,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
   /* ---------- menü: Müşteriler bölümünde Cariler ---------- */
   { const _hs = homeSections; homeSections = function(){ const s = _hs.apply(this, arguments); const m = s.find(x=>x[0]==='mus');
       if(m){ m[3] = m[3].filter(t=>!['Müşteri Listesi','Yeni Müşteri','Müşteri Grupları','Müşteri Fiyat Seviyeleri'].includes(t[1]));
-        m[3].unshift(['users','Müşteriler','cari',()=>openCari('list'),()=>0], ['plus','Yeni müşteri','cari',()=>openCari('new')]); }
+        m[3].unshift(['users','Müşteriler','cari',()=>openCari('list'),()=>0], ['plus','Yeni müşteri','cari',()=>openCari('new')], ['layers','Hazır Şablonlar','cari',()=>openCari('tpl')]); }
       return s; }; }
   try{ if(me && typeof v49Side==='function') v49Side(); }catch(_){}
 
