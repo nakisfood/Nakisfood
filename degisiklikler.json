@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-11 00:45",
+  "tr": "Almanca dil güncellendi: yeni eklenen ekranlardaki (şablonlar, eşleştirme, eksik ayarı, satış temsilcisi, üretim/stok mesajları) metinler artık Almanca. Eski «Partner» ifadeleri «Kunde» yapıldı.",
+  "de": "Deutsche Sprache aktualisiert: Texte der neuen Bereiche (Vorlagen, Zuordnung, Fehlende Felder, Außendienst, Produktions-/Bestandsmeldungen) sind jetzt übersetzt. Alte Bezeichnung «Partner» durch «Kunde» ersetzt."
+ },
+ {
   "id": "2026-12-11 00:20",
   "tr": "Müşteri çıktısı: Excel'den alınan şablonun eşleştirmesi sonradan düzeltilebiliyor (şablonu seç → ✎ Eşleştirmeyi düzenle).",
   "de": "Kundenexport: Die Zuordnung einer aus Excel übernommenen Vorlage kann nachträglich geändert werden (Vorlage wählen → ✎ Zuordnung bearbeiten)."
