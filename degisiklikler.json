@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-10 18:50",
+  "tr": "B-05 eşleştirmesi güçlendirildi: arama ismindeki «M-05 » gibi kodlar ve küçük yazım farkları (Bergneusdadt ↔ Bergneustadt) tanınır; B-05 önizlemesi bir kez daha açılır.",
+  "de": "B-05-Abgleich verbessert (Präfixe wie «M-05», kleine Schreibfehler); Vorschau erscheint noch einmal."
+ },
+ {
   "id": "2026-12-10 18:35",
   "tr": "Eksik sayılan alanlar: Adres, Ülke, Telefon, E-posta, Fiyat seviyesi, Müşteri No (DATEV), Alacaklı Hesap (CSB), İletişim personeli 1, Telefon 1 (irtibat), Cadde, Posta kodu, Şehir, Bölge, Satış temsilcisi (değiştirmek için: Müşteriler → ⚙ Eksik ayarı).",
   "de": "Als fehlend gelten jetzt die von Sedat gewählten 14 Felder (änderbar unter ⚙ Fehlend-Einstellung)."
