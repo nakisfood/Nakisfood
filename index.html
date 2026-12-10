@@ -14139,9 +14139,13 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     ['İletişim', [['tel','Telefon'],['mobil','Mobil'],['eposta','E-posta'],['fax','Fax']]],
     ['Adres', [['cadde','Cadde'],['kapi','Kapı no'],['plz','Posta kodu'],['sehir','Şehir'],['ulke','Ülke'],['yd','Yurt dışı'],['bolge','Bölge (Müşteri kategorisi)'],['bolgeKod','Bölge kodu']]],
     ['Ödeme ve vergi', [['fiyat','Fiyat seviyesi'],['para','Para birimi'],['limit','Limit'],['vade','Vade (gün)'],['odeme','Ödeme planı'],['vergiNo','Vergi no'],['ustId','USt.-Id.-Nr.'],['vergisiz','Vergisiz müşteri'],['iban','IBAN'],['bic','BIC'],['marketHesap','Market hesabı']]],
-    ['Sigorta ve faktoring', [['sigNo','Sigorta no'],['sigSirket','Sigorta şirketi'],['fakNo','Faktoring no'],['fakSirket','Faktoring şirketi']]]];
+    ['Sigorta ve faktoring', [['sigNo','Sigorta no'],['sigSirket','Sigorta şirketi'],['fakNo','Faktoring no'],['fakSirket','Faktoring şirketi']]],
+    ['Fatura ve diğer', [['fAyri','Fatura adresi'],['tAyri','Teslimat adresi'],['acik','Açık hesapları listele'],['indUyg','Faktura genel indirim'],['ustBilgi','Başlık metni'],['altBilgi','Altbilgi metni']]]];
+  /* 10.12. (Sedat): «Delta için taslak» – Delta'nın beklediği sütun sırası (45 sütun) */
+  const CX_DELTA_REQ = [['sirket','Şirket'],['eposta','E-posta'],['cadde','Cadde'],['kapi','Kapı no'],['plz','Posta kodu'],['sehir','Şehir']];
+  const CX_DELTA = ['no','csb','tur','sirket','ilet','tel','eposta','cadde','kapi','plz','sehir','ulke','bolge','fiyat','pid','pasif','temsilci','kuresel','sube','isim','soyisim','firmaTuru','kategori','buyukluk','icOrg','dahili','yorum','mobil','fax','yd','bolgeKod','para','limit','vade','odeme','vergiNo','ustId','vergisiz','iban','bic','marketHesap','sigNo','sigSirket','fakNo','fakSirket','fAyri','tAyri','acik','indUyg','ustBilgi','altBilgi'];
   const CX_DEF = ['no','csb','tur','sirket','ilet','iletTel','ilet2','ilet2Tel','tel','eposta','cadde','kapi','plz','sehir','ulke','bolge','fiyat'];
-  const cxVal = (c, k) => k==='tur' ? T(c.tur==='T'?'Tedarikçi':'Müşteri') : k==='pasif' ? T(c.pasif?'Pasif':'Aktif') : k==='dahili' ? T(c.dahili?'Dahili':'Harici') : ['icOrg','yd','vergisiz'].includes(k) ? (c[k] ? T('Evet') : '') : String(c[k]??'');
+  const cxVal = (c, k) => ['fAyri','tAyri','indUyg'].includes(k) ? T(c[k] ? 'Evet' : 'Hayır') : k==='tur' ? T(c.tur==='T'?'Tedarikçi':'Müşteri') : k==='pasif' ? T(c.pasif?'Pasif':'Aktif') : k==='dahili' ? T(c.dahili?'Dahili':'Harici') : ['icOrg','yd','vergisiz'].includes(k) ? (c[k] ? T('Evet') : '') : String(c[k]??'');
   /* şablon: başlık satırındaki adlar sütunlarla eşleştirilir (TR ve DE adları, Excel'deki eski adlar da) */
   const CX_ALIAS = {sokak:'cadde', evno:'kapi', debitorcsb:'csb', alacaklihesap:'csb', musterinodatev:'no', eposta:'eposta', email:'eposta', aktifpasif:'pasif', yurtdisimusterisi:'yd', vade:'vade', fiyatseviyesi:'fiyat', iletisimpersoneli:'ilet', firma:'sirket', plz:'plz', ort:'sehir', land:'ulke', strasse:'cadde', hausnr:'kapi'};
   function cxMatch(head){ const all = CXF().flatMap(g=>g[1]), out = [], miss = [];
@@ -14150,11 +14154,14 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     return {cols:out, miss}; }
   function cxMake(kind, o){ const L = listRows(), F = CXF().flatMap(g=>g[1]), FS = o.cols.map(k=>F.find(x=>x[0]===k)).filter(Boolean); if(!FS.length) return alert(T('En az bir sütun seçin.'));
     const title = tm(o.title) || T('Müşteri Listesi');
-    if(kind==='xlsx') return npXlsx(title, FS.map(f=>T(f[1])), L.map(c=>FS.map(([k])=>cxVal(c,k))), title);
+    const cxV = (c,k) => o.delta ? (k==='mobil' ? (tm(c.iletTel) || tm(c.mobil)) : k==='kategori' ? '' : cxVal(c,k)) : cxVal(c,k);
+    if(o.delta){ const bad = L.filter(c=>CX_DELTA_REQ.some(([k])=>!tm(c[k]))); if(bad.length){ const by = CX_DELTA_REQ.map(([k,l])=>[T(l), L.filter(c=>!tm(c[k])).length]).filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join(', ');
+      if(!confirm(`⚠ ${bad.length} ${T('müşteride Delta\'nın zorunlu alanı eksik')}\n(${by})\n\n${T('Yine de çıktı alınsın mı?')}`)) return; } }
+    if(kind==='xlsx') return npXlsx(title, FS.map(f=>T(f[1])), L.map(c=>FS.map(([k])=>cxV(c,k))), title);
     const logo = document.querySelector('.brandlogo')?.src || '', N = new Set(['no','csb','pid','limit','vade','plz']);
     const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:Arial,Helvetica,sans-serif;color:#1d2733;margin:0;padding:12px;font-size:8.5pt}.hd{display:flex;align-items:center;gap:14px;border-bottom:3px solid #b5121b;padding-bottom:6px;margin-bottom:10px}.hd img{height:38px}.hd h1{margin:0;font-size:17px;color:#b5121b}.hd .m{color:#666;font-size:9pt}table{border-collapse:collapse;width:100%}th{background:#b5121b;color:#fff;padding:5px;font-size:8pt;text-align:left}td{padding:4px 5px;border-bottom:1px solid #e3e7ee;vertical-align:top}td.n{text-align:right;white-space:nowrap}tr{page-break-inside:avoid}thead{display:table-header-group}</style></head><body>
       <div class="hd">${logo?`<img src="${logo}">`:''}<div><h1>${esc(title)}</h1><div class="m">Nakis Food GmbH · ${esc(new Date().toLocaleDateString('de-DE'))} · ${L.length} ${esc(T('kayıt'))}</div></div></div>
-      <table><thead><tr>${FS.map(f=>`<th>${esc(T(f[1]))}</th>`).join('')}</tr></thead><tbody>${L.map(c=>`<tr>${FS.map(([k])=>`<td class="${N.has(k)?'n':''}">${esc(cxVal(c,k))}</td>`).join('')}</tr>`).join('')}</tbody></table></body></html>`;
+      <table><thead><tr>${FS.map(f=>`<th>${esc(T(f[1]))}</th>`).join('')}</tr></thead><tbody>${L.map(c=>`<tr>${FS.map(([k])=>`<td class="${N.has(k)?'n':''}">${esc(cxV(c,k))}</td>`).join('')}</tr>`).join('')}</tbody></table></body></html>`;
     openPreview({title, info: L.length + ' ' + T('kayıt'), html, pdf:()=>{ try{ $('prevFrame').contentWindow.print(); }catch(_){} }, xlsx:()=>cxMake('xlsx', o), xlsxLabel:'Excel indir', backLabel:'Geri', back:()=>{} });
     if(kind==='pdf') setTimeout(()=>{ try{ $('prevFrame').contentWindow.print(); }catch(_){} }, 700); }
   function cxDlg(){ const groups = CXF(); if(!Array.isArray(DF._xtpl)) DF._xtpl = [];
@@ -14165,7 +14172,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     const draw = (tplId) => { const T0 = DF._xtpl;
       ov.innerHTML = `<div style="background:#fff;border-radius:14px;padding:18px 20px;width:min(760px,95vw);max-height:92vh;overflow:auto;box-shadow:0 16px 40px rgba(0,0,0,.3)"><div style="font-weight:800;font-size:17px;margin-bottom:10px">📄 ${esc(T('Müşteri listesi oluştur'))}</div>
         <label style="display:block;font-size:13px;margin-bottom:10px">${esc(T('Başlık'))}<input id="cxT" value="${esc(ov._title || T('Müşteri Listesi'))}" style="width:100%;margin-top:4px"></label>
-        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:#f7f9fc;border:1px solid #e3e7ee;border-radius:10px;padding:8px 10px;margin-bottom:10px"><b style="font-size:13px">${esc(T('Hazır şablon'))}</b>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:#f7f9fc;border:1px solid #e3e7ee;border-radius:10px;padding:8px 10px;margin-bottom:10px"><button data-cx="delta" title="${esc(T('Delta\'nın sütun sırası tek tıkla gelir'))}" style="font-weight:800;background:#1f6feb;color:#fff;border-color:#1f6feb">⚡ ${esc(T('Delta için taslak'))}</button><b style="font-size:13px;margin-left:6px">${esc(T('Hazır şablon'))}</b>
           <select id="cxTpl" style="min-width:200px"><option value="">— ${esc(T('Şablon seç'))} —</option>${T0.map((t,i)=>`<option value="${i}" ${String(tplId)===String(i)?'selected':''}>${esc(t.ad)} (${t.cols.length})</option>`).join('')}</select>
           <button data-cx="tsave">💾 ${esc(T('Şablon olarak kaydet'))}</button><label class="cuBtn" style="padding:4px 10px">📥 ${esc(T("Excel'den şablon al"))}<input type="file" id="cxTplF" accept=".xlsx" hidden></label>${tplId!=null && tplId!=='' ? `<button data-cx="tdel" style="color:#b3261e">🗑</button>` : ''}</div>
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><b style="font-size:14px">${esc(T('Hangi sütunlar olsun?'))}</b><span class="na" style="font-size:12px">${sel.length} ${esc(T('sütun'))}</span><span style="flex:1"></span><button data-cx="all" style="padding:3px 10px">${esc(T('Hepsi'))}</button><button data-cx="none" style="padding:3px 10px">${esc(T('Hiçbiri'))}</button></div>
@@ -14184,11 +14191,12 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     ov.addEventListener('click', e=>{ const b = e.target.closest('button[data-cx]'); if(!b){ if(e.target===ov) ov.remove(); return; } e.preventDefault(); e.stopPropagation(); keep(); const a = b.dataset.cx;
       if(a==='all'){ CXF().flatMap(g=>g[1]).forEach(([k])=>{ if(!sel.includes(k)) sel.push(k); }); keep(); draw(''); return; }
       if(a==='none'){ sel = []; keep(); draw(''); return; }
+      if(a==='delta'){ sel = CX_DELTA.slice(); ov._title = ov._title || T('Müşteri Listesi'); keep(); draw(''); try{ ssToastSafe('⚡ ' + T('Delta için taslak') + ': ' + sel.length + ' ' + T('sütun')); }catch(_){} return; }
       if(a==='tsave'){ if(!sel.length) return alert(T('En az bir sütun seçin.')); const cur = DF._xtpl[+ov._tpl]; const ad = prompt(T('Şablon adı') + ':', cur ? cur.ad : ''); if(ad==null || !tm(ad)) return;
         const i = DF._xtpl.findIndex(x=>x.ad===tm(ad)); if(i>=0){ if(!confirm(`«${tm(ad)}» ${T('zaten var. Üzerine yazılsın mı?')}`)) return; DF._xtpl[i].cols = sel.slice(); save(); draw(String(i)); } else { DF._xtpl.push({ad:tm(ad), cols:sel.slice()}); save(); draw(String(DF._xtpl.length-1)); } return; }
       if(a==='tdel'){ const x = DF._xtpl[+ov._tpl]; if(x && confirm(`«${x.ad}» ${T('şablonu silinsin mi?')}`)){ DF._xtpl.splice(+ov._tpl, 1); save(); draw(''); } return; }
       if(a==='x'){ ov.remove(); return; }
-      if(!sel.length) return alert(T('En az bir sütun seçin.')); const o = {title: ov._title, cols: sel.slice()}; ov.remove(); cxMake(a, o); }, true);
+      if(!sel.length) return alert(T('En az bir sütun seçin.')); const o = {title: ov._title, cols: sel.slice(), delta: sel.join(',')===CX_DELTA.join(',')}; ov.remove(); cxMake(a, o); }, true);
     draw(''); document.body.appendChild(ov); }
   /* 10.12.: İrtibat listesi Excel'den – Müşteri No ile eşleşir; sadece İletişim personeli 1/2 ve telefonları güncellenir, yeni cari açılmaz */
   const irtPhone = v => { let d = String(v??'').replace(/\D/g,''); if(!d) return ''; if(d.startsWith('0049')) d = '0' + d.slice(4); else if(d.startsWith('49') && d.length>11) d = '0' + d.slice(2); if(!d.startsWith('0')) d = '0' + d; const k = d.startsWith('015') ? 5 : 4; return d.slice(0,k) + ' ' + d.slice(k); };
