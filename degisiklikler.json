@@ -1,5 +1,25 @@
 [
  {
+  "id": "2026-12-10 18:35",
+  "tr": "Eksik sayılan alanlar: Adres, Ülke, Telefon, E-posta, Fiyat seviyesi, Müşteri No (DATEV), Alacaklı Hesap (CSB), İletişim personeli 1, Telefon 1 (irtibat), Cadde, Posta kodu, Şehir, Bölge, Satış temsilcisi (değiştirmek için: Müşteriler → ⚙ Eksik ayarı).",
+  "de": "Als fehlend gelten jetzt die von Sedat gewählten 14 Felder (änderbar unter ⚙ Fehlend-Einstellung)."
+ },
+ {
+  "id": "2026-12-10 18:20",
+  "tr": "Müşteriler → «⚙ Eksik ayarı»: hangi alanların eksik sayılacağı kutucukla işaretlenir (Müşteri No, CSB, İletişim personeli 1, Telefon 1, adres, IBAN …). İşaretlenenler satırda / kartta «Eksik» etiketi olur, «Hepsi – tüm eksik müşteriler» ve raporlardaki eksik kutucukları bunlara göre gelir.",
+  "de": "Kunden → «⚙ Fehlend-Einstellung»: welche Felder als fehlend gelten, per Häkchen wählbar."
+ },
+ {
+  "id": "2026-12-10 18:00",
+  "tr": "Müşteriler her açılışta temiz gelir: sütun filtreleri, arama ve eksik seçimi sıfırlanır, bütün müşteriler görünür.",
+  "de": "Kundenliste öffnet immer ohne Filter."
+ },
+ {
+  "id": "2026-12-10 17:45",
+  "tr": "«Boş alana göre bul»: «İletişim personeli 1 boş» ve «Telefon 1 (irtibat) boş» sadece 1. kişiye bakar; 2. kişi eksikse gösterilmez.",
+  "de": "Suche leere Felder: nur Ansprechpartner 1 und Telefon 1 werden geprüft."
+ },
+ {
   "id": "2026-12-10 17:25",
   "tr": "Müşteriler listesinde açılır filtrelerde (Durum, Tür, Bölge, Ülke, Fiyat seviyesi, Eksik ve üstteki Müşteri eksikleri) birden fazla değer seçilip kaldırılabilir. «Tüm …» ile başlayan diğer filtreler zaten çoklu seçimli.",
   "de": "Kundenliste: Mehrfachauswahl in allen Auswahlfiltern."

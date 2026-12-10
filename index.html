@@ -12881,7 +12881,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if(v==='@hedef'){ const n = window.npKhBelow ? window.npKhBelow() : null; return n==null ? null : [n, 'altında', n ? 'bad' : '']; }
     if(v==='fseviye'){ const n = bosCnt(); return n==null ? null : [n, '', n ? 'warn' : '']; }
     if(v==='top'){ const ms = products.filter(p=>!p.pasif).map(p=>lvl(p,1).margin).filter(okN); return ms.length ? [Math.round(ms.reduce((a,b)=>a+b,0)/ms.length) + ' %', '', ''] : null; }
-    if(String(v).startsWith('@cari_') && window.npCariEks){ const n = window.npCariEks({adres:'adres',ulke:'ulke',tel:'tel',mail:'mail',fiyat:'fiyat',hepsi:'hepsi'}[String(v).slice(6)]); return [n, '', n ? 'warn' : '']; }
+    if(String(v).startsWith('@cari_') && window.npCariEks){ const n = window.npCariEks(String(v).slice(6)); return [n, '', n ? 'warn' : '']; }
     if(EKS[v]){ const n = products.filter(EKS[v][2]).length; return [n, '', n ? 'warn' : '']; }
     if(v==='eksik'){ const n = products.filter(p=>Object.values(EKS).some(x=>x[2](p))).length; return [n, '', n ? 'warn' : '']; }
     if(v==='zarar' || v==='guncel' || v==='eksik'){ const n = karCnt(v); return n ? [n[0], '', n[0] ? (v==='zarar' ? 'bad' : 'warn') : ''] : null; }
@@ -13829,13 +13829,19 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     sigNo:'', sigSirket:'', fakNo:'', fakSirket:'', ustBilgi:'', altBilgi:'', marketHesap:'', logo:'', belgeler:[], pasif:false});
   const nextPid = () => String(CL.reduce((m,c)=>Math.max(m, +c.pid||0), 0) + 1);
   /* eksikler (Cari eksikleri raporu) */
-  const EK = {adres:['Adres eksik', c=>!tm(c.cadde) || !tm(c.plz) || !tm(c.sehir)], ulke:['Ülke eksik', c=>!tm(c.ulke)], tel:['Telefon eksik', c=>!tm(c.tel) && !tm(c.mobil) && !tm(c.iletTel) && !tm(c.ilet2Tel)], mail:['E-posta eksik', c=>!tm(c.eposta)], fiyat:['Fiyat seviyesi eksik', c=>c.tur==='M' && !tm(c.fiyat)]};
-  /* 10.12. (Sedat): sadece aramada kullanılan ek «boş alan» seçenekleri (kartta uyarı olarak çıkmaz) */
-  const EKX = {no:['Müşteri No (DATEV) boş', c=>!tm(c.no)], csb:['Alacaklı Hesap (CSB) boş', c=>!tm(c.csb)], ilet:['İletişim personeli boş', c=>!tm(c.ilet) && !tm(c.ilet2)], iletTel:['İrtibat telefonu boş', c=>!tm(c.iletTel) && !tm(c.ilet2Tel)],
-    tel:['Telefon / Mobil boş', c=>!tm(c.tel) && !tm(c.mobil)], cadde:['Cadde boş', c=>!tm(c.cadde)], plz:['Posta kodu boş', c=>!tm(c.plz)], sehir:['Şehir boş', c=>!tm(c.sehir)], bolge:['Bölge boş', c=>!tm(c.bolge)],
-    temsilci:['Satış temsilcisi boş', c=>!tm(c.temsilci)], ustId:['USt.-Id.-Nr. boş', c=>!tm(c.ustId)], vergiNo:['Vergi no boş', c=>!tm(c.vergiNo)], iban:['IBAN boş', c=>!tm(c.iban)]};
-  const eksOf = c => Object.keys(EK).filter(k=>EK[k][1](c));
-  window.npCariEks = k => (reload(), CL).filter(c=>!c.pasif && (k==='hepsi' ? eksOf(c).length : EK[k] && EK[k][1](c))).length;
+  /* 10.12. (Sedat): eksik alanları – hangilerinin «Eksik» sayılacağı Müşteriler → «⚙ Eksik ayarı»ndan işaretlenir */
+  const EKALL = {adres:['Adres eksik', c=>!tm(c.cadde) || !tm(c.plz) || !tm(c.sehir)], ulke:['Ülke eksik', c=>!tm(c.ulke)], tel:['Telefon eksik', c=>!tm(c.tel) && !tm(c.mobil) && !tm(c.iletTel) && !tm(c.ilet2Tel)], mail:['E-posta eksik', c=>!tm(c.eposta)], fiyat:['Fiyat seviyesi eksik', c=>c.tur==='M' && !tm(c.fiyat)],
+    no:['Müşteri No (DATEV) eksik', c=>!tm(c.no)], csb:['Alacaklı Hesap (CSB) eksik', c=>!tm(c.csb)], ilet:['İletişim personeli 1 eksik', c=>!tm(c.ilet)], iletTel:['Telefon 1 (irtibat) eksik', c=>!tm(c.iletTel)],
+    telmob:['Telefon / Mobil eksik', c=>!tm(c.tel) && !tm(c.mobil)], cadde:['Cadde eksik', c=>!tm(c.cadde)], plz:['Posta kodu eksik', c=>!tm(c.plz)], sehir:['Şehir eksik', c=>!tm(c.sehir)], bolge:['Bölge eksik', c=>!tm(c.bolge)],
+    temsilci:['Satış temsilcisi eksik', c=>!tm(c.temsilci)], ustId:['USt.-Id.-Nr. eksik', c=>!tm(c.ustId)], vergiNo:['Vergi no eksik', c=>!tm(c.vergiNo)], iban:['IBAN eksik', c=>!tm(c.iban)]};
+  const EKDESC = {adres:'Cadde, posta kodu veya şehir boş', tel:'Telefon, mobil ve irtibat telefonlarının hepsi boş', fiyat:'Sadece müşterilerde', ilet:'İrtibat 1 ismi boş (2. kişiye bakılmaz)', iletTel:'İrtibat 1 telefonu boş (2. kişiye bakılmaz)', telmob:'Firmanın telefonu ve mobili boş'};
+  const EK_DEF = ['adres','ulke','tel','mail','fiyat','no','csb','ilet','iletTel','cadde','plz','sehir','bolge','temsilci'];   /* 10.12. Sedat'ın seçimi (1–9, 11–15) */
+  const EK = {}; let _ekSig = null;
+  const ekApply = () => { const sel = (DF && Array.isArray(DF._eksSec)) ? DF._eksSec : EK_DEF, sig = sel.join(','); if(sig===_ekSig) return; _ekSig = sig; Object.keys(EK).forEach(k=>delete EK[k]); sel.forEach(k=>{ if(EKALL[k]) EK[k] = EKALL[k]; }); };
+  window.npCariEksKeys = () => { try{ reload(); }catch(_){} ekApply(); return Object.keys(EK); };
+  try{ ekApply(); }catch(_){ EK_DEF.forEach(k=>EK[k] = EKALL[k]); }
+  const eksOf = c => { ekApply(); return Object.keys(EK).filter(k=>EK[k][1](c)); };
+  window.npCariEks = k => (reload(), ekApply(), CL).filter(c=>!c.pasif && (k==='hepsi' ? eksOf(c).length : EKALL[k] && EKALL[k][1](c))).length;
 
   const CU = {cf:{}, keep:new Set(), view:'list', f:{q:'', tur:'', akt:'hepsi', bolge:'', eks:'', fiy:''}, ed:null, dirty:false, imp:null, sort:'no'};
   const esc2 = v => esc(v==null ? '' : String(v));
@@ -13847,11 +13853,11 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
   const CFV = {no:c=>c.no, csb:c=>c.csb, sirket:c=>c.sirket, yorum:c=>c.yorum, tur:c=>c.tur, bolge:c=>c.bolge, sehir:c=>[c.plz,c.sehir].filter(Boolean).join(' '), ulke:c=>c.ulke, tel:c=>[c.tel,c.mobil].join(' '), ilet:c=>[c.ilet,c.iletTel,c.ilet2,c.ilet2Tel].join(' '), fiyat:c=>c.fiyat, eks:c=>eksOf(c).join(' '), durum:c=>c.pasif?'P':'A'};
   const CFSEL = new Set(['tur','bolge','ulke','fiyat','eks','durum']);
   const cfOk = c => Object.entries(CU.cf).every(([k,v])=>{ if(!v) return true; const x = String(CFV[k](c)??'');
-    if(CFSEL.has(k)) return msSplit(v).some(w=> w==='_bos' ? !x.trim() : k==='eks' ? x.split(' ').includes(w) : x===w); return norm(x).includes(norm(v)); });
+    if(CFSEL.has(k)) return msSplit(v).some(w=> w==='_bos' ? !x.trim() : k==='eks' ? (EKALL[w] ? EKALL[w][1](c) : x.split(' ').includes(w)) : x===w); return norm(x).includes(norm(v)); });
   function listRows(){ const W = norm(CU.f.q.trim()).split(/\s+/).filter(Boolean);
     let L = CL.filter(c=>CU.keep.has(c.id) || ((!CU.f.tur || c.tur===CU.f.tur) && (CU.f.akt==='hepsi' || (CU.f.akt==='pasif' ? c.pasif : !c.pasif)) && (!CU.f.bolge || c.bolge===CU.f.bolge)
       && (!CU.f.fiy || (CU.f.fiy==='_bos' ? !tm(c.fiyat) : c.fiyat===CU.f.fiy))
-      && (!CU.f.eks || msSplit(CU.f.eks).some(e=> e==='hepsi' ? eksOf(c).length : e.startsWith('x_') ? (EKX[e.slice(2)]||[0,()=>true])[1](c) : EK[e] && EK[e][1](c)))
+      && (!CU.f.eks || msSplit(CU.f.eks).some(e=> e==='hepsi' ? eksOf(c).length : (EKALL[e.replace(/^x_/,'')]||[0,()=>true])[1](c)))
       && (!W.length || (h => W.every(w=>h.includes(w)))(hay(c))) && cfOk(c)));
     const k = CU.sort; L.sort((a,b)=> k==='sirket' ? String(a.sirket).localeCompare(String(b.sirket),'tr') : k==='sehir' ? String(a.sehir).localeCompare(String(b.sehir),'tr') : k==='bolge' ? String(a.bolge).localeCompare(String(b.bolge),'tr') : (+a.no||0)-(+b.no||0));
     return L; }
@@ -13859,7 +13865,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     const opts = (k, L) => `<th><select data-ccf="${k}" data-multi><option value="">${esc(T('Hepsi'))}</option>${L.map(([v,l])=>`<option value="${esc2(v)}" ${CU.cf[k]===v?'selected':''}>${esc2(l)}</option>`).join('')}${msTail(CU.cf[k])}</select></th>`;
     const uniq = f => [...new Set(CL.map(f).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'tr'));
     const any = Object.values(CU.cf).some(Boolean);
-    return `<tr class="cuCF"><th>${any?`<button type="button" data-ccfx title="${esc(T('Filtreleri temizle'))}">✕</button>`:''}</th>${opts('durum',[['A',T('Aktif')],['P',T('Pasif')]])}${txt('no')}${txt('csb')}${txt('sirket')}${txt('yorum')}${opts('tur',[['M',T('Müşteri')],['T',T('Tedarikçi')]])}${opts('bolge', uniq(c=>c.bolge).map(v=>[v,v]).concat([['_bos',T('Boş')]]))}${txt('sehir')}${opts('ulke', uniq(c=>c.ulke).map(v=>[v,v]).concat([['_bos',T('Boş')]]))}${txt('tel')}${txt('ilet')}${opts('fiyat',[['VKF1','VKF1'],['VKF2','VKF2'],['_bos',T('Boş')]])}${opts('eks', Object.keys(EK).map(k=>[k, T(EK[k][0])]))}</tr>`; }
+    return `<tr class="cuCF"><th>${any?`<button type="button" data-ccfx title="${esc(T('Filtreleri temizle'))}">✕</button>`:''}</th>${opts('durum',[['A',T('Aktif')],['P',T('Pasif')]])}${txt('no')}${txt('csb')}${txt('sirket')}${txt('yorum')}${opts('tur',[['M',T('Müşteri')],['T',T('Tedarikçi')]])}${opts('bolge', uniq(c=>c.bolge).map(v=>[v,v]).concat([['_bos',T('Boş')]]))}${txt('sehir')}${opts('ulke', uniq(c=>c.ulke).map(v=>[v,v]).concat([['_bos',T('Boş')]]))}${txt('tel')}${txt('ilet')}${opts('fiyat',[['VKF1','VKF1'],['VKF2','VKF2'],['_bos',T('Boş')]])}${opts('eks', Object.keys(EKALL).map(k=>[k, T(EKALL[k][0])]))}</tr>`; }
   function scrollLast(){ if(!CU.last) return; setTimeout(()=>{ try{ const tr = $('toolBody').querySelector(`tr[data-cc="${CU.last}"]`); if(tr) tr.scrollIntoView({block:'center'}); }catch(_){} }, 30); }
   function renderList(){
     const L = listRows(), V = L.slice(0, 2500), nM = CL.filter(c=>c.tur==='M').length, nT = CL.length - nM, bol = [...new Set(CL.map(c=>c.bolge).filter(Boolean).concat(DF.bolge))].sort((a,b)=>a.localeCompare(b,'tr'));
@@ -13869,7 +13875,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
         <span class="cuSeg">${seg('tur','',esc(T('Hepsi'))+` <small>${CL.length}</small>`)}${seg('tur','M',esc(T('Müşteri'))+` <small>${nM}</small>`)}${seg('tur','T',esc(T('Tedarikçi'))+` <small>${nT}</small>`)}</span>
         ${(()=>{ const B = CL.filter(c=>!CU.f.tur || c.tur===CU.f.tur), nP = B.filter(c=>c.pasif).length; return `<span class="cuSeg">${seg('akt','aktif',esc(T('Aktif'))+` <small>${B.length-nP}</small>`)}${seg('akt','pasif',esc(T('Pasif'))+` <small>${nP}</small>`)}${seg('akt','hepsi',esc(T('Hepsi'))+` <small>${B.length}</small>`)}</span>`; })()}
         <input data-cfq value="${esc2(CU.f.q)}" placeholder="${esc(T('Ara: her alanda – ör. kasap köln, vkf1 berlin'))}" style="flex:1;min-width:240px">
-        <select data-cfs="eks" data-multi><option value="">— ${esc(T('Müşteri eksikleri'))} —</option>${Object.keys(EK).map(k=>`<option value="${k}" ${CU.f.eks===k?'selected':''}>${esc(T(EK[k][0]))}</option>`).join('')}<option value="hepsi" ${CU.f.eks==='hepsi'?'selected':''}>${esc(T('Hepsi – tüm eksik müşteriler'))}</option><optgroup label="${esc(T('Boş alana göre bul'))}">${Object.keys(EKX).map(k=>`<option value="x_${k}" ${CU.f.eks==='x_'+k?'selected':''}>${esc(T(EKX[k][0]))}</option>`).join('')}</optgroup>${msTail(CU.f.eks)}</select>
+        <select data-cfs="eks" data-multi><option value="">— ${esc(T('Müşteri eksikleri'))} —</option><option value="hepsi" ${CU.f.eks==='hepsi'?'selected':''}>${esc(T('Hepsi – tüm eksik müşteriler'))}</option>${Object.keys(EKALL).map(k=>`<option value="${k}" ${CU.f.eks===k?'selected':''}>${esc(T(EKALL[k][0]))}${EK[k]?'':' ·'}</option>`).join('')}${msTail(CU.f.eks)}</select><button type="button" data-ca="eksSet" title="${esc(T('Hangi alanlar eksik sayılsın'))}" style="font-weight:700">⚙ ${esc(T('Eksik ayarı'))}</button>
         <span style="flex:1"></span>
         <button type="button" data-ca="new" class="primary">＋ ${esc(T('Yeni müşteri'))}</button>
         <button type="button" data-ca="defs">⚙ ${esc(T('Tanımlar'))}</button></div>
@@ -13881,6 +13887,11 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
         : `<div class="na" style="padding:30px;text-align:center">${esc(T('Kayıt bulunamadı.'))}</div>`}`;
     const nAk = Object.keys(CU.akp||{}).length;
     $('toolFoot').innerHTML = `<button type="button" data-ca="close">← ${esc(T('Kapat'))}</button>${nAk ? `<span class="cuAkInfo">⚠ ${nAk} ${esc(T('müşteride Aktif / Pasif değişti – kaydedilmedi'))}</span><button type="button" data-ca="akpX">↶ ${esc(T('Geri al'))}</button><button type="button" data-ca="akpSave" class="cuSave">💾 ${esc(T('Kaydet'))} (${nAk})</button>` : ''}`; cuFit(); }
+  function renderEksSet(){ const S = new Set(CU.eksTmp || []);
+    $('toolBody').innerHTML = `<div class="cuMk" style="max-width:760px"><div class="cuTi"><b>⚙ ${esc(T('Eksik ayarı'))}</b></div>
+      <div class="na" style="margin:8px 0 12px;font-size:13px">${esc(T('İşaretlediğiniz alanlar boşsa müşterinin satırında ve kartında «Eksik» etiketi çıkar; «Hepsi – tüm eksik müşteriler» ve raporlardaki eksik sayısı bunlara göre hesaplanır. İşaretlemedikleriniz «Müşteri eksikleri» listesinden yine aranabilir.'))}</div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px">${Object.keys(EKALL).map(k=>`<label style="display:flex;gap:8px;align-items:flex-start;padding:7px 10px;background:#fff;border:1px solid ${S.has(k)?'#1a7f3c':'#d6dde6'};border-radius:8px;cursor:pointer"><input type="checkbox" data-eksk="${k}" ${S.has(k)?'checked':''} style="width:18px;height:18px;margin-top:1px"><span><b>${esc(T(EKALL[k][0]))}</b>${EKDESC[k]?`<br><small class="na">${esc(T(EKDESC[k]))}</small>`:''}</span></label>`).join('')}</div></div>`;
+    $('toolFoot').innerHTML = `<button type="button" data-ca="eksX">← ${esc(T('Vazgeç'))}</button><button type="button" data-ca="eksSave" class="cuSave">💾 ${esc(T('Kaydet'))}</button>`; }
   function akpSave(){ const P = CU.akp || {}, now = new Date().toISOString(); let n = 0;
     Object.keys(P).forEach(id=>{ const c = CL.find(x=>x.id===id); if(!c || !!c.pasif===P[id]) return; const o = {...c}; c.pasif = P[id]; c.updated = now; c.by = me ? me.u : ''; logDiff(o, c); n++; });
     if(!n){ CU.akp = {}; TOOL.render(); return; } if(save()){ CU.akp = {}; TOOL.render(); try{ ssToastSafe('✔ ' + n + ' ' + T('müşterinin Aktif / Pasif durumu kaydedildi')); }catch(_){} } }
@@ -14147,13 +14158,14 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
   function openCari(view, id, o){ if(!isAdm()) return alert(T('Bu işlem için yetkiniz yok.') + ' (' + T('Sadece admin') + ')'); reload(); try{ dedupe(); }catch(_){} CU.keep = new Set();
     try{ csb3(); }catch(_){}
     try{ akPas(); }catch(_){}
+    try{ if(!DF._eksSet1){ DF._eksSec = EK_DEF.slice(); DF._eksSet1 = new Date().toISOString(); save(); _ekSig = null; ekApply(); } }catch(_){}
     if(o && o.eks!=null){ CU.f = {q:'', tur:'', akt:'hepsi', bolge:'', eks:o.eks, fiy:''}; CU.cf = {}; }
-    CU.view = view==='new' ? 'card' : (view==='card' ? 'card' : view==='log' ? 'log' : 'list'); CU.dirty = false; CU.imp = null; CU.akp = {}; CU.f.bolge = ''; CU.f.fiy = ''; CU.f.tur = ''; CU.f.akt = 'hepsi';
+    CU.view = view==='new' ? 'card' : (view==='card' ? 'card' : view==='log' ? 'log' : 'list'); CU.dirty = false; CU.imp = null; CU.akp = {}; CU.f.bolge = ''; CU.f.fiy = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; if(!(o && o.eks!=null)){ CU.cf = {}; CU.f.q = ''; CU.f.eks = ''; CU.keep = new Set(); }
     if(CU.view==='list' && !DF._b06irt){ try{ b06Open(true); }catch(_){ CU.view = 'list'; } } else if(CU.view==='list' && !DF._b05irt){ try{ b05Open(true); }catch(_){ CU.view = 'list'; } }
     CU.ed = view==='new' ? Object.assign(blank(o && o.tur || 'M'), {pid:nextPid()}) : view==='card' ? JSON.parse(JSON.stringify(CL.find(c=>c.id===id)||blank('M'))) : null;
     openTool(T('Müşteriler'), 1400, {
       dirty: () => (CU.view==='card' && CU.dirty) || CU.view==='imp' || CU.view==='irt' || Object.keys(CU.akp||{}).length>0,
-      render(){ ({list:renderList, card:renderCard, defs:renderDefs, imp:renderImp, irt:renderIrt, log:renderLog})[CU.view](); },
+      render(){ ({list:renderList, card:renderCard, defs:renderDefs, imp:renderImp, irt:renderIrt, log:renderLog, eksset:renderEksSet})[CU.view](); },
       input(e){ const t = e.target;
         if(t.dataset.ccf && t.tagName==='INPUT'){ CU.cf[t.dataset.ccf] = t.value; CU.keep.clear(); clearTimeout(CU._ft); const k = t.dataset.ccf; CU._ft = setTimeout(()=>{ const p = t.selectionStart; TOOL.render(); const n = $('toolBody').querySelector(`input[data-ccf="${k}"]`); if(n){ n.focus(); try{ n.setSelectionRange(p,p); }catch(_){} } }, 250); return; }
         if(t.dataset.cfq!=null){ CU.f.q = t.value; clearTimeout(CU._qt); CU._qt = setTimeout(()=>{ const p = t.selectionStart; TOOL.render(); const n = $('toolBody').querySelector('[data-cfq]'); if(n){ n.focus(); try{ n.setSelectionRange(p,p); }catch(_){} } }, 200); return; }
@@ -14181,6 +14193,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
             for(const f of fs){ try{ try{ ssToastSafe('⏳ ' + T('Yükleniyor…')); }catch(_){} const r = await ns.upload(f, {type:f.type||'application/octet-stream'}); (CU.ed.belgeler ||= []).push({aid:r.id, ad:f.name, type:f.type||'', size:f.size, t:new Date().toISOString()}); markDirty(); }catch(err){ alert(T('Dosya yüklenemedi.') + ' ' + (err.message||err)); } }
             TOOL.render(); })(); return; } },
       click(e){ const t = e.target;
+        if(t.dataset && t.dataset.eksk!=null){ const S = new Set(CU.eksTmp||[]); t.checked ? S.add(t.dataset.eksk) : S.delete(t.dataset.eksk); CU.eksTmp = [...S]; const lb = t.closest('label'); if(lb) lb.style.borderColor = t.checked ? '#1a7f3c' : '#d6dde6'; return; }
         const lp = t.closest('[data-clp]'); if(lp){ CU.logPer = lp.dataset.clp; TOOL.render(); return; }
         const lo = t.closest('[data-clo]'); if(lo){ const c = CL.find(x=>x.id===lo.dataset.clo); if(!c) return alert(T('Bu müşteri silinmiş.')); CU.last = c.id; CU.ed = JSON.parse(JSON.stringify(c)); CU.view = 'card'; CU.dirty = false; TOOL.render(); $('toolOv').scrollTop = 0; return; }
         if(t.closest('[data-ccfx]')){ CU.cf = {}; TOOL.render(); return; }
@@ -14212,6 +14225,9 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
           case 'impGo': impGo(); break;
           case 'irtGo': irtGo(); break;
           case 'akpSave': akpSave(); break;
+          case 'eksSet': ekApply(); CU.eksTmp = Object.keys(EK); CU.view = 'eksset'; TOOL.render(); break;
+          case 'eksX': CU.view = 'list'; TOOL.render(); break;
+          case 'eksSave': { const L = Object.keys(EKALL).filter(k=>(CU.eksTmp||[]).includes(k)); DF._eksSec = L; save(); _ekSig = null; ekApply(); CU.view = 'list'; TOOL.render(); try{ ssToastSafe('✔ ' + T('Eksik ayarı kaydedildi') + ' (' + L.length + ')'); }catch(_){} break; }
           case 'akpX': CU.akp = {}; TOOL.render(); break;
           case 'b06': b06Open(); break;
           case 'irtX': if(CU.irt && CU.irt.b06 && !DF._b06irt){ DF._b06irt = 'atlandı ' + new Date().toISOString(); save(); } if(CU.irt && CU.irt.flag && !DF[CU.irt.flag]){ DF[CU.irt.flag] = 'atlandı ' + new Date().toISOString(); save(); } CU.irt = null; CU.view = 'list'; TOOL.render(); break;
@@ -14308,9 +14324,9 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
   try{ if(me && typeof v49Side==='function') v49Side(); }catch(_){}
 
   /* ---------- raporlar: Cari eksikleri ---------- */
-  { const _s = window.npKarSecs; window.npKarSecs = () => { const a = _s ? _s() : []; if(isAdm()){ a.push(['cari','Müşteri eksikleri','#0F6E56','users',[['@cari_adres'],['@cari_ulke'],['@cari_tel'],['@cari_mail'],['@cari_fiyat'],['@cari_hepsi']]]); a.push(['carideg','Müşteri değişiklikleri','#185FA5','history',[['@carilog']]]); } return a; };
-    try{ Object.assign(NKT, {'@cari_adres':['Adres eksik','Cadde, posta kodu veya şehir boş'], '@cari_ulke':['Ülke eksik','Ülke boş'], '@cari_tel':['Telefon eksik','Telefon, mobil ve irtibat telefonları boş'], '@cari_mail':['E-posta eksik','E-posta boş'], '@cari_fiyat':['Fiyat seviyesi eksik','Sadece müşteriler'], '@cari_hepsi':['Hepsi – tüm eksik müşteriler','Tıklayın, kartından tamamlayın'], '@carilog':['Değişen müşteriler','Eski / yeni · kim · ne zaman']}); }catch(_){}
-    const _g = window.npKarGo; window.npKarGo = v => { if(v==='@carilog') return openCari('log'); if(String(v).startsWith('@cari_')){ const k = {adres:'adres', ulke:'ulke', tel:'tel', mail:'mail', fiyat:'fiyat', hepsi:'hepsi'}[String(v).slice(6)]; return openCari('list', null, {eks:k}); } return _g ? _g(v) : undefined; }; }
+  { const _s = window.npKarSecs; window.npKarSecs = () => { const a = _s ? _s() : []; if(isAdm()){ a.push(['cari','Müşteri eksikleri','#0F6E56','users',(window.npCariEksKeys ? window.npCariEksKeys() : ['adres','ulke','tel','mail','fiyat']).map(k=>['@cari_'+k]).concat([['@cari_hepsi']])]); a.push(['carideg','Müşteri değişiklikleri','#185FA5','history',[['@carilog']]]); } return a; };
+    try{ Object.assign(NKT, {'@cari_no':['Müşteri No (DATEV) eksik','Müşteri No boş'], '@cari_csb':['Alacaklı Hesap (CSB) eksik','CSB boş'], '@cari_ilet':['İletişim personeli 1 eksik','İrtibat 1 ismi boş'], '@cari_iletTel':['Telefon 1 (irtibat) eksik','İrtibat 1 telefonu boş'], '@cari_telmob':['Telefon / Mobil eksik','Telefon ve mobil boş'], '@cari_cadde':['Cadde eksik','Cadde boş'], '@cari_plz':['Posta kodu eksik','Posta kodu boş'], '@cari_sehir':['Şehir eksik','Şehir boş'], '@cari_bolge':['Bölge eksik','Bölge boş'], '@cari_temsilci':['Satış temsilcisi eksik','Satış temsilcisi boş'], '@cari_ustId':['USt.-Id.-Nr. eksik','USt.-Id.-Nr. boş'], '@cari_vergiNo':['Vergi no eksik','Vergi no boş'], '@cari_iban':['IBAN eksik','IBAN boş'], '@cari_adres':['Adres eksik','Cadde, posta kodu veya şehir boş'], '@cari_ulke':['Ülke eksik','Ülke boş'], '@cari_tel':['Telefon eksik','Telefon, mobil ve irtibat telefonları boş'], '@cari_mail':['E-posta eksik','E-posta boş'], '@cari_fiyat':['Fiyat seviyesi eksik','Sadece müşteriler'], '@cari_hepsi':['Hepsi – tüm eksik müşteriler','Tıklayın, kartından tamamlayın'], '@carilog':['Değişen müşteriler','Eski / yeni · kim · ne zaman']}); }catch(_){}
+    const _g = window.npKarGo; window.npKarGo = v => { if(v==='@carilog') return openCari('log'); if(String(v).startsWith('@cari_')){ const k = String(v).slice(6); return openCari('list', null, {eks:k}); } return _g ? _g(v) : undefined; }; }
 })();
 </script>
 <script type="text/x-np">
