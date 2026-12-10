@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-10 13:40",
+  "tr": "Listelerde Aktif / Pasif (Durum) sütunu en başa, Kopyala / Sil düğmelerinin yanına alındı.",
+  "de": "Spalte Aktiv / Passiv (Status) steht jetzt vorne neben Kopieren / Löschen."
+ },
+ {
   "id": "2026-12-10 13:20",
   "tr": "Müşteriler bir kez Aktif / Pasif düzenlendi: Bölge (Müşteri kategorisi) Buhara, Metzgerei, Restaurants, Sonstige, Supermärkte olanlar Pasif, diğer bütün müşteriler Aktif (değişenler: Raporlar → Müşteri değişiklikleri).",
   "de": "Kunden einmalig aktiv/passiv gesetzt: Buhara, Metzgerei, Restaurants, Sonstige, Supermärkte passiv, alle anderen aktiv."
