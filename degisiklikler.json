@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-10 13:20",
+  "tr": "Müşteriler bir kez Aktif / Pasif düzenlendi: Bölge (Müşteri kategorisi) Buhara, Metzgerei, Restaurants, Sonstige, Supermärkte olanlar Pasif, diğer bütün müşteriler Aktif (değişenler: Raporlar → Müşteri değişiklikleri).",
+  "de": "Kunden einmalig aktiv/passiv gesetzt: Buhara, Metzgerei, Restaurants, Sonstige, Supermärkte passiv, alle anderen aktiv."
+ },
+ {
+  "id": "2026-12-10 13:00",
+  "tr": "Müşteri kartında «Müşteri kategorisi» alanı kaldırıldı; «Bölge» alanının adı «Bölge (Müşteri kategorisi)» oldu.",
+  "de": "Kundenkarte: Feld «Kundenkategorie» entfernt; «Region» heißt jetzt «Region (Kundenkategorie)»."
+ },
+ {
   "id": "2026-12-10 12:45",
   "tr": "Müşteriler listesi alt çubuğa kadar uzar, altta boşluk kalmaz; «Yorum» alanının adı «Yorum (arama ismi)» oldu.",
   "de": "Kundenliste reicht bis zur Fußleiste; «Kommentar» heißt jetzt «Kommentar (Suchname)»."
