@@ -13822,6 +13822,10 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
   const nextPid = () => String(CL.reduce((m,c)=>Math.max(m, +c.pid||0), 0) + 1);
   /* eksikler (Cari eksikleri raporu) */
   const EK = {adres:['Adres eksik', c=>!tm(c.cadde) || !tm(c.plz) || !tm(c.sehir)], ulke:['Ülke eksik', c=>!tm(c.ulke)], tel:['Telefon eksik', c=>!tm(c.tel) && !tm(c.mobil) && !tm(c.iletTel) && !tm(c.ilet2Tel)], mail:['E-posta eksik', c=>!tm(c.eposta)], fiyat:['Fiyat seviyesi eksik', c=>c.tur==='M' && !tm(c.fiyat)]};
+  /* 10.12. (Sedat): sadece aramada kullanılan ek «boş alan» seçenekleri (kartta uyarı olarak çıkmaz) */
+  const EKX = {no:['Müşteri No (DATEV) boş', c=>!tm(c.no)], csb:['Alacaklı Hesap (CSB) boş', c=>!tm(c.csb)], ilet:['İletişim personeli boş', c=>!tm(c.ilet) && !tm(c.ilet2)], iletTel:['İrtibat telefonu boş', c=>!tm(c.iletTel) && !tm(c.ilet2Tel)],
+    tel:['Telefon / Mobil boş', c=>!tm(c.tel) && !tm(c.mobil)], cadde:['Cadde boş', c=>!tm(c.cadde)], plz:['Posta kodu boş', c=>!tm(c.plz)], sehir:['Şehir boş', c=>!tm(c.sehir)], bolge:['Bölge boş', c=>!tm(c.bolge)],
+    temsilci:['Satış temsilcisi boş', c=>!tm(c.temsilci)], ustId:['USt.-Id.-Nr. boş', c=>!tm(c.ustId)], vergiNo:['Vergi no boş', c=>!tm(c.vergiNo)], iban:['IBAN boş', c=>!tm(c.iban)]};
   const eksOf = c => Object.keys(EK).filter(k=>EK[k][1](c));
   window.npCariEks = k => (reload(), CL).filter(c=>!c.pasif && (k==='hepsi' ? eksOf(c).length : EK[k] && EK[k][1](c))).length;
 
@@ -13839,7 +13843,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
   function listRows(){ const W = norm(CU.f.q.trim()).split(/\s+/).filter(Boolean);
     let L = CL.filter(c=>CU.keep.has(c.id) || ((!CU.f.tur || c.tur===CU.f.tur) && (CU.f.akt==='hepsi' || (CU.f.akt==='pasif' ? c.pasif : !c.pasif)) && (!CU.f.bolge || c.bolge===CU.f.bolge)
       && (!CU.f.fiy || (CU.f.fiy==='_bos' ? !tm(c.fiyat) : c.fiyat===CU.f.fiy))
-      && (!CU.f.eks || (CU.f.eks==='hepsi' ? eksOf(c).length : EK[CU.f.eks] && EK[CU.f.eks][1](c)))
+      && (!CU.f.eks || (CU.f.eks==='hepsi' ? eksOf(c).length : CU.f.eks.startsWith('x_') ? (EKX[CU.f.eks.slice(2)]||[0,()=>true])[1](c) : EK[CU.f.eks] && EK[CU.f.eks][1](c)))
       && (!W.length || (h => W.every(w=>h.includes(w)))(hay(c))) && cfOk(c)));
     const k = CU.sort; L.sort((a,b)=> k==='sirket' ? String(a.sirket).localeCompare(String(b.sirket),'tr') : k==='sehir' ? String(a.sehir).localeCompare(String(b.sehir),'tr') : k==='bolge' ? String(a.bolge).localeCompare(String(b.bolge),'tr') : (+a.no||0)-(+b.no||0));
     return L; }
@@ -13856,15 +13860,11 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     $('toolBody').innerHTML = `<div class="cuTop">
         <span class="cuSeg">${seg('tur','',esc(T('Hepsi'))+` <small>${CL.length}</small>`)}${seg('tur','M',esc(T('Müşteri'))+` <small>${nM}</small>`)}${seg('tur','T',esc(T('Tedarikçi'))+` <small>${nT}</small>`)}</span>
         <span class="cuSeg">${seg('akt','aktif',esc(T('Aktif')))}${seg('akt','pasif',esc(T('Pasif')))}${seg('akt','hepsi',esc(T('Hepsi')))}</span>
-        ${CU.f.eks ? `<select data-cfs="eks"><option value="">— ${esc(T('Müşteri eksikleri'))} —</option>${Object.keys(EK).map(k=>`<option value="${k}" ${CU.f.eks===k?'selected':''}>${esc(T(EK[k][0]))}</option>`).join('')}<option value="hepsi" ${CU.f.eks==='hepsi'?'selected':''}>${esc(T('Hepsi – tüm eksik müşteriler'))}</option></select>` : ''}
         <input data-cfq value="${esc2(CU.f.q)}" placeholder="${esc(T('Ara: her alanda – ör. kasap köln, vkf1 berlin'))}" style="flex:1;min-width:240px">
+        <select data-cfs="eks"><option value="">— ${esc(T('Müşteri eksikleri'))} —</option>${Object.keys(EK).map(k=>`<option value="${k}" ${CU.f.eks===k?'selected':''}>${esc(T(EK[k][0]))}</option>`).join('')}<option value="hepsi" ${CU.f.eks==='hepsi'?'selected':''}>${esc(T('Hepsi – tüm eksik müşteriler'))}</option><optgroup label="${esc(T('Boş alana göre bul'))}">${Object.keys(EKX).map(k=>`<option value="x_${k}" ${CU.f.eks==='x_'+k?'selected':''}>${esc(T(EKX[k][0]))}</option>`).join('')}</optgroup></select>
         <span style="flex:1"></span>
         <button type="button" data-ca="new" class="primary">＋ ${esc(T('Yeni müşteri'))}</button>
-        <button type="button" data-ca="defs">⚙ ${esc(T('Tanımlar'))}</button>
-        <label class="cuBtn">📥 ${esc(T("Excel'den al"))}<input type="file" id="cuFile" accept=".xlsx" hidden></label>
-        <label class="cuBtn" title="${esc(T('Alacaklı Hesap (CSB) numarasıyla eşleştirip İletişim personeli 1 / 2 ve telefonlarını günceller'))}">👥 ${esc(T("İrtibat (Excel'den)"))}<input type="file" id="cuIrtF" accept=".xlsx" hidden></label>
-        <button type="button" class="cuBtn" data-ca="b06" title="${esc(T('Programda kayıtlı B-06 irtibat listesini önizle ve uygula'))}">📋 B-06</button>
-        <button type="button" data-ca="xls" style="font-weight:700">👁 ${esc(T('Önizle'))}</button><button type="button" data-ca="xls" style="font-weight:700;background:#c62828;color:#fff;border-color:#c62828">📄 PDF</button><button type="button" data-ca="xls" style="font-weight:700;background:#1a7f3c;color:#fff;border-color:#1a7f3c">📊 Excel</button></div>
+        <button type="button" data-ca="defs">⚙ ${esc(T('Tanımlar'))}</button></div>
       <div class="na" style="margin:6px 0 4px;font-size:12.5px"><b>${L.length}</b> ${esc(T('kayıt'))}${L.length>V.length?` · ${esc(T('ilk'))} ${V.length}`:''}</div>
       ${L.length || Object.values(CU.cf).some(Boolean) ? `<div class="cuWrap"><table class="cuT"><thead><tr><th></th>${th('no','Müşteri No','n')}<th class="n">${esc(T('Alacaklı Hesap (CSB)'))}</th>${th('sirket','Şirket')}<th>${esc(T('Yorum'))}</th><th>${esc(T('Tür'))}</th>${th('bolge','Bölge')}${th('sehir','Şehir')}<th>${esc(T('Ülke'))}</th><th>${esc(T('Telefon'))}</th><th>${esc(T('İletişim Personeli'))}</th><th>${esc(T('Fiyat seviyesi'))}</th><th>${esc(T('Eksik'))}</th><th>${esc(T('Durum'))}</th></tr>${cfRow()}</thead><tbody>
         ${V.map(c=>{ const ek = eksOf(c); return `<tr data-cc="${c.id}" class="${CU.last===c.id?'cuLast':''}" style="${c.pasif?'opacity:.55':''}"><td style="white-space:nowrap"><button type="button" class="cuCopy" data-ccopy="${c.id}" title="${esc(T('Kopyala'))}">⧉</button><button type="button" class="cuDel" data-cdel="${c.id}" title="${esc(T('Sil'))}">🗑</button></td><td class="n"><b>${esc2(c.no)}</b>${tm(c.csb)?`<br><small class="na" style="font-size:11px">CSB ${esc2(c.csb)}</small>`:''}</td><td class="n na">${esc2(c.csb)}</td><td><b>${esc2(c.sirket)}</b></td><td>${esc2(c.yorum)}</td>
