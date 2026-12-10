@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-10 14:05",
+  "tr": "Müşteriler: açılışta ve karttan dönünce üstteki seçimler her zaman «Hepsi / Hepsi».",
+  "de": "Kunden: Beim Öffnen und nach der Karte stehen die Auswahlen oben immer auf «Alle / Alle»."
+ },
+ {
   "id": "2026-12-10 13:55",
   "tr": "Müşteriler listesi alta kadar uzar ve çerçeveli; aşağıda daha müşteri varsa altta «▼ Aşağıda daha müşteri var» şeridi, listenin sonunda «liste sonu» yazısı görünür.",
   "de": "Kundenliste reicht bis unten, mit Rahmen; Hinweis «Weitere Kunden unten» und «Ende der Liste»."

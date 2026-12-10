@@ -13833,7 +13833,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
   const eksOf = c => Object.keys(EK).filter(k=>EK[k][1](c));
   window.npCariEks = k => (reload(), CL).filter(c=>!c.pasif && (k==='hepsi' ? eksOf(c).length : EK[k] && EK[k][1](c))).length;
 
-  const CU = {cf:{}, keep:new Set(), view:'list', f:{q:'', tur:'', akt:'aktif', bolge:'', eks:'', fiy:''}, ed:null, dirty:false, imp:null, sort:'no'};
+  const CU = {cf:{}, keep:new Set(), view:'list', f:{q:'', tur:'', akt:'hepsi', bolge:'', eks:'', fiy:''}, ed:null, dirty:false, imp:null, sort:'no'};
   const esc2 = v => esc(v==null ? '' : String(v));
 
   /* ---------- liste ---------- */
@@ -14130,8 +14130,8 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
   function openCari(view, id, o){ if(!isAdm()) return alert(T('Bu işlem için yetkiniz yok.') + ' (' + T('Sadece admin') + ')'); reload(); try{ dedupe(); }catch(_){} CU.keep = new Set();
     try{ csb3(); }catch(_){}
     try{ akPas(); }catch(_){}
-    if(o && o.eks!=null){ CU.f = {q:'', tur:'', akt:'aktif', bolge:'', eks:o.eks, fiy:''}; CU.cf = {}; }
-    CU.view = view==='new' ? 'card' : (view==='card' ? 'card' : view==='log' ? 'log' : 'list'); CU.dirty = false; CU.imp = null; CU.f.bolge = ''; CU.f.fiy = '';
+    if(o && o.eks!=null){ CU.f = {q:'', tur:'', akt:'hepsi', bolge:'', eks:o.eks, fiy:''}; CU.cf = {}; }
+    CU.view = view==='new' ? 'card' : (view==='card' ? 'card' : view==='log' ? 'log' : 'list'); CU.dirty = false; CU.imp = null; CU.f.bolge = ''; CU.f.fiy = ''; CU.f.tur = ''; CU.f.akt = 'hepsi';
     if(CU.view==='list' && !DF._b06irt){ try{ b06Open(true); }catch(_){ CU.view = 'list'; } }
     CU.ed = view==='new' ? Object.assign(blank(o && o.tur || 'M'), {pid:nextPid()}) : view==='card' ? JSON.parse(JSON.stringify(CL.find(c=>c.id===id)||blank('M'))) : null;
     openTool(T('Müşteriler'), 1400, {
@@ -14185,8 +14185,8 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
         switch(a.dataset.ca){
           case 'close': toolClose(); break;
           case 'new': CU.ed = Object.assign(blank(CU.f.tur || 'M'), {pid:nextPid()}); CU.view = 'card'; CU.dirty = false; TOOL.render(); $('toolOv').scrollTop = 0; break;
-          case 'back': if(CU.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Kapatılsın mı?'))) return; if(CU.ed && CU.ed.id) CU.last = CU.ed.id; CU.cf = {}; CU.f.q = ''; CU.view = 'list'; CU.dirty = false; TOOL.render(); scrollLast(); break;
-          case 'save': if(saveCard()){ CU.last = CU.ed.id; CU.cf = {}; CU.f.q = ''; CU.view = 'list'; TOOL.render(); scrollLast(); } break;
+          case 'back': if(CU.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Kapatılsın mı?'))) return; if(CU.ed && CU.ed.id) CU.last = CU.ed.id; CU.cf = {}; CU.f.q = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; CU.view = 'list'; CU.dirty = false; TOOL.render(); scrollLast(); break;
+          case 'save': if(saveCard()){ CU.last = CU.ed.id; CU.cf = {}; CU.f.q = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; CU.view = 'list'; TOOL.render(); scrollLast(); } break;
           case 'copy': { if(CU.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Kapatılsın mı?'))) return; const src = CU.ed; CU.ed = copyFrom(src); CU.view = 'card'; CU.dirty = true; TOOL.render(); $('toolOv').scrollTop = 0; try{ ssToastSafe('⧉ ' + src.sirket + ' ' + T('kopyalandı – bilgileri değiştirip kaydedin')); }catch(_){} break; }
           case 'del': if(CU.ed.id && confirm(`${T('Müşteri silinsin mi?')}\n${CU.ed.no||''} · ${CU.ed.sirket}\n${T('Bu işlem geri alınamaz.')}`)){ logDiff(CL.find(c=>c.id===CU.ed.id)||CU.ed, null); CL = CL.filter(c=>c.id!==CU.ed.id); save(); CU.dirty = false; CU.view = 'list'; TOOL.render(); } break;
           case 'defs': CU.defK = ''; CU.defFrom = 'list'; CU.view = 'defs'; TOOL.render(); break;
