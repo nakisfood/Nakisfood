@@ -1,8 +1,8 @@
 [
  {
-  "id": "2026-12-10 21:50",
-  "tr": "Müşteri listesi çıktısında «⚡ Delta için taslak»: tek tıkla Delta'nın sütunları Delta sırasıyla gelir (51 sütun; bizde olmayanlar boş). Mobil sütununa İletişim personeli 1'in telefonu yazılır, Müşteri kategorisi boş kalır. Delta'nın zorunlu alanları (Şirket, E-posta, Cadde, Kapı no, Posta kodu, Şehir) eksik müşteri varsa çıktıdan önce uyarır.",
-  "de": "Export: «Vorlage für Delta» (51 Spalten in Delta-Reihenfolge), Warnung bei fehlenden Pflichtfeldern."
+  "id": "2026-12-10 22:15",
+  "tr": "«Delta için taslak» düğmesi kaldırıldı; müşteri listesi çıktısı eskisi gibi (sütun seçimi ve kendi sütun şablonlarınız).",
+  "de": "Knopf «Vorlage für Delta» entfernt."
  },
  {
   "id": "2026-12-10 21:35",
