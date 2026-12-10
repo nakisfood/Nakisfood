@@ -2019,9 +2019,10 @@ function renderHead(){
     } });
   const sortable = k => k!=='img' && k!=='act' && k!=='akt';
   const ph = k => 'ara…';
+  const HH = [...H.filter(x=>x[0]==='act'), ...H.filter(x=>x[0]!=='act')];
   $('thead').innerHTML =
-    `<tr>${H.map(([k,t,c])=>`<th class="${c}${sortable(k)?' sortable':''}" data-k="${k}">${t}${sortable(k)?'<span class="sarr"></span>':''}</th>`).join('')}</tr>
-     <tr class="frow">${H.map(([k])=> (k==='img' || k==='akt') ? '<th></th>' : k==='act'
+    `<tr>${HH.map(([k,t,c])=>`<th class="${c}${sortable(k)?' sortable':''}" data-k="${k}">${t}${sortable(k)?'<span class="sarr"></span>':''}</th>`).join('')}</tr>
+     <tr class="frow">${HH.map(([k])=> (k==='img' || k==='akt') ? '<th></th>' : k==='act'
         ? `<th><button class="icon" id="btnClrF" title="Filtreleri temizle">✕</button></th>`
         : `<th><input data-f="${k}" value="${esc(hasSel(k)?selLabel(k):(colF[k]||''))}" placeholder="${ph(k)}"></th>`).join('')}</tr>`;
 }
@@ -2056,9 +2057,11 @@ function render(){
   const anyF = Object.values(colF).some(Boolean) || Object.keys(colSel).some(hasSel) || lossOnly;
   const clr = $('btnClrF'); if(clr) clr.style.visibility = anyF ? 'visible' : 'hidden';
   $('tbody').innerHTML = list.map(p=>{
+    const PK = window.NP_PAK || {}, pch = p.id in PK, pps = pch ? PK[p.id] : !!p.pasif;
     return `<tr data-id="${p.id}" class="${p.pasif?'pasif':(isLoss(p)?'loss':'')}">
+      <td class="pact" style="white-space:nowrap"><button class="icon pe" data-act="edit" title="${esc(tr('Düzenle'))}">✎</button>${can('ekle')?`<button class="icon pc" data-act="copy" title="${esc(tr('Kopyala (benzer yeni ürün)'))}">⧉</button>`:''}<button class="icon del pd" data-act="del" title="${esc(tr('Sil'))}">🗑</button></td>
       ${cols.filter(c=>c.k!=='act').map(c=>{ switch(c.k){
-        case 'akt': return `<td class="akt"><input type="checkbox" data-act="tog" ${p.pasif?'':'checked'} ${can('aktif')?'':'disabled'} title="${p.pasif?'Pasif: raporlarda yer almaz. İşaretleyin: aktif yap':'Aktif. İşareti kaldırın: pasif yap (raporlardan çıkar)'}"></td>`;
+        case 'akt': return `<td class="akt${pch?' pakCh':''}"><span class="pAk ${pps?'p':'a'}${can('aktif')?'':' dis'}" title="${esc(tr(pch ? 'Değişti – kaydedilmedi' : 'Tıklayınca değişir'))}"><b></b>${esc(tr(pps?'Pasif':'Aktif'))}</span>${pch?`<small class="pakNs">${esc(tr('kaydedilmedi'))}</small>`:''}</td>`;
         case 'img': return `<td>${p.img ? `<img class="thumb" src="${p.img}" alt="">` : '<div class="nothumb">▢</div>'}</td>`;
         case 'barkod': return `<td class="bc">${esc(p.barkod)}</td>`;
         case 'stok': return `<td>${esc(p.stok)}</td>`;
@@ -2071,11 +2074,7 @@ function render(){
         const v = c.v(p);
         if(c.x) return c.t==='e' ? `<td class="num">${fmtE(v)}</td>` : c.t==='p' ? `<td class="num">${c.k==='hdm'||c.k==='hdk' ? fmtP(v) : pill(v)}</td>` : c.t==='n' ? `<td class="num">${v==null?'–':esc(String(v).replace('.',','))}</td>` : `<td>${esc(v)}</td>`;
         if(c.m==='k' || c.m==='u') return `<td class="num">${fmtE(v)}</td>`;
-        return c.m==='p' || c.k==='son' ? `<td class="num"><b>${fmtE(v)}</b></td>` : c.m==='d' ? `<td class="num">${fmtP(v)}</td>` : `<td class="num">${pill(v)}</td>`; }).join('')}
-      <td style="text-align:right;white-space:nowrap">
-        <button class="icon" data-act="edit" title="Düzenle">✎</button>${can('ekle')?'<button class="icon" data-act="copy" title="Kopyala (benzer yeni ürün)">⧉</button>':''}
-        <button class="icon del" data-act="del" title="Sil">🗑</button>
-      </td></tr>`;
+        return c.m==='p' || c.k==='son' ? `<td class="num"><b>${fmtE(v)}</b></td>` : c.m==='d' ? `<td class="num">${fmtP(v)}</td>` : `<td class="num">${pill(v)}</td>`; }).join('')}</tr>`;
   }).join('') || (products.length ? `<tr><td colspan="${cols.length}" class="empty">${tr('Filtreye uyan ürün yok.')}</td></tr>` : '');
   $('empty').hidden = products.length>0;
   const avg = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
@@ -2715,7 +2714,7 @@ document.addEventListener('scroll', e=>{
 $('stats').addEventListener('click', e=>{ if(e.target.closest('#statLoss')){ lossOnly=!lossOnly; render(); } });
 $('tbody').onclick = e=>{
   const tr = e.target.closest('tr'); if(!tr) return;
-  if(e.target.closest('td.akt')){ const c = tr.querySelector('td.akt input'); if(e.target!==c) c.checked = !c.checked; togAct(tr.dataset.id, c); return; }
+  if(e.target.closest('td.akt')){ if(window.npPakTog) window.npPakTog(tr.dataset.id); return; }
   const act = e.target.closest('button')?.dataset.act;
   if(act==='del') del(tr.dataset.id); else if(act==='copy') copyProduct(tr.dataset.id); else openModal(tr.dataset.id);
 };
@@ -14342,6 +14341,44 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
       if(!el._npm){ el._npm = 1; el.addEventListener('scroll', ()=>upd(el), {passive:true}); } upd(el); }); };
   let t = null; new MutationObserver(()=>{ if(t) return; t = setTimeout(()=>{ t = null; try{ scan(); }catch(e){} }, 250); }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['class']});
   window.addEventListener('resize', ()=>{ try{ scan(); }catch(e){} });
+})();
+</script>
+
+<script type="text/x-np">
+/* 10.12. (Sedat): Ürün Listesi – Aktif / Pasif değişikliği hemen kaydedilmez; altta Kaydet / Geri al, çıkarken sorar (Müşteriler gibi) */
+(function(){
+  const T = x => typeof tr==='function' ? tr(x) : x;
+  i18nAdd({"üründe Aktif / Pasif değişti – kaydedilmedi":"Artikel: Aktiv / Passiv geändert – nicht gespeichert","ürünün Aktif / Pasif durumu kaydedildi":"Artikel: Aktiv / Passiv gespeichert","Ürün Listesi – Aktif / Pasif":"Artikelliste – Aktiv / Passiv"});
+  const st = document.createElement('style'); st.textContent = `
+    #tbody td.akt{cursor:pointer;opacity:1!important}.pAk{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 3px;border-radius:999px;font-weight:800;font-size:12px;color:#fff;user-select:none;white-space:nowrap}.pAk b{width:12px;height:12px;border-radius:50%;background:#fff}.pAk.a{background:#1a7f3c}.pAk.p{background:#b3261e;flex-direction:row-reverse;padding:3px 3px 3px 9px}.pAk.dis{opacity:.6;cursor:not-allowed}
+    #tbody td.pakCh{background:#fff3c4!important;box-shadow:inset 0 0 0 2px #f0a500}.pakNs{display:block;font-size:9.5px;color:#b26a00;font-weight:700;white-space:nowrap;margin-top:2px}
+    #tbody td.pact{opacity:1!important;text-align:left}#tbody td.pact button.icon{width:26px;height:26px;padding:0!important;margin-right:3px;border-radius:7px!important;font-size:13px!important;border:1.5px solid #cbd5e1!important;background:#fff!important;color:#334155!important;opacity:1!important}
+    #tbody td.pact button.pc{border-color:#2f6db3!important;color:#2f6db3!important}#tbody td.pact button.pd{border-color:#c62828!important;color:#c62828!important}#tbody td.pact button.pe{border-color:#0F9E9E!important;color:#0F9E9E!important}
+    tr.pasif td{opacity:.8!important}tr.pasif td.nm b{opacity:.85!important}
+    #npMainBar .pakInfo{color:#fff;font-weight:800;background:#c62828;border-radius:999px;padding:7px 14px;font-size:13.5px}#npMainBar .pakBtn{background:#fff!important;color:var(--npc,#0F9E9E)!important;border:2px solid #fff!important;font-size:15px!important;font-weight:800!important;padding:9px 26px!important;border-radius:999px!important;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.15)}#npMainBar .pakX{border-radius:10px!important;padding:9px 16px!important}`;
+  document.head.appendChild(st);
+  window.NP_PAK = {};
+  const n = () => Object.keys(window.NP_PAK).length;
+  const bar = () => { const mb = document.getElementById('npMainBar'); if(!mb) return; let w = mb.querySelector('.pakW'); const k = n();
+    if(!k){ if(w) w.remove(); return; }
+    if(!w){ w = document.createElement('span'); w.className = 'pakW'; w.style.cssText = 'display:inline-flex;gap:10px;align-items:center'; mb.appendChild(w); }
+    w.innerHTML = `<button type="button" class="pakBtn" data-pak="save">💾 ${esc(T('Kaydet'))} (${k})</button><span class="pakInfo">⚠ ${k} ${esc(T('üründe Aktif / Pasif değişti – kaydedilmedi'))}</span><button type="button" class="pakBtn pakX" data-pak="undo">↶ ${esc(T('Geri al'))}</button>`; };
+  window.npPakTog = id => { if(!can('aktif')){ alert(T('Bu işlem için yetkiniz yok.')); return; } const p = products.find(x=>x.id===id); if(!p) return;
+    const P = window.NP_PAK, cur = id in P ? P[id] : !!p.pasif, nv = !cur; if(nv===!!p.pasif) delete P[id]; else P[id] = nv; render(); bar(); };
+  const save = () => { const P = window.NP_PAK, ch = []; Object.keys(P).forEach(id=>{ const p = products.find(x=>x.id===id); if(!p || !!p.pasif===P[id]) return; const np = {...p}; if(P[id]) np.pasif = true; else delete np.pasif; ch.push({old:p, np}); });
+    if(!ch.length){ window.NP_PAK = {}; render(); bar(); return true; }
+    if(commitProducts(ch, true)){ window.NP_PAK = {}; render(); bar(); try{ ssToastSafe('✔ ' + ch.length + ' ' + T('ürünün Aktif / Pasif durumu kaydedildi')); }catch(_){} return true; } return false; };
+  const undo = () => { window.NP_PAK = {}; render(); bar(); };
+  window.npPakSave = save;
+  document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-pak]'); if(!b) return; e.preventDefault(); e.stopPropagation(); b.dataset.pak==='save' ? save() : undo(); }, true);
+  /* çıkarken sor */
+  const ask = async () => { if(!n()) return true; const a = await exitAsk([T('Ürün Listesi – Aktif / Pasif')], true); if(a==='cancel') return false; if(a==='save') return save(); undo(); return true; };
+  const _gh = goHome; goHome = async function(){ if(!(await ask())) return; return _gh.apply(this, arguments); };
+  const wrapPick = () => { if(window.npOpenPick && !window.npOpenPick._pak){ const _p = window.npOpenPick; const f = async function(){ if(!(await ask())) return; return _p.apply(this, arguments); }; f._pak = 1; window.npOpenPick = f; } };
+  wrapPick(); setTimeout(wrapPick, 1500);
+  window.addEventListener('beforeunload', e=>{ if(n()){ e.preventDefault(); e.returnValue = ''; } });
+  /* render sonrası çubuğu güncel tut */
+  const _r = render; render = function(){ const r = _r.apply(this, arguments); try{ bar(); }catch(_){} return r; };
 })();
 </script>
 </body>
