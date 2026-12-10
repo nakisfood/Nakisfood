@@ -13899,6 +13899,10 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     if(Array.isArray(DF.bolge)) DF.bolge = [...new Set(DF.bolge.map(b=>BM_RE.test(b) ? b.replace(BM_RE, 'M-0$1') : b))];
     DF._bmRen = DF._bmRen || now; DF._bmRen2 = now; save(); if(n){ try{ ssToastSafe('✔ ' + n + ' ' + T('müşterinin bölge kodu B → M yapıldı')); }catch(_){} } }
   const TEMS = {'1':'Mustafa Altan', '2':'Burak', '3':'Baki Özkan', '4':'Sinan Bozdağ', '5':'Sırrı Duran', '6':'İbrahim Koyuncu', '7':'Talha Kılıçaslan'};
+  /* 10.12. (Sedat): üstteki Telefon aslında iletişim personeli 1'in numarası – Telefon 1 boş olan müşterilerde bir kez Telefon 1'e taşınır, üstteki boşaltılır */
+  function telMove(){ if(DF._telMove) return; const now = new Date().toISOString(); let n = 0;
+    CL.forEach(c=>{ if(c.tur!=='M') return; const t = tm(c.tel); if(!t || tm(c.iletTel)) return; const o = {...c}; c.iletTel = t; c.tel = ''; c.updated = now; logDiff(o, c, null, T('Telefon → Telefon 1 (iletişim personeli 1) taşındı')); n++; });
+    DF._telMove = now; save(); if(n){ try{ ssToastSafe('✔ ' + n + ' ' + T('müşteride telefon, Telefon 1\'e (iletişim personeli 1) taşındı')); }catch(_){} } }
   function temsAuto(){ if(DF._tems2) return; const now = new Date().toISOString(); let n = 0;
     CL.forEach(c=>{ if(c.tur!=='M') return; const m = /^[BM]-0([1-7])/.exec(tm(c.bolge)); if(!m) return; const nv = TEMS[m[1]]; if(tm(c.temsilci)===nv) return; const o = {...c}; c.temsilci = nv; c.updated = now; logDiff(o, c, null, T('Satış temsilcisi (bölgeye göre)')); n++; });
     if(!Array.isArray(DF.temsilci)) DF.temsilci = []; Object.values(TEMS).forEach(t=>{ if(!DF.temsilci.includes(t)) DF.temsilci.push(t); });
@@ -14189,6 +14193,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     try{ akPas(); }catch(_){}
     try{ bmRen(); }catch(_){}
     try{ temsAuto(); }catch(_){}
+    try{ telMove(); }catch(_){}
     try{ if(!DF._eksSet1){ DF._eksSec = EK_DEF.slice(); DF._eksSet1 = new Date().toISOString(); save(); _ekSig = null; ekApply(); } }catch(_){}
     if(o && o.eks!=null){ CU.f = {q:'', tur:'', akt:'hepsi', bolge:'', eks:o.eks, fiy:''}; CU.cf = {}; }
     CU.view = view==='new' ? 'card' : (view==='card' ? 'card' : view==='log' ? 'log' : 'list'); CU.dirty = false; CU.imp = null; CU.akp = {}; CU.f.bolge = ''; CU.f.fiy = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; if(!(o && o.eks!=null)){ CU.cf = {}; CU.f.q = ''; CU.f.eks = ''; CU.keep = new Set(); }
