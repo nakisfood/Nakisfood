@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-11 01:05",
+  "tr": "Excel indirme düzeltildi: kaydedilen dosya her zaman .xlsx uzantısıyla kaydediliyor (önceden Kaydet penceresinde uzantı kaybolabiliyor, dosya boş simgeyle açılmıyordu). Bütün indirmeler (Excel, CSV, PDF, yedek) için geçerli.",
+  "de": "Excel-Download korrigiert: Die Datei wird immer mit der Endung .xlsx gespeichert (vorher konnte die Endung im Speichern-Dialog verloren gehen). Gilt für alle Downloads (Excel, CSV, PDF, Backup)."
+ },
+ {
   "id": "2026-12-11 00:45",
   "tr": "Almanca dil güncellendi: yeni eklenen ekranlardaki (şablonlar, eşleştirme, eksik ayarı, satış temsilcisi, üretim/stok mesajları) metinler artık Almanca. Eski «Partner» ifadeleri «Kunde» yapıldı.",
   "de": "Deutsche Sprache aktualisiert: Texte der neuen Bereiche (Vorlagen, Zuordnung, Fehlende Felder, Außendienst, Produktions-/Bestandsmeldungen) sind jetzt übersetzt. Alte Bezeichnung «Partner» durch «Kunde» ersetzt."

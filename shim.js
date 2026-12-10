@@ -87,11 +87,18 @@
 
   const downloads = {
     async save({ filename, data }) {
-      const blob = data instanceof Blob ? data : new Blob([data == null ? '' : data], { type: 'application/octet-stream' });
+      const MT = { xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', csv: 'text/csv', pdf: 'application/pdf', html: 'text/html', json: 'application/json', zip: 'application/zip', txt: 'text/plain' };
+      const DS = { xlsx: 'Excel', csv: 'CSV', pdf: 'PDF', html: 'HTML', json: 'JSON', zip: 'ZIP', txt: 'Text' };
+      filename = String(filename || 'download'); const ext = (filename.match(/\.([a-z0-9]{2,5})$/i) || [])[1]; const ex = ext ? ext.toLowerCase() : '';
+      let blob = data instanceof Blob ? data : new Blob([data == null ? '' : data], { type: MT[ex] || 'application/octet-stream' });
+      if (MT[ex] && blob.type !== MT[ex]) blob = new Blob([blob], { type: MT[ex] });
+      // uzantı her zaman korunur: Kaydet penceresine dosya türü verilir (Windows uzantıyı kendisi ekler)
+      const pickOpt = { suggestedName: filename };
+      if (MT[ex]) { pickOpt.types = [{ description: DS[ex], accept: { [MT[ex]]: ['.' + ex] } }]; pickOpt.excludeAcceptAllOption = true; }
       // 1) Chrome / Edge: «Farklı kaydet» penceresi (nereye kaydedileceğini sorar)
       if (window.showSaveFilePicker) {
         try {
-          const h = await window.showSaveFilePicker({ suggestedName: filename || 'download' });
+          const h = await window.showSaveFilePicker(pickOpt);
           const w = await h.createWritable(); await w.write(blob); await w.close();
           return { status: 'saved' };
         } catch (e) { if (e && e.name === 'AbortError') throw err('declined'); /* izin yoksa normal indirmeye geç */ }
