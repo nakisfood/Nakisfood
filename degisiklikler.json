@@ -1,8 +1,8 @@
 [
  {
   "id": "2026-12-10 20:45",
-  "tr": "Müşteriler: «📋 Hazır şablonlar» – M-01 … M-07 tek tıkla sadece o bölge; «＋ Ekrandakini şablon olarak kaydet» ile kendi şablonlarınız. Önizle / PDF / Excel'de önce şablon sorulur, sonra sütunlar seçilir.",
-  "de": "Kunden: Vorlagen M-01 … M-07 und eigene Vorlagen; beim Export wird zuerst die Vorlage gefragt."
+  "tr": "Müşteriler: «📋 Hazır şablonlar» – M-01 … M-07 tek tıkla; «＋ Yeni şablon yap» ile kategorileri (bölge, ör. Metzgereien) işaretleyip ve/veya müşterileri tek tek seçip kendi şablonunuzu yaparsınız (✎ düzenle, 🗑 sil). Önizle / PDF / Excel'de önce şablon sorulur, sonra sütunlar seçilir.",
+  "de": "Kunden: Vorlagen M-01 … M-07 und eigene Vorlagen aus Kategorien und/oder einzelnen Kunden; beim Export zuerst Vorlage wählen."
  },
  {
   "id": "2026-12-10 20:25",

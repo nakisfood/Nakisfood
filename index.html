@@ -13858,7 +13858,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     let L = CL.filter(c=>CU.keep.has(c.id) || ((!CU.f.tur || c.tur===CU.f.tur) && (CU.f.akt==='hepsi' || (CU.f.akt==='pasif' ? c.pasif : !c.pasif)) && (!CU.f.bolge || c.bolge===CU.f.bolge)
       && (!CU.f.fiy || (CU.f.fiy==='_bos' ? !tm(c.fiyat) : c.fiyat===CU.f.fiy))
       && (!CU.f.eks || msSplit(CU.f.eks).some(e=> e==='hepsi' ? eksOf(c).length : (EKALL[e.replace(/^x_/,'')]||[0,()=>true])[1](c)))
-      && (!W.length || (h => W.every(w=>h.includes(w)))(hay(c))) && cfOk(c)));
+      && (!W.length || (h => W.every(w=>h.includes(w)))(hay(c))) && cfOk(c) && ltOk(c)));
     const k = CU.sort; L.sort((a,b)=> k==='sirket' ? String(a.sirket).localeCompare(String(b.sirket),'tr') : k==='sehir' ? String(a.sehir).localeCompare(String(b.sehir),'tr') : k==='bolge' ? String(a.bolge).localeCompare(String(b.bolge),'tr') : (+a.no||0)-(+b.no||0));
     return L; }
   function cfRow(){ const txt = k => `<th><input data-ccf="${k}" value="${esc2(CU.cf[k]||'')}" placeholder="🔍"></th>`;
@@ -13875,7 +13875,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
         <span class="cuSeg">${seg('tur','',esc(T('Hepsi'))+` <small>${CL.length}</small>`)}${seg('tur','M',esc(T('Müşteri'))+` <small>${nM}</small>`)}${seg('tur','T',esc(T('Tedarikçi'))+` <small>${nT}</small>`)}</span>
         ${(()=>{ const B = CL.filter(c=>!CU.f.tur || c.tur===CU.f.tur), nP = B.filter(c=>c.pasif).length; return `<span class="cuSeg">${seg('akt','aktif',esc(T('Aktif'))+` <small>${B.length-nP}</small>`)}${seg('akt','pasif',esc(T('Pasif'))+` <small>${nP}</small>`)}${seg('akt','hepsi',esc(T('Hepsi'))+` <small>${B.length}</small>`)}</span>`; })()}
         <input data-cfq value="${esc2(CU.f.q)}" placeholder="${esc(T('Ara: her alanda – ör. kasap köln, vkf1 berlin'))}" style="flex:1;min-width:240px">
-        <select data-cfs="eks" data-multi><option value="">— ${esc(T('Müşteri eksikleri'))} —</option><option value="hepsi" ${CU.f.eks==='hepsi'?'selected':''}>${esc(T('Hepsi – tüm eksik müşteriler'))}</option>${Object.keys(EK).map(k=>`<option value="${k}" ${CU.f.eks===k?'selected':''}>${esc(T(EK[k][0]))}</option>`).join('')}${msTail(CU.f.eks)}</select><select data-ltpl data-nomulti title="${esc(T('Hazır şablonlar'))}" style="font-weight:700"><option value="">📋 ${esc(T('Hazır şablonlar'))}</option>${ltAll().map(t=>`<option value="${t.id}" ${CU.ltSel===t.id?'selected':''}>${esc(t.ad)}${t.b && t.sub ? ' · ' + esc(t.sub) : ''}</option>`).join('')}<option value="__new">＋ ${esc(T('Ekrandakini şablon olarak kaydet'))}</option><option value="__del">🗑 ${esc(T('Şablon sil'))}</option></select>
+        <select data-cfs="eks" data-multi><option value="">— ${esc(T('Müşteri eksikleri'))} —</option><option value="hepsi" ${CU.f.eks==='hepsi'?'selected':''}>${esc(T('Hepsi – tüm eksik müşteriler'))}</option>${Object.keys(EK).map(k=>`<option value="${k}" ${CU.f.eks===k?'selected':''}>${esc(T(EK[k][0]))}</option>`).join('')}${msTail(CU.f.eks)}</select><select data-ltpl data-nomulti title="${esc(T('Hazır şablonlar'))}" style="font-weight:700"><option value="">📋 ${esc(T('Hazır şablonlar'))}</option>${ltAll().map(t=>`<option value="${t.id}" ${CU.ltSel===t.id?'selected':''}>${esc(t.ad)}${t.b && t.sub ? ' · ' + esc(t.sub) : ''}</option>`).join('')}<option value="__new">＋ ${esc(T('Yeni şablon yap'))}</option>${(Array.isArray(DF._ltpl) ? DF._ltpl : []).some(x=>x.id===CU.ltSel) ? `<option value="__edit">✎ ${esc(T('Bu şablonu düzenle'))}</option>` : ''}<option value="__del">🗑 ${esc(T('Şablon sil'))}</option></select>
         <button type="button" data-ca="eksSet" title="${esc(T('Hangi alanlar eksik sayılsın'))}" style="font-weight:700">⚙ ${esc(T('Eksik ayarı'))}</button>
         <span style="flex:1"></span>
         <button type="button" data-ca="new" class="primary">＋ ${esc(T('Yeni müşteri'))}</button>
@@ -13929,16 +13929,39 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
   /* 10.12. (Sedat): Müşteriler – hazır şablonlar (M-01 … M-07 + kaydedilenler); çıktı alırken önce şablon sorulur */
   const LT_F0 = () => ({q:'', tur:'', akt:'hepsi', bolge:'', eks:'', fiy:''});
   const ltBuiltin = () => { const B = [...new Set(CL.map(c=>tm(c.bolge)).filter(Boolean))]; const out = [];
-    for(let k=1;k<=7;k++){ const vals = B.filter(b=>new RegExp('^[BM]-0'+k+'(?!\\d)').test(b)).sort(); if(!vals.length) continue; out.push({id:'m'+k, ad:'M-0'+k, sub:vals[0].replace(/^[BM]-0\d\s*_?\s*/,''), b:true, f:LT_F0(), cf:{bolge:vals.join('␞')}}); } return out; };
+    for(let k=1;k<=7;k++){ const vals = B.filter(b=>new RegExp('^[BM]-0'+k+'(?!\\d)').test(b)).sort(); if(!vals.length) continue; out.push({id:'m'+k, ad:'M-0'+k, sub:vals[0].replace(/^[BM]-0\d\s*_?\s*/,''), b:true, cats:vals, ids:[]}); } return out; };
   const ltAll = () => ltBuiltin().concat((Array.isArray(DF._ltpl) ? DF._ltpl : []).map(t=>Object.assign({}, t, {b:false})));
-  const ltCount = t => { const f0 = CU.f, cf0 = CU.cf, k0 = CU.keep; CU.f = Object.assign(LT_F0(), t.f||{}); CU.cf = Object.assign({}, t.cf||{}); CU.keep = new Set(); const n = listRows().length; CU.f = f0; CU.cf = cf0; CU.keep = k0; return n; };
-  function ltApply(t){ CU.f = Object.assign(LT_F0(), t.f||{}); CU.cf = Object.assign({}, t.cf||{}); CU.keep = new Set(); CU.ltSel = t.id; }
-  function ltNew(){ const ad = tm(prompt(T('Şablon adı (ekrandaki bütün filtreler kaydedilir):'), '') || ''); if(!ad) return; if(!Array.isArray(DF._ltpl)) DF._ltpl = [];
-    const ex = DF._ltpl.findIndex(x=>norm(x.ad)===norm(ad)); if(ex>=0 && !confirm(`«${ad}» ${T('zaten var. Üzerine yazılsın mı?')}`)) return;
-    const t = {id: ex>=0 ? DF._ltpl[ex].id : 'u' + Date.now().toString(36), ad, f: Object.assign({}, CU.f), cf: Object.assign({}, CU.cf)}; if(ex>=0) DF._ltpl[ex] = t; else DF._ltpl.push(t); save(); CU.ltSel = t.id; try{ ssToastSafe('✔ ' + T('Şablon kaydedildi') + ': ' + ad); }catch(_){} }
+  const ltMatch = t => { if(t.f || t.cf) return null; const C = new Set(t.cats||[]), I = new Set(t.ids||[]); return c => C.has(tm(c.bolge)) || I.has(c.id); };
+  const ltOk = c => !CU.ltFn || CU.ltFn(c);
+  const ltCount = t => { const m = ltMatch(t); if(m) return CL.filter(m).length; const f0 = CU.f, cf0 = CU.cf, k0 = CU.keep, l0 = CU.ltFn; CU.f = Object.assign(LT_F0(), t.f||{}); CU.cf = Object.assign({}, t.cf||{}); CU.keep = new Set(); CU.ltFn = null; const n = listRows().length; CU.f = f0; CU.cf = cf0; CU.keep = k0; CU.ltFn = l0; return n; };
+  function ltApply(t){ const m = ltMatch(t); CU.f = Object.assign(LT_F0(), m ? {} : (t.f||{})); CU.cf = m ? {} : Object.assign({}, t.cf||{}); CU.keep = new Set(); CU.ltSel = t.id; CU.ltFn = m; }
+  function ltClear(){ CU.ltSel = ''; CU.ltFn = null; CU.ltFn = null; }
+  /* şablon yapma / düzenleme: kategoriler (bölge) işaretlenir ve/veya müşteriler tek tek seçilir */
+  function lteOpen(t){ CU.lte = {id: t ? t.id : '', ad: t ? t.ad : '', cats: new Set(t && t.cats || []), ids: new Set(t && t.ids || []), q:''}; CU.view = 'ltedit'; }
+  function renderLtEdit(){ const E = CU.lte, B = [...new Set(CL.map(c=>tm(c.bolge)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr')), cnt = b => CL.filter(c=>tm(c.bolge)===b).length;
+    const q = norm(E.q.trim()).split(/\s+/).filter(Boolean), L = CL.filter(c=>!q.length || q.every(w=>hay(c).includes(w))).sort((a,b)=>(+a.no||0)-(+b.no||0)).slice(0, 600);
+    const inCat = c => E.cats.has(tm(c.bolge)), nSel = CL.filter(c=>inCat(c) || E.ids.has(c.id)).length;
+    const sc = $('toolBody').querySelector('.lteC'), st = sc ? sc.scrollTop : 0, sm = $('toolBody').querySelector('.lteM'), stm = sm ? sm.scrollTop : 0;
+    $('toolBody').innerHTML = `<div class="cuMk" style="max-width:1180px"><div class="cuTi"><b>📋 ${esc(T(E.id ? 'Şablonu düzenle' : 'Yeni şablon'))}</b><span>${nSel} ${esc(T('müşteri seçili'))}</span></div>
+      <div class="cuR w" style="margin:8px 0"><label>${esc(T('Şablon adı'))}</label><input data-lte="ad" value="${esc2(E.ad)}" placeholder="${esc(T('ör. Metzgereien + M-05'))}" autocomplete="off"></div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px">
+        <div><div class="cuH" style="display:flex;align-items:center;gap:8px">${esc(T('Kategoriler (Bölge)'))}<span style="flex:1"></span><button type="button" data-ca="lteAllC" style="font-size:12px;padding:3px 8px">${esc(T('Tümü'))}</button><button type="button" data-ca="lteClrC" style="font-size:12px;padding:3px 8px">${esc(T('Temizle'))}</button></div>
+          <div class="na" style="font-size:12px;margin-bottom:6px">${esc(T('İşaretlenen kategorinin bütün müşterileri gelir (sonradan eklenenler de).'))}</div>
+          <div class="lteC" style="max-height:calc(100vh - 380px);overflow:auto;border:1px solid #d6dde6;border-radius:8px;background:#fff">${B.map(b=>`<label style="display:flex;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid #f1f3f6;cursor:pointer;${E.cats.has(b)?'background:#e8f7f7;font-weight:700':''}"><input type="checkbox" data-ltc="${esc2(b)}" ${E.cats.has(b)?'checked':''} style="width:17px;height:17px"><span style="flex:1">${esc2(b)}</span><small class="na">${cnt(b)}</small></label>`).join('')}</div></div>
+        <div><div class="cuH">${esc(T('Müşteriler (tek tek)'))}</div>
+          <input data-lte="q" value="${esc2(E.q)}" placeholder="${esc(T('Ara: no, isim, şehir, arama ismi…'))}" autocomplete="off" style="width:100%;margin-bottom:6px">
+          <div class="lteM" style="max-height:calc(100vh - 410px);overflow:auto;border:1px solid #d6dde6;border-radius:8px;background:#fff">${L.map(c=>{ const k = inCat(c), on = k || E.ids.has(c.id); return `<label style="display:flex;gap:8px;align-items:center;padding:5px 10px;border-bottom:1px solid #f1f3f6;cursor:pointer;${on?'background:#f0faf3':''}${c.pasif?';opacity:.6':''}"><input type="checkbox" data-lti="${c.id}" ${on?'checked':''} ${k?'disabled':''} style="width:17px;height:17px"><b style="min-width:52px;text-align:right">${esc2(c.no)}</b><span style="flex:1">${esc2(c.sirket)}${tm(c.yorum)?` <small class="na">${esc2(c.yorum)}</small>`:''}</span><small class="na">${esc2(c.bolge)}</small>${k?`<small style="color:#1a7f3c;font-weight:700">${esc(T('kategoriden'))}</small>`:''}</label>`; }).join('') || `<div class="na" style="padding:14px">${esc(T('Kayıt bulunamadı.'))}</div>`}</div></div></div></div>`;
+    $('toolFoot').innerHTML = `<button type="button" data-ca="lteX">← ${esc(T('Vazgeç'))}</button><button type="button" data-ca="lteSave" class="cuSave">💾 ${esc(T('Kaydet'))}</button>`;
+    const sc2 = $('toolBody').querySelector('.lteC'), sm2 = $('toolBody').querySelector('.lteM'); if(sc2) sc2.scrollTop = st; if(sm2) sm2.scrollTop = stm; }
+  function lteSave(){ const E = CU.lte, ad = tm(E.ad); if(!ad){ alert(T('Şablon adı yazın.')); const i = $('toolBody').querySelector('[data-lte="ad"]'); if(i) i.focus(); return; }
+    if(!E.cats.size && !E.ids.size) return alert(T('En az bir kategori ya da müşteri seçin.'));
+    if(!Array.isArray(DF._ltpl)) DF._ltpl = []; if(/^M-0\d$/i.test(ad)) return alert(T('Bu ad hazır şablonlara ayrılmış, başka bir ad yazın.'));
+    const dup = DF._ltpl.find(x=>norm(x.ad)===norm(ad) && x.id!==E.id); if(dup && !confirm(`«${ad}» ${T('zaten var. Üzerine yazılsın mı?')}`)) return;
+    const t = {id: E.id || (dup && dup.id) || 'u' + Date.now().toString(36), ad, cats:[...E.cats], ids:[...E.ids]};
+    DF._ltpl = DF._ltpl.filter(x=>x.id!==t.id && !(dup && x.id===dup.id)); DF._ltpl.push(t); save(); CU.lte = null; ltApply(t); CU.view = 'list'; TOOL.render(); try{ ssToastSafe('✔ ' + T('Şablon kaydedildi') + ': ' + ad); }catch(_){} }
   function ltDel(){ const L = Array.isArray(DF._ltpl) ? DF._ltpl : []; if(!L.length) return alert(T('Kaydedilmiş şablon yok. (M-01 … M-07 hazır şablonları silinmez.)'));
-    const ad = tm(prompt(T('Silinecek şablonun adı:') + '\n' + L.map(x=>'• ' + x.ad).join('\n'), '') || ''); if(!ad) return; const i = L.findIndex(x=>norm(x.ad)===norm(ad)); if(i<0) return alert(T('Bu adda şablon yok.'));
-    if(!confirm(`«${L[i].ad}» ${T('şablonu silinsin mi?')}`)) return; L.splice(i,1); save(); CU.ltSel = ''; }
+    const cur = L.find(x=>x.id===CU.ltSel); const ad = cur ? cur.ad : tm(prompt(T('Silinecek şablonun adı:') + '\n' + L.map(x=>'• ' + x.ad).join('\n'), '') || ''); if(!ad) return; const i = L.findIndex(x=>norm(x.ad)===norm(ad)); if(i<0) return alert(T('Bu adda şablon yok.'));
+    if(!confirm(`«${L[i].ad}» ${T('şablonu silinsin mi?')}`)) return; L.splice(i,1); save(); ltClear(); }
   function ltPick(){ return new Promise(res=>{ const ov = document.createElement('div'); ov.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:2147483000;display:flex;align-items:center;justify-content:center';
     const A = ltAll(), btn = (id, lab, sub, n, main) => `<button type="button" data-ltp="${id}" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 14px;border-radius:10px;border:${main?'2px solid #0F9E9E':'1px solid #d6dde6'};background:${main?'#e8f7f7':'#fff'};cursor:pointer;font-size:14px"><b style="min-width:70px">${esc(lab)}</b><span class="na" style="flex:1;font-size:12.5px">${esc(sub||'')}</span><small style="font-weight:700">${n} ${esc(T('kayıt'))}</small></button>`;
     ov.innerHTML = `<div style="background:#fff;border-radius:16px;padding:18px 20px;width:min(560px,94vw);max-height:86vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.3)"><div style="font-weight:800;font-size:17px;margin-bottom:4px">📋 ${esc(T('Hangi şablon?'))}</div><div class="na" style="font-size:12.5px;margin-bottom:12px">${esc(T('Seçtiğiniz şablondaki müşteriler alınır; sonra hangi sütunların çıkacağını seçersiniz.'))}</div>
@@ -14226,20 +14249,21 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     try{ addKocer(); }catch(_){}
     try{ if(!DF._eksSet1){ DF._eksSec = EK_DEF.slice(); DF._eksSet1 = new Date().toISOString(); save(); _ekSig = null; ekApply(); } }catch(_){}
     if(o && o.eks!=null){ CU.f = {q:'', tur:'', akt:'hepsi', bolge:'', eks:o.eks, fiy:''}; CU.cf = {}; }
-    CU.view = view==='new' ? 'card' : (view==='card' ? 'card' : view==='log' ? 'log' : 'list'); CU.dirty = false; CU.imp = null; CU.akp = {}; CU.f.bolge = ''; CU.f.fiy = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; if(!(o && o.eks!=null)){ CU.cf = {}; CU.f.q = ''; CU.f.eks = ''; CU.keep = new Set(); } CU.ltSel = '';
+    CU.view = view==='new' ? 'card' : (view==='card' ? 'card' : view==='log' ? 'log' : 'list'); CU.dirty = false; CU.imp = null; CU.akp = {}; CU.f.bolge = ''; CU.f.fiy = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; if(!(o && o.eks!=null)){ CU.cf = {}; CU.f.q = ''; CU.f.eks = ''; CU.keep = new Set(); } CU.ltSel = ''; CU.ltFn = null;
     if(CU.view==='list' && !DF._b06irt){ try{ b06Open(true); }catch(_){ CU.view = 'list'; } } else if(CU.view==='list' && !DF._b05irt2){ try{ b05Open(true); }catch(_){ CU.view = 'list'; } }
     CU.ed = view==='new' ? Object.assign(blank(o && o.tur || 'M'), {pid:nextPid()}) : view==='card' ? JSON.parse(JSON.stringify(CL.find(c=>c.id===id)||blank('M'))) : null;
     openTool(T('Müşteriler'), 1400, {
-      dirty: () => (CU.view==='card' && CU.dirty) || CU.view==='imp' || CU.view==='irt' || CU.view==='tems' || Object.keys(CU.akp||{}).length>0,
-      render(){ ({list:renderList, card:renderCard, defs:renderDefs, imp:renderImp, irt:renderIrt, log:renderLog, eksset:renderEksSet, tems:renderTems})[CU.view](); },
+      dirty: () => (CU.view==='card' && CU.dirty) || CU.view==='imp' || CU.view==='irt' || CU.view==='tems' || CU.view==='ltedit' || Object.keys(CU.akp||{}).length>0,
+      render(){ ({list:renderList, card:renderCard, defs:renderDefs, imp:renderImp, irt:renderIrt, log:renderLog, eksset:renderEksSet, tems:renderTems, ltedit:renderLtEdit})[CU.view](); },
       input(e){ const t = e.target;
+        if(t.dataset.lte && CU.lte){ const k = t.dataset.lte; CU.lte[k] = t.value; if(k==='q'){ clearTimeout(CU._lteT); CU._lteT = setTimeout(()=>{ const p = t.selectionStart; TOOL.render(); const n = $('toolBody').querySelector('[data-lte="q"]'); if(n){ n.focus(); try{ n.setSelectionRange(p,p); }catch(_){} } }, 200); } return; }
         if(t.dataset.ccf && t.tagName==='INPUT'){ CU.cf[t.dataset.ccf] = t.value; CU.keep.clear(); clearTimeout(CU._ft); const k = t.dataset.ccf; CU._ft = setTimeout(()=>{ const p = t.selectionStart; TOOL.render(); const n = $('toolBody').querySelector(`input[data-ccf="${k}"]`); if(n){ n.focus(); try{ n.setSelectionRange(p,p); }catch(_){} } }, 250); return; }
         if(t.dataset.cfq!=null){ CU.f.q = t.value; clearTimeout(CU._qt); CU._qt = setTimeout(()=>{ const p = t.selectionStart; TOOL.render(); const n = $('toolBody').querySelector('[data-cfq]'); if(n){ n.focus(); try{ n.setSelectionRange(p,p); }catch(_){} } }, 200); return; }
         if(t.dataset.ck && t.tagName!=='SELECT'){ CU.ed[t.dataset.ck] = t.value; markDirty(); if(['no','csb','sirket','sehir'].includes(t.dataset.ck)) updTi(); return; }
         if(t.dataset.cad){ const [p,k] = t.dataset.cad.split('.'); (CU.ed[p] ||= {})[k] = t.value; markDirty(); return; } },
       change(e){ const t = e.target;
-        if(t.dataset.ltpl!=null){ const v = t.value; if(v==='__new') ltNew(); else if(v==='__del') ltDel(); else if(v){ const x = ltAll().find(z=>z.id===v); if(x) ltApply(x); } else { CU.f = LT_F0(); CU.cf = {}; CU.keep = new Set(); CU.ltSel = ''; } TOOL.render(); return; }
-        if(t.dataset.cfs){ CU.f[t.dataset.cfs] = t.value; CU.ltSel = ''; CU.keep.clear(); CU.cf = {}; TOOL.render(); return; }
+        if(t.dataset.ltpl!=null){ const v = t.value; if(v==='__new') lteOpen(null); else if(v==='__edit'){ const x = (DF._ltpl||[]).find(z=>z.id===CU.ltSel); if(x) lteOpen(x); } else if(v==='__del') ltDel(); else if(v){ const x = ltAll().find(z=>z.id===v); if(x) ltApply(x); } else { CU.f = LT_F0(); CU.cf = {}; CU.keep = new Set(); ltClear(); } TOOL.render(); return; }
+        if(t.dataset.cfs){ CU.f[t.dataset.cfs] = t.value; CU.ltSel = ''; CU.ltFn = null; CU.keep.clear(); CU.cf = {}; TOOL.render(); return; }
         if(t.dataset.ccf && t.tagName==='SELECT'){ CU.cf[t.dataset.ccf] = t.value; CU.keep.clear(); TOOL.render(); return; }
         if(t.dataset.ccp!=null){ const v = tm(t.value), src = CL.find(x=>((x.no||'') + ' · ' + x.sirket)===v); if(!src) return; if(CU.dirty && !confirm(T('Kartta yazdıklarınız kopyalanan müşterinin bilgileriyle değişecek. Devam edilsin mi?'))){ t.value = ''; return; }
           CU.ed = copyFrom(src); CU.dirty = true; TOOL.render(); try{ ssToastSafe('⧉ ' + src.sirket + ' ' + T('kopyalandı – bilgileri değiştirip kaydedin')); }catch(_){} return; }
@@ -14260,6 +14284,8 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
             for(const f of fs){ try{ try{ ssToastSafe('⏳ ' + T('Yükleniyor…')); }catch(_){} const r = await ns.upload(f, {type:f.type||'application/octet-stream'}); (CU.ed.belgeler ||= []).push({aid:r.id, ad:f.name, type:f.type||'', size:f.size, t:new Date().toISOString()}); markDirty(); }catch(err){ alert(T('Dosya yüklenemedi.') + ' ' + (err.message||err)); } }
             TOOL.render(); })(); return; } },
       click(e){ const t = e.target;
+        if(t.dataset && t.dataset.ltc!=null){ const v = t.dataset.ltc; t.checked ? CU.lte.cats.add(v) : CU.lte.cats.delete(v); TOOL.render(); return; }
+        if(t.dataset && t.dataset.lti!=null){ const v = t.dataset.lti; t.checked ? CU.lte.ids.add(v) : CU.lte.ids.delete(v); TOOL.render(); return; }
         if(t.dataset && t.dataset.tmr!=null){ const r = CU.tems.rows[+t.dataset.tmr]; if(r) r.on = t.checked; TOOL.render(); return; }
         if(t.dataset && t.dataset.tmall!=null){ CU.tems.rows.forEach(r=>{ if(r.ch) r.on = t.checked; }); TOOL.render(); return; }
         if(t.dataset && t.dataset.eksk!=null){ const S = new Set(CU.eksTmp||[]); t.checked ? S.add(t.dataset.eksk) : S.delete(t.dataset.eksk); CU.eksTmp = [...S]; const lb = t.closest('label'); if(lb) lb.style.borderColor = t.checked ? '#1a7f3c' : '#d6dde6'; return; }
@@ -14284,8 +14310,8 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
         switch(a.dataset.ca){
           case 'close': toolClose(); break;
           case 'new': CU.ed = Object.assign(blank(CU.f.tur || 'M'), {pid:nextPid()}); CU.view = 'card'; CU.dirty = false; TOOL.render(); $('toolOv').scrollTop = 0; break;
-          case 'back': if(CU.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Kapatılsın mı?'))) return; if(CU.ed && CU.ed.id) CU.last = CU.ed.id; CU.cf = {}; CU.f.q = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; CU.ltSel = ''; CU.view = 'list'; CU.dirty = false; TOOL.render(); scrollLast(); break;
-          case 'save': if(saveCard()){ CU.last = CU.ed.id; CU.cf = {}; CU.f.q = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; CU.ltSel = ''; CU.view = 'list'; TOOL.render(); scrollLast(); } break;
+          case 'back': if(CU.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Kapatılsın mı?'))) return; if(CU.ed && CU.ed.id) CU.last = CU.ed.id; CU.cf = {}; CU.f.q = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; CU.ltSel = ''; CU.ltFn = null; CU.view = 'list'; CU.dirty = false; TOOL.render(); scrollLast(); break;
+          case 'save': if(saveCard()){ CU.last = CU.ed.id; CU.cf = {}; CU.f.q = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; CU.ltSel = ''; CU.ltFn = null; CU.view = 'list'; TOOL.render(); scrollLast(); } break;
           case 'copy': { if(CU.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Kapatılsın mı?'))) return; const src = CU.ed; CU.ed = copyFrom(src); CU.view = 'card'; CU.dirty = true; TOOL.render(); $('toolOv').scrollTop = 0; try{ ssToastSafe('⧉ ' + src.sirket + ' ' + T('kopyalandı – bilgileri değiştirip kaydedin')); }catch(_){} break; }
           case 'del': if(CU.ed.id && confirm(`${T('Müşteri silinsin mi?')}\n${CU.ed.no||''} · ${CU.ed.sirket}\n${T('Bu işlem geri alınamaz.')}`)){ logDiff(CL.find(c=>c.id===CU.ed.id)||CU.ed, null); CL = CL.filter(c=>c.id!==CU.ed.id); save(); CU.dirty = false; CU.view = 'list'; TOOL.render(); } break;
           case 'defs': CU.defK = ''; CU.defFrom = 'list'; CU.view = 'defs'; TOOL.render(); break;
@@ -14295,6 +14321,10 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
           case 'irtGo': irtGo(); break;
           case 'akpSave': akpSave(); break;
           case 'temsGo': temsGo(); break;
+          case 'lteSave': lteSave(); break;
+          case 'lteX': CU.lte = null; CU.view = 'list'; TOOL.render(); break;
+          case 'lteAllC': [...new Set(CL.map(c=>tm(c.bolge)).filter(Boolean))].forEach(b=>CU.lte.cats.add(b)); TOOL.render(); break;
+          case 'lteClrC': CU.lte.cats.clear(); TOOL.render(); break;
           case 'temsAdd': { const v = prompt(T('Yeni satış temsilcisinin adı:'), ''); const n = tm(v||'').replace(/\s+/g,' '); if(!n) break; if(!Array.isArray(DF.temsilci)) DF.temsilci = []; const ex = DF.temsilci.find(x=>norm(x)===norm(n)); if(!ex){ DF.temsilci.push(n); save(); } CU.ed.temsilci = ex || n; CU.dirty = true; TOOL.render(); try{ ssToastSafe(ex ? '"' + ex + '" ' + T('zaten listede, seçildi') : '✔ "' + n + '" ' + T('satış temsilcisi listesine eklendi ve seçildi')); }catch(_){} break; }
           case 'temsX': if(!DF._tems1){ DF._tems1 = 'atlandı ' + new Date().toISOString(); if(!Array.isArray(DF.temsilci)) DF.temsilci = []; Object.values(TEMS).forEach(t=>{ if(!DF.temsilci.includes(t)) DF.temsilci.push(t); }); save(); } CU.tems = null; CU.view = 'list'; TOOL.render(); break;
           case 'eksSet': ekApply(); CU.eksTmp = Object.keys(EK); CU.view = 'eksset'; TOOL.render(); break;
