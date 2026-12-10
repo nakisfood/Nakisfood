@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-10 12:45",
+  "tr": "Müşteriler listesi alt çubuğa kadar uzar, altta boşluk kalmaz; «Yorum» alanının adı «Yorum (arama ismi)» oldu.",
+  "de": "Kundenliste reicht bis zur Fußleiste; «Kommentar» heißt jetzt «Kommentar (Suchname)»."
+ },
+ {
   "id": "2026-12-10 12:30",
   "tr": "Bir bölüme girince yan menü kendiliğinden kapanır (☰ ile açılır); Müşteriler listesi sıkılaştırıldı, bütün sütunlar ekrana sığar.",
   "de": "Beim Öffnen eines Bereichs schließt sich das Seitenmenü (☰ öffnet es); Kundenliste kompakter, alle Spalten passen auf den Bildschirm."
