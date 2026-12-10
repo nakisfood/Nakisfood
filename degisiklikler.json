@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-10 22:55",
+  "tr": "«📋 Hazır şablonlar» listesinde her şablonun yanında ✎ (düzenle) ve 🗑 (sil) düğmesi.",
+  "de": "Vorlagenliste: ✎ / 🗑 neben jeder Vorlage."
+ },
+ {
+  "id": "2026-12-10 22:45",
+  "tr": "«📋 Hazır şablonlar» kutusunda «✎ Şablon düzenle…» ve «🗑 Şablon sil…» her zaman görünür; şablon seçili değilse hangisi olduğu sorulur.",
+  "de": "Bearbeiten / Löschen immer sichtbar; ohne Auswahl wird die Vorlage gefragt."
+ },
+ {
   "id": "2026-12-10 22:35",
   "tr": "Menü → Hazır Şablonlar sadece katalog gibi gösterir (tıklayınca açılır). Şablon yapma, düzenleme, silme (M-01 … M-07 dahil) ve silinenleri geri getirme Müşteriler listesindeki «📋 Hazır şablonlar» kutusunda.",
   "de": "Vorlagen-Menü nur zum Öffnen; Verwaltung im Auswahlfeld der Kundenliste."
