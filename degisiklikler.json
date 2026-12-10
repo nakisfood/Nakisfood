@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-10 17:05",
+  "tr": "B-05 eşleştirmesi: Hohenlimburg gibi alt şehirler kendi müşterisiyle eşleşir; «Hagen» satırı «Hagen-Hohenlimburg» müşterisine karışmaz.",
+  "de": "B-05: Ortsteile wie Hohenlimburg werden getrennt von Hagen abgeglichen."
+ },
+ {
+  "id": "2026-12-10 16:50",
+  "tr": "B-05 irtibat listesi programa eklendi: Müşteriler açılınca önizleme gelir; Excel'deki şehir müşterinin «Yorum (arama ismi)» ile (olmazsa posta kodu) eşleşir, sadece İrtibat 1 / 2 ve telefonları Kaydet ile güncellenir; deaktif satırlar alınmadı.",
+  "de": "B-05 Ansprechpartnerliste: Vorschau beim Öffnen der Kunden; Abgleich Stadt ↔ Suchname (sonst PLZ); nur Ansprechpartner 1 / 2 und Telefon."
+ },
+ {
   "id": "2026-12-10 16:30",
   "tr": "Yan menü yine her yerde açık kalır (sadece ☰ ile kapanır); Ürün Listesi üst çubuğu Müşteriler gibi daha belirgin, Aktif / Pasif / Hepsi sayılarla; «Fiyatlar & sütunlar» düğmesi kaldırıldı.",
   "de": "Seitenmenü bleibt überall offen (☰); Artikelliste: Leiste oben deutlicher wie bei Kunden; «Preise & Spalten» entfernt."
