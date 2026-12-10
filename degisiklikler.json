@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-10 21:05",
+  "tr": "Müşteriler: Önizle / PDF / Excel artık şablon sormaz; ekrandaki liste alınır, sadece hangi sütunların çıkacağı sorulur. Şablon yaparken kategori seçince müşterileri hemen listelenir, istenmeyen çıkarılabilir.",
+  "de": "Export ohne Vorlagenfrage: aktuelle Liste, nur Spaltenauswahl."
+ },
+ {
   "id": "2026-12-10 20:45",
   "tr": "Müşteriler: «📋 Hazır şablonlar» – M-01 … M-07 tek tıkla; «＋ Yeni şablon yap» ile kategorileri (bölge, ör. Metzgereien) işaretleyip ve/veya müşterileri tek tek seçip kendi şablonunuzu yaparsınız (✎ düzenle, 🗑 sil). Önizle / PDF / Excel'de önce şablon sorulur, sonra sütunlar seçilir.",
   "de": "Kunden: Vorlagen M-01 … M-07 und eigene Vorlagen aus Kategorien und/oder einzelnen Kunden; beim Export zuerst Vorlage wählen."

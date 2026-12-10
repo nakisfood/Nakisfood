@@ -13970,7 +13970,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     ov.addEventListener('click', e=>{ e.stopPropagation(); const b = e.target.closest('[data-ltp]'); if(!b && e.target!==ov) return; const v = b ? b.dataset.ltp : '__x'; ov.remove(); res(v==='__x' ? null : v==='__cur' ? '__cur' : A.find(t=>t.id===v)); }, true);
     document.body.appendChild(ov); }); }
   document.addEventListener('click', async e=>{ const b = e.target.closest && e.target.closest('#toolFoot [data-npx]'); if(!b) return; if(!$('toolOv').classList.contains('open') || CU.view!=='list' || $('toolTtl').textContent!==T('Müşteriler')) return;
-    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); const t = await ltPick(); if(!t) return; if(t!=='__cur'){ ltApply(t); TOOL.render(); } cxDlg(); }, true);
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); /* 10.12. (Sedat): şablon sorulmaz – ekrandaki liste alınır, sadece sütunlar sorulur */ cxDlg(); }, true);
   function renderEksSet(){ const S = new Set(CU.eksTmp || []);
     $('toolBody').innerHTML = `<div class="cuMk" style="max-width:760px"><div class="cuTi"><b>⚙ ${esc(T('Eksik ayarı'))}</b></div>
       <div class="na" style="margin:8px 0 12px;font-size:13px">${esc(T('İşaretlediğiniz alanlar boşsa müşterinin satırında ve kartında «Eksik» etiketi çıkar; «Hepsi – tüm eksik müşteriler» ve raporlardaki eksik sayısı bunlara göre hesaplanır. İşaretlemedikleriniz hiçbir yerde görünmez.'))}</div>
