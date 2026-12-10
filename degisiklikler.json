@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-10 22:25",
+  "tr": "Müşteriler listesindeki «📋 Hazır şablonlar» kutusunda yine «＋ Yeni şablon yap (gruplardan / müşterilerden)», «✎ Bu şablonu düzenle» ve «⚙ Şablonları yönet / sil» var.",
+  "de": "Vorlagen-Auswahl: wieder «Neue Vorlage», «Bearbeiten», «Verwalten»."
+ },
+ {
   "id": "2026-12-10 22:15",
   "tr": "«Delta için taslak» düğmesi kaldırıldı; müşteri listesi çıktısı eskisi gibi (sütun seçimi ve kendi sütun şablonlarınız).",
   "de": "Knopf «Vorlage für Delta» entfernt."
