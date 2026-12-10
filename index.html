@@ -10403,9 +10403,9 @@ i18nAdd({
     const tedO = $('fTed') ? [...$('fTed').options].filter(o=>!o.dataset.ms && o.value!=='') : [];
     const seg = (v, lab, c) => `<button type="button" data-pka="${v}" class="${PK.akt===v?'on':''}">${esc(tr(lab))} <small>(${c})</small></button>`;
     w.innerHTML = `<div class="pkc"><h2>📋 ${esc(tr('Ürün Listesi'))} <span>· ${esc(tr('Neyi görmek istersiniz?'))}</span></h2>
-      <div class="pkr"><b>${esc(tr('Durum'))}</b><span class="pkseg">${seg('aktif','Aktif',nA)}${seg('pasif','Pasif',nP)}${seg('hepsi','Hepsi',products.length)}</span>${okA?`<span style="flex:1"></span><button type="button" class="pkak" data-pkak="__all|on">✅ ${esc(tr('Hepsini aktif yap'))}</button><button type="button" class="pkak" data-pkak="__all|off">⛔ ${esc(tr('Hepsini pasif yap'))}</button>`:''}</div>
+      <div class="pkr"><b>${esc(tr('Durum'))}</b><span class="pkseg">${seg('aktif','Aktif',nA)}${seg('pasif','Pasif',nP)}${seg('hepsi','Hepsi',products.length)}</span></div>
       <div class="pkr pkg"><b>${esc(tr('Gruplar'))}</b><div><div class="pkbtn"><button type="button" data-pkg="__all">${esc(tr('Tümü'))}</button><button type="button" data-pkg="__clr">${esc(tr('Temizle'))}</button><span class="na">${esc(tr('Hiç grup seçmezseniz tüm gruplar gösterilir.'))}</span></div>
-        <div class="pkchips">${grps.map(g=>`<label class="${PK.g.has(g)?'on':''}${cnt[g]?'':' z'}"><input type="checkbox" data-pkgc="${esc(g)}" ${PK.g.has(g)?'checked':''}> ${esc(g)} <small>${cnt[g]||0}</small>${okA?`<span class="pkakg"><i data-pkak="${esc(g)}|on" title="${esc(tr('Gruptaki bütün ürünleri aktif yap'))} (${(gA[g]||[0,0])[1]} ${esc(tr('pasif'))})">✅</i><i data-pkak="${esc(g)}|off" title="${esc(tr('Gruptaki bütün ürünleri pasif yap'))} (${(gA[g]||[0,0])[0]} ${esc(tr('aktif'))})">⛔</i></span>`:''}</label>`).join('')}</div></div></div>
+        <div class="pkchips">${grps.map(g=>`<label class="${PK.g.has(g)?'on':''}${cnt[g]?'':' z'}"><input type="checkbox" data-pkgc="${esc(g)}" ${PK.g.has(g)?'checked':''}> ${esc(g)} <small>${cnt[g]||0}</small></label>`).join('')}</div></div></div>
       <div class="pkr"><b>${esc(tr('Katalog'))}</b><select data-pkt="tpl"><option value="">${esc(tr('Tüm şablonlar'))}</option>${safe(()=>tplAll(), []).map(t=>`<option value="${esc(t.id)}" ${PK.tpl===t.id?'selected':''}>${esc(t.ad)}</option>`).join('')}</select>
         </div>
       <div class="pkr"><b>${esc(tr('Ara'))}</b><input data-pkt="q" value="${esc(PK.q)}" placeholder="${esc(tr('Barkod, stok kodu veya ürün adı'))}" style="flex:1;max-width:520px"></div>
@@ -11536,7 +11536,7 @@ i18nAdd({
       if(commitProducts(ch, true)){ try{ render(); }catch(_){} try{ ssToastSafe(`✔ ${ch.length} ${tr('ürün')} ${tr(on?'aktif yapıldı':'pasif yapıldı')}`); }catch(_){} } }, true);
     document.body.appendChild(ov); }
   { const tb = document.querySelector('.toolbar'), k = document.getElementById('npLKat'); if(tb && !document.getElementById('npLAkt')){ const b = document.createElement('button'); b.id = 'npLAkt'; b.type = 'button'; b.style.fontWeight = '700'; b.title = tr('Ekrandaki ürünlerin hepsini aktif / pasif yap'); b.textContent = '🔄 ' + tr('Aktif / Pasif'); b.addEventListener('click', e=>{ e.preventDefault(); npListAkt(); }); if(k) k.after(b); else tb.appendChild(b);
-      setInterval(()=>{ try{ b.style.display = can('aktif') ? '' : 'none'; }catch(_){} }, 1500); } }
+      b.style.display = 'none'; /* 10.12. (Sedat): toplu Aktif / Pasif düğmesi kaldırıldı */ } }
   { const mb = document.createElement('div'); mb.id = 'npMainBar'; mb.className = 'npbar'; mb.style.cssText = 'position:fixed;bottom:0;right:0;left:0;margin:0;border-radius:0;z-index:40;display:none';
     mb.innerHTML = `<button type="button" class="npbb" data-npm="back">← ${esc(tr('Geri'))}</button><button type="button" class="npbb npbh" data-npm="home">⌂ ${esc(tr('Ana sayfa'))}</button>`;
     const goBack = () => { if(document.body.classList.contains('nppick')){ const l = $('homeLink'); if(l) l.click(); } else if(window.npOpenPick) window.npOpenPick(); else { const l = $('homeLink'); if(l) l.click(); } };

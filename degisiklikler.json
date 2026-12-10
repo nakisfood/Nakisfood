@@ -1,5 +1,20 @@
 [
  {
+  "id": "2026-12-10 15:55",
+  "tr": "Ürün seçim ekranında grupların yanındaki toplu ✅ / ⛔ (aktif / pasif yap) işaretleri kaldırıldı; ürünler sadece Ürün Listesi'nde tek tek aktif / pasif yapılır.",
+  "de": "Auswahlseite: Gruppen-Sammelknöpfe ✅ / ⛔ entfernt; Aktiv / Passiv nur einzeln in der Artikelliste."
+ },
+ {
+  "id": "2026-12-10 15:45",
+  "tr": "Ürün Listesi üst çubuğundaki toplu «🔄 Aktif / Pasif» düğmesi kaldırıldı.",
+  "de": "Artikelliste: Sammelknopf «Aktiv / Passiv» entfernt."
+ },
+ {
+  "id": "2026-12-10 15:35",
+  "tr": "Ürün seçim ekranındaki toplu «Hepsini aktif yap / Hepsini pasif yap» düğmeleri kaldırıldı.",
+  "de": "Auswahlseite: Sammelknöpfe «Alle aktiv / Alle passiv» entfernt."
+ },
+ {
   "id": "2026-12-10 15:20",
   "tr": "Ürün Listesi: Düzenle / Kopyala / Sil düğmeleri en başta ve daha belirgin; Aktif / Pasif etiketli. Aktif / Pasif değişikliği hemen kaydedilmez: satır sarı işaretlenir, altta «💾 Kaydet» ve «↶ Geri al» çıkar, kaydetmeden çıkarken sorulur. Pasif ürünlerin yazıları daha okunaklı.",
   "de": "Artikelliste: Bearbeiten / Kopieren / Löschen vorne und deutlicher; Aktiv / Passiv erst mit «Speichern» übernommen, beim Verlassen wird gefragt."
