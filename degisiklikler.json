@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-10 22:35",
+  "tr": "Menü → Hazır Şablonlar sadece katalog gibi gösterir (tıklayınca açılır). Şablon yapma, düzenleme, silme (M-01 … M-07 dahil) ve silinenleri geri getirme Müşteriler listesindeki «📋 Hazır şablonlar» kutusunda.",
+  "de": "Vorlagen-Menü nur zum Öffnen; Verwaltung im Auswahlfeld der Kundenliste."
+ },
+ {
   "id": "2026-12-10 22:25",
   "tr": "Müşteriler listesindeki «📋 Hazır şablonlar» kutusunda yine «＋ Yeni şablon yap (gruplardan / müşterilerden)», «✎ Bu şablonu düzenle» ve «⚙ Şablonları yönet / sil» var.",
   "de": "Vorlagen-Auswahl: wieder «Neue Vorlage», «Bearbeiten», «Verwalten»."
