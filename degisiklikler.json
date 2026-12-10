@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-10 17:25",
+  "tr": "Müşteriler listesinde açılır filtrelerde (Durum, Tür, Bölge, Ülke, Fiyat seviyesi, Eksik ve üstteki Müşteri eksikleri) birden fazla değer seçilip kaldırılabilir. «Tüm …» ile başlayan diğer filtreler zaten çoklu seçimli.",
+  "de": "Kundenliste: Mehrfachauswahl in allen Auswahlfiltern."
+ },
+ {
   "id": "2026-12-10 17:05",
   "tr": "B-05 eşleştirmesi: Hohenlimburg gibi alt şehirler kendi müşterisiyle eşleşir; «Hagen» satırı «Hagen-Hohenlimburg» müşterisine karışmaz.",
   "de": "B-05: Ortsteile wie Hohenlimburg werden getrennt von Hagen abgeglichen."

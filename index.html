@@ -8801,7 +8801,7 @@ $('ssList').addEventListener('mousedown', e=>{ if(e.target.id==='ssNewName') ret
   const d = e.target.closest('[data-ssk]'); if(d) ssPick(+d.dataset.ssk); });
 $('ssList').addEventListener('mousemove', e=>{ if(SS.confirm) return; const d = e.target.closest('[data-ssk]'); if(d && +d.dataset.ssk!==SS.hi){ SS.hi = +d.dataset.ssk; ssHi(); } });
 window.addEventListener('resize', ()=>ssClose(false));
-document.addEventListener('scroll', e=>{ if(SS.sel && !ssPop.contains(e.target)) ssClose(false); }, true);
+document.addEventListener('scroll', e=>{ if(SS.sel && !ssPop.contains(e.target) && !(SS.multi && Date.now() - (SS.tPick||0) < 700)) ssClose(false); }, true);
 /* ---------- ÇOKLU SEÇİMLİ FİLTRELER (her yerde) ----------
    "Tüm …" ile başlayan bütün filtre listelerinde (grup, tedarikçi, müşteri, kullanıcı, alan, mamul, eksik bilgi…)
    birden fazla değer işaretlenebilir. Birden çok seçim, değerler ␞ ile birleştirilmiş tek bir değer olarak saklanır. */
@@ -8818,7 +8818,7 @@ function msSet(s, v){ if(!s) return; v = String(v||''); s.querySelectorAll('opti
 // yeniden çizilen listelerde çoklu seçimin yazısını düzelt
 new MutationObserver(()=>{ document.querySelectorAll('option[data-ms]:not([data-msok])').forEach(o=>{ const s = o.parentElement; if(!s) return; o.dataset.msok = '1'; o.textContent = msLabel(s, msSplit(o.value)); }); })
   .observe(document.documentElement, {childList:true, subtree:true});
-function msWant(s){ const o = s && s.options && s.options[0]; return !!o && !s.multiple && o.value==='' && /^(tüm|alle)/i.test(o.textContent.trim()) && !s.matches('[data-k="hdur"],[data-k="pid"],[data-nomulti]'); }
+function msWant(s){ const o = s && s.options && s.options[0]; return !!o && !s.multiple && o.value==='' && (/^(tüm|alle)/i.test(o.textContent.trim()) || s.hasAttribute('data-multi')) && !s.matches('[data-k="hdur"],[data-k="pid"],[data-nomulti]'); }
 function msKey(s){ if(s.id) return '#'+CSS.escape(s.id); for(const a of s.attributes) if(a.name.startsWith('data-') && a.name!=='data-perm') return `select[${a.name}="${CSS.escape(a.value)}"]`; return null; }
 // arama kutulu listeyi çoklu seçime çevir
 { const _build = ssBuild; ssBuild = function(toCur){ const s = SS.sel; if(!s || !msWant(s)) return _build.apply(this, arguments);
@@ -8834,11 +8834,11 @@ function msKey(s){ if(s.id) return '#'+CSS.escape(s.id); for(const a of s.attrib
   const it = SS.items[k]; if(!it) return; let on = msSplit(s.value);
   if(it.all) on = []; else on = on.includes(it.v) ? on.filter(x=>x!==it.v) : on.concat(it.v);
   const order = [...s.options].map(o=>o.value); on.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
-  const key = msKey(s), sc = $('ssList').scrollTop, hi = SS.hi;
+  const key = msKey(s), sc = $('ssList').scrollTop, hi = SS.hi; SS.tPick = Date.now();
   msSet(s, on.join('␞'));
   s.dispatchEvent(new Event('input', {bubbles:true})); s.dispatchEvent(new Event('change', {bubbles:true}));
   // liste yeniden çizildiyse yeni select'e bağlan, açık kalsın
-  if(!s.isConnected && key){ const n = document.querySelector(key); if(n){ SS.sel = n; const r = n.getBoundingClientRect(); ssPop.style.left = Math.max(4, Math.min(r.left, innerWidth - ssPop.offsetWidth - 8)) + 'px'; } else { ssClose(false); return; } }
+  if(!s.isConnected && key){ const n = document.querySelector(key); if(n){ SS.sel = n; const r = n.getBoundingClientRect(); ssPop.style.left = Math.max(4, Math.min(r.left, innerWidth - ssPop.offsetWidth - 8)) + 'px'; ssPop.style.top = (r.bottom + 2) + 'px'; } else { ssClose(false); return; } }
   SS.hi = hi; ssBuild(false); $('ssList').scrollTop = sc; $('ssQ').focus(); }; }
 $('ssList').addEventListener('mousedown', e=>{ if(e.target.closest('[data-msok]')){ e.preventDefault(); e.stopPropagation(); ssClose(true); } }, true);
 // boşluk tuşu da işaretler; Enter = işaretle
@@ -13847,16 +13847,16 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
   const CFV = {no:c=>c.no, csb:c=>c.csb, sirket:c=>c.sirket, yorum:c=>c.yorum, tur:c=>c.tur, bolge:c=>c.bolge, sehir:c=>[c.plz,c.sehir].filter(Boolean).join(' '), ulke:c=>c.ulke, tel:c=>[c.tel,c.mobil].join(' '), ilet:c=>[c.ilet,c.iletTel,c.ilet2,c.ilet2Tel].join(' '), fiyat:c=>c.fiyat, eks:c=>eksOf(c).join(' '), durum:c=>c.pasif?'P':'A'};
   const CFSEL = new Set(['tur','bolge','ulke','fiyat','eks','durum']);
   const cfOk = c => Object.entries(CU.cf).every(([k,v])=>{ if(!v) return true; const x = String(CFV[k](c)??'');
-    if(CFSEL.has(k)) return v==='_bos' ? !x.trim() : k==='eks' ? x.split(' ').includes(v) : x===v; return norm(x).includes(norm(v)); });
+    if(CFSEL.has(k)) return msSplit(v).some(w=> w==='_bos' ? !x.trim() : k==='eks' ? x.split(' ').includes(w) : x===w); return norm(x).includes(norm(v)); });
   function listRows(){ const W = norm(CU.f.q.trim()).split(/\s+/).filter(Boolean);
     let L = CL.filter(c=>CU.keep.has(c.id) || ((!CU.f.tur || c.tur===CU.f.tur) && (CU.f.akt==='hepsi' || (CU.f.akt==='pasif' ? c.pasif : !c.pasif)) && (!CU.f.bolge || c.bolge===CU.f.bolge)
       && (!CU.f.fiy || (CU.f.fiy==='_bos' ? !tm(c.fiyat) : c.fiyat===CU.f.fiy))
-      && (!CU.f.eks || (CU.f.eks==='hepsi' ? eksOf(c).length : CU.f.eks.startsWith('x_') ? (EKX[CU.f.eks.slice(2)]||[0,()=>true])[1](c) : EK[CU.f.eks] && EK[CU.f.eks][1](c)))
+      && (!CU.f.eks || msSplit(CU.f.eks).some(e=> e==='hepsi' ? eksOf(c).length : e.startsWith('x_') ? (EKX[e.slice(2)]||[0,()=>true])[1](c) : EK[e] && EK[e][1](c)))
       && (!W.length || (h => W.every(w=>h.includes(w)))(hay(c))) && cfOk(c)));
     const k = CU.sort; L.sort((a,b)=> k==='sirket' ? String(a.sirket).localeCompare(String(b.sirket),'tr') : k==='sehir' ? String(a.sehir).localeCompare(String(b.sehir),'tr') : k==='bolge' ? String(a.bolge).localeCompare(String(b.bolge),'tr') : (+a.no||0)-(+b.no||0));
     return L; }
   function cfRow(){ const txt = k => `<th><input data-ccf="${k}" value="${esc2(CU.cf[k]||'')}" placeholder="🔍"></th>`;
-    const opts = (k, L) => `<th><select data-ccf="${k}"><option value="">${esc(T('Hepsi'))}</option>${L.map(([v,l])=>`<option value="${esc2(v)}" ${CU.cf[k]===v?'selected':''}>${esc2(l)}</option>`).join('')}</select></th>`;
+    const opts = (k, L) => `<th><select data-ccf="${k}" data-multi><option value="">${esc(T('Hepsi'))}</option>${L.map(([v,l])=>`<option value="${esc2(v)}" ${CU.cf[k]===v?'selected':''}>${esc2(l)}</option>`).join('')}${msTail(CU.cf[k])}</select></th>`;
     const uniq = f => [...new Set(CL.map(f).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'tr'));
     const any = Object.values(CU.cf).some(Boolean);
     return `<tr class="cuCF"><th>${any?`<button type="button" data-ccfx title="${esc(T('Filtreleri temizle'))}">✕</button>`:''}</th>${opts('durum',[['A',T('Aktif')],['P',T('Pasif')]])}${txt('no')}${txt('csb')}${txt('sirket')}${txt('yorum')}${opts('tur',[['M',T('Müşteri')],['T',T('Tedarikçi')]])}${opts('bolge', uniq(c=>c.bolge).map(v=>[v,v]).concat([['_bos',T('Boş')]]))}${txt('sehir')}${opts('ulke', uniq(c=>c.ulke).map(v=>[v,v]).concat([['_bos',T('Boş')]]))}${txt('tel')}${txt('ilet')}${opts('fiyat',[['VKF1','VKF1'],['VKF2','VKF2'],['_bos',T('Boş')]])}${opts('eks', Object.keys(EK).map(k=>[k, T(EK[k][0])]))}</tr>`; }
@@ -13869,7 +13869,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
         <span class="cuSeg">${seg('tur','',esc(T('Hepsi'))+` <small>${CL.length}</small>`)}${seg('tur','M',esc(T('Müşteri'))+` <small>${nM}</small>`)}${seg('tur','T',esc(T('Tedarikçi'))+` <small>${nT}</small>`)}</span>
         ${(()=>{ const B = CL.filter(c=>!CU.f.tur || c.tur===CU.f.tur), nP = B.filter(c=>c.pasif).length; return `<span class="cuSeg">${seg('akt','aktif',esc(T('Aktif'))+` <small>${B.length-nP}</small>`)}${seg('akt','pasif',esc(T('Pasif'))+` <small>${nP}</small>`)}${seg('akt','hepsi',esc(T('Hepsi'))+` <small>${B.length}</small>`)}</span>`; })()}
         <input data-cfq value="${esc2(CU.f.q)}" placeholder="${esc(T('Ara: her alanda – ör. kasap köln, vkf1 berlin'))}" style="flex:1;min-width:240px">
-        <select data-cfs="eks"><option value="">— ${esc(T('Müşteri eksikleri'))} —</option>${Object.keys(EK).map(k=>`<option value="${k}" ${CU.f.eks===k?'selected':''}>${esc(T(EK[k][0]))}</option>`).join('')}<option value="hepsi" ${CU.f.eks==='hepsi'?'selected':''}>${esc(T('Hepsi – tüm eksik müşteriler'))}</option><optgroup label="${esc(T('Boş alana göre bul'))}">${Object.keys(EKX).map(k=>`<option value="x_${k}" ${CU.f.eks==='x_'+k?'selected':''}>${esc(T(EKX[k][0]))}</option>`).join('')}</optgroup></select>
+        <select data-cfs="eks" data-multi><option value="">— ${esc(T('Müşteri eksikleri'))} —</option>${Object.keys(EK).map(k=>`<option value="${k}" ${CU.f.eks===k?'selected':''}>${esc(T(EK[k][0]))}</option>`).join('')}<option value="hepsi" ${CU.f.eks==='hepsi'?'selected':''}>${esc(T('Hepsi – tüm eksik müşteriler'))}</option><optgroup label="${esc(T('Boş alana göre bul'))}">${Object.keys(EKX).map(k=>`<option value="x_${k}" ${CU.f.eks==='x_'+k?'selected':''}>${esc(T(EKX[k][0]))}</option>`).join('')}</optgroup>${msTail(CU.f.eks)}</select>
         <span style="flex:1"></span>
         <button type="button" data-ca="new" class="primary">＋ ${esc(T('Yeni müşteri'))}</button>
         <button type="button" data-ca="defs">⚙ ${esc(T('Tanımlar'))}</button></div>
