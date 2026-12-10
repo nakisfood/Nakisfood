@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-10 23:35",
+  "tr": "Excel'den şablon alırken bizde karşılığı olmayan her başlık en üstte sarı olarak sorulur («Bu başlık bizde yok. Ne yapalım?»): bir alanla eşleştir ya da «Boş sütun kalsın». Hepsine karar verilmeden «Tamamla» açılmaz.",
+  "de": "Vorlage aus Excel: unbekannte Spalten werden oben einzeln abgefragt."
+ },
+ {
   "id": "2026-12-10 23:20",
   "tr": "Müşteri listesi önizlemesinde başlık satırı kaydırırken sabit kalır; bütün sütunlar yana kaydırılarak görülebilir (sütunlar sıkışmaz).",
   "de": "Vorschau Kundenliste: Kopfzeile fixiert, alle Spalten horizontal scrollbar."
