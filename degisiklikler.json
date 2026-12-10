@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-10 16:30",
+  "tr": "Yan menü yine her yerde açık kalır (sadece ☰ ile kapanır); Ürün Listesi üst çubuğu Müşteriler gibi daha belirgin, Aktif / Pasif / Hepsi sayılarla; «Fiyatlar & sütunlar» düğmesi kaldırıldı.",
+  "de": "Seitenmenü bleibt überall offen (☰); Artikelliste: Leiste oben deutlicher wie bei Kunden; «Preise & Spalten» entfernt."
+ },
+ {
   "id": "2026-12-10 16:10",
   "tr": "Ürün Listesi Müşteriler gibi çalışır: seçim ekranı yok, doğrudan bütün ürünlerle (Hepsi) açılır, arama sütun filtrelerinden yapılır; ürün kartından dönünce aramalar temizlenir, Hepsi seçilir, son açılan ürün sarı işaretli.",
   "de": "Artikelliste wie Kundenliste: ohne Auswahlseite, öffnet mit allen Artikeln, Suche über Spaltenfilter; nach der Artikelkarte werden Filter zurückgesetzt."

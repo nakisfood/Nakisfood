@@ -2082,7 +2082,7 @@ function render(){
   const base = products.filter(p=>fIn(g, p.grup||'') && passAct(p) && passRng(p));
   const negs = base.filter(isLoss).length;
   const nP = products.filter(p=>p.pasif).length, nAll = {hepsi:products.length, aktif:products.length-nP, pasif:nP};
-  document.querySelectorAll('#fAct button').forEach(b=>{ const k = b.dataset.af; b.classList.toggle('on', k===actF); b.textContent = `${tr({hepsi:'Hepsi',aktif:'Aktif',pasif:'Pasif'}[k])} (${nAll[k]})`; });
+  document.querySelectorAll('#fAct button').forEach(b=>{ const k = b.dataset.af; b.classList.toggle('on', k===actF); b.innerHTML = `${esc(tr({hepsi:'Hepsi',aktif:'Aktif',pasif:'Pasif'}[k]))} <small>${nAll[k]}</small>`; });
   window.npCurList = list; clearTimeout(window.__npKT); window.__npKT = setTimeout(()=>{ try{ if(window.npKpiRender) window.npKpiRender(); }catch(e){} }, 120);
   $('stats').innerHTML = `
     <div class="stat"><b>${list.length}</b><span>Ürün (filtreli)</span></div>
@@ -10372,8 +10372,7 @@ i18nAdd({
   { let had = null, q = 0; const chk = () => { q = 0; const open = !!document.querySelector('.overlay.open');
         if(open && had===null){ had = document.body.classList.contains('sbc'); document.body.classList.add('sbc'); }
         else if(!open && had!==null){ if(!had) document.body.classList.remove('sbc'); had = null; } };
-    /* 10.12. (Sedat): menüden bir alana girince yan menü kapanır, alan tam genişlikte açılır; gerekirse ☰ ile açılır. Ana sayfaya dönünce eski haline gelir */
-    let tq = null; new MutationObserver(()=>{ if(tq) return; tq = setTimeout(()=>{ tq = null; try{ const was = had; chk(); if(was===null && had!==null) document.body.classList.remove('sbo'); }catch(e){} }, 20); }).observe(document.body, {subtree:true, attributes:true, attributeFilter:['class']}); }
+    /* 10.12. (Sedat): vazgeçildi – yan menü her yerde açık kalır, sadece ☰ ile kapanır */ }
   /* 20.11.: Ürün Listesi üst çubuğu tek satır; şablon / tedarikçi / katalog «Filtreler ▾» içinde */
   function npFltSetup(){ const tb = document.querySelector('.toolbar'), tpl = $('fTpl'), ted = $('fTed'), cat = $('btnCatList'), act = $('fAct'); if(!tb || !tpl || !cat || !act || $('npFlt')) return;
     const w = document.createElement('span'); w.className = 'npflt'; w.id = 'npFlt';
@@ -14363,6 +14362,8 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     tr.pasif td{opacity:.8!important}tr.pasif td.nm b{opacity:.85!important}
     #npMainBar .pakInfo{color:#fff;font-weight:800;background:#c62828;border-radius:999px;padding:7px 14px;font-size:13.5px}#npMainBar .pakBtn{background:#fff!important;color:var(--npc,#0F9E9E)!important;border:2px solid #fff!important;font-size:15px!important;font-weight:800!important;padding:9px 26px!important;border-radius:999px!important;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.15)}#npMainBar .pakX{border-radius:10px!important;padding:9px 16px!important}`;
   document.head.appendChild(st);
+  /* 10.12. (Sedat): Ürün Listesi üst çubuğu Müşteriler gibi daha belirgin; «Fiyatlar & sütunlar» kaldırıldı */
+  { const s3 = document.createElement('style'); s3.textContent = '.toolbar #fAct{border:1px solid #c5cdd8!important;border-radius:10px!important;overflow:hidden}.toolbar #fAct button{padding:7px 14px!important;background:#fff!important;color:#1d2733!important;font-weight:700!important;font-size:14px!important}.toolbar #fAct button small{opacity:.75;font-weight:600;font-size:12px}.toolbar #fAct button.on{background:#b5121b!important;color:#fff!important}.toolbar>button,.toolbar>label,.toolbar>select,.toolbar>span>button,.toolbar>span>select,.toolbar #q,.toolbar select,.toolbar .msbtn{border:1px solid #b8c2d0!important;color:#1d2733!important;font-weight:700!important;border-radius:9px!important;min-height:36px;font-size:14px!important}.toolbar #q{font-weight:500!important;border-color:#8fa0b5!important}.toolbar #fAct>button{border:0!important;border-radius:0!important;min-height:34px}.toolbar #fAct>button+button{border-left:1px solid #c5cdd8!important}#btnLv,#lvRngChip{display:none!important}'; document.head.appendChild(s3); }
   window.NP_PAK = {};
   const n = () => Object.keys(window.NP_PAK).length;
   const bar = () => { const mb = document.getElementById('npMainBar'); if(!mb) return; let w = mb.querySelector('.pakW'); const k = n();
