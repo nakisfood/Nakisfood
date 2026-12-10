@@ -9656,7 +9656,7 @@ window.puOpen = puOpen;
    ========================================================= */
 i18nAdd({
   "Müşteriler":"Kunden","Müşteri Listesi":"Kundenliste","Yeni Müşteri":"Neuer Kunde","Müşteri Grupları":"Kundengruppen","Müşteri Fiyat Seviyeleri":"Kunden-Preisstufen",
-  "Müşteri kartı":"Kundenkarte","Müşteri No":"Kundennr.","Firma / Müşteri adı":"Firma / Kundenname","Kısa ad":"Kurzname","Yetkili kişi":"Ansprechpartner","Telefon":"Telefon","E-posta":"E-Mail",
+  "Müşteri kartı":"Kundenkarte","Müşteri No":"Kundennr.","Firma / Müşteri adı":"Firma / Kundenname","Kısa ad":"Kurzname","Yetkili kişi":"Ansprechpartner","Telefon":"Telefon","Yetkili kişi 2":"Ansprechpartner 2","Telefon 2":"Telefon 2","E-posta":"E-Mail",
   "Adres":"Adresse","PLZ":"PLZ","Şehir":"Ort","Ülke":"Land","Vergi no / USt-IdNr":"USt-IdNr.","Fiyat seviyesi":"Preisstufe","İskonto %":"Rabatt %","Ödeme vadesi (gün)":"Zahlungsziel (Tage)",
   "Kredi limiti (€)":"Kreditlimit (€)","Teslimat günleri":"Liefertage","Not":"Notiz","Grubundan":"aus Gruppe","grup ayarı":"Gruppeneinstellung","Grup yok":"Keine Gruppe",
   "Tüm müşteri grupları":"Alle Kundengruppen","Ara: müşteri no, ad, şehir, telefon…":"Suche: Kundennr., Name, Ort, Telefon…","Faturalardan müşteri al":"Kunden aus Rechnungen übernehmen",
@@ -9737,7 +9737,7 @@ i18nAdd({
   /* ---- liste ---- */
   function rowsOf(){ const q = norm(MU.f.q.trim());
     return MUS.filter(c=> (!MU.f.rol || rolOf(c)[MU.f.rol]) && (MU.f.akt==='hepsi' || (MU.f.akt==='pasif' ? !!c.pasif : !c.pasif)) && (!MU.f.g || (MU.f.g==='∅' ? !trim(c.grup) : c.grup===MU.f.g))
-      && (!q || norm([c.musteriNo,c.ad,c.kisaAd,c.sehir,c.plz,c.tel,c.eposta,c.yetkili,c.grup].join(' ')).includes(q)))
+      && (!q || norm([c.musteriNo,c.ad,c.kisaAd,c.sehir,c.plz,c.tel,c.tel2,c.eposta,c.yetkili,c.yetkili2,c.grup].join(' ')).includes(q)))
       .sort((a,b)=>{ if(MU.sort==='ciro') return stOf(b.id).yRev - stOf(a.id).yRev; if(MU.sort==='no') return String(a.musteriNo||'').localeCompare(String(b.musteriNo||''),'tr',{numeric:true}); return String(a.ad||'').localeCompare(String(b.ad||''),'tr'); });
   }
   const grpSel = (sel, attr, all) => `<select ${attr}>${all?`<option value="">${esc(T('Tüm müşteri grupları'))}</option><option value="∅" ${sel==='∅'?'selected':''}>${esc(T('Grup yok'))}</option>`:`<option value="">—</option>`}${MG.map(g=>`<option ${g.ad===sel?'selected':''}>${esc(g.ad)}</option>`).join('')}</select>`;
@@ -9769,7 +9769,7 @@ i18nAdd({
         <th class="clk" data-ms="no">${esc(T('Müşteri No'))}</th><th class="clk" data-ms="ad">${esc(T('Firma / Müşteri adı'))}</th><th>${esc(T('Tür'))}</th><th>${esc(T('Grup'))}</th><th>${esc(T('Şehir'))}</th><th>${esc(T('Telefon'))}</th>
         <th>${esc(T('Fiyat seviyesi'))}</th><th class="num">${esc(T('İskonto %'))}</th><th class="num">${esc(T('Fatura'))}</th><th class="num clk" data-ms="ciro">${esc(T('Ciro (bu yıl)'))}</th><th class="num">${esc(T('Kâr (bu yıl)'))}</th><th class="num">${esc(T('Ort. marj'))}</th><th>${esc(T('Son fatura'))}</th><th>${esc(T('Aktif'))}</th>
       </tr></thead><tbody>${rows.map(c=>{ const s = stOf(c.id), L = eff(c,'sev'), I = eff(c,'isk');
-        return `<tr class="clk${c.pasif?' mu-pas':''}" data-mc="${c.id}"><td>${esc(c.musteriNo||'')}</td><td><b>${esc(c.ad||'')}</b>${c.kisaAd?` <span class="na">${esc(c.kisaAd)}</span>`:''}</td><td style="font-size:12px;color:#2f6db3;white-space:nowrap">${esc(rolTxt(c))}</td><td>${esc(c.grup||'')}</td><td>${esc([c.plz,c.sehir].filter(Boolean).join(' '))}</td><td>${esc(c.tel||'')}</td>
+        return `<tr class="clk${c.pasif?' mu-pas':''}" data-mc="${c.id}"><td>${esc(c.musteriNo||'')}</td><td><b>${esc(c.ad||'')}</b>${c.kisaAd?` <span class="na">${esc(c.kisaAd)}</span>`:''}</td><td style="font-size:12px;color:#2f6db3;white-space:nowrap">${esc(rolTxt(c))}</td><td>${esc(c.grup||'')}</td><td>${esc([c.plz,c.sehir].filter(Boolean).join(' '))}</td><td>${esc(c.tel||'')}${c.tel2?`<br><span class="na" style="font-size:12px">${esc(c.tel2)}</span>`:''}</td>
           <td>${L.v?esc(lvLab(L.v))+(L.src==='g'?' <span class="mu-eff">('+esc(T('grup ayarı'))+')</span>':''):'<span class="na">–</span>'}</td><td class="num">${I.v?fmtN(num(I.v),2):''}</td>
           <td class="num">${s.n||''}</td><td class="num">${eur(s.yRev)}</td><td class="num" style="color:${s.yPro<0?'var(--bad)':'inherit'}">${eur(s.yPro)}</td><td class="num">${mrj(s.pro,s.rev)}</td><td>${s.last?esc(fmtDay(s.last)):''}</td>
           <td class="akt" style="text-align:center"><input type="checkbox" data-makt="${c.id}" ${c.pasif?'':'checked'} ${canE()?'':'disabled'}></td></tr>`; }).join('') || `<tr><td colspan="14" class="empty">${esc(T('Henüz müşteri yok.'))}${nInv?' · '+esc(T('Faturalardan müşteri al'))+' ('+nInv+')':''}</td></tr>`}</tbody></table></div>`;
@@ -9777,7 +9777,7 @@ i18nAdd({
   }
 
   /* ---- müşteri kartı ---- */
-  const F = [['musteriNo','Müşteri No',''],['ad','Firma / Müşteri adı','s2'],['kisaAd','Kısa ad',''],['grup','Grup','grp'],['yetkili','Yetkili kişi',''],['tel','Telefon',''],['eposta','E-posta',''],
+  const F = [['musteriNo','Müşteri No',''],['ad','Firma / Müşteri adı','s2'],['kisaAd','Kısa ad',''],['yetkili','Yetkili kişi',''],['tel','Telefon',''],['yetkili2','Yetkili kişi 2',''],['tel2','Telefon 2',''],['grup','Grup','grp'],['eposta','E-posta',''],
     ['adres','Adres','s2'],['plz','PLZ',''],['sehir','Şehir',''],['ulke','Ülke',''],['ustId','Vergi no / USt-IdNr',''],['sev','Fiyat seviyesi','lv'],['isk','İskonto %','n'],['vade','Ödeme vadesi (gün)','n'],
     ['limit','Kredi limiti (€)','n'],['teslim','Teslimat günleri','s2'],['not','Not','ta']];
   function renderCard(){
@@ -9868,7 +9868,7 @@ i18nAdd({
 
   /* ---- içe / dışa aktarma ---- */
   const COLS = [['musteriNo','Müşteri No',/^(m(ü|u)şteri ?no|kunden ?(nr|nummer)|kd\.? ?nr|customer ?no|no)\.?$/],['ad','Firma / Müşteri adı',/^(m(ü|u)şteri( ad[ıi])?|firma|ad[ıi]?|name|kunde|kundenname|firmenname|unvan)$/],['kisaAd','Kısa ad',/^(k[ıi]sa ?ad|kurzname)$/],
-    ['grup','Grup',/^(grup|gruppe|kundengruppe|m(ü|u)şteri grubu)$/],['yetkili','Yetkili kişi',/^(yetkili.*|ansprech.*|kontakt)$/],['tel','Telefon',/^(tel.*|phone)$/],['eposta','E-posta',/^(e-?posta|e-?mail|mail)$/],
+    ['grup','Grup',/^(grup|gruppe|kundengruppe|m(ü|u)şteri grubu)$/],['yetkili2','Yetkili kişi 2',/^(yetkili( kişi(si)?)? ?2|irtibat( kişisi)? ?2|ansprech\w* ?2|kontakt ?2)$/],['tel2','Telefon 2',/^(tel\w* ?2|phone ?2)$/],['yetkili','Yetkili kişi',/^(yetkili.*|ansprech.*|kontakt|irtibat( kişisi)?( ?1)?)$/],['tel','Telefon',/^(tel.*|phone)$/],['eposta','E-posta',/^(e-?posta|e-?mail|mail)$/],
     ['adres','Adres',/^(adres|stra(ss|ß)e|anschrift|address)$/],['plz','PLZ',/^(plz|posta kodu|zip)$/],['sehir','Şehir',/^(şehir|sehir|ort|stadt|city)$/],['ulke','Ülke',/^(ülke|ulke|land|country)$/],
     ['ustId','Vergi no / USt-IdNr',/^(ust.*id.*|vergi.*|steuer.*)$/],['sev','Fiyat seviyesi',/^(fiyat seviyesi|preisstufe|seviye)$/],['isk','İskonto %',/^(iskonto.*|rabatt.*)$/],['vade','Ödeme vadesi (gün)',/^(vade.*|zahlungsziel.*)$/],
     ['limit','Kredi limiti (€)',/^(kredi.*|kreditlimit.*)$/],['teslim','Teslimat günleri',/^(teslimat.*|liefertag.*)$/],['not','Not',/^(not|notiz|bemerkung)$/],['pasif','Durum',/^(durum|status|aktif)$/]];
@@ -9954,7 +9954,7 @@ i18nAdd({
   }
   window.openMus = openMus;
   window.v49NewCust = () => { if(canE()) openMus('new'); };
-  window.v49CustSearch = q => canV() ? MUS.filter(c=>norm([c.musteriNo,c.ad,c.kisaAd,c.sehir,c.tel,c.eposta,c.yetkili].join(' ')).includes(q))
+  window.v49CustSearch = q => canV() ? MUS.filter(c=>norm([c.musteriNo,c.ad,c.kisaAd,c.sehir,c.tel,c.tel2,c.eposta,c.yetkili,c.yetkili2].join(' ')).includes(q))
     .sort((a,b)=>(a.pasif?1:0)-(b.pasif?1:0) || String(a.ad).localeCompare(String(b.ad),'tr')).map(c=>({t:c.ad||'', s:[rolTxt(c), c.musteriNo, [c.plz,c.sehir].filter(Boolean).join(' '), c.pasif?tr('Pasif'):''].filter(Boolean).join(' · '), fn:()=>openMus('card', c.id)})) : [];
   // yedek: içe aktarma (dışa aktarma exportJson içinde)
   window.v49CustImport = data => { let n = 0;
