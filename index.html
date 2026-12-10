@@ -13903,6 +13903,12 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
   function telMove(){ if(DF._telMove) return; const now = new Date().toISOString(); let n = 0;
     CL.forEach(c=>{ if(c.tur!=='M') return; const t = tm(c.tel); if(!t || tm(c.iletTel)) return; const o = {...c}; c.iletTel = t; c.tel = ''; c.updated = now; logDiff(o, c, null, T('Telefon → Telefon 1 (iletişim personeli 1) taşındı')); n++; });
     DF._telMove = now; save(); if(n){ try{ ssToastSafe('✔ ' + n + ' ' + T('müşteride telefon, Telefon 1\'e (iletişim personeli 1) taşındı')); }catch(_){} } }
+  /* 10.12. (Sedat): yeni müşteri – Ihsan Yakup Kocer (CSB 13114, DATEV 10640), bir kez eklenir */
+  function addKocer(){ if(DF._add13114) return; const now = new Date().toISOString();
+    if(!CL.some(c=>tm(c.csb)==='13114' || (c.tur==='M' && tm(c.no)==='10640'))){
+      const c = Object.assign(blank('M'), {id:nid(), pid:nextPid(), no:'10640', csb:'13114', csbOrig:'13114', sirket:'Ihsan Yakup Kocer', yorum:'BUHARA-DORTMUND', ilet:'Ihsan Yakup Kocer', iletTel:'01577 2996434', eposta:'kocerihsan@hotmail.com', cadde:'Bayrische Str.', kapi:'140a', plz:'44339', sehir:'Dortmund', ulke:'D', bolge:'Buhara', fiyat:'VKF2', ustId:'DE340521127', pasif:true, created:now, updated:now, by:(typeof me!=='undefined' && me) ? me.u : ''});
+      CL.push(c); logDiff(null, c, null, T('Yeni müşteri (CSB 13114)')); try{ ssToastSafe('✔ ' + T('Yeni müşteri eklendi') + ': Ihsan Yakup Kocer (10640)'); }catch(_){} }
+    DF._add13114 = now; save(); }
   function temsAuto(){ if(DF._tems2) return; const now = new Date().toISOString(); let n = 0;
     CL.forEach(c=>{ if(c.tur!=='M') return; const m = /^[BM]-0([1-7])/.exec(tm(c.bolge)); if(!m) return; const nv = TEMS[m[1]]; if(tm(c.temsilci)===nv) return; const o = {...c}; c.temsilci = nv; c.updated = now; logDiff(o, c, null, T('Satış temsilcisi (bölgeye göre)')); n++; });
     if(!Array.isArray(DF.temsilci)) DF.temsilci = []; Object.values(TEMS).forEach(t=>{ if(!DF.temsilci.includes(t)) DF.temsilci.push(t); });
@@ -14194,6 +14200,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     try{ bmRen(); }catch(_){}
     try{ temsAuto(); }catch(_){}
     try{ telMove(); }catch(_){}
+    try{ addKocer(); }catch(_){}
     try{ if(!DF._eksSet1){ DF._eksSec = EK_DEF.slice(); DF._eksSet1 = new Date().toISOString(); save(); _ekSig = null; ekApply(); } }catch(_){}
     if(o && o.eks!=null){ CU.f = {q:'', tur:'', akt:'hepsi', bolge:'', eks:o.eks, fiy:''}; CU.cf = {}; }
     CU.view = view==='new' ? 'card' : (view==='card' ? 'card' : view==='log' ? 'log' : 'list'); CU.dirty = false; CU.imp = null; CU.akp = {}; CU.f.bolge = ''; CU.f.fiy = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; if(!(o && o.eks!=null)){ CU.cf = {}; CU.f.q = ''; CU.f.eks = ''; CU.keep = new Set(); }

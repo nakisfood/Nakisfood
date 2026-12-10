@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-10 20:25",
+  "tr": "Yeni müşteri eklendi: Ihsan Yakup Kocer · DATEV 10640 · CSB 13114 · BUHARA-DORTMUND · Bölge Buhara (Pasif) · VKF2.",
+  "de": "Neuer Kunde: Ihsan Yakup Kocer (10640 / CSB 13114)."
+ },
+ {
   "id": "2026-12-10 20:10",
   "tr": "Müşteri kartında Satış Temsilcisi'nin yanında «＋ Yeni»: listede olmayan temsilci elle yazılır, listeye eklenir ve seçilir.",
   "de": "Kundenkarte: Außendienst kann mit «＋ Neu» manuell eingetragen werden."
