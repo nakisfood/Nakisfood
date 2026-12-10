@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-10 13:55",
+  "tr": "Müşteriler listesi alta kadar uzar ve çerçeveli; aşağıda daha müşteri varsa altta «▼ Aşağıda daha müşteri var» şeridi, listenin sonunda «liste sonu» yazısı görünür.",
+  "de": "Kundenliste reicht bis unten, mit Rahmen; Hinweis «Weitere Kunden unten» und «Ende der Liste»."
+ },
+ {
   "id": "2026-12-10 13:40",
   "tr": "Listelerde Aktif / Pasif (Durum) sütunu en başa, Kopyala / Sil düğmelerinin yanına alındı.",
   "de": "Spalte Aktiv / Passiv (Status) steht jetzt vorne neben Kopieren / Löschen."
