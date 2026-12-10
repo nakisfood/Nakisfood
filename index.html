@@ -13875,7 +13875,8 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
         <span class="cuSeg">${seg('tur','',esc(T('Hepsi'))+` <small>${CL.length}</small>`)}${seg('tur','M',esc(T('Müşteri'))+` <small>${nM}</small>`)}${seg('tur','T',esc(T('Tedarikçi'))+` <small>${nT}</small>`)}</span>
         ${(()=>{ const B = CL.filter(c=>!CU.f.tur || c.tur===CU.f.tur), nP = B.filter(c=>c.pasif).length; return `<span class="cuSeg">${seg('akt','aktif',esc(T('Aktif'))+` <small>${B.length-nP}</small>`)}${seg('akt','pasif',esc(T('Pasif'))+` <small>${nP}</small>`)}${seg('akt','hepsi',esc(T('Hepsi'))+` <small>${B.length}</small>`)}</span>`; })()}
         <input data-cfq value="${esc2(CU.f.q)}" placeholder="${esc(T('Ara: her alanda – ör. kasap köln, vkf1 berlin'))}" style="flex:1;min-width:240px">
-        <select data-cfs="eks" data-multi><option value="">— ${esc(T('Müşteri eksikleri'))} —</option><option value="hepsi" ${CU.f.eks==='hepsi'?'selected':''}>${esc(T('Hepsi – tüm eksik müşteriler'))}</option>${Object.keys(EK).map(k=>`<option value="${k}" ${CU.f.eks===k?'selected':''}>${esc(T(EK[k][0]))}</option>`).join('')}${msTail(CU.f.eks)}</select><button type="button" data-ca="eksSet" title="${esc(T('Hangi alanlar eksik sayılsın'))}" style="font-weight:700">⚙ ${esc(T('Eksik ayarı'))}</button>
+        <select data-cfs="eks" data-multi><option value="">— ${esc(T('Müşteri eksikleri'))} —</option><option value="hepsi" ${CU.f.eks==='hepsi'?'selected':''}>${esc(T('Hepsi – tüm eksik müşteriler'))}</option>${Object.keys(EK).map(k=>`<option value="${k}" ${CU.f.eks===k?'selected':''}>${esc(T(EK[k][0]))}</option>`).join('')}${msTail(CU.f.eks)}</select><select data-ltpl data-nomulti title="${esc(T('Hazır şablonlar'))}" style="font-weight:700"><option value="">📋 ${esc(T('Hazır şablonlar'))}</option>${ltAll().map(t=>`<option value="${t.id}" ${CU.ltSel===t.id?'selected':''}>${esc(t.ad)}${t.b && t.sub ? ' · ' + esc(t.sub) : ''}</option>`).join('')}<option value="__new">＋ ${esc(T('Ekrandakini şablon olarak kaydet'))}</option><option value="__del">🗑 ${esc(T('Şablon sil'))}</option></select>
+        <button type="button" data-ca="eksSet" title="${esc(T('Hangi alanlar eksik sayılsın'))}" style="font-weight:700">⚙ ${esc(T('Eksik ayarı'))}</button>
         <span style="flex:1"></span>
         <button type="button" data-ca="new" class="primary">＋ ${esc(T('Yeni müşteri'))}</button>
         <button type="button" data-ca="defs">⚙ ${esc(T('Tanımlar'))}</button></div>
@@ -13925,6 +13926,28 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     CU.tems.rows.filter(r=>r.on && r.ch).forEach(r=>{ const c = CL.find(x=>x.id===r.id); if(!c) return; const o = {...c}; c.temsilci = r.nv; c.updated = now; logDiff(o, c, null, T('Satış temsilcisi (bölgeye göre)')); n++; });
     if(!Array.isArray(DF.temsilci)) DF.temsilci = []; Object.values(TEMS).forEach(t=>{ if(!DF.temsilci.includes(t)) DF.temsilci.push(t); });
     DF._tems1 = now; if(save()){ CU.tems = null; CU.view = 'list'; TOOL.render(); try{ ssToastSafe('✔ ' + n + ' ' + T('müşterinin satış temsilcisi güncellendi')); }catch(_){} } }
+  /* 10.12. (Sedat): Müşteriler – hazır şablonlar (M-01 … M-07 + kaydedilenler); çıktı alırken önce şablon sorulur */
+  const LT_F0 = () => ({q:'', tur:'', akt:'hepsi', bolge:'', eks:'', fiy:''});
+  const ltBuiltin = () => { const B = [...new Set(CL.map(c=>tm(c.bolge)).filter(Boolean))]; const out = [];
+    for(let k=1;k<=7;k++){ const vals = B.filter(b=>new RegExp('^[BM]-0'+k+'(?!\\d)').test(b)).sort(); if(!vals.length) continue; out.push({id:'m'+k, ad:'M-0'+k, sub:vals[0].replace(/^[BM]-0\d\s*_?\s*/,''), b:true, f:LT_F0(), cf:{bolge:vals.join('␞')}}); } return out; };
+  const ltAll = () => ltBuiltin().concat((Array.isArray(DF._ltpl) ? DF._ltpl : []).map(t=>Object.assign({}, t, {b:false})));
+  const ltCount = t => { const f0 = CU.f, cf0 = CU.cf, k0 = CU.keep; CU.f = Object.assign(LT_F0(), t.f||{}); CU.cf = Object.assign({}, t.cf||{}); CU.keep = new Set(); const n = listRows().length; CU.f = f0; CU.cf = cf0; CU.keep = k0; return n; };
+  function ltApply(t){ CU.f = Object.assign(LT_F0(), t.f||{}); CU.cf = Object.assign({}, t.cf||{}); CU.keep = new Set(); CU.ltSel = t.id; }
+  function ltNew(){ const ad = tm(prompt(T('Şablon adı (ekrandaki bütün filtreler kaydedilir):'), '') || ''); if(!ad) return; if(!Array.isArray(DF._ltpl)) DF._ltpl = [];
+    const ex = DF._ltpl.findIndex(x=>norm(x.ad)===norm(ad)); if(ex>=0 && !confirm(`«${ad}» ${T('zaten var. Üzerine yazılsın mı?')}`)) return;
+    const t = {id: ex>=0 ? DF._ltpl[ex].id : 'u' + Date.now().toString(36), ad, f: Object.assign({}, CU.f), cf: Object.assign({}, CU.cf)}; if(ex>=0) DF._ltpl[ex] = t; else DF._ltpl.push(t); save(); CU.ltSel = t.id; try{ ssToastSafe('✔ ' + T('Şablon kaydedildi') + ': ' + ad); }catch(_){} }
+  function ltDel(){ const L = Array.isArray(DF._ltpl) ? DF._ltpl : []; if(!L.length) return alert(T('Kaydedilmiş şablon yok. (M-01 … M-07 hazır şablonları silinmez.)'));
+    const ad = tm(prompt(T('Silinecek şablonun adı:') + '\n' + L.map(x=>'• ' + x.ad).join('\n'), '') || ''); if(!ad) return; const i = L.findIndex(x=>norm(x.ad)===norm(ad)); if(i<0) return alert(T('Bu adda şablon yok.'));
+    if(!confirm(`«${L[i].ad}» ${T('şablonu silinsin mi?')}`)) return; L.splice(i,1); save(); CU.ltSel = ''; }
+  function ltPick(){ return new Promise(res=>{ const ov = document.createElement('div'); ov.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:2147483000;display:flex;align-items:center;justify-content:center';
+    const A = ltAll(), btn = (id, lab, sub, n, main) => `<button type="button" data-ltp="${id}" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 14px;border-radius:10px;border:${main?'2px solid #0F9E9E':'1px solid #d6dde6'};background:${main?'#e8f7f7':'#fff'};cursor:pointer;font-size:14px"><b style="min-width:70px">${esc(lab)}</b><span class="na" style="flex:1;font-size:12.5px">${esc(sub||'')}</span><small style="font-weight:700">${n} ${esc(T('kayıt'))}</small></button>`;
+    ov.innerHTML = `<div style="background:#fff;border-radius:16px;padding:18px 20px;width:min(560px,94vw);max-height:86vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.3)"><div style="font-weight:800;font-size:17px;margin-bottom:4px">📋 ${esc(T('Hangi şablon?'))}</div><div class="na" style="font-size:12.5px;margin-bottom:12px">${esc(T('Seçtiğiniz şablondaki müşteriler alınır; sonra hangi sütunların çıkacağını seçersiniz.'))}</div>
+      <div style="display:grid;gap:6px">${btn('__cur', T('Ekrandaki liste'), T('şu anki filtreler'), listRows().length, true)}${A.map(t=>btn(t.id, t.ad, t.b ? t.sub : T('kaydedilmiş şablon'), ltCount(t))).join('')}</div>
+      <div style="display:flex;justify-content:flex-end;margin-top:14px"><button type="button" data-ltp="__x" style="padding:9px 18px;border-radius:10px;border:1px solid #d6dde6;background:#fff;cursor:pointer">${esc(T('Vazgeç'))}</button></div></div>`;
+    ov.addEventListener('click', e=>{ e.stopPropagation(); const b = e.target.closest('[data-ltp]'); if(!b && e.target!==ov) return; const v = b ? b.dataset.ltp : '__x'; ov.remove(); res(v==='__x' ? null : v==='__cur' ? '__cur' : A.find(t=>t.id===v)); }, true);
+    document.body.appendChild(ov); }); }
+  document.addEventListener('click', async e=>{ const b = e.target.closest && e.target.closest('#toolFoot [data-npx]'); if(!b) return; if(!$('toolOv').classList.contains('open') || CU.view!=='list' || $('toolTtl').textContent!==T('Müşteriler')) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); const t = await ltPick(); if(!t) return; if(t!=='__cur'){ ltApply(t); TOOL.render(); } cxDlg(); }, true);
   function renderEksSet(){ const S = new Set(CU.eksTmp || []);
     $('toolBody').innerHTML = `<div class="cuMk" style="max-width:760px"><div class="cuTi"><b>⚙ ${esc(T('Eksik ayarı'))}</b></div>
       <div class="na" style="margin:8px 0 12px;font-size:13px">${esc(T('İşaretlediğiniz alanlar boşsa müşterinin satırında ve kartında «Eksik» etiketi çıkar; «Hepsi – tüm eksik müşteriler» ve raporlardaki eksik sayısı bunlara göre hesaplanır. İşaretlemedikleriniz hiçbir yerde görünmez.'))}</div>
@@ -14203,7 +14226,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     try{ addKocer(); }catch(_){}
     try{ if(!DF._eksSet1){ DF._eksSec = EK_DEF.slice(); DF._eksSet1 = new Date().toISOString(); save(); _ekSig = null; ekApply(); } }catch(_){}
     if(o && o.eks!=null){ CU.f = {q:'', tur:'', akt:'hepsi', bolge:'', eks:o.eks, fiy:''}; CU.cf = {}; }
-    CU.view = view==='new' ? 'card' : (view==='card' ? 'card' : view==='log' ? 'log' : 'list'); CU.dirty = false; CU.imp = null; CU.akp = {}; CU.f.bolge = ''; CU.f.fiy = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; if(!(o && o.eks!=null)){ CU.cf = {}; CU.f.q = ''; CU.f.eks = ''; CU.keep = new Set(); }
+    CU.view = view==='new' ? 'card' : (view==='card' ? 'card' : view==='log' ? 'log' : 'list'); CU.dirty = false; CU.imp = null; CU.akp = {}; CU.f.bolge = ''; CU.f.fiy = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; if(!(o && o.eks!=null)){ CU.cf = {}; CU.f.q = ''; CU.f.eks = ''; CU.keep = new Set(); } CU.ltSel = '';
     if(CU.view==='list' && !DF._b06irt){ try{ b06Open(true); }catch(_){ CU.view = 'list'; } } else if(CU.view==='list' && !DF._b05irt2){ try{ b05Open(true); }catch(_){ CU.view = 'list'; } }
     CU.ed = view==='new' ? Object.assign(blank(o && o.tur || 'M'), {pid:nextPid()}) : view==='card' ? JSON.parse(JSON.stringify(CL.find(c=>c.id===id)||blank('M'))) : null;
     openTool(T('Müşteriler'), 1400, {
@@ -14215,7 +14238,8 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
         if(t.dataset.ck && t.tagName!=='SELECT'){ CU.ed[t.dataset.ck] = t.value; markDirty(); if(['no','csb','sirket','sehir'].includes(t.dataset.ck)) updTi(); return; }
         if(t.dataset.cad){ const [p,k] = t.dataset.cad.split('.'); (CU.ed[p] ||= {})[k] = t.value; markDirty(); return; } },
       change(e){ const t = e.target;
-        if(t.dataset.cfs){ CU.f[t.dataset.cfs] = t.value; CU.keep.clear(); CU.cf = {}; TOOL.render(); return; }
+        if(t.dataset.ltpl!=null){ const v = t.value; if(v==='__new') ltNew(); else if(v==='__del') ltDel(); else if(v){ const x = ltAll().find(z=>z.id===v); if(x) ltApply(x); } else { CU.f = LT_F0(); CU.cf = {}; CU.keep = new Set(); CU.ltSel = ''; } TOOL.render(); return; }
+        if(t.dataset.cfs){ CU.f[t.dataset.cfs] = t.value; CU.ltSel = ''; CU.keep.clear(); CU.cf = {}; TOOL.render(); return; }
         if(t.dataset.ccf && t.tagName==='SELECT'){ CU.cf[t.dataset.ccf] = t.value; CU.keep.clear(); TOOL.render(); return; }
         if(t.dataset.ccp!=null){ const v = tm(t.value), src = CL.find(x=>((x.no||'') + ' · ' + x.sirket)===v); if(!src) return; if(CU.dirty && !confirm(T('Kartta yazdıklarınız kopyalanan müşterinin bilgileriyle değişecek. Devam edilsin mi?'))){ t.value = ''; return; }
           CU.ed = copyFrom(src); CU.dirty = true; TOOL.render(); try{ ssToastSafe('⧉ ' + src.sirket + ' ' + T('kopyalandı – bilgileri değiştirip kaydedin')); }catch(_){} return; }
@@ -14260,8 +14284,8 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
         switch(a.dataset.ca){
           case 'close': toolClose(); break;
           case 'new': CU.ed = Object.assign(blank(CU.f.tur || 'M'), {pid:nextPid()}); CU.view = 'card'; CU.dirty = false; TOOL.render(); $('toolOv').scrollTop = 0; break;
-          case 'back': if(CU.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Kapatılsın mı?'))) return; if(CU.ed && CU.ed.id) CU.last = CU.ed.id; CU.cf = {}; CU.f.q = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; CU.view = 'list'; CU.dirty = false; TOOL.render(); scrollLast(); break;
-          case 'save': if(saveCard()){ CU.last = CU.ed.id; CU.cf = {}; CU.f.q = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; CU.view = 'list'; TOOL.render(); scrollLast(); } break;
+          case 'back': if(CU.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Kapatılsın mı?'))) return; if(CU.ed && CU.ed.id) CU.last = CU.ed.id; CU.cf = {}; CU.f.q = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; CU.ltSel = ''; CU.view = 'list'; CU.dirty = false; TOOL.render(); scrollLast(); break;
+          case 'save': if(saveCard()){ CU.last = CU.ed.id; CU.cf = {}; CU.f.q = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; CU.ltSel = ''; CU.view = 'list'; TOOL.render(); scrollLast(); } break;
           case 'copy': { if(CU.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Kapatılsın mı?'))) return; const src = CU.ed; CU.ed = copyFrom(src); CU.view = 'card'; CU.dirty = true; TOOL.render(); $('toolOv').scrollTop = 0; try{ ssToastSafe('⧉ ' + src.sirket + ' ' + T('kopyalandı – bilgileri değiştirip kaydedin')); }catch(_){} break; }
           case 'del': if(CU.ed.id && confirm(`${T('Müşteri silinsin mi?')}\n${CU.ed.no||''} · ${CU.ed.sirket}\n${T('Bu işlem geri alınamaz.')}`)){ logDiff(CL.find(c=>c.id===CU.ed.id)||CU.ed, null); CL = CL.filter(c=>c.id!==CU.ed.id); save(); CU.dirty = false; CU.view = 'list'; TOOL.render(); } break;
           case 'defs': CU.defK = ''; CU.defFrom = 'list'; CU.view = 'defs'; TOOL.render(); break;
