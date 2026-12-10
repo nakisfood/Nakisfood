@@ -13863,7 +13863,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     const th = (k, lab, cls) => `<th class="${cls||''}" data-cs="${k}" style="cursor:pointer">${esc(T(lab))}${CU.sort===k?' ▾':''}</th>`;
     $('toolBody').innerHTML = `<div class="cuTop">
         <span class="cuSeg">${seg('tur','',esc(T('Hepsi'))+` <small>${CL.length}</small>`)}${seg('tur','M',esc(T('Müşteri'))+` <small>${nM}</small>`)}${seg('tur','T',esc(T('Tedarikçi'))+` <small>${nT}</small>`)}</span>
-        <span class="cuSeg">${seg('akt','aktif',esc(T('Aktif')))}${seg('akt','pasif',esc(T('Pasif')))}${seg('akt','hepsi',esc(T('Hepsi')))}</span>
+        ${(()=>{ const B = CL.filter(c=>!CU.f.tur || c.tur===CU.f.tur), nP = B.filter(c=>c.pasif).length; return `<span class="cuSeg">${seg('akt','aktif',esc(T('Aktif'))+` <small>${B.length-nP}</small>`)}${seg('akt','pasif',esc(T('Pasif'))+` <small>${nP}</small>`)}${seg('akt','hepsi',esc(T('Hepsi'))+` <small>${B.length}</small>`)}</span>`; })()}
         <input data-cfq value="${esc2(CU.f.q)}" placeholder="${esc(T('Ara: her alanda – ör. kasap köln, vkf1 berlin'))}" style="flex:1;min-width:240px">
         <select data-cfs="eks"><option value="">— ${esc(T('Müşteri eksikleri'))} —</option>${Object.keys(EK).map(k=>`<option value="${k}" ${CU.f.eks===k?'selected':''}>${esc(T(EK[k][0]))}</option>`).join('')}<option value="hepsi" ${CU.f.eks==='hepsi'?'selected':''}>${esc(T('Hepsi – tüm eksik müşteriler'))}</option><optgroup label="${esc(T('Boş alana göre bul'))}">${Object.keys(EKX).map(k=>`<option value="x_${k}" ${CU.f.eks==='x_'+k?'selected':''}>${esc(T(EKX[k][0]))}</option>`).join('')}</optgroup></select>
         <span style="flex:1"></span>
@@ -13878,7 +13878,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     $('toolFoot').innerHTML = `<button type="button" data-ca="close">← ${esc(T('Kapat'))}</button>`; cuFit(); }
   /* 10.12. (Sedat): liste alt çubuğa kadar uzar (altta boşluk kalmaz) */
   function cuFit(){ requestAnimationFrame(()=>{ try{ const w = $('toolBody').querySelector('.cuWrap'), f = $('toolFoot'); if(!w) return; const fr = f && f.offsetParent ? f.getBoundingClientRect() : null, bot = fr && fr.height && fr.top < innerHeight ? fr.top : innerHeight;
-      const h = bot - w.getBoundingClientRect().top - 8; if(h > 200) w.style.maxHeight = h + 'px';
+      const r = w.getBoundingClientRect(), k = r.height ? w.offsetHeight / r.height : 1, h = (bot - r.top - 6) * k; if(h > 200) w.style.maxHeight = h + 'px';
       const mo = () => w.classList.toggle('cuHasMore', w.scrollTop + w.clientHeight < w.scrollHeight - 40); if(!w._mo){ w._mo = 1; w.addEventListener('scroll', mo, {passive:true}); } mo(); }catch(_){} }); }
   window.addEventListener('resize', ()=>{ if(CU.view==='list') cuFit(); });
 
@@ -14319,6 +14319,23 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
   const st = document.createElement('style'); st.textContent = `.npStk{max-height:calc(100vh - 230px);overflow:auto!important}.npStkH{position:sticky;top:0;z-index:4}.npStkH th{position:static}
     tr.npAFr th{background:#f3f5f8!important;padding:3px 4px!important}tr.npAFr input{width:100%;min-width:50px;box-sizing:border-box;height:26px;font-size:12px;padding:2px 6px;border:1px solid #cfd6df;border-radius:4px;background:#fff;color:#1d2733;font-weight:400}`;
   document.head.appendChild(st);
+})();
+</script>
+
+<script type="text/x-np">
+/* 10.12. (Sedat): bütün programda kaydırılan listelerde, aşağıda daha satır varsa altta «▼ Aşağıda daha kayıt var – kaydırın» şeridi */
+(function(){
+  const st = document.createElement('style'); st.textContent = '.npMore{position:sticky;bottom:0;left:0;display:none;text-align:center;padding:6px 0;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(to bottom,rgba(15,158,158,.75),var(--npc,#0F9E9E));z-index:6;pointer-events:none;margin:0}.npMoreOn>.npMore{display:block}'; document.head.appendChild(st);
+  const de = () => (typeof LANG!=='undefined' && LANG==='de');
+  const txt = () => '▼ ' + (de() ? 'Weitere Einträge unten – scrollen' : 'Aşağıda daha kayıt var – kaydırın');
+  const upd = el => { const on = el.scrollHeight - el.scrollTop - el.clientHeight > 40; el.classList.toggle('npMoreOn', on); };
+  const scan = () => { document.querySelectorAll('.overlay.open div:has(> table), .overlay.open #toolBody, .overlay.open .mbody').forEach(el=>{
+      if(el.classList.contains('cuWrap') || el.closest('.cuWrap')) return; const cs = getComputedStyle(el); if(!/(auto|scroll)/.test(cs.overflowY)) return;
+      if(el.scrollHeight - el.clientHeight <= 40){ el.classList.remove('npMoreOn'); return; }
+      let m = el.querySelector(':scope > .npMore'); if(!m){ m = document.createElement('div'); m.className = 'npMore'; el.appendChild(m); } if(m.textContent !== txt()) m.textContent = txt(); if(el.lastElementChild !== m) el.appendChild(m);
+      if(!el._npm){ el._npm = 1; el.addEventListener('scroll', ()=>upd(el), {passive:true}); } upd(el); }); };
+  let t = null; new MutationObserver(()=>{ if(t) return; t = setTimeout(()=>{ t = null; try{ scan(); }catch(e){} }, 250); }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['class']});
+  window.addEventListener('resize', ()=>{ try{ scan(); }catch(e){} });
 })();
 </script>
 </body>
