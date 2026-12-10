@@ -10435,7 +10435,13 @@ i18nAdd({
   const pkSig = () => products.length + '|' + products.filter(p=>p.pasif).length + '|' + [...new Set(products.map(p=>p.grup||''))].sort().join('␞');
   setInterval(()=>{ try{ const w = $('npPick'); if(!document.body.classList.contains('nppick') || !w) return; const ae = document.activeElement;
       if(w.dataset.sig!==pkSig() && !(ae && ae.closest && ae.closest('#npPick') && ae.dataset && ae.dataset.pkt)) pkRender(); }catch(_){} }, 800);
-  window.npOpenPick = function(){ PK.akt = 'aktif'; PK.g = new Set(products.map(p=>p.grup||'').filter(Boolean)); PK.allG = true;   /* 03.12.: açılışta bütün gruplar seçili; sonradan gelen gruplar da seçili gelir (09.12.) */ PK.tpl = ''; PK.ted = ''; PK.q = ''; document.body.classList.remove('home'); document.body.classList.add('nppick'); pkRender(); window.scrollTo({top:0}); };
+  /* 10.12. (Sedat): seçim ekranı yok – Ürün Listesi Müşteriler gibi doğrudan bütün ürünlerle (Hepsi) açılır, arama sütun filtrelerinden yapılır */
+  window.npListReset = function(){ PK.akt = 'hepsi'; PK.g = new Set(products.map(p=>p.grup||'').filter(Boolean)); PK.allG = true; PK.tpl = ''; PK.ted = ''; PK.q = ''; document.body.classList.remove('home'); document.body.classList.remove('nppick');
+    Object.keys(colF).forEach(k=>delete colF[k]); Object.keys(colSel).forEach(k=>delete colSel[k]); document.querySelectorAll('#thead input[data-f]').forEach(i=>{ i.value = ''; i.classList.remove('fsel'); });
+    lossOnly = false; actF = actFSess = 'hepsi'; msSet($('fGroup'), ''); if($('fTed')){ msSet($('fTed'), ''); try{ tedNone = false; }catch(e){} } const t = $('fTpl'); if(t){ t.value = ''; t.classList.remove('on'); } $('q').value = '';
+    render(); safe(()=>{ if(window.npFltUpd) window.npFltUpd(); }); };
+  window.npOpenPick = function(){ window.npListReset(); window.scrollTo({top:0}); };
+  window.npOpenPickOld = function(){ PK.akt = 'aktif'; PK.g = new Set(products.map(p=>p.grup||'').filter(Boolean)); PK.allG = true;   /* 03.12.: açılışta bütün gruplar seçili; sonradan gelen gruplar da seçili gelir (09.12.) */ PK.tpl = ''; PK.ted = ''; PK.q = ''; document.body.classList.remove('home'); document.body.classList.add('nppick'); pkRender(); window.scrollTo({top:0}); };
   document.addEventListener('click', e=>{ const w = $('npPick'); if(!w || !document.body.classList.contains('nppick') || !w.contains(e.target)) return;
     const ak = e.target.closest('[data-pkak]'); if(ak){ e.preventDefault(); e.stopPropagation(); pkAkt(ak.dataset.pkak); return; }
     const a = e.target.closest('[data-pka]'); if(a){ PK.akt = a.dataset.pka; pkRender(); return; }
@@ -10455,7 +10461,7 @@ i18nAdd({
       + '#npPickB{font-weight:600}#npPick .pkak{font-weight:700;padding:6px 12px;margin-left:6px}#npPick .pkakg{margin-left:auto;display:inline-flex;gap:2px;opacity:.45}#npPick .pkchips label:hover .pkakg{opacity:1}#npPick .pkakg i{font-style:normal;cursor:pointer;padding:0 3px;border-radius:5px;font-size:12px}#npPick .pkakg i:hover{background:#eef2f7}'; document.head.appendChild(st); }
   setTimeout(()=>{ const _ol = window.v50OpenList; if(typeof _ol!=='function' || _ol.__pk) return; const f = function(){ const r = _ol.apply(this, arguments); window.npOpenPick(); return r; }; f.__pk = 1; window.v50OpenList = f; }, 0);
   { const tb = document.querySelector('.toolbar'); if(tb && !$('npPickB')){ const b = document.createElement('button'); b.type = 'button'; b.id = 'npPickB'; tb.insertBefore(b, tb.firstChild); b.onclick = ()=>window.npOpenPick(); } }
-  const pkTx = () => { const b = $('npPickB'); if(b) b.textContent = '← ' + tr('Seçimi değiştir'); if(document.body.classList.contains('nppick')) pkRender(); };
+  const pkTx = () => { const b = $('npPickB'); if(b){ b.style.display = 'none'; b.textContent = '← ' + tr('Seçimi değiştir'); } if(document.body.classList.contains('nppick')) pkRender(); };
   pkTx(); { const _sl2 = setLang; setLang = function(){ const r = _sl2.apply(this, arguments); safe(pkTx); return r; }; }
   { const _sl = setLang; setLang = function(){ const r = _sl.apply(this, arguments); safe(()=>{ if(window.npFltUpd) window.npFltUpd(); }); safe(npKpiRender); return r; }; }
   { const st = document.createElement('style'); st.textContent = '#npKpi{margin:0 0 8px}#npKpi .krow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#npKpi .kh{font-size:13px;color:#64748b;margin-right:4px}#npKpi .kh b{color:#1d2733}'
@@ -11539,7 +11545,7 @@ i18nAdd({
       b.style.display = 'none'; /* 10.12. (Sedat): toplu Aktif / Pasif düğmesi kaldırıldı */ } }
   { const mb = document.createElement('div'); mb.id = 'npMainBar'; mb.className = 'npbar'; mb.style.cssText = 'position:fixed;bottom:0;right:0;left:0;margin:0;border-radius:0;z-index:40;display:none';
     mb.innerHTML = `<button type="button" class="npbb" data-npm="back">← ${esc(tr('Geri'))}</button><button type="button" class="npbb npbh" data-npm="home">⌂ ${esc(tr('Ana sayfa'))}</button>`;
-    const goBack = () => { if(document.body.classList.contains('nppick')){ const l = $('homeLink'); if(l) l.click(); } else if(window.npOpenPick) window.npOpenPick(); else { const l = $('homeLink'); if(l) l.click(); } };
+    const goBack = () => { if(document.body.classList.contains('nppick')){ const l = $('homeLink'); if(l) l.click(); } else { const l = $('homeLink'); if(l) l.click(); } };
     mb.addEventListener('click', e=>{ const t = e.target.closest('[data-npm]'); if(!t) return; e.preventDefault(); if(t.dataset.npm==='home'){ const l = $('homeLink'); if(l) l.click(); } else goBack(); });
     document.body.appendChild(mb);
     const vis = () => { const B = document.body.classList; return !B.contains('home') && !B.contains('locked') && !B.contains('subeonly') && !document.querySelector('.overlay.open') && !($('toolOv') && $('toolOv').classList.contains('open')); };
@@ -14377,6 +14383,10 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
   const wrapPick = () => { if(window.npOpenPick && !window.npOpenPick._pak){ const _p = window.npOpenPick; const f = async function(){ if(!(await ask())) return; return _p.apply(this, arguments); }; f._pak = 1; window.npOpenPick = f; } };
   wrapPick(); setTimeout(wrapPick, 1500);
   window.addEventListener('beforeunload', e=>{ if(n()){ e.preventDefault(); e.returnValue = ''; } });
+  /* ürün kartı kapanınca (Kaydet / Vazgeç) liste Müşteriler gibi sıfırlanır: Hepsi, aramalar temiz; son açılan ürün işaretli */
+  { const ov = document.getElementById('overlay'); let was = false; if(ov) new MutationObserver(()=>{ const o = ov.classList.contains('open'); if(was && !o && !document.body.classList.contains('home') && window.npListReset){ const last = window.__npLastId; setTimeout(()=>{ try{ window.npListReset(); if(last){ const tr = document.querySelector(`#tbody tr[data-id="${last}"]`); if(tr){ tr.classList.add('npLast'); tr.scrollIntoView({block:'center'}); } } }catch(_){} }, 30); } was = o; }).observe(ov, {attributes:true, attributeFilter:['class']}); }
+  { const _om = openModal; openModal = function(id){ window.__npLastId = id || null; return _om.apply(this, arguments); }; }
+  { const s2 = document.createElement('style'); s2.textContent = '#tbody tr.npLast td{background:#fff3c4!important}#tbody tr.npLast td:first-child{box-shadow:inset 4px 0 0 #f0a500}'; document.head.appendChild(s2); }
   /* render sonrası çubuğu güncel tut */
   const _r = render; render = function(){ const r = _r.apply(this, arguments); try{ bar(); }catch(_){} return r; };
 })();
