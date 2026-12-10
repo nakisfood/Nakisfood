@@ -14159,6 +14159,8 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Hazır şablon":
     if(kind==='pdf') setTimeout(()=>{ try{ $('prevFrame').contentWindow.print(); }catch(_){} }, 700); }
   function cxDlg(){ const groups = CXF(); if(!Array.isArray(DF._xtpl)) DF._xtpl = [];
     let sel = null; try{ sel = JSON.parse(localStorage.getItem('np_cx_cols')||'null'); }catch(_){} if(!Array.isArray(sel)) sel = CX_DEF.slice();
+    /* 10.12. (Sedat): iletişim personeli telefonları bir kez açılır (sonra kapatılırsa kapalı kalır) */
+    try{ if(!localStorage.getItem('np_cx_tel1')){ [['ilet','iletTel'],['ilet2','ilet2Tel']].forEach(([n,t])=>{ if(sel.includes(t)) return; const i = sel.indexOf(n); if(i>=0) sel.splice(i+1, 0, t); else sel.push(t); }); localStorage.setItem('np_cx_cols', JSON.stringify(sel)); localStorage.setItem('np_cx_tel1', '1'); } }catch(_){}
     const ov = document.createElement('div'); ov.className = 'npLxOv'; ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center';
     const draw = (tplId) => { const T0 = DF._xtpl;
       ov.innerHTML = `<div style="background:#fff;border-radius:14px;padding:18px 20px;width:min(760px,95vw);max-height:92vh;overflow:auto;box-shadow:0 16px 40px rgba(0,0,0,.3)"><div style="font-weight:800;font-size:17px;margin-bottom:10px">📄 ${esc(T('Müşteri listesi oluştur'))}</div>
