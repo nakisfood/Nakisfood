@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-11 17:30",
+  "tr": "iPhone: «Program güncellendi» penceresi ekrana sığıyor – notlar kendi içinde kayıyor, «Tamam» düğmesi hep görünür, sağ üstteki ✕ ile de kapanıyor.",
+  "de": "iPhone: Fenster «Programm wurde aktualisiert» passt auf den Bildschirm – Notizen scrollen in sich, «OK» ist immer sichtbar, Schließen auch mit ✕ oben rechts."
+ },
+ {
   "id": "2026-12-11 17:00",
   "tr": "Cep telefonu görünümü: ekranlar tam ekran, alt çubuk tek satır; Müşteriler listesi kart görünümünde (arama + «Filtreler» düğmesi), müşteri kartında etiketler üstte, Tur satırları alt alta. Raporlar kutularında başlık ve «Aşağıda daha kayıt var» şeridi donuk – arada satır görünmüyor.",
   "de": "Handy-Ansicht: Bildschirme im Vollbild, Fußleiste einzeilig; Kundenliste als Karten (Suche + «Filter»-Knopf), Kundenkarte mit Beschriftung oben, Tourenzeilen untereinander. Berichtskästen: Kopf und «Weitere Einträge unten» fest – keine Zeilen dazwischen sichtbar."

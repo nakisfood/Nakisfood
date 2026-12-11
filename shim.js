@@ -150,11 +150,12 @@
   function card(title, notes, btns) {
     if (open) return; open = true;
     const d = document.createElement('div'); d.id = 'npNewVer';
-    d.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2147483001;background:#fff;color:#1d2733;font:14px system-ui,sans-serif;padding:14px 16px;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.28);border-top:4px solid #1f6feb;width:min(520px,92vw)';
+    d.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2147483001;background:#fff;color:#1d2733;font:14px system-ui,sans-serif;padding:14px 16px;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.28);border-top:4px solid #1f6feb;width:min(520px,92vw);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;box-sizing:border-box';
     const L = de() ? 'de' : 'tr';
-    d.innerHTML = `<div style="font-weight:700;font-size:15px;margin-bottom:6px">${title}</div>`
-      + (notes.length ? `<ul style="margin:4px 0 10px 18px;padding:0;color:#374151">${notes.map(n => `<li style="margin:3px 0">${esc(n[L] || n.tr)} <span style="color:#9aa3ae;font-size:11px">${esc(n.id)}</span></li>`).join('')}</ul>` : '')
-      + `<div style="display:flex;gap:8px;justify-content:flex-end">${btns.map((b, i) => `<button data-i="${i}" style="border:0;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer;${b.main ? 'background:#1f6feb;color:#fff' : 'background:#eef2f7;color:#1d2733'}">${esc(b.t)}</button>`).join('')}</div>`;
+    /* 11.12.: telefonda uzun notlarda «Tamam» düğmesi ekran dışında kalıyordu – liste kendi içinde kayar, düğmeler hep görünür, ✕ ile de kapanır */
+    d.innerHTML = `<div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;flex:0 0 auto"><div style="font-weight:700;font-size:15px;flex:1">${title}</div><button data-i="${btns.findIndex(b => !b.main) >= 0 ? btns.findIndex(b => !b.main) : 0}" aria-label="x" style="border:0;background:#eef2f7;border-radius:8px;width:30px;height:30px;font-size:16px;line-height:1;cursor:pointer;flex:0 0 auto">✕</button></div>`
+      + (notes.length ? `<ul style="margin:4px 0 10px 18px;padding:0 4px 0 0;color:#374151;overflow:auto;flex:1 1 auto;min-height:0;-webkit-overflow-scrolling:touch">${notes.map(n => `<li style="margin:3px 0">${esc(n[L] || n.tr)} <span style="color:#9aa3ae;font-size:11px">${esc(n.id)}</span></li>`).join('')}</ul>` : '')
+      + `<div style="display:flex;gap:8px;justify-content:flex-end;flex:0 0 auto;padding-top:6px;border-top:1px solid #eef1f5">${btns.map((b, i) => `<button data-i="${i}" style="border:0;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer;${b.main ? 'background:#1f6feb;color:#fff' : 'background:#eef2f7;color:#1d2733'}">${esc(b.t)}</button>`).join('')}</div>`;
     d.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; const f = btns[+b.dataset.i].f; d.remove(); open = false; f && f(); });
     document.body.appendChild(d);
   }
