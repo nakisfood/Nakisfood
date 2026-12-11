@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-11 16:00",
+  "tr": "Özel kullanıcılar – afişler: eski gönderilmiş afişler bir kez silindi (asılları Afişler'de duruyor). «Klasörsüz» ve «Tüm dosyalar» kutularında 🗑 ile o gruptaki dosyalar silinebiliyor. Afişler'de klasör kartındaki 📤 ile klasördeki bütün afişler tek seferde özel kullanıcılara gönderiliyor.",
+  "de": "Spezielle Benutzer – Plakate: alte gesendete Plakate einmalig gelöscht (Originale bleiben unter Plakate). In «Ohne Ordner» und «Alle Dateien» lassen sich mit 🗑 die Dateien der Gruppe löschen. Unter Plakate sendet 📤 auf der Ordnerkarte alle Plakate des Ordners auf einmal an spezielle Benutzer."
+ },
+ {
   "id": "2026-12-11 19:00",
   "tr": "Hazır kataloglar: «Liste değişti – yeniden gönder» uyarısı artık sadece o kataloğun içeriği (ürünleri, gösterdiği fiyatlar, adlar…) gerçekten değiştiyse çıkıyor; katalogla ilgisi olmayan değişikliklerde uyarı kendiliğinden kalkıyor.",
   "de": "Fertige Kataloge: «Liste geändert – erneut senden» erscheint nur noch, wenn sich der Inhalt dieses Katalogs (Artikel, angezeigte Preise, Namen …) wirklich geändert hat; bei Änderungen ohne Bezug verschwindet der Hinweis automatisch."
