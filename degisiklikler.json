@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-11 14:30",
+  "tr": "Tur: her satırda 🗑 «Turdan çıkar» – sadece o günden ya da bugünden sonraki bütün günlerden çıkarılabilir. Müşteri kartına dokunulmaz; çıkarılanlar tur planı tekrar yüklenince geri gelmez.",
+  "de": "Tour: 🗑 «Aus der Tour entfernen» in jeder Zeile – nur an diesem Tag oder an allen kommenden Tagen. Die Kundenkarte bleibt unverändert; entfernte Zeilen kommen beim erneuten Laden des Tourenplans nicht zurück."
+ },
+ {
   "id": "2026-12-11 13:45",
   "tr": "Tur: müşterisi bulunamayan isimler tek listede (her isim bir kez) – tur ekranındaki «❓ Eşleşmeyen isimler» düğmesinden ve Raporlar'dan açılır. Bir kez müşteri seçip kaydedince o isim bütün günlerde ve haftalarda eşleşir.",
   "de": "Tour: Namen ohne Kundenzuordnung in einer Liste (jeder Name einmal) – über «❓ Nicht zugeordnete Namen» in der Tourenansicht und in den Berichten. Einmal Kunden wählen und speichern – gilt für alle Tage und Wochen."
