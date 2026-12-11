@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-11 13:00",
+  "tr": "Tur ekranı: müşteri eşleştirmesi artık 💾 Kaydet ile kaydediliyor, yanlışsa 🗑 ile siliniyor. Her tur satırının yanındaki ✎ ile ad, tur ve gün düzeltilebiliyor; düzeltilen ve manuel eklenen satırlar tur planı tekrar yüklenince kaybolmuyor.",
+  "de": "Tourenansicht: Kundenzuordnung wird jetzt mit 💾 Speichern gesichert und kann mit 🗑 gelöscht werden. Mit ✎ neben jeder Zeile lassen sich Name, Tour und Tag korrigieren; korrigierte und manuell hinzugefügte Zeilen bleiben beim erneuten Laden des Tourenplans erhalten."
+ },
+ {
   "id": "2026-12-11 12:00",
   "tr": "Tur ve Sipariş Takibi: dış piyasa ve dergah adlarının altında müşterinin CSB ve DATEV numarası görünüyor (tıklayınca müşteri kartı açılır). Eşleştirme önce Yorum (arama ismi), olmazsa Şirket adı ile; bulunamazsa sarı «❓» ile müşteri seçilir ve hatırlanır.",
   "de": "Touren- und Bestellverfolgung: Unter Kunden- und Dergah-Namen stehen CSB- und DATEV-Nummer (Klick öffnet die Kundenkarte). Zuordnung zuerst über Bemerkung (Suchname), sonst Firmenname; wenn nicht gefunden, mit gelbem «❓» Kunden wählen – wird gespeichert."
