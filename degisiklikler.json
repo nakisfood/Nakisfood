@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-11 17:00",
+  "tr": "Cep telefonu görünümü: ekranlar tam ekran, alt çubuk tek satır; Müşteriler listesi kart görünümünde (arama + «Filtreler» düğmesi), müşteri kartında etiketler üstte, Tur satırları alt alta. Raporlar kutularında başlık ve «Aşağıda daha kayıt var» şeridi donuk – arada satır görünmüyor.",
+  "de": "Handy-Ansicht: Bildschirme im Vollbild, Fußleiste einzeilig; Kundenliste als Karten (Suche + «Filter»-Knopf), Kundenkarte mit Beschriftung oben, Tourenzeilen untereinander. Berichtskästen: Kopf und «Weitere Einträge unten» fest – keine Zeilen dazwischen sichtbar."
+ },
+ {
   "id": "2026-12-11 16:00",
   "tr": "Raporlar paneli: «Bugün bakılacaklar» ve «Gruplara göre marj» ile «Tüm raporlar» kutuları eşit ve daha kısa yükseklikte; doldukça kendi içinde kayıyor, altta «▼ Aşağıda daha kayıt var» şeridi çıkıyor.",
   "de": "Berichts-Übersicht: «Heute zu prüfen», «Marge nach Gruppen» und die Kästen unter «Alle Berichte» haben gleiche, kürzere Höhe; bei mehr Inhalt scrollen sie in sich, unten erscheint «▼ Weitere Einträge unten»."

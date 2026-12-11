@@ -14715,21 +14715,122 @@ i18nAdd({"Adı:": "Name:", "Turdan çıkar": "Aus der Tour entfernen", "Müşter
 })();
 </script>
 <script type="text/x-np">
-/* 11.12. (Sedat): Raporlar paneli – «Bugün bakılacaklar» ve «Gruplara göre marj» kutuları aynı, daha kısa yükseklikte; kendi içinde kayar, altta «▼ Aşağıda daha kayıt var» */
+/* 11.12. (Sedat): Raporlar paneli – kutular eşit ve kısa; başlık üstte donuk, içerik kendi içinde kayar, «▼ Aşağıda daha kayıt var» kutunun altında donuk (arada satır görünmez) */
 (function(){
-  const st = document.createElement('style'); st.textContent = `.nkd-two{align-items:stretch}.nkd-two>.nkd-box{height:300px;max-height:300px;overflow:auto;position:relative;box-sizing:border-box;padding-top:0!important}
-    .nkd-two>.nkd-box>h4{position:sticky;top:0;z-index:7;background:#fff;margin:0 0 6px!important;padding:12px 0 8px!important}
-    .nkd-two>.nkd-box .npStk{max-height:none!important;overflow:visible!important}.nkd-two>.nkd-box thead{position:sticky;z-index:6;background:#fff}
-    .nkd-two>.nkd-box>.npMore{border-radius:0 0 10px 10px}
-    .nkd-all>.nkd-col{height:235px;max-height:235px;overflow:auto;position:relative;box-sizing:border-box;padding-top:0!important}.nkd-all>.nkd-col>.nkd-ch{position:sticky;top:0;z-index:7;background:#fff;padding-top:12px!important}.nkd-all>.nkd-col>.npMore{font-size:11.5px;padding:4px 0}`;
+  const st = document.createElement('style'); st.textContent = `.nkd-two{align-items:stretch}
+    .nkd-two>.nkd-box,.nkd-all>.nkd-col{display:flex!important;flex-direction:column;overflow:hidden!important;position:relative;box-sizing:border-box}
+    .nkd-two>.nkd-box{height:300px;max-height:300px}.nkd-all>.nkd-col{height:235px;max-height:235px}
+    .nkd-two>.nkd-box>h4,.nkd-all>.nkd-col>.nkd-ch{flex:0 0 auto}
+    .npBoxS{flex:1 1 auto;min-height:0;overflow:auto;position:relative}
+    .npBoxS .npStk{max-height:none!important;overflow:visible!important}
+    .npBoxS thead,.npBoxS .npStkH{position:sticky!important;top:0!important;z-index:6;background:#fff}
+    .npBoxS table{border-collapse:separate!important;border-spacing:0!important}.npBoxS thead tr>*{background:#f7f9fc!important}.npBoxS tbody td{border-bottom:1px solid #eef1f5}
+    .npBMore{flex:0 0 auto;display:none;text-align:center;padding:5px 0;font-size:12.5px;font-weight:800;color:#fff;background:var(--npc,#0F9E9E);border-radius:0 0 8px 8px;margin:0 -2px -2px;pointer-events:none}
+    .npBMore.on{display:block}.nkd-all>.nkd-col>.npBMore{font-size:11px;padding:3px 0}`;
   document.head.appendChild(st);
   const de = () => (typeof LANG!=='undefined' && LANG==='de'), txt = () => '▼ ' + (de() ? 'Weitere Einträge unten – scrollen' : 'Aşağıda daha kayıt var – kaydırın');
-  const upd = el => el.classList.toggle('npMoreOn', el.scrollHeight - el.scrollTop - el.clientHeight > 20);
-  const fix = () => document.querySelectorAll('.nkd-two>.nkd-box, .nkd-all>.nkd-col').forEach(el=>{ let m = el.querySelector(':scope > .npMore'); if(!m){ m = document.createElement('div'); m.className = 'npMore'; el.appendChild(m); } if(m.textContent!==txt()) m.textContent = txt(); if(el.lastElementChild!==m) el.appendChild(m);
-    if(!el._npk){ el._npk = 1; el.addEventListener('scroll', ()=>upd(el), {passive:true}); } const h = el.querySelector(':scope > h4'), th = el.querySelector('thead'); if(h && th){ const v = (h.offsetHeight + 6) + 'px'; if(th.style.top!==v){ th.style.setProperty('top', v, 'important'); th.style.background = '#fff'; } } upd(el); });
-  let t = null; new MutationObserver(()=>{ if(t) return; t = setTimeout(()=>{ t = null; try{ fix(); }catch(_){} }, 150); }).observe(document.body, {childList:true, subtree:true});
+  const fix = () => document.querySelectorAll('.nkd-two>.nkd-box, .nkd-all>.nkd-col').forEach(el=>{
+    const head = el.querySelector(':scope > h4, :scope > .nkd-ch'); let sc = el.querySelector(':scope > .npBoxS'), m = el.querySelector(':scope > .npBMore');
+    if(!sc){ sc = document.createElement('div'); sc.className = 'npBoxS'; el.appendChild(sc); }
+    [...el.children].forEach(c=>{ if(c!==head && c!==sc && c!==m && !c.classList.contains('npMore')) sc.appendChild(c); });
+    el.querySelectorAll('.npMore').forEach(x=>x.remove()); el.querySelectorAll('.npMoreOn').forEach(x=>x.classList.remove('npMoreOn')); if(el.classList.contains('npMoreOn')) el.classList.remove('npMoreOn');
+    sc.querySelectorAll('*').forEach(x=>{ const cs = getComputedStyle(x); if(/auto|scroll/.test(cs.overflowY) || cs.maxHeight!=='none'){ x.style.setProperty('overflow','visible','important'); x.style.setProperty('max-height','none','important'); } });
+    if(!m){ m = document.createElement('div'); m.className = 'npBMore'; } if(el.lastElementChild!==m) el.appendChild(m); if(m.textContent!==txt()) m.textContent = txt();
+    const upd = () => m.classList.toggle('on', sc.scrollHeight - sc.scrollTop - sc.clientHeight > 6);
+    if(!sc._npk){ sc._npk = 1; sc.addEventListener('scroll', upd, {passive:true}); } upd(); });
+  let t = null; new MutationObserver(()=>{ if(t) return; t = setTimeout(()=>{ t = null; try{ fix(); }catch(_){} }, 120); }).observe(document.body, {childList:true, subtree:true});
+})();
+</script>
+<script type="text/x-np">
+/* 11.12. (Sedat): cep telefonu görünümü – ekranlar tam ekran, alt çubuk tek satır, Müşteriler listesi kart görünümünde, müşteri kartında etiket üstte */
+(function(){
+  const MQ = '(max-width: 760px)';
+  const st = document.createElement('style'); st.textContent = `@media ${MQ}{
+    #toolOv{padding:0!important;align-items:stretch!important}
+    #toolModal{width:100%!important;max-width:100%!important;height:100%!important;max-height:100%!important;border-radius:0!important;margin:0!important;box-sizing:border-box}
+    #toolOv .mhead{padding:8px 10px!important}#toolTtl{font-size:17px!important}
+    #toolBody{padding:8px 10px!important;font-size:14px}
+    #toolBody button,#toolBody select,#toolBody input,#toolBody textarea{font-size:14px}
+    #toolBody .tbar{gap:6px!important}
+    #toolFoot{flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px!important;padding:6px 8px!important;justify-content:flex-start!important;-webkit-overflow-scrolling:touch}
+    #toolFoot .npxg,#toolFoot .npctr{flex-wrap:nowrap!important;gap:6px!important;margin:0!important}
+    #toolFoot button{font-size:13px!important;padding:7px 11px!important;white-space:nowrap!important;min-height:0!important;flex:0 0 auto!important;width:auto!important;min-width:0!important}
+    #toolFoot .npcol{display:none!important}
+    .npMore{font-size:11px!important;padding:3px 0!important}
+    /* Müşteriler: üst filtreler */
+    #toolBody .cuTop{gap:6px!important}#toolBody .cuTop>*{max-width:100%}
+    #toolBody .cuSeg button{padding:6px 9px!important;font-size:13px!important}
+    #toolBody .cuTop select,#toolBody .cuTop input[type=search],#toolBody .cuTop input[data-cfq]{width:100%!important;min-width:0!important;flex:1 1 100%!important}
+    #toolBody .cuTop .cuBtn,#toolBody .cuTop button:not(.cuSeg button){padding:6px 10px!important;font-size:13px!important}
+    /* Müşteriler listesi: kart görünümü */
+    #toolBody .cuWrap{overflow-x:hidden!important}
+    #toolBody table.cuTL{display:block!important;width:100%!important;table-layout:auto!important;border:0!important;min-width:0!important}
+    #toolBody table.cuTL thead{display:none!important}
+    #toolBody table.cuTL tbody{display:block!important;width:100%!important}
+    #toolBody table.cuTL tr{display:grid!important;grid-template-columns:1fr 1fr;gap:3px 10px;padding:10px 10px 9px!important;border:1px solid #e3e7ee;border-radius:12px;margin:0 0 8px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    #toolBody table.cuTL td{display:block!important;padding:0!important;border:0!important;width:auto!important;max-width:none!important;text-align:left!important;font-size:13px;white-space:normal!important;overflow:visible!important;min-width:0;word-break:break-word}
+    #toolBody table.cuTL td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;color:#8a94a3;font-weight:600;line-height:1.2}
+    #toolBody table.cuTL td.m-x{display:none!important}
+    #toolBody table.cuTL td.m-act{order:1;grid-column:2;justify-self:end;display:flex!important;gap:6px}
+    #toolBody table.cuTL td.m-dur{order:0;grid-column:1;grid-row:1}
+    #toolBody table.cuTL td.m-act{grid-row:1}
+    #toolBody table.cuTL td.m-sirket{order:2;grid-column:1/-1;font-size:15.5px;font-weight:800;margin-top:2px}
+    #toolBody table.cuTL td.m-yorum{order:3;grid-column:1/-1}
+    #toolBody table.cuTL td.m-no{order:4}#toolBody table.cuTL td.m-csb{order:5}
+    #toolBody table.cuTL td.m-bolge{order:6}#toolBody table.cuTL td.m-sehir{order:7}
+    #toolBody table.cuTL td.m-ilet{order:8;grid-column:1/-1}#toolBody table.cuTL td.m-tel{order:9}
+    #toolBody table.cuTL td.m-fiyat{order:10}#toolBody table.cuTL td.m-tur{order:11}#toolBody table.cuTL td.m-ulke{order:12}
+    #toolBody table.cuTL td.m-eksik{order:20;grid-column:1/-1;margin-top:3px}#toolBody table.cuTL td.m-eksik .cuEk{font-size:10.5px!important;padding:0 5px!important;margin:1px 2px 0 0!important;display:inline-block}
+    #toolBody table.cuTL td.m-other{order:15}
+    #toolBody table.cuTL tr.npMob0{display:none!important}
+    #toolBody table.cuTL tr{grid-template-columns:repeat(6,1fr)!important}
+    #toolBody table.cuTL td{grid-column:span 3}#toolBody table.cuTL td.m-dur{grid-column:1/4!important}#toolBody table.cuTL td.m-act{grid-column:4/7!important}
+    #toolBody table.cuTL td.m-sirket,#toolBody table.cuTL td.m-yorum,#toolBody table.cuTL td.m-ilet,#toolBody table.cuTL td.m-eksik{grid-column:1/-1!important}
+    #toolBody table.cuTL td.m-fiyat,#toolBody table.cuTL td.m-tur,#toolBody table.cuTL td.m-ulke{grid-column:span 2!important}
+    #toolBody .cuTop.npMobC>:not([data-cfq]):not(.npMobT):not([data-ca="new"]){display:none!important}
+    #toolBody .cuTop>[data-cfq]{order:-3}#toolBody .cuTop>.npMobT{order:-2;font-weight:800}#toolBody .cuTop>[data-ca="new"]{order:-1;margin-left:auto}
+    #toolBody .cuTop>.npMobT.on{background:#fff3c4!important;border-color:#f0c060!important;color:#7a4a00!important}
+    /* müşteri kartı: etiket üstte, alan altta */
+    #toolBody .cuR{display:block!important;margin-bottom:8px!important}#toolBody .cuR>label{display:block!important;width:auto!important;margin:0 0 3px!important;font-size:12.5px!important}
+    #toolBody .cuR input,#toolBody .cuR select,#toolBody .cuR textarea{width:100%!important;max-width:100%!important;box-sizing:border-box}
+    #toolBody .cuGr{display:block!important}
+    /* Tur: satırlar telefon kartı gibi alt alta */
+    #toolBody table.tut{display:block!important;width:100%!important}
+    #toolBody table.tut thead{display:none!important}#toolBody table.tut tbody{display:block!important}
+    #toolBody table.tut tr{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 2px;border-bottom:1px solid #e3e7ee}
+    #toolBody table.tut tr.nd{border-top:3px solid #c9d3e0;margin-top:4px}
+    #toolBody table.tut td{display:block!important;padding:0!important;border:0!important;min-width:0}
+    #toolBody table.tut td:empty,#toolBody table.tut td.tusep{display:none!important}
+    #toolBody table.tut td.gd{flex:1 1 100%;display:flex!important;align-items:center;gap:8px;flex-wrap:wrap}#toolBody table.tut td.gd small{display:inline!important}
+    #toolBody table.tut td.gd:has(> span[style*="display:none"]){display:none!important}
+    #toolBody table.tut td:nth-child(6n+2){flex:1 1 100%;font-size:14.5px}
+    #toolBody table.tut,#toolBody table.tut tbody,#toolBody table.tut tr{max-width:100%!important;box-sizing:border-box;min-width:0!important}#toolBody table.tut td{max-width:100%}
+    #toolBody table.tut td:nth-child(6n+5){flex:1 1 100%;width:100%}#toolBody table.tut td:nth-child(6n+5):has(input:disabled){display:none!important}#toolBody table.tut td:nth-child(6n+6):not(.tusep):empty{display:none!important}#toolBody table.tut td:nth-child(6n+5) input{width:100%!important;min-width:0!important}
+    #toolBody .tus{flex-wrap:wrap}
+    #toolBody .tuk{grid-template-columns:repeat(3,1fr)!important;gap:6px!important}#toolBody .tuk div{padding:6px 8px!important;font-size:11px!important}#toolBody .tuk b{font-size:16px!important}
+    /* genel: geniş tablolar kendi içinde yana kayar */
+    #toolBody .tablewrap,#toolBody div:has(> table:not(.cuTL)){overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+  }`; document.head.appendChild(st);
+  const MAP = [[/^durum/i,'m-dur'],[/müşteri no|kundennr/i,'m-no'],[/alacakl|kreditor|csb/i,'m-csb'],[/^şirket|^firma/i,'m-sirket'],[/^yorum|bemerkung|suchname/i,'m-yorum'],[/^tür$|^typ$/i,'m-tur'],[/^bölge|^region/i,'m-bolge'],[/^şehir|^ort$/i,'m-sehir'],[/^ülke|^land$/i,'m-ulke'],[/^telefon$/i,'m-tel'],[/iletişim|ansprech/i,'m-ilet'],[/fiyat|preis/i,'m-fiyat'],[/^eksik|^fehlt/i,'m-eksik']];
+  const LAB = {'m-no':'DATEV','m-csb':'CSB','m-yorum':null,'m-bolge':null,'m-sehir':null,'m-tel':null,'m-ilet':null,'m-fiyat':null,'m-tur':null,'m-ulke':null};
+  function mark(){ if(!matchMedia(MQ).matches) return; document.querySelectorAll('#toolBody table.cuTL').forEach(t=>{ const hr = t.tHead && t.tHead.rows[0]; if(!hr) return; const H = [...hr.cells].map(c=>c.textContent.replace(/[▾▴▲▼]/g,'').trim());
+      const cls = H.map((h,i)=>{ if(i===0 && !h) return 'm-act'; const m = MAP.find(([re])=>re.test(h)); return m ? m[1] : 'm-other'; });
+      [...(t.tBodies[0]?.rows||[])].forEach(r=>{ if(r._npm===r.cells.length + ':' + r.textContent.length) return; r._npm = r.cells.length + ':' + r.textContent.length; if(r.cells.length!==H.length){ r.classList.toggle('npMob0', !r.textContent.trim()); return; }
+        [...r.cells].forEach((c,i)=>{ const k = cls[i]; c.classList.add(k); const emp = !c.textContent.trim() && !c.querySelector('button,input,select,img,.cuAk'); c.classList.toggle('m-x', emp);
+          if(k!=='m-act' && k!=='m-dur' && k!=='m-sirket' && k!=='m-eksik'){ const l = k in LAB && LAB[k] ? LAB[k] : H[i]; if(c.dataset.l!==l) c.dataset.l = l; } }); }); }); }
+  /* Müşteriler üst kısmı: telefonda arama kutusu + «Filtreler» düğmesi; diğerleri düğmeye basınca açılır */
+  let fOpen = false;
+  function flt(){ const top = document.querySelector('#toolBody .cuTop'); if(!top) return; const mob = matchMedia(MQ).matches; let b = top.querySelector(':scope > .npMobT');
+    if(!mob){ if(b) b.remove(); top.classList.remove('npMobC'); return; }
+    const segOn = [...top.querySelectorAll('.cuSeg button.on')].some(x=>(x.dataset.cf==='tur' && x.dataset.v) || (x.dataset.cf==='akt' && x.dataset.v!=='hepsi')), selOn = [...top.querySelectorAll('select')].filter(x=>x.value).length, n = (segOn ? 1 : 0) + selOn;
+    if(!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'npMobT'; b.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); fOpen = !fOpen; flt(); }, true); top.appendChild(b); }
+    const de = (typeof LANG!=='undefined' && LANG==='de'), t = (fOpen ? '▴ ' : '▾ ') + (de ? 'Filter' : 'Filtreler') + (n ? ' (' + n + ')' : ''); if(b.textContent!==t) b.textContent = t; b.classList.toggle('on', n>0);
+    const was = top.classList.contains('npMobC'); top.classList.toggle('npMobC', !fOpen); if(was!==!fOpen || !top._npf){ top._npf = 1; setTimeout(()=>window.dispatchEvent(new Event('resize')), 30); } }
+  let tm = null; new MutationObserver(()=>{ if(tm) return; tm = setTimeout(()=>{ tm = null; try{ mark(); }catch(_){} try{ flt(); }catch(_){} }, 60); }).observe(document.body, {childList:true, subtree:true});
+  window.addEventListener('resize', ()=>setTimeout(mark, 100));
 })();
 </script>
 </body>
+
 
 </html>
