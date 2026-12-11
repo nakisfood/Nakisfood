@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-11 18:30",
+  "tr": "Hazır kataloglar: «Liste değişti – yeniden gönder»e basınca önce ne değiştiği gösteriliyor (eklenen / çıkarılan ürün, değişen fiyat ve ad: gönderilen → şimdi), sonra «Yeniden gönder». «Gönderildi» yanındaki 🕘 «Ne değişti?» son gönderimde neyin değiştiğini gösterir.",
+  "de": "Fertige Kataloge: Bei «Liste geändert – erneut senden» wird zuerst angezeigt, was sich geändert hat (Artikel hinzugefügt / entfernt, geänderte Preise und Namen: gesendet → jetzt), dann «Erneut senden». 🕘 «Was hat sich geändert?» neben «Gesendet» zeigt die Änderungen der letzten Sendung."
+ },
+ {
   "id": "2026-12-11 17:45",
   "tr": "Güncelleme notları artık birkaç sayfada: her pencerede en fazla 2 not, «Devam ›» ile sonraki, en sonda «Tamam». ✕ hepsini kapatır.",
   "de": "Update-Hinweise jetzt in mehreren Schritten: höchstens 2 pro Fenster, «Weiter ›» zum nächsten, am Ende «OK». ✕ schließt alles."
