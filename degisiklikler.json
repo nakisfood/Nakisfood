@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-11 11:00",
+  "tr": "Müşteriler: M-01 … M-07 müşterilerinde kartın üstündeki Telefon silindi (Telefon 1 / 2'ye dokunulmadı). Telefon numaralarındaki çift ülke kodu (+4949) +49 olarak düzeltildi. Müşteri listesinde üstteki filtreler ve sütun başlıkları sabit kalıyor, sadece liste kayıyor.",
+  "de": "Kunden: Bei Kunden M-01 … M-07 wurde das Feld Telefon oben auf der Karte geleert (Telefon 1 / 2 unverändert). Doppelte Ländervorwahl (+4949) in Telefonnummern zu +49 korrigiert. In der Kundenliste bleiben Filter und Spaltenköpfe fest, nur die Liste scrollt."
+ },
+ {
   "id": "2026-12-11 01:30",
   "tr": "İndirme kontrolü: Hazır kataloglar ve iade faturalarında Excel/Word/resim dosyaları artık doğru uzantıyla iniyor (önceden sadece PDF uzantı alıyordu).",
   "de": "Download-Prüfung: In Fertigen Katalogen und Retourenrechnungen werden Excel-/Word-/Bilddateien jetzt mit der richtigen Endung gespeichert (vorher nur PDF)."

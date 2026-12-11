@@ -13904,6 +13904,20 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Müşteri şablo
   function telMove(){ if(DF._telMove) return; const now = new Date().toISOString(); let n = 0;
     CL.forEach(c=>{ if(c.tur!=='M') return; const t = tm(c.tel); if(!t || tm(c.iletTel)) return; const o = {...c}; c.iletTel = t; c.tel = ''; c.updated = now; logDiff(o, c, null, T('Telefon → Telefon 1 (iletişim personeli 1) taşındı')); n++; });
     DF._telMove = now; save(); if(n){ try{ ssToastSafe('✔ ' + n + ' ' + T('müşteride telefon, Telefon 1\'e (iletişim personeli 1) taşındı')); }catch(_){} } }
+  /* 11.12. (Sedat): M-01 … M-07 müşterilerinde (aktif + pasif) kartın üstündeki Telefon bir kez silinir. Telefon 1 / Telefon 2 ve diğer hiçbir alana dokunulmaz */
+  function telDelM(){ if(DF._telDelM) return; const now = new Date().toISOString(); let n = 0;
+    CL.forEach(c=>{ if(c.tur!=='M' || !/^M-0[1-7]/i.test(tm(c.bolge))) return; if(!tm(c.tel)) return; const o = {...c}; c.tel = ''; c.updated = now; logDiff(o, c, null, T('Telefon silindi (M-01 … M-07)')); n++; });
+    DF._telDelM = now; save(); if(n){ try{ ssToastSafe('✔ ' + n + ' ' + T('müşteride Telefon silindi (M-01 … M-07)')); }catch(_){} } }
+  /* 11.12. (Sedat): telefon numaralarında iki kez yazılmış ülke kodu (+4949 / 004949) bir kez düzeltilir → +49 */
+  function fix4949(v){ const t = String(v||''), dg = x => x.replace(/\D/g,''); let m, r = null;
+    /* A) iki ayrı ön ek: +49 +49 / 0049 0049 / +49 0049  B) +49 49 (49 ayrı yazılmış)  C) bitişik +4949 / 004949 / 4949 → sadece kalan kısım cep numarasıysa (015/016/017, 10–11 hane) ya da 0 ile başlıyorsa (yerel numaralarda Ostfriesland 049xx alan kodlarıyla karışmasın) */
+    if((m = /^\s*(?:\+|00)\s*49[\s\-\/]*(?:\+|00)\s*49[\s\-\/]*/.exec(t))) r = t.slice(m[0].length);
+    else if((m = /^\s*(?:\+|00)\s*49[\s\-\/]+49[\s\-\/]+/.exec(t))) r = t.slice(m[0].length);
+    else if((m = /^\s*(?:(?:\+|00)\s*)?4949[\s\-\/]*/.exec(t))){ const rest = t.slice(m[0].length), d = dg(rest); if(/^0/.test(d) || (/^1[5-7]/.test(d) && d.length >= 10 && d.length <= 11)) r = rest; }
+    if(r == null) return t; r = r.replace(/^\s*\(0\)\s*/, '').replace(/^0+/, ''); return dg(r).length >= 5 ? '+49 ' + r.trim() : t; }
+  function tel4949(){ if(DF._tel4949) return; const now = new Date().toISOString(); let n = 0, k = 0;
+    CL.forEach(c=>{ const o = {...c}; let ch = 0; ['tel','mobil','fax','iletTel','ilet2Tel'].forEach(f=>{ if(!tm(c[f])) return; const nv = fix4949(c[f]); if(nv !== c[f]){ c[f] = nv; ch++; } }); if(ch){ c.updated = now; logDiff(o, c, null, T('Telefon: çift ülke kodu (4949) düzeltildi')); n++; k += ch; } });
+    DF._tel4949 = now; save(); if(n){ try{ ssToastSafe('✔ ' + k + ' ' + T('numarada çift ülke kodu (4949) düzeltildi')); }catch(_){} } }
   /* 10.12. (Sedat): yeni müşteri – Ihsan Yakup Kocer (CSB 13114, DATEV 10640), bir kez eklenir */
   function addKocer(){ if(DF._add13114) return; const now = new Date().toISOString();
     if(!CL.some(c=>tm(c.csb)==='13114' || (c.tur==='M' && tm(c.no)==='10640'))){
@@ -13992,6 +14006,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Müşteri şablo
   /* 10.12. (Sedat): liste alt çubuğa kadar uzar (altta boşluk kalmaz) */
   function cuFit(){ requestAnimationFrame(()=>{ try{ const w = $('toolBody').querySelector('.cuWrap'), f = $('toolFoot'); if(!w) return; const fr = f && f.offsetParent ? f.getBoundingClientRect() : null, bot = fr && fr.height && fr.top < innerHeight ? fr.top : innerHeight;
       const r = w.getBoundingClientRect(), k = r.height ? w.offsetHeight / r.height : 1, h = (bot - r.top - 6) * k; if(h > 200) w.style.maxHeight = h + 'px';
+      /* 11.12. (Sedat): üst kısım (filtreler + başlık) sabit kalsın – sadece liste kayar; dış alan kaymaz */ const tb = $('toolBody'); if(tb && h > 200){ const ex = tb.scrollHeight - tb.clientHeight; if(ex > 0){ const h2 = h - ex * 1 - 2; if(h2 > 200) w.style.maxHeight = h2 + 'px'; } tb.scrollTop = 0; }
       const mo = () => w.classList.toggle('cuHasMore', w.scrollTop + w.clientHeight < w.scrollHeight - 40); if(!w._mo){ w._mo = 1; w.addEventListener('scroll', mo, {passive:true}); } mo(); }catch(_){} }); }
   window.addEventListener('resize', ()=>{ if(CU.view==='list') cuFit(); });
 
@@ -14294,6 +14309,8 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Müşteri şablo
     try{ temsAuto(); }catch(_){}
     try{ telMove(); }catch(_){}
     try{ addKocer(); }catch(_){}
+    try{ telDelM(); }catch(_){}
+    try{ tel4949(); }catch(_){}
     try{ if(!DF._eksSet1){ DF._eksSec = EK_DEF.slice(); DF._eksSet1 = new Date().toISOString(); save(); _ekSig = null; ekApply(); } }catch(_){}
     if(o && o.eks!=null){ CU.f = {q:'', tur:'', akt:'hepsi', bolge:'', eks:o.eks, fiy:''}; CU.cf = {}; }
     CU.view = view==='new' ? 'card' : (view==='card' ? 'card' : view==='log' ? 'log' : view==='tpl' ? 'ltlist' : 'list'); CU.dirty = false; CU.imp = null; CU.akp = {}; CU.f.bolge = ''; CU.f.fiy = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; if(!(o && o.eks!=null)){ CU.cf = {}; CU.f.q = ''; CU.f.eks = ''; CU.keep = new Set(); } CU.ltSel = ''; CU.ltFn = null;
