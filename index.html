@@ -6230,9 +6230,9 @@ function ofItems(){
     const xs = OF.ord.filter(k=>k.startsWith('x_')); OF.extra.forEach(x=>{ if(!xs.includes('x_'+x.id)) xs.push('x_'+x.id); });
     OF.ord = [...ps.filter(p=>idx.has(p.id)).sort((a,b)=>idx.get(a.id)-idx.get(b.id)), ...restS].map(p=>p.id).concat(xs); }
   return OF.ord.map(k=>{ if(k.startsWith('x_')){ const x = OF.extra.find(e=>'x_'+e.id===k); return {key:k, p:null, it:x}; }
-    let p = products.find(x=>x.id===k); if(p && OF.frozen && OF.pSnap && OF.pSnap[k]) p = Object.assign({}, p, OF.pSnap[k]); return {key:k, p, it:OF.it[k] || (OF.it[k] = {})}; });
+    let p = products.find(x=>x.id===k); if(p && (OF.frozen || OF.kamp || OF.id) && OF.pSnap && OF.pSnap[k]) p = Object.assign({}, p, OF.pSnap[k]); return {key:k, p, it:OF.it[k] || (OF.it[k] = {})}; });
 }
-const ofItem = k => ofItems().find(I=>I.key===k) || (()=>{ const p = products.find(x=>x.id===k); return p ? {key:k, p, it:OF.it[k] || (OF.it[k] = {})} : null; })();
+const ofItem = k => ofItems().find(I=>I.key===k) || (()=>{ let p = products.find(x=>x.id===k); if(p && (OF.frozen || OF.kamp || OF.id) && OF.pSnap && OF.pSnap[k]) p = Object.assign({}, p, OF.pSnap[k]); return p ? {key:k, p, it:OF.it[k] || (OF.it[k] = {})} : null; })();
 // alış + % için baz: teklifte seçilen alış türü (Maliyetli Alış / Alış fiyatı; alış boşsa maliyetli alış)
 const ofABase = p => (OF && OF.aBase==='alis') ? (num(p.alis) ?? num(p.maliyet)) : num(p.maliyet);
 const ofALab = () => (OF && OF.aBase==='alis') ? tr('Alış fiyatı') : tr('Maliyetli Alış');
@@ -6260,7 +6260,8 @@ const ofSnap = () => ({pv2:true, id:OF.id||uid(), no:OF.no, tarih:OF.tarih, gece
   lvs:[...OF.lvs], baseLv:OF.baseLv, aBase:OF.aBase||'maliyet', vat:OF.vat, cols:{...OF.cols}, opt:{...OF.opt}, see:{...OF.see}, baslik:OF.baslik, giris:OF.giris, odeme:OF.odeme, teslim:OF.teslim, notlar:OF.notlar, kapanis:OF.kapanis,
   du:me?.u||'', updated:new Date().toISOString(), pSnap:ofPSnap()});
 /* 25.11.: kaydedilen teklif «dondurulur»: ürün bilgileri (fiyatlar, maliyet…) kaydedildiği andaki gibi kalır; Düzenle = güncel bilgiler */
-function ofPSnap(){ if(OF.frozen && OF.pSnap) return OF.pSnap; const P = {}; [...OF.sel].forEach(id=>{ const p = products.find(x=>x.id===id); if(p){ const c = Object.assign({}, p); delete c.img; P[id] = JSON.parse(JSON.stringify(c)); } }); return P; }
+/* 11.12. (Sedat): kampanyalar da dondurulur – kayıtlı ürün bilgisi (fiyat, koli içi, maliyet…) sonradan ürün listesinde değişse de kampanyada değişmez; kampanyaya sonradan eklenen ürün eklendiği andaki haliyle kaydedilir */
+function ofPSnap(){ const keep = (OF.frozen || OF.kamp || OF.id) && OF.pSnap ? OF.pSnap : null, P = {}; [...OF.sel].forEach(id=>{ if(keep && keep[id]){ P[id] = keep[id]; return; } const p = products.find(x=>x.id===id); if(p){ const c = Object.assign({}, p); delete c.img; P[id] = JSON.parse(JSON.stringify(c)); } }); return P; }
 function ofFrozenUi(){ const tb = $('toolBody'); if(!tb) return; const on = !!(OF && OF.frozen && !OF.kamp && OF.pSnap); tb.classList.toggle('offz', on); const old = tb.querySelector('.ofzb'); if(old) old.remove(); if(!on) return;
   const t = teklifler.find(x=>x.id===OF.id), d = document.createElement('div'); d.className = 'tbar ofzb'; d.style.cssText = 'background:#eef6ff;border:1px solid #cfe0f4;border-radius:10px;padding:8px 12px;gap:10px;margin-bottom:8px';
   d.innerHTML = `🔒 <b>${esc(tr('Kaydedilen teklif'))}</b> <span class="na">${t && t.updated ? esc(new Date(t.updated).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})) + ' · ' : ''}${esc(tr('fiyatlar kaydedildiği andaki gibi'))}</span><span class="grow"></span>${window.NP_RO ? '' : `<button data-ta="ofedit">✏ ${esc(tr('Düzenle'))}</button><button data-ta="del" style="color:#c62828">🗑 ${esc(tr('Sil'))}</button>`}`;
@@ -6271,7 +6272,7 @@ function ofSave(quiet){
   if(!quiet && !String(OF.cust.ad||'').trim() && !confirm(tr('Müşteri adı boş. Yine de kaydedilsin mi?'))) return;
   const s = ofSnap(); const i = teklifler.findIndex(t=>t.id===s.id);
   if(i>=0) teklifler[i] = Object.assign({}, teklifler[i], s); else { s.created = s.updated; s.durum = 'taslak'; teklifler.push(s); }
-  OF.id = s.id; OF.dirty = false; saveOfCfg();
+  OF.id = s.id; OF.pSnap = s.pSnap; OF.dirty = false; saveOfCfg();   /* 11.12. (Sedat): «Düzenle»de de ürün bilgileri kaydedildiği andaki gibi kalır */
   if(persistOff()){ TOOL.render(); if(quiet){ try{ ssToastSafe('✔ ' + tr('Teklif kaydedildi') + ': ' + s.no); }catch(_){} } else alert(tr('Teklif kaydedildi') + ': ' + s.no); }
 }
 function ofLoad(id){ const t = teklifler.find(x=>x.id===id); if(!t) return; ofNew();
@@ -6677,7 +6678,7 @@ const kampList = () => { try{ const v = JSON.parse(localStorage.getItem(KEY_KAMP
 const kampPut = L => { try{ localStorage.setItem(KEY_KAMPS, JSON.stringify(L)); return true; }catch(e){ alert(tr('Kaydedilemedi.')); return false; } };
 function kampSaveList(){ const L = kampList(), d = ofSnap(); d.kamp = true; d.id = OF.id || uid(); d.view = 'taslak'; delete d.cust; d.by = (me && me.u) || '';
   const i = L.findIndex(x=>x.id===d.id); if(i>=0) L[i] = Object.assign({}, L[i], d); else { d.created = d.updated; L.push(d); }
-  if(kampPut(L)){ OF.id = d.id; OF.dirty = false; kampStore(); return true; } return false; }
+  if(kampPut(L)){ OF.id = d.id; OF.pSnap = d.pSnap; OF.dirty = false; kampStore(); return true; } return false; }
 function kampOpenSaved(id){ const c = kampList().find(x=>x.id===id); if(!c) return; kampFrom(JSON.parse(JSON.stringify(c))); OF.id = c.id; OF.view = 'taslak'; kampStore(); }
 function kampDel(id){ const c = kampList().find(x=>x.id===id); if(!c) return; if(!confirm(tr('Bu kampanya silinsin mi?') + '\n' + (c.baslik||''))) return;
   kampPut(kampList().filter(x=>x.id!==id)); if(OF && OF.kamp && OF.id===id){ OF.id = null; OF.dirty = true; kampStore(); } }
@@ -6739,7 +6740,7 @@ function npAfisOpts(src, go){ let ov = $('kafOv'); if(!ov){ ov = document.create
   ov.onchange = e=>{ const t = e.target; if(t.dataset.kaf){ KAF[t.dataset.kaf] = t.checked; npAfisOpts(src, go); } else if(t.dataset.kafl!=null){ KAF.oldLv = t.value; } else if(t.dataset.kafm!=null){ KAF.mainLv = t.value; KAF.vat = t.value==='son' ? 'brut' : 'net'; npAfisOpts(src, go); } else if(t.dataset.kafs!=null){ KAF.sort = t.value; } else if(t.dataset.kafv!=null){ KAF.vat = t.checked ? 'brut' : 'net'; } };
   ov.oninput = e=>{ if(e.target.dataset.kaft!=null) KAF.title = e.target.value; };
   ov.onclick = e=>{ if(e.target.closest('[data-kafx]') || e.target===ov){ ov.classList.remove('open'); return; } if(e.target.closest('[data-kafgo]')){
-      if(!src.fixed && !KAF.mainLv) return alert(tr('Afiş fiyatı seçin.')); if((KAF.old || KAF.disc) && !KAF.oldLv) return alert(tr('Eski fiyat için bir fiyat seçin.')); ov.classList.remove('open'); go(); } }; }
+      if(!src.fixed && !KAF.mainLv) return alert(tr('Afiş fiyatı seçin.')); /* 11.12. (Sedat): eski fiyat seçilmediyse uyarı yok – afiş eski fiyat / rozet olmadan çıkar */ ov.classList.remove('open'); go(); } }; }
 /* 24.11.: afiş müşteriye gider → varsayılan başlıkta iç fiyat adları (Vakıf, Market, toptan, özel…) yazmaz */
 function npAfisCleanTitle(t){ let s = String(t||''); const names = NPLV().map(i=>String(lvName(i)||'').trim()).concat(['Müşteriye Özel Fiyat','Müşteriye Özel','Son Satış']).filter(n=>n.length>1);
   names.forEach(n=>{ const re = new RegExp('(^|[\\s\\-–_/(),.:])' + n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/[ıiİI]/g,'[ıiİI]').replace(/[şsŞS]/g,'[şsŞS]').replace(/[üuÜU]/g,'[üuÜU]').replace(/[öoÖO]/g,'[öoÖO]').replace(/[çcÇC]/g,'[çcÇC]').replace(/[ğgĞG]/g,'[ğgĞG]') + '(?=$|[\\s\\-–_/(),.:])', 'gi'); s = s.replace(re, '$1'); });
