@@ -11063,7 +11063,7 @@ i18nAdd({
   /* 03.12.: kullanıcı ekranı — «?» yardım penceresi */
   document.addEventListener('click', e=>{ const q = e.target.closest && e.target.closest('[data-sphelp]'); if(!q) return; e.preventDefault(); e.stopPropagation(); document.getElementById('npSpHelpPop')?.remove();
     const t = (window.__npSpHelp||{})[q.dataset.sphelp]; if(!t) return; const ov = document.createElement('div'); ov.id = 'npSpHelpPop'; ov.style.cssText = 'position:fixed;inset:0;z-index:2147482800;background:rgba(15,23,42,.4);display:flex;align-items:center;justify-content:center;padding:16px';
-    const title = (q.closest('.spw') || q.closest('[data-sp]'))?.querySelector('[data-sp] b')?.textContent || '';
+    const title = q.dataset.spt || (q.closest('.spw') || q.closest('[data-sp]'))?.querySelector('[data-sp] b')?.textContent || '';
     ov.innerHTML = `<div style="background:#fff;border-radius:14px;padding:18px 20px;width:min(460px,94vw);font-size:17px;line-height:1.5;box-shadow:0 16px 40px rgba(0,0,0,.3)"><div style="font-weight:800;font-size:19px;margin-bottom:8px">❓ ${esc(title)}</div><div>${esc(tr(t))}</div><div style="text-align:right;margin-top:14px"><button class="primary" style="font-size:16px;padding:8px 18px">${esc(tr('Tamam'))}</button></div></div>`;
     ov.addEventListener('click', ev=>{ if(ev.target===ov || ev.target.closest('button')) ov.remove(); }); document.body.appendChild(ov); }, true);
   /* 03.12.: kullanıcılar (özel kullanıcı) 5 dakika işlem yapmazsa çıkış; 30 sn önce uyarı */
@@ -11162,6 +11162,19 @@ i18nAdd({
         tb.querySelectorAll('button[data-sp]').forEach(b=>{ const k = b.dataset.sp; if(!HELP[k] || (b.parentNode && b.parentNode.classList.contains('spw'))) return; const wr = document.createElement('div'); wr.className = 'spw'; wr.style.position = 'relative'; b.before(wr); wr.appendChild(b); b.style.paddingRight = '64px'; const q = document.createElement('button'); q.type = 'button'; q.className = 'sphq'; q.dataset.sphelp = k; q.title = tr('Nasıl kullanılır?'); q.textContent = '?'; wr.appendChild(q); });
         window.__npSpHelp = HELP; }catch(e){ console.error('sp home extra', e); }
       $('toolFoot').innerHTML = ''; } }); };
+  /* 11.12. (Sedat): özel / bölge kullanıcılarının ana sayfasındaki Açık Bakiye (OPOS), Bölge Hedef, Sevkiyat Planı kutularına da «?» yardım (kutular modüllerden gelir; başlığa göre bulunur) */
+  { const MH = [['opos','Açık Bakiye (OPOS)','Bölgenizdeki müşterilerin açık bakiyelerini ve geciken ödemelerini gösterir. Bölge seçin; müşteriye tıklayınca açık faturaları görünür.'],
+      ['hedef','Bölge Hedef','Bölgenizin haftalık hedefini, gelen siparişleri ve gerçekleşen satışı karşılaştırır. Bölge ve hafta seçerek ne kadarının tamamlandığını görürsünüz.'],
+      ['sevk','Sevkiyat Planı','Müşteri listesini ve ürün siparişlerini gösterir. Hangi müşteriye hangi ürünün ne zaman gideceğini buradan takip edersiniz.']];
+    const norm = x => String(x||'').replace(/\s+/g,' ').trim().toLocaleLowerCase('tr');
+    setInterval(()=>{ try{ const roots = [document.getElementById('toolBody'), document.getElementById('npBgHome')].filter(Boolean); if(!roots.length) return;
+      window.__npSpHelp = window.__npSpHelp || {};
+      MH.forEach(([k, t, h])=>{ window.__npSpHelp['m_' + k] = tr(h); const names = [norm(t), norm(tr(t))];
+        roots.forEach(R=>{ R.querySelectorAll('b,strong,h1,h2,h3,h4,span,div').forEach(el=>{ if(el.children.length || !names.includes(norm(el.textContent))) return;
+          let card = el.closest('[data-npmod],[data-bggo]'); if(!card) for(let n = el.parentElement; n && n!==R; n = n.parentElement){ const cs = getComputedStyle(n); if(parseFloat(cs.borderLeftWidth) >= 5){ card = n; break; } }
+          if(!card || (card.parentNode && card.parentNode.classList && card.parentNode.classList.contains('spw')) || card.querySelector('.sphq')) return;
+          const wr = document.createElement('div'); wr.className = 'spw'; wr.style.position = 'relative'; card.before(wr); wr.appendChild(card); card.style.paddingRight = '64px';
+          const q = document.createElement('button'); q.type = 'button'; q.className = 'sphq'; q.dataset.sphelp = 'm_' + k; q.dataset.spt = tr(t); q.title = tr('Nasıl kullanılır?'); q.textContent = '?'; wr.appendChild(q); }); }); }); }catch(_){} }, 700); }
   const SPV = {fd:null};
   const ozFolderTiles = kind => { const L = ozList().filter(x=>x.kind===kind && x.pub), F = ozFolders(kind), cnt = id => L.filter(x=>(x.fd||'')===id).length;
     const known = new Set(F.map(f=>f.id)), other = L.filter(x=>!known.has(x.fd||'')).length;
