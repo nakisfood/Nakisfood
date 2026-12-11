@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-11 13:45",
+  "tr": "Tur: müşterisi bulunamayan isimler tek listede (her isim bir kez) – tur ekranındaki «❓ Eşleşmeyen isimler» düğmesinden ve Raporlar'dan açılır. Bir kez müşteri seçip kaydedince o isim bütün günlerde ve haftalarda eşleşir.",
+  "de": "Tour: Namen ohne Kundenzuordnung in einer Liste (jeder Name einmal) – über «❓ Nicht zugeordnete Namen» in der Tourenansicht und in den Berichten. Einmal Kunden wählen und speichern – gilt für alle Tage und Wochen."
+ },
+ {
   "id": "2026-12-11 13:00",
   "tr": "Tur ekranı: müşteri eşleştirmesi artık 💾 Kaydet ile kaydediliyor, yanlışsa 🗑 ile siliniyor. Her tur satırının yanındaki ✎ ile ad, tur ve gün düzeltilebiliyor; düzeltilen ve manuel eklenen satırlar tur planı tekrar yüklenince kaybolmuyor.",
   "de": "Tourenansicht: Kundenzuordnung wird jetzt mit 💾 Speichern gesichert und kann mit 🗑 gelöscht werden. Mit ✎ neben jeder Zeile lassen sich Name, Tour und Tag korrigieren; korrigierte und manuell hinzugefügte Zeilen bleiben beim erneuten Laden des Tourenplans erhalten."
