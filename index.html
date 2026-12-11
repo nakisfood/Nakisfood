@@ -14025,6 +14025,8 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Müşteri şablo
     else if((m = /^\s*(?:(?:\+|00)\s*)?4949[\s\-\/]*/.exec(t))){ const rest = t.slice(m[0].length), d = dg(rest); if(/^0/.test(d) || (/^1[5-7]/.test(d) && d.length >= 10 && d.length <= 11)) r = rest; }
     if(r == null) return t; r = r.replace(/^\s*\(0\)\s*/, '').replace(/^0+/, ''); return dg(r).length >= 5 ? '+49 ' + r.trim() : t; }
   /* 11.12. (Sedat): M-01 … M-07 müşterilerinde (aktif + pasif) bir kez: Telefon 1 → üstteki Telefon, Telefon 2 → Mobil kopyalanır. Telefon 1 / Telefon 2 ve iletişim personeli yerinde kalır; dolu Telefon / Mobil'in üzerine yazılmaz */
+  /* 11.12. (Sedat): müşteri listesi şablonları – eski iki şablon (csb taslak, DELTA) silinir, yerine «DELTA YENI» (Business_Partner_bearbeitet SON hali.csv başlıkları, 34 sütun, aynı sıra ve aynı adlar) – bir kez */
+  function xtplDeltaYeni(){ if(DF._xtplDY) return; DF._xtpl = [{"ad": "DELTA YENI", "cols": ["__x:Logo", "pid", "tur", "temsilci", "csb", "no", "sirket", "isim", "soyisim", "ilet", "tel", "fax", "mobil", "yorum", "eposta", "fiyat", "cadde", "kapi", "sehir", "bolge", "bolgeKod", "plz", "ulke", "yd", "buyukluk", "para", "limit", "vade", "vergiNo", "odeme", "marketHesap", "__x:Belgeler", "ustId", "pasif"], "hmap": {"pid": "ID", "tur": "Tür", "temsilci": "Satış Temsilcisi", "csb": "Debitör (CSB)", "no": "Müşteri No(DATEV)", "sirket": "Şirket", "isim": "İsim (KURZNAME)", "soyisim": "Soyisim", "ilet": "İletişim Personeli", "tel": "Telefon", "fax": "Fax", "mobil": "Mobil", "yorum": "yorum", "eposta": "E-Posta", "fiyat": "Fiyat Seviyesi", "cadde": "Sokak", "kapi": "Ev No", "sehir": "Şehir", "bolge": "Bölge", "bolgeKod": "Bölge Kodu", "plz": "Posta kodu", "ulke": "Ülke", "yd": "Yurt Dışı Müşterisi", "buyukluk": "Büyüklük", "para": "Para birimi", "limit": "Limit", "vade": "Vade", "vergiNo": "Vergi No", "odeme": "Ödeme Planı", "marketHesap": "Market hesabı", "ustId": "USt.-Id.-Nr.", "pasif": "AKTİF-PASİF"}}]; DF._xtplDY = new Date().toISOString(); save(); try{ ssToastSafe('✔ ' + T('Şablon kaydedildi') + ': DELTA YENI'); }catch(_){} }
   function telCopyM(){ if(DF._telCopyM) return; const now = new Date().toISOString(); let n = 0, t1 = 0, t2 = 0;
     CL.forEach(c=>{ if(c.tur!=='M' || !/^M-0[1-7]/i.test(tm(c.bolge))) return; const o = {...c}; let ch = 0;
       if(tm(c.iletTel) && !tm(c.tel)){ c.tel = tm(c.iletTel); ch++; t1++; }
@@ -14428,6 +14430,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Müşteri şablo
     try{ telDelM(); }catch(_){}
     try{ tel4949(); }catch(_){}
     try{ telCopyM(); }catch(_){}
+    try{ xtplDeltaYeni(); }catch(_){}
     try{ if(!DF._eksSet1){ DF._eksSec = EK_DEF.slice(); DF._eksSet1 = new Date().toISOString(); save(); _ekSig = null; ekApply(); } }catch(_){}
     if(o && o.eks!=null){ CU.f = {q:'', tur:'', akt:'hepsi', bolge:'', eks:o.eks, fiy:''}; CU.cf = {}; }
     CU.view = view==='new' ? 'card' : (view==='card' ? 'card' : view==='log' ? 'log' : view==='tpl' ? 'ltlist' : 'list'); CU.dirty = false; CU.imp = null; CU.akp = {}; CU.f.bolge = ''; CU.f.fiy = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; if(!(o && o.eks!=null)){ CU.cf = {}; CU.f.q = ''; CU.f.eks = ''; CU.keep = new Set(); } CU.ltSel = ''; CU.ltFn = null;
