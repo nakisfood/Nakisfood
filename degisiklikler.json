@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-11 19:00",
+  "tr": "Hazır kataloglar: «Liste değişti – yeniden gönder» uyarısı artık sadece o kataloğun içeriği (ürünleri, gösterdiği fiyatlar, adlar…) gerçekten değiştiyse çıkıyor; katalogla ilgisi olmayan değişikliklerde uyarı kendiliğinden kalkıyor.",
+  "de": "Fertige Kataloge: «Liste geändert – erneut senden» erscheint nur noch, wenn sich der Inhalt dieses Katalogs (Artikel, angezeigte Preise, Namen …) wirklich geändert hat; bei Änderungen ohne Bezug verschwindet der Hinweis automatisch."
+ },
+ {
   "id": "2026-12-11 18:45",
   "tr": "«Ne değişti?» penceresinde sadece o listeyi ilgilendiren değişiklikler: listede görünen fiyat seviyeleri (ör. Vakıf), Son Satış, ürün adı, koli içi… Listede olmayan fiyatlar (ör. Market, alış) gösterilmiyor.",
   "de": "«Was hat sich geändert?» zeigt nur Änderungen, die diese Liste betreffen: angezeigte Preisstufen (z. B. Vakıf), Endverkaufspreis, Name, VE … Nicht enthaltene Preise (z. B. Market, EK) werden nicht gezeigt."

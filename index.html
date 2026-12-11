@@ -14886,6 +14886,16 @@ i18nAdd({"Adı:": "Name:", "Turdan çıkar": "Aus der Tour entfernen", "Müşter
     const ov = box('🕘 ' + esc(k.ad||''), x.prev && x.prev.at ? esc(t('Önceki gönderim')) + ': ' + esc(DT(x.prev.at)) + ' → ' + esc(t('son gönderim')) + ': ' + esc(DT(x.at)) : esc(t('Son gönderim')) + ': ' + esc(DT(x.at)) + ' · ' + esc(t('önceki 30 gün')), `<div class="na">⏳ ${esc(t('Karşılaştırılıyor…'))}</div>`, null);
     let d = null, note = ''; try{ if(x.prev && x.prev.xaid && x.xaid){ const [A, B] = await Promise.all([rowsOfBlob(x.prev.xaid), rowsOfBlob(x.xaid)]); d = diff(table(A), table(B)); } else note = t('Önceki gönderimin dosyası saklanmamıştı (bu özellik bugünden itibaren çalışır). Aşağıda son gönderimden önceki 30 günde ürün kartlarında yapılan değişiklikler var.'); }catch(e){ console.error(e); note = t('Gönderilen dosya okunamadı; sadece ürün kartlarındaki değişiklikler gösteriliyor.'); }
     const b = ov.querySelector('[data-b]'); if(b) b.innerHTML = html(d, logOf(k, from, String(x.at||'')), note); }
+  /* 11.12. (Sedat): «Liste değişti» uyarısı sadece listeyi gerçekten ilgilendiren değişiklik varsa kalsın – gönderilen Excel ile şimdiki liste aynıysa (ya da Excel yoksa ilgili kayıt yoksa) uyarı kendiliğinden kalkar */
+  const CHK = new Set(); let busy = false;
+  async function recheck(){ if(busy || typeof hkJ!=='function' || !window.npOzSent || !window.npOzCatSig || (window.npOzAdm && !window.npOzAdm()) || document.body.classList.contains('locked') || (typeof HK!=='undefined' && HK.busy)) return; busy = true;
+    try{ for(const k of hkJ(KEY_HK)){ const src = 'k:' + k.id, x = window.npOzSent(src); if(!x) continue; let sig = ''; try{ sig = window.npOzCatSig(k); }catch(_){} if(!sig || sig===x.sig) continue; const ck = x.id + '|' + sig; if(CHK.has(ck)) continue; CHK.add(ck);
+        let changed = true; try{ if(x.xaid){ const [A, B] = await Promise.all([rowsOfBlob(x.xaid), rowsNow(k)]); const d = diff(table(A), table(B)); if(d) changed = (d.add.length + d.del.length + d.ch.length + d.colAdd.length + d.colDel.length + (d.title?1:0)) > 0; }
+          else changed = logOf(k, String(x.at||''), '').length > 0; }catch(e){ changed = true; }
+        if(!changed){ try{ const KO = 'nakis_ozel_dosya_v1', L = JSON.parse(localStorage.getItem(KO)||'[]'), y = L.find(z=>z.id===x.id); if(y){ y.sig = sig; localStorage.setItem(KO, JSON.stringify(L)); try{ if(window.npSyncNow) window.npSyncNow(); }catch(_){} if($('toolOv').classList.contains('open') && TOOL.render) TOOL.render(); } }catch(e){ console.error(e); } }
+        break; } }
+    finally{ busy = false; } }
+  setInterval(()=>{ try{ recheck(); }catch(_){} }, 15000); setTimeout(()=>{ try{ recheck(); }catch(_){} }, 6000);
   let pass = false;
   window.addEventListener('click', e=>{ const w = e.target.closest && e.target.closest('[data-ozwhy],[data-ozlast],[data-ozsendk]'); if(!w) return;
     if(w.dataset.ozwhy){ e.preventDefault(); e.stopPropagation(); showWhy(w.dataset.ozwhy, null); return; }
