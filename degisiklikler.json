@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-11 15:30",
+  "tr": "Bütün programda geri dönüş: bir ekrandan başka bir ekrana geçildiyse (ör. Tur → müşteri kartı) ← Geri, Esc, ✕ ve Kapat önceki ekrana, aynı kaydırma yerine döner – adım adım başladığınız yere kadar. ⌂ Ana sayfa her zaman ana sayfaya gider. Değişiklik varsa önce «kaydet?» sorulur.",
+  "de": "Im ganzen Programm: Wechselt man von einem Bildschirm in einen anderen (z. B. Tour → Kundenkarte), führen ← Zurück, Esc, ✕ und Schließen zum vorherigen Bildschirm an dieselbe Stelle zurück – Schritt für Schritt bis zum Anfang. ⌂ Startseite führt immer zur Startseite. Bei Änderungen wird zuerst «Speichern?» gefragt."
+ },
+ {
   "id": "2026-12-11 14:30",
   "tr": "Tur: her satırda 🗑 «Turdan çıkar» – sadece o günden ya da bugünden sonraki bütün günlerden çıkarılabilir. Müşteri kartına dokunulmaz; çıkarılanlar tur planı tekrar yüklenince geri gelmez.",
   "de": "Tour: 🗑 «Aus der Tour entfernen» in jeder Zeile – nur an diesem Tag oder an allen kommenden Tagen. Die Kundenkarte bleibt unverändert; entfernte Zeilen kommen beim erneuten Laden des Tourenplans nicht zurück."

@@ -14389,7 +14389,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Müşteri şablo
     CL.forEach(c=>{ if(c.tur!=='M') return; const b = norm(c.bolge).replace(/ü/g,'u').replace(/ä/g,'a').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/[^a-z0-9]/g,''), pas = AKPAS_P.some(k=>b.startsWith(k)); if(!!c.pasif===pas) return;
       const o = {...c}; c.pasif = pas; c.updated = now; logDiff(o, c, null, T('Aktif / Pasif düzenlemesi (bölgeye göre)')); pas ? p++ : a++; });
     DF._akpas = now; save(); if(a || p){ try{ ssToastSafe('✔ ' + T('Aktif / Pasif düzenlendi') + ': ' + a + ' ' + T('müşteri aktif') + ', ' + p + ' ' + T('müşteri pasif yapıldı')); }catch(_){} } }
-  function openCari(view, id, o){ if(!isAdm()) return alert(T('Bu işlem için yetkiniz yok.') + ' (' + T('Sadece admin') + ')'); reload(); try{ dedupe(); }catch(_){} CU.keep = new Set();
+  function openCari(view, id, o){ if(!isAdm()) return alert(T('Bu işlem için yetkiniz yok.') + ' (' + T('Sadece admin') + ')'); /* 11.12. (Sedat): başka ekrandan (ör. Tur) kart açıldıysa Geri / Esc / Kaydet oraya döner */ const _ext = view==='card' && $('toolOv').classList.contains('open') && typeof _toolTitle!=='undefined' && !!_toolTitle && _toolTitle!==T('Müşteriler'); reload(); try{ dedupe(); }catch(_){} CU.keep = new Set();
     try{ csb3(); }catch(_){}
     try{ akPas(); }catch(_){}
     try{ bmRen(); }catch(_){}
@@ -14403,6 +14403,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Müşteri şablo
     CU.view = view==='new' ? 'card' : (view==='card' ? 'card' : view==='log' ? 'log' : view==='tpl' ? 'ltlist' : 'list'); CU.dirty = false; CU.imp = null; CU.akp = {}; CU.f.bolge = ''; CU.f.fiy = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; if(!(o && o.eks!=null)){ CU.cf = {}; CU.f.q = ''; CU.f.eks = ''; CU.keep = new Set(); } CU.ltSel = ''; CU.ltFn = null;
     if(CU.view==='list' && !DF._b06irt){ try{ b06Open(true); }catch(_){ CU.view = 'list'; } } else if(CU.view==='list' && !DF._b05irt2){ try{ b05Open(true); }catch(_){ CU.view = 'list'; } }
     CU.ed = view==='new' ? Object.assign(blank(o && o.tur || 'M'), {pid:nextPid()}) : view==='card' ? JSON.parse(JSON.stringify(CL.find(c=>c.id===id)||blank('M'))) : null;
+    CU.ext = _ext;
     openTool(T('Müşteriler'), 1400, {
       dirty: () => (CU.view==='card' && CU.dirty) || CU.view==='imp' || CU.view==='irt' || CU.view==='tems' || CU.view==='ltedit' || Object.keys(CU.akp||{}).length>0,
       render(){ ({list:renderList, card:renderCard, defs:renderDefs, imp:renderImp, irt:renderIrt, log:renderLog, eksset:renderEksSet, tems:renderTems, ltedit:renderLtEdit, ltlist:renderLtList})[CU.view](); },
@@ -14466,8 +14467,8 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Müşteri şablo
         switch(a.dataset.ca){
           case 'close': toolClose(); break;
           case 'new': CU.ed = Object.assign(blank(CU.f.tur || 'M'), {pid:nextPid()}); CU.view = 'card'; CU.dirty = false; TOOL.render(); $('toolOv').scrollTop = 0; break;
-          case 'back': if(CU.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Kapatılsın mı?'))) return; if(CU.ed && CU.ed.id) CU.last = CU.ed.id; CU.cf = {}; CU.f.q = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; CU.ltSel = ''; CU.ltFn = null; CU.view = 'list'; CU.dirty = false; TOOL.render(); scrollLast(); break;
-          case 'save': if(saveCard()){ CU.last = CU.ed.id; CU.cf = {}; CU.f.q = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; CU.ltSel = ''; CU.ltFn = null; CU.view = 'list'; TOOL.render(); scrollLast(); } break;
+          case 'back': if(CU.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Kapatılsın mı?'))) return; if(CU.ext){ CU.ext = false; CU.dirty = false; toolClose(true); break; } if(CU.ed && CU.ed.id) CU.last = CU.ed.id; CU.cf = {}; CU.f.q = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; CU.ltSel = ''; CU.ltFn = null; CU.view = 'list'; CU.dirty = false; TOOL.render(); scrollLast(); break;
+          case 'save': if(saveCard()){ if(CU.ext){ CU.ext = false; CU.dirty = false; toolClose(true); break; } CU.last = CU.ed.id; CU.cf = {}; CU.f.q = ''; CU.f.tur = ''; CU.f.akt = 'hepsi'; CU.ltSel = ''; CU.ltFn = null; CU.view = 'list'; TOOL.render(); scrollLast(); } break;
           case 'copy': { if(CU.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Kapatılsın mı?'))) return; const src = CU.ed; CU.ed = copyFrom(src); CU.view = 'card'; CU.dirty = true; TOOL.render(); $('toolOv').scrollTop = 0; try{ ssToastSafe('⧉ ' + src.sirket + ' ' + T('kopyalandı – bilgileri değiştirip kaydedin')); }catch(_){} break; }
           case 'del': if(CU.ed.id && confirm(`${T('Müşteri silinsin mi?')}\n${CU.ed.no||''} · ${CU.ed.sirket}\n${T('Bu işlem geri alınamaz.')}`)){ logDiff(CL.find(c=>c.id===CU.ed.id)||CU.ed, null); CL = CL.filter(c=>c.id!==CU.ed.id); save(); CU.dirty = false; CU.view = 'list'; TOOL.render(); } break;
           case 'defs': CU.defK = ''; CU.defFrom = 'list'; CU.view = 'defs'; TOOL.render(); break;
@@ -14694,6 +14695,23 @@ i18nAdd({"Adı:": "Name:", "Turdan çıkar": "Aus der Tour entfernen", "Müşter
     s.value = id; s.dispatchEvent(new Event('change', {bubbles:true}));   /* önce şablonu seç */
     setTimeout(()=>{ const s2 = document.querySelector('#toolBody select[data-ltpl]'); if(!s2) return; s2.value = act; s2.dispatchEvent(new Event('change', {bubbles:true})); }, 30); }, true);
   $('ssList').addEventListener('click', e=>{ if(e.target.closest && e.target.closest('[data-ltact]')){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); } }, true);
+})();
+</script>
+<script type="text/x-np">
+/* 11.12. (Sedat): bütün programda – bir ekrandan başka bir ekrana geçildiyse (ör. Tur → müşteri kartı) Geri / Esc / ✕ / Kapat önceki ekrana, aynı yere döner.
+   Ana sayfa her zaman ana sayfaya gider. Değişiklik varsa her ekran kendi «kaydet?» sorusunu sorar. */
+(function(){
+  const ov = $('toolOv'); if(!ov) return; const NAV = []; let restoring = false, home = false, wasOpen = ov.classList.contains('open');
+  const scrolls = () => { const out = [], tb = $('toolBody'); out.push(['#toolOv', ov.scrollTop]); if(tb){ out.push(['#toolBody', tb.scrollTop]); tb.querySelectorAll('*').forEach(e=>{ if(e.scrollTop > 0 || e.scrollLeft > 0){ const c = String(e.className||'').trim().split(/\s+/)[0]; if(c) out.push(['.' + c, e.scrollTop, e.scrollLeft]); } }); } return out; };
+  const restore = sc => { let n = 0; const go = () => { sc.forEach(([q, t, l])=>{ const e = q==='#toolOv' ? ov : q==='#toolBody' ? $('toolBody') : $('toolBody').querySelector(q); if(e){ e.scrollTop = t; if(l) e.scrollLeft = l; } }); if(++n < 4) setTimeout(go, n * 120); }; requestAnimationFrame(go); };
+  const _ot = openTool;
+  openTool = function(title, width, st){ try{ if(!restoring && ov.classList.contains('open') && typeof _toolTitle!=='undefined' && _toolTitle && _toolTitle!==title){ const w = parseInt(String($('toolModal').style.width).replace(/^\D+/, '')) || width || 1100; NAV.push({title:_toolTitle, width:w, st:Object.assign({}, TOOL), sc:scrolls()}); if(NAV.length > 12) NAV.shift(); } }catch(e){} return _ot.apply(this, arguments); };
+  const _gh = goHome;
+  goHome = async function(){ home = true; NAV.length = NAV.length; try{ return await _gh.apply(this, arguments); } finally { setTimeout(()=>{ if(!ov.classList.contains('open')) NAV.length = 0; home = false; }, 0); } };
+  new MutationObserver(()=>{ const o = ov.classList.contains('open');
+    if(wasOpen && !o){ setTimeout(()=>{ if(ov.classList.contains('open') || home){ if(home) NAV.length = 0; return; } const p = NAV.pop(); if(!p) return; restoring = true; try{ openTool(p.title, p.width, p.st); }catch(e){ console.error(e); } finally { restoring = false; } restore(p.sc); }, 0); }
+    wasOpen = o; }).observe(ov, {attributes:true, attributeFilter:['class']});
+  window.npNavDepth = () => NAV.length;
 })();
 </script>
 </body>
