@@ -14714,6 +14714,22 @@ i18nAdd({"Adı:": "Name:", "Turdan çıkar": "Aus der Tour entfernen", "Müşter
   window.npNavDepth = () => NAV.length;
 })();
 </script>
+<script type="text/x-np">
+/* 11.12. (Sedat): Raporlar paneli – «Bugün bakılacaklar» ve «Gruplara göre marj» kutuları aynı, daha kısa yükseklikte; kendi içinde kayar, altta «▼ Aşağıda daha kayıt var» */
+(function(){
+  const st = document.createElement('style'); st.textContent = `.nkd-two{align-items:stretch}.nkd-two>.nkd-box{height:300px;max-height:300px;overflow:auto;position:relative;box-sizing:border-box;padding-top:0!important}
+    .nkd-two>.nkd-box>h4{position:sticky;top:0;z-index:7;background:#fff;margin:0 0 6px!important;padding:12px 0 8px!important}
+    .nkd-two>.nkd-box .npStk{max-height:none!important;overflow:visible!important}.nkd-two>.nkd-box thead{position:sticky;z-index:6;background:#fff}
+    .nkd-two>.nkd-box>.npMore{border-radius:0 0 10px 10px}
+    .nkd-all>.nkd-col{height:235px;max-height:235px;overflow:auto;position:relative;box-sizing:border-box;padding-top:0!important}.nkd-all>.nkd-col>.nkd-ch{position:sticky;top:0;z-index:7;background:#fff;padding-top:12px!important}.nkd-all>.nkd-col>.npMore{font-size:11.5px;padding:4px 0}`;
+  document.head.appendChild(st);
+  const de = () => (typeof LANG!=='undefined' && LANG==='de'), txt = () => '▼ ' + (de() ? 'Weitere Einträge unten – scrollen' : 'Aşağıda daha kayıt var – kaydırın');
+  const upd = el => el.classList.toggle('npMoreOn', el.scrollHeight - el.scrollTop - el.clientHeight > 20);
+  const fix = () => document.querySelectorAll('.nkd-two>.nkd-box, .nkd-all>.nkd-col').forEach(el=>{ let m = el.querySelector(':scope > .npMore'); if(!m){ m = document.createElement('div'); m.className = 'npMore'; el.appendChild(m); } if(m.textContent!==txt()) m.textContent = txt(); if(el.lastElementChild!==m) el.appendChild(m);
+    if(!el._npk){ el._npk = 1; el.addEventListener('scroll', ()=>upd(el), {passive:true}); } const h = el.querySelector(':scope > h4'), th = el.querySelector('thead'); if(h && th){ const v = (h.offsetHeight + 6) + 'px'; if(th.style.top!==v){ th.style.setProperty('top', v, 'important'); th.style.background = '#fff'; } } upd(el); });
+  let t = null; new MutationObserver(()=>{ if(t) return; t = setTimeout(()=>{ t = null; try{ fix(); }catch(_){} }, 150); }).observe(document.body, {childList:true, subtree:true});
+})();
+</script>
 </body>
 
 </html>
