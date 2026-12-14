@@ -4847,10 +4847,13 @@ const EKS_ST = {};   /* satır başına: v/m = 'man'|'auto', r = indirim %, rs =
 const eksHasDraft = pid => { const d = EKS_DRAFT[pid]; return !!d && Object.values(d).some(v=>String(v??'').trim()!==''); };
 function eksEditCell(x){
   const p = x.p, d = EKS_DRAFT[p.id] || {};
+  /* 14.12. (Sedat): satır başına tek «⧉ Kopyala» – süzgeç seçiliyse sadece o eksik, «Tümü»nde satırın bütün eksikleri */
+  const cpK = x.m.map(c=>c[0]).filter(k=>(!karCfg.eks || fIn(karCfg.eks, k)) && can(EKS_PERM[k]));
+  const cpRow = cpK.length ? `<button type="button" class="ekCp" data-ecp="${esc(p.id)}:${cpK.join(',')}" title="${esc(tr('Sadece eksik alanları başka bir üründen kopyala'))}" style="margin-right:6px">⧉ ${esc(tr('Kopyala'))}</button>` : '';
   const grps = [...new Set([...groups, ...products.map(q=>q.grup).filter(Boolean)])];
   const parts = x.m.map(c=>{
     const k = c[0], ok = can(EKS_PERM[k]), dis = ok ? '' : `disabled title="${esc(tr('Bu alan için yetkiniz yok'))}"`, v = d[k] ?? '';
-    const cpB = ok ? `<button type="button" class="ekCp" data-ecp="${esc(p.id)}:${k}" title="${esc(tr('Sadece bu alanı başka bir üründen kopyala'))}">⧉</button>` : '';
+    const cpB = '';
     if(k==='img') return `<span style="white-space:nowrap"><label class="ekImg${ok?'':' dis'}${v?' dirty':''}" title="${esc(tr('Resim seç'))}">📷 ${esc(tr(v?'Resim seçildi':'Resim'))}<input type="file" accept="image/*" data-eimg="${p.id}" ${dis} hidden></label>${cpB}</span>`;
     if(k==='grup') return `<span style="white-space:nowrap"><select class="ekIn${v?' dirty':''}" data-ef="${p.id}:grup" data-newgrp ${dis}><option value="">— ${esc(tr('Ürün grubu'))} —</option>${grps.map(g=>`<option ${g===v?'selected':''}>${esc(g)}</option>`).join('')}</select>${cpB}</span>`;
     const lab = k==='fiyat' ? lvName(vakifL()) + ' (' + tr('KDV hariç') + ')' : tr(c[1]);
@@ -4866,7 +4869,7 @@ function eksEditCell(x){
       + `<label class="ekFld"><span>${esc(tr('İndirim'))} %</span><input class="ekIn ekPct" data-ef="${p.id}:ind" value="${rv!=null ? esc(String(rv).replace('.',',')) : ''}" placeholder="%" inputmode="decimal" autocomplete="off" style="width:64px" ${okM?'':'disabled'}><span class="ekHint" data-eih="${p.id}" style="${rs==='g'?'':'color:#b06000'}">${esc(rs==='g' ? tr('gruptan') : rs==='f' ? tr('fiyatlardan') : rs==='m' ? tr('elle') : tr('grupta yok'))}</span></label>`
       + `<label class="ekFld"><span>${esc(lvName(B))} (${esc(tr('KDV hariç'))})</span><input class="ekIn${d.mkt?' dirty':''}${st.m==='auto'?' auto':''}" data-ef="${p.id}:mkt" value="${esc(mv)}" placeholder="${esc(lvName(B))}" inputmode="decimal" autocomplete="off" ${okM?'':'disabled'}><span class="ekHint"></span></label>`;
   });
-  return `<div class="ekRow">${parts.join('')}<button class="ekSave" data-esave="${p.id}" ${eksHasDraft(p.id)?'':'disabled'}>💾 ${esc(tr('Kaydet'))}</button><button class="ekOpen" data-eopen="${p.id}" title="${esc(tr('Ürün kartını aç (tüm bilgiler)'))}">✎</button></div>`;
+  return `<div class="ekRow">${cpRow}${parts.join('')}<button class="ekSave" data-esave="${p.id}" ${eksHasDraft(p.id)?'':'disabled'}>💾 ${esc(tr('Kaydet'))}</button><button class="ekOpen" data-eopen="${p.id}" title="${esc(tr('Ürün kartını aç (tüm bilgiler)'))}">✎</button></div>`;
 }
 /* 08.12.: Vakıf ⇄ İndirim % ⇄ Market – biri yazılınca diğeri hesaplanır; ikisi de elle yazılırsa indirim fiyatlardan bulunur */
 function eksTri(el, pid, k){
@@ -15037,8 +15040,8 @@ i18nAdd({"Adı:": "Name:", "eski afiş özel kullanıcılardan silindi": "alte P
   function body(){ const L = (UE.only==='hepsi' ? products.filter(p=>!p.pasif && !hz(p)) : prodsE()).filter(p=>{ const q = norm(UE.q.trim()); return !q || norm([p.ad, p.stok, p.grup].join(' ')).includes(q); });
     const sel = (id, f, v) => `<select data-ue="${esc(id)}" data-uf="${f}" style="padding:3px" class="${(products.find(x=>x.id===id)||{}).cpy?.[f] ? 'npCpMark' : ''}"><option value="">—</option>${UV.map(o=>`<option value="${o}" ${v===o?'selected':''}>${o}</option>`).join('')}</select>`;
     const row = p => { const d = UE.d[p.id] || (UE.d[p.id] = {ual:p.ual||'', ums:p.ums||'', usat:p.usat||''}), e = window.npUnitEksik(p); UF.forEach(([k])=>{ if(p[k] && !d[k]) d[k] = p[k]; });
-      return `<tr style="${e ? '' : 'background:#f0faf3'}"><td><b>${esc(p.ad)}</b><div class="na" style="font-size:11.5px">${esc([p.stok, p.grup].filter(Boolean).join(' · '))}</div></td>${UF.map(([k])=>`<td style="white-space:nowrap">${sel(p.id, k, d[k])}${!p[k] ? ` <button type="button" class="ekCp" data-ecp="${esc(p.id)}:${k}" title="${esc(tr('Sadece bu birimi başka bir üründen kopyala'))}">⧉</button>` : (p.cpy && p.cpy[k] ? ' <b style="color:#c62828" title="'+esc(tr('kopyalandı'))+'">⧉</b>' : '')}</td>`).join('')}
-        <td style="text-align:right">${num(p.koli)!=null ? esc(fmtIn(num(p.koli))) : '–'}</td><td><button type="button" class="primary" data-ueok="${esc(p.id)}">💾 ${esc(tr('Kaydet'))}</button></td></tr>`; };
+      return `<tr style="${e ? '' : 'background:#f0faf3'}"><td><b>${esc(p.ad)}</b><div class="na" style="font-size:11.5px">${esc([p.stok, p.grup].filter(Boolean).join(' · '))}</div></td>${UF.map(([k])=>`<td style="white-space:nowrap">${sel(p.id, k, d[k])}${p.cpy && p.cpy[k] ? ' <b style="color:#c62828" title="'+esc(tr('kopyalandı'))+'">⧉</b>' : ''}</td>`).join('')}
+        <td style="text-align:right">${num(p.koli)!=null ? esc(fmtIn(num(p.koli))) : '–'}</td><td style="white-space:nowrap">${(()=>{ const mk = UF.map(([k])=>k).filter(k=>!p[k]); return mk.length ? `<button type="button" class="ekCp" data-ecp="${esc(p.id)}:${mk.join(',')}" title="${esc(tr('Sadece eksik birimleri başka bir üründen kopyala'))}">⧉ ${esc(tr('Kopyala'))}</button> ` : ''; })()}<button type="button" class="primary" data-ueok="${esc(p.id)}">💾 ${esc(tr('Kaydet'))}</button></td></tr>`; };
     return `<div class="tbar" style="gap:10px;flex-wrap:wrap;margin-bottom:10px"><b style="font-size:16px">📐 ${esc(tr('Birimi eksik ürünler'))} (${prodsE().length})</b><span class="grow"></span>
         <input data-ueq value="${esc(UE.q)}" placeholder="🔎 ${esc(tr('Ürün, stok kodu, grup…'))}" style="width:220px"><select data-ueonly><option value="eksik" ${UE.only==='eksik'?'selected':''}>${esc(tr('Sadece eksikler'))}</option><option value="hepsi" ${UE.only==='hepsi'?'selected':''}>${esc(tr('Bütün aktif ürünler'))}</option></select>
         ${isAdm() && window.npDeltaOpen ? `<button type="button" data-uedelta>📥 ${esc(tr('DELTA Excel\'den al'))}</button>` : ''}</div>
@@ -15281,20 +15284,20 @@ i18nAdd({"Adı:": "Name:", "eski afiş özel kullanıcılardan silindi": "alte P
   (function(){ const MAP = {fiyat:['fiyat','son'], barkod:['barkod'], grup:['grup'], img:['img'], hedef:['hedef'], basmal:['basMal'], ual:['ual'], ums:['ums'], usat:['usat']};
     const LAB = {fiyat:'Satış fiyatı', barkod:'Barkod', grup:'Ürün grubu', img:'Resim', hedef:'Başlangıç Vakıf Satış', basmal:'Başlangıç Nakış Maliyetli Alış', ual:'Alış birimi', ums:'Müşteri sipariş birimi', usat:'Satış birimi'};
     const show = (k, p) => k==='img' ? (p.img ? '🖼' : '') : k==='fiyat' ? [ (p.fiyat||[]).map((v,i)=>num(v)!=null ? lvName(i+1) + ' ' + fmtE(num(v)) : '').filter(Boolean).join(' · '), num(p.son)!=null ? tr('Son satış') + ' ' + fmtE(num(p.son)) : '' ].filter(Boolean).join(' · ') : (/^(hedef|basmal)$/.test(k) ? (num(p[MAP[k][0]])!=null ? fmtE(num(p[MAP[k][0]])) : '') : String(p[MAP[k][0]] ?? ''));
-    function pick(btn){ const [pid, k] = btn.dataset.ecp.split(':'), p = products.find(x=>x.id===pid); if(!p || !MAP[k]) return; let pop = document.getElementById('npCpPop'); if(pop) pop.remove();
+    function pick(btn){ const [pid, ks] = btn.dataset.ecp.split(':'), KS = String(ks||'').split(',').filter(k=>MAP[k]), p = products.find(x=>x.id===pid); if(!p || !KS.length) return; const k = KS[0]; let pop = document.getElementById('npCpPop'); if(pop) pop.remove();
       const r = btn.getBoundingClientRect(); pop = document.createElement('div'); pop.id = 'npCpPop'; pop.style.cssText = `position:fixed;z-index:2147483000;left:${Math.max(8, Math.min(r.left - 260, innerWidth - 470))}px;top:${Math.min(r.bottom + 6, innerHeight - 170)}px;width:460px;background:#fff;border:2px solid #c62828;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.25);padding:10px 12px;font-size:13px`;
-      const has = q => MAP[k].some(f=>f==='fiyat' ? (q.fiyat||[]).some(v=>num(v)!=null) : (q[f]!=null && String(q[f]).trim()!==''));
-      pop.innerHTML = `<div style="font-weight:800;margin-bottom:4px">⧉ ${esc(tr('Sadece'))} «${esc(tr(LAB[k]))}» ${esc(tr('kopyalanacak'))}</div><div class="na" style="font-size:12px;margin-bottom:6px">${esc(p.ad||'')} · ${esc(tr('ürünün başka hiçbir alanına dokunulmaz'))}</div>
+      const has1 = (q, k) => MAP[k].some(f=>f==='fiyat' ? (q.fiyat||[]).some(v=>num(v)!=null) : (q[f]!=null && String(q[f]).trim()!=='')), has = q => KS.some(k=>has1(q, k));
+      pop.innerHTML = `<div style="font-weight:800;margin-bottom:4px">⧉ ${esc(tr('Sadece'))} «${esc(KS.map(k=>tr(LAB[k])).join(', '))}» ${esc(tr('kopyalanacak'))}</div><div class="na" style="font-size:12px;margin-bottom:6px">${esc(p.ad||'')} · ${esc(tr('ürünün başka hiçbir alanına dokunulmaz'))}</div>
         <input id="npCpQ" list="npCpL" placeholder="${esc(tr('kaynak ürün: adı ya da stok kodu yazıp seçin'))}" style="width:100%;box-sizing:border-box;padding:6px 9px;border:1px solid #cfd6de;border-radius:8px"><datalist id="npCpL">${products.filter(q=>q.id!==pid && has(q)).map(q=>`<option value="${esc((q.ad||'') + ' [' + (q.stok||'') + ']')}"></option>`).join('')}</datalist>
         <div id="npCpPrev" class="na" style="font-size:12px;margin-top:6px;min-height:16px"></div><div style="text-align:right;margin-top:6px"><button type="button" id="npCpX">${esc(tr('Vazgeç'))}</button> <button type="button" id="npCpGo" class="primary" disabled>⧉ ${esc(tr('Kopyala'))}</button></div>`;
       document.body.appendChild(pop); setTimeout(()=>$('npCpQ').focus(), 30); let src = null;
       $('npCpX').onclick = ()=>pop.remove();
       $('npCpQ').addEventListener('change', e=>{ const v = String(e.target.value||''), m = /\[([^\]]*)\]\s*$/.exec(v); src = products.find(q=>(q.ad||'') + ' [' + (q.stok||'') + ']'===v) || (m && products.find(q=>String(q.stok||'')===m[1])) || null;
-        $('npCpPrev').innerHTML = src ? `${esc(tr(LAB[k]))}: <b style="color:#c62828">${esc(show(k, src) || '—')}</b>` : ''; $('npCpGo').disabled = !src; });
-      $('npCpGo').onclick = ()=>{ if(!src) return; pop.remove(); const np = JSON.parse(JSON.stringify(p)), old = {};
-        MAP[k].forEach(f=>{ old[f] = p[f] ?? ''; np[f] = f==='fiyat' ? [0,1,2,3,4,5].map(i=>src.fiyat?.[i] ?? '') : src[f]; }); if(k==='hedef') np.hedefSrc = 'manuel';
-        np.cpy = Object.assign({}, p.cpy || {}, {[k]:{from:src.id, ad:src.ad||'', stok:src.stok||'', at:new Date().toISOString(), old}});
-        if(commitProducts([{old:p, np}], true)){ try{ ssToastSafe('⧉ ' + (p.ad||'') + ': ' + tr(LAB[k]) + ' ← ' + (src.ad||'')); }catch(_){} try{ renderKar(); }catch(_){} try{ if(document.querySelector('#toolBody [data-ue]')) TOOL.render(); }catch(_){} } }; }
+        $('npCpPrev').innerHTML = src ? KS.map(k=>`${esc(tr(LAB[k]))}: <b style="color:#c62828">${esc(show(k, src) || '—')}</b>`).join('<br>') : ''; $('npCpGo').disabled = !src; });
+      $('npCpGo').onclick = ()=>{ if(!src) return; pop.remove(); const np = JSON.parse(JSON.stringify(p)), done = []; np.cpy = Object.assign({}, p.cpy || {});
+        KS.forEach(k=>{ if(!has1(src, k)) return; const old = {}; MAP[k].forEach(f=>{ old[f] = p[f] ?? ''; np[f] = f==='fiyat' ? [0,1,2,3,4,5].map(i=>src.fiyat?.[i] ?? '') : src[f]; }); if(k==='hedef') np.hedefSrc = 'manuel';
+          np.cpy[k] = {from:src.id, ad:src.ad||'', stok:src.stok||'', at:new Date().toISOString(), old}; done.push(tr(LAB[k])); });
+        if(!done.length) return; if(commitProducts([{old:p, np}], true)){ try{ ssToastSafe('⧉ ' + (p.ad||'') + ': ' + done.join(', ') + ' ← ' + (src.ad||'')); }catch(_){} try{ renderKar(); }catch(_){} try{ if(document.querySelector('#toolBody [data-ue]')) TOOL.render(); }catch(_){} } }; }
     document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-ecp]'); if(b){ e.preventDefault(); e.stopPropagation(); pick(b); return; }
       const ok = e.target.closest && e.target.closest('[data-cpok],[data-cpun]'); if(!ok) return; e.preventDefault(); e.stopPropagation();
       const [pid, k] = (ok.dataset.cpok || ok.dataset.cpun).split(':'), p = products.find(x=>x.id===pid); if(!p || !p.cpy || !p.cpy[k]) return; const np = JSON.parse(JSON.stringify(p));
