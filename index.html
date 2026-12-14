@@ -168,7 +168,7 @@
   window.print = function(){};
 
   /* ---------------- 3) GEMEINSAME DATEN ---------------- */
-  const SH = /^nakis_(ozel_liste_v1|seed_mortella_v2|seed_mortella_1412|mig_basfill_1412|mig_birim_1412|sube_mod_v1|urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|cariler_v1|liste_sablon_v1|cari_tanim_v1|cari_log_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_grafik_0812|mig_delta_0812|mig_delta2_0812|mig_delta3_0812|mig_delta4_0812|mig_gir_0812|mig_unlu_0812|mig_b07_0912|mig_b03_0912|mig_b06_0912|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
+  const SH = /^nakis_(del_yaprak_1412|ozel_liste_v1|seed_mortella_v2|seed_mortella_1412|mig_basfill_1412|mig_birim_1412|sube_mod_v1|urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|cariler_v1|liste_sablon_v1|cari_tanim_v1|cari_log_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_grafik_0812|mig_delta_0812|mig_delta2_0812|mig_delta3_0812|mig_delta4_0812|mig_gir_0812|mig_unlu_0812|mig_b07_0912|mig_b03_0912|mig_b06_0912|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
   const isSh = k => SH.test(String(k)); window.npIsSh = isSh;
   const RAW_SET = Storage.prototype.setItem, RAW_REM = Storage.prototype.removeItem, RAW_GET = Storage.prototype.getItem;
   const LS = (()=>{ try{ const s = window.localStorage; RAW_SET.call(s,'np_t','1'); RAW_REM.call(s,'np_t'); return s; }catch(e){ return null; } })();
@@ -10277,7 +10277,7 @@ i18nAdd({
   /* ---------- başlangıç paneli ---------- */
   const actP = () => products.filter(p=>!p.pasif);
   const isLoss = p => [1,2,3,4,5,6,7].some(L=>{ const c = safe(()=>lvl(p,L), {}); return okN(c.profit) && c.profit<0; });
-  const isGuncel = p => safe(()=>{ const ft = p.fiyatT||'', now = num(p.maliyet); if(now==null) return false;
+  const isGuncel = p => safe(()=>{ const ft = p.fiyatT||'', now = num(p.maliyet); if(now==null) return false; if(typeof npGRed==='function' && npGRed(p)) return false;
       const after = fieldChanges(p,'maliyet').filter(c=>c.prev!=null && (!ft || String(c.t) > ft)); return after.length && r4(now) > r4(after[0].prev); }, false);
   const isEksik = p => ([0,1,2,3,4,5].every(i=>num(p.fiyat?.[i])==null) && num(p.son)==null)
       || !String(p.barkod||'').trim() || !String(p.grup||'').trim() || !p.img || num(p.hedef)==null;
@@ -14859,6 +14859,25 @@ i18nAdd({"Adı:": "Name:", "eski afiş özel kullanıcılardan silindi": "alte P
 })();
 </script>
 <script type="text/x-np">
+/* 14.12. (Sedat): eski isimli pasif «NAKSET YAPRAK DREHSPIEß …» ürünleri silinsin (isim değişti). Tek seferlik, admin; silmeden önce liste gösterilir ve onay istenir */
+(function(){ const K = 'nakis_del_yaprak_1412';
+  function run(){ try{ if(typeof me==='undefined' || !me || uKey(me.u)!=='admin' || !Array.isArray(products) || !products.length || localStorage.getItem(K) || document.getElementById('npDelY')) return;
+      if(document.getElementById('overlay')?.classList.contains('open') || document.querySelector('#npDlgOv.open') || document.getElementById('npAlisAsk')) return;
+      const L = products.filter(p=>p.pasif && /^\s*nakset\s+yaprak\s+drehspie/i.test(String(p.ad||'')));
+      if(!L.length){ localStorage.setItem(K, JSON.stringify({at:new Date().toISOString(), n:0})); return; }
+      const ov = document.createElement('div'); ov.id = 'npDelY'; ov.style.cssText = 'position:fixed;inset:0;z-index:2147482000;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center';
+      ov.innerHTML = `<div style="background:#fff;border-radius:14px;padding:18px 20px;width:min(560px,94vw);box-shadow:0 16px 40px rgba(0,0,0,.3);font-size:14px">
+        <div style="font-weight:800;font-size:16px;margin-bottom:6px">🗑 ${esc(tr('Eski isimli pasif ürünler silinecek'))} (${L.length})</div>
+        <div style="max-height:46vh;overflow:auto;border:1px solid #e3e7ee;border-radius:8px;padding:6px 10px;margin-bottom:10px">${L.map(p=>`<div style="padding:3px 0;border-bottom:1px solid #f1f3f6"><b>${esc(p.ad||'')}</b> <span class="na">${esc(p.stok||'')}</span></div>`).join('')}</div>
+        <div style="margin-bottom:10px;color:#b5121b;font-weight:700">${esc(tr('Bu işlem geri alınamaz.'))}</div>
+        <div style="display:flex;gap:8px;justify-content:flex-end"><button data-dy="no">${esc(tr('Vazgeç'))}</button><button data-dy="yes" class="primary" style="font-weight:800">🗑 ${esc(tr('Hepsini sil'))}</button></div></div>`;
+      ov.addEventListener('click', e=>{ const b = e.target.closest('[data-dy]'); if(!b) return; e.stopPropagation(); ov.remove();
+        if(b.dataset.dy==='yes'){ const ids = new Set(L.map(p=>p.id)); products = products.filter(x=>!ids.has(x.id)); if(persist()){ try{ refreshGroups(); render(); }catch(_){} try{ ssToastSafe('🗑 ' + ids.size + ' ' + tr('ürün silindi')); }catch(_){} } else return; }
+        localStorage.setItem(K, JSON.stringify({at:new Date().toISOString(), n:b.dataset.dy==='yes' ? L.length : 0})); }, true);
+      document.body.appendChild(ov);
+    }catch(e){ console.error('del yaprak', e); } }
+  setInterval(()=>{ try{ if(!document.body.classList.contains('locked')) run(); }catch(_){} }, 8000);
+})();
 /* 14.12. (Sedat): Mortella salamları (6 ürün) – Sedat'ın tablosu + etiket PDF'lerinin tamamı resim olarak. Tek seferlik (admin).
    Ürün Birim Fiyatı → sadece Maliyetli alış · toptan fiyatı → Fiyat 4 «Bayi fiyatı» · Vakıf · Market · Son satış KDV dahil. Birim: Karton / Adet.
    Stok kodu programda zaten varsa (bu eklemeden değilse) dokunulmaz, admin'e sorulur. */
