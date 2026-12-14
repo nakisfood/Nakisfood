@@ -2180,7 +2180,9 @@ function save(){
   const o = readForm();
   if(!canEdit()){ closeModal(true); return; }
   if(!o.ad){ alert('Ürün adı zorunludur.'); $('f_ad').focus(); return; }
-  if(!o.birim && !$('f_birim').disabled){ alert(tr('Satış birimi seçin (adet / kg / karton).')); $('f_birim').focus(); return; }
+  /* 14.12.: Fiyat birimi boşsa Satış biriminin 2. kutusundan alınır (fiyat hep 2. birime göre) */
+  if(!o.birim && ['adet','kg','koli'].includes(o.sb2)){ o.birim = o.sb2; try{ $('f_birim').value = o.sb2; }catch(_){} }
+  if(!o.birim && !$('f_birim').disabled){ alert(tr('Fiyat birimi seçin (adet / kg / karton) – ya da Satış biriminin iki kutusunu da seçin.')); $('f_birim').focus(); return; }
   if(o.barkod){
     const dup = products.find(x=>x.barkod===o.barkod && x.id!==editId);
     if(dup && !confirm(`Bu barkod zaten "${dup.ad}" ürününde kayıtlı. Yine de kaydedilsin mi?`)) return;
@@ -14938,6 +14940,7 @@ i18nAdd({"Adı:": "Name:", "eski afiş özel kullanıcılardan silindi": "alte P
     const row = document.createElement('div'); row.id = 'npTopRow'; row.append(A, S); mb.insertBefore(row, mb.firstChild);
     const fb = $('f_birim') && $('f_birim').closest('label'); if(fb && fb.firstChild && fb.firstChild.nodeType===3) fb.firstChild.textContent = tr('Fiyat birimi *');
     ['f_ab1','f_ab2','f_sb1','f_sb2'].forEach(id=>$(id).addEventListener('change', relab));
+    $('f_sb2').addEventListener('change', ()=>{ const fb = $('f_birim'), v = $('f_sb2').value; if(fb && !fb.value && !fb.disabled && ['adet','kg','koli'].includes(v)) fb.value = v; });
     row.addEventListener('click', e=>{ const b = e.target.closest('[data-ublk]'); if(!b) return; e.preventDefault(); const k = b.dataset.ublk; if(!isAdm()) return;
       if(!UBLK[k]){ const v = k==='a' ? [$('f_ab1').value, $('f_ab2').value] : [$('f_sb1').value, $('f_sb2').value]; if(!v[0] || !v[1]) return alert(tr('Önce iki kutuyu da seçin.'));
         const c = row.querySelector('#npUB_' + k + ' [data-ubc]'); if(c && convNeed(v[0], v[1]) && !(num(c.value) > 0)) return alert(tr('Çevirme sayısını yazın.')); }
