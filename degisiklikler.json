@@ -1,8 +1,8 @@
 [
  {
   "id": "2026-12-14 18:30",
-  "tr": "Raporlar → yeni «Ürün birimleri» bölümü: Ürün birim raporu (Karton / Adet, Kg ürünler, Kg / Kg, elle tanımlı, eksik). Birime ya da ürün grubuna (kategori) göre gruplanır; her ürünün yanında birimin nasıl verildiği ya da neden eksik kaldığı yazar. Yeni eklenen ürünler de aynı kurala göre otomatik birim alır.",
-  "de": "Berichte → neuer Bereich «Artikeleinheiten»: Einheiten-Bericht (Karton / Stück, Kg-Artikel, Kg / Kg, manuell, fehlend), gruppiert nach Einheit oder Warengruppe, mit Begründung pro Artikel. Neue Artikel erhalten automatisch Einheiten nach derselben Regel."
+  "tr": "Raporlar → «Ürün birimleri» iki ayrı çerçeve oldu: «alışa göre» ve «satışa göre». Her çerçevede o tarafın birim türleri (örn. KARTON / ADET, KG / KG, KARTON / KG) ve eksikler ayrı sayılır. Rapor ekranında üstten Alışa göre / Satışa göre seçilir; ürün grubu + birim birlikte gruplanır. Yeni ürünlerde birim otomatik verilmez.",
+  "de": "Berichte → «Artikeleinheiten» jetzt in zwei Rahmen: nach Einkauf und nach Verkauf, jeweils mit Einheitentypen und fehlenden. Im Bericht oben Einkauf / Verkauf wählbar; gruppiert nach Warengruppe + Einheit. Neue Artikel erhalten keine automatische Einheit."
  },
  {
   "id": "2026-12-14 18:00",
