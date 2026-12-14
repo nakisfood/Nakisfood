@@ -1,5 +1,10 @@
 [
   {
+    "id": "2026-12-14 11:30",
+    "tr": "«Şube Son Satış Kâr Marjı» genel menüden kaldırıldı; artık Yönetim → Özel Kullanıcılar panelinde ayrı bir kutu. Admin brüt ve net arasında seçer; özel kullanıcıların ne göreceğini (sadece brüt / sadece net / ikisi) admin o ekranın üstünden belirler.",
+    "de": "«Filiale Gewinnmarge» aus dem allgemeinen Menü entfernt; jetzt eigene Kachel unter Verwaltung → Spezielle Benutzer. Admin wählt brutto oder netto; was spezielle Benutzer sehen (nur brutto / nur netto / beides), legt der Admin oben auf diesem Bildschirm fest."
+  },
+  {
     "id": "2026-12-14 11:00",
     "tr": "«Şube Vakıf-Market Fiyat Karşılaştırma»nın adı artık «Şube Son Satış Kâr Marjı». Fatura yükleyince kâr KDV dahil (brüt) hesaplanır: alış + KDV ↔ son satış KDV dahil. «Net hesapla» kutusu ile KDV hariç. Nakliyede faturadaki KDV oranı, yoksa %7. Vakıf-Market alış karşılaştırması kaldırıldı; eski kayıtlı karşılaştırmalar silindi.",
     "de": "«Filiale Vakıf-Market Preisvergleich» heißt jetzt «Filiale Gewinnmarge (Endpreis)». Nach dem Hochladen der Rechnung wird der Gewinn brutto berechnet: EK + MwSt. ↔ Endpreis inkl. MwSt. Mit «Netto rechnen» ohne MwSt. Fracht mit dem MwSt.-Satz der Rechnung, sonst 7 %. Vakıf-Market-Vergleich entfernt; alte gespeicherte Vergleiche gelöscht."
