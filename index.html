@@ -14648,7 +14648,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Müşteri şablo
 
   /* ---------- menü: Müşteriler bölümünde Cariler ---------- */
   { const _hs = homeSections; homeSections = function(){ const s = _hs.apply(this, arguments); const m = s.find(x=>x[0]==='mus');
-      if(m){ m[3] = m[3].filter(t=>!['Müşteri Listesi','Yeni Müşteri','Müşteri Grupları','Müşteri Fiyat Seviyeleri'].includes(t[1]));
+      if(m){ m[3] = m[3].filter(t=>!['Müşteri Listesi','Yeni Müşteri','Müşteri Grupları','Müşteri Fiyat Seviyeleri','Fiyat Karşılaştırma'].includes(t[1]));   /* 14.12. (Sedat): Fiyat Karşılaştırma menüden kaldırıldı (sadeleştirme) */
         m[3].unshift(['users','Müşteriler','cari',()=>openCari('list'),()=>0], ['plus','Yeni müşteri','cari',()=>openCari('new')], ['layers','Hazır Şablonlar','cari',()=>openCari('tpl')]); }
       return s; }; }
   try{ if(me && typeof v49Side==='function') v49Side(); }catch(_){}
