@@ -4802,6 +4802,7 @@ function renderKar(){
       ctl.push(`<button id="eksSaveAll" ${nd?'':'disabled'} title="Değer girilen tüm satırları kaydet" style="border-color:var(--ok);color:var(--ok);font-weight:600">💾 Tümünü kaydet${nd?` (${nd})`:''}</button>`); }
     html = `<div class="dtiles">${tile(all.length,'Eksik bilgisi olan ürün', all.length?'bad':'ok')}${CH.map(c=>{ const n = all.filter(x=>x.m.includes(c)).length;
         return `<div class="dtile click ${n?'warn':'ok'}${fIn(karCfg.eks,c[0])&&karCfg.eks?' on':''}" data-eks="${karCfg.eks===c[0]?'':c[0]}"><b>${n}</b><span>${esc(c[1])}</span></div>`; }).join('')}</div>`
+      + (window.npCpyBox ? window.npCpyBox() : '')
       + karTable('eksik', cols, xs, {k:-1}, {pid:x=>x.p.id, csv:'Eksik_bilgiler', empty:'Eksik bilgisi olan ürün yok.'})
       + `<div class="dnote">Kutucuğa tıklayarak sadece o eksiği olan ürünleri gösterin. Eksik bilgiyi satırdaki "Düzenle & Kaydet" alanına yazıp 💾 Kaydet'e (veya Enter'a) basın; tüm bilgiler için ✎ ile ürün kartını açın.</div>`;
   }
@@ -4841,7 +4842,7 @@ function karPdf(){ printHtml(karPdfHtml(false)); }
    EKSİK BİLGİLER · satır içi düzenle & kaydet
    ========================================================= */
 const EKS_DRAFT = {};   // {pid: {alis:'1,25', grup:'PEYNIR', img:'data:...'}} – kaydedilene kadar bellekte
-const EKS_PERM = {get mkt(){ return 'f'+discBase; }, alis:'alis', maliyet:'maliyet', fiyat:'f1', barkod:'barkod', grup:'grup', img:'img', hedef:'hedef'};
+const EKS_PERM = {get mkt(){ return 'f'+discBase; }, alis:'alis', maliyet:'maliyet', fiyat:'f1', barkod:'barkod', grup:'grup', img:'img', hedef:'hedef', basmal:'maliyet'};
 const EKS_ST = {};   /* satır başına: v/m = 'man'|'auto', r = indirim %, rs = g(ruptan)|f(iyatlardan)|m(elle) */
 const eksHasDraft = pid => { const d = EKS_DRAFT[pid]; return !!d && Object.values(d).some(v=>String(v??'').trim()!==''); };
 function eksEditCell(x){
@@ -4849,15 +4850,16 @@ function eksEditCell(x){
   const grps = [...new Set([...groups, ...products.map(q=>q.grup).filter(Boolean)])];
   const parts = x.m.map(c=>{
     const k = c[0], ok = can(EKS_PERM[k]), dis = ok ? '' : `disabled title="${esc(tr('Bu alan için yetkiniz yok'))}"`, v = d[k] ?? '';
-    if(k==='img') return `<label class="ekImg${ok?'':' dis'}${v?' dirty':''}" title="${esc(tr('Resim seç'))}">📷 ${esc(tr(v?'Resim seçildi':'Resim'))}<input type="file" accept="image/*" data-eimg="${p.id}" ${dis} hidden></label>`;
-    if(k==='grup') return `<select class="ekIn${v?' dirty':''}" data-ef="${p.id}:grup" data-newgrp ${dis}><option value="">— ${esc(tr('Ürün grubu'))} —</option>${grps.map(g=>`<option ${g===v?'selected':''}>${esc(g)}</option>`).join('')}</select>`;
+    const cpB = ok ? `<button type="button" class="ekCp" data-ecp="${esc(p.id)}:${k}" title="${esc(tr('Sadece bu alanı başka bir üründen kopyala'))}">⧉</button>` : '';
+    if(k==='img') return `<span style="white-space:nowrap"><label class="ekImg${ok?'':' dis'}${v?' dirty':''}" title="${esc(tr('Resim seç'))}">📷 ${esc(tr(v?'Resim seçildi':'Resim'))}<input type="file" accept="image/*" data-eimg="${p.id}" ${dis} hidden></label>${cpB}</span>`;
+    if(k==='grup') return `<span style="white-space:nowrap"><select class="ekIn${v?' dirty':''}" data-ef="${p.id}:grup" data-newgrp ${dis}><option value="">— ${esc(tr('Ürün grubu'))} —</option>${grps.map(g=>`<option ${g===v?'selected':''}>${esc(g)}</option>`).join('')}</select>${cpB}</span>`;
     const lab = k==='fiyat' ? lvName(vakifL()) + ' (' + tr('KDV hariç') + ')' : tr(c[1]);
     const inp = `<input class="ekIn${v?' dirty':''}" data-ef="${p.id}:${k}" value="${esc(v)}" placeholder="${esc(lab)}" inputmode="${k==='barkod'?'numeric':'decimal'}" autocomplete="off" ${dis}>`;
-    if(k!=='fiyat') return `<label class="ekFld"><span>${esc(lab)}</span>${inp}<span class="ekHint"></span></label>`;
+    if(k!=='fiyat') return `<label class="ekFld"><span>${esc(lab)}</span>${inp}${cpB}<span class="ekHint"></span></label>`;
     /* 08.12.: Vakıf’ın yanında Market – grup indirimiyle kendiliğinden dolar, elle değiştirilebilir */
     const B = discBase, V = vakifL(); let r = null; try{ r = npGirRate(p.grup); }catch(_){}
     const okM = can('f'+B), cur = num(p.fiyat?.[B-1]), mv = d.mkt ?? (cur!=null ? fmtIn(cur) : ''), st = EKS_ST[p.id] || {};
-    if(V===B) return `<label class="ekFld"><span>${esc(lab)}</span>${inp}<span class="ekHint"></span></label>`;
+    if(V===B) return `<label class="ekFld"><span>${esc(lab)}</span>${inp}${cpB}<span class="ekHint"></span></label>`;
     const rv = st.r!=null ? st.r : r, rs = st.rs || (r!=null ? 'g' : '');
     const inpV = inp.replace('class="ekIn', `class="ekIn${st.v==='auto'?' auto':''}`);
     return `<label class="ekFld"><span>${esc(lab)}</span>${inpV}<span class="ekHint"></span></label>`
@@ -15269,6 +15271,42 @@ i18nAdd({"Adı:": "Name:", "eski afiş özel kullanıcılardan silindi": "alte P
         input(e){ const t = e.target; if(t.dataset.bq!=null){ BF.q = t.value; const pos = t.selectionStart; TOOL.render(); const i = $('toolBody').querySelector('[data-bq]'); if(i){ i.focus(); i.setSelectionRange(pos,pos); } } } }); };
     { const _hs = homeSections; homeSections = function(){ const r = _hs.apply(this, arguments); try{ const g = r.find(x=>x[0]==='mus'); if(g && !g[3].some(t=>t[1]==='Bayi Fiyat Teklifi')){ const i = g[3].findIndex(t=>t[1]==='Müşteriye Teklif'); g[3].splice(i>=0 ? i+1 : g[3].length, 0, ['offer','Bayi Fiyat Teklifi','teklif',()=>window.npBayiOpen(),()=>bGet().filter(o=>o.durum==='taslak').length]); } }catch(e){} return r; }; }
     i18nAdd({"Bayi Fiyat Teklifi":"Händler-Preisangebot","Bayi":"Händler","Kayıtlı bayi teklifleri":"Gespeicherte Händlerangebote","Yeni bayi teklifi":"Neues Händlerangebot","Bayi Fiyat Listesi":"Händler-Preisliste","Taban marj":"Mindestmarge","Gruplara göre göster":"Nach Gruppen anzeigen","Toplu fiyat ver":"Sammelpreis","Bayi fiyatı (yeni)":"Händlerpreis (neu)","eski fiyatı":"bisheriger Preis","Kârım €":"Mein Gewinn €","Kâr %":"Gewinn %","Başka bayiye kopyala":"Für anderen Händler kopieren","Kabul edildi":"Angenommen","Gönderildi":"Gesendet","Taslak":"Entwurf","Reddedildi":"Abgelehnt","Bayi özel fiyatı":"Händler-Sonderpreis","maliyete çek":"auf EK anheben","tabana çek":"auf Mindestmarge anheben"});
+  })();
+  /* 14.12. (Sedat): Raporlar → Eksik ürünler: eksik alanın yanında «⧉» – SADECE o alan başka bir üründen kopyalanır (ürünün başka hiçbir alanına dokunulmaz).
+     Hemen kaydedilir ama «kopyalandı» diye kırmızı kalır (raporun üstünde ve ürün kartında) – «✓ Kontrol ettim» ile kalkar, «↩ Geri al» ile eski haline döner. */
+  (function(){ const MAP = {fiyat:['fiyat','son'], barkod:['barkod'], grup:['grup'], img:['img'], hedef:['hedef'], basmal:['basMal']};
+    const LAB = {fiyat:'Satış fiyatı', barkod:'Barkod', grup:'Ürün grubu', img:'Resim', hedef:'Başlangıç Vakıf Satış', basmal:'Başlangıç Nakış Maliyetli Alış'};
+    const show = (k, p) => k==='img' ? (p.img ? '🖼' : '') : k==='fiyat' ? [ (p.fiyat||[]).map((v,i)=>num(v)!=null ? lvName(i+1) + ' ' + fmtE(num(v)) : '').filter(Boolean).join(' · '), num(p.son)!=null ? tr('Son satış') + ' ' + fmtE(num(p.son)) : '' ].filter(Boolean).join(' · ') : (/^(hedef|basmal)$/.test(k) ? (num(p[MAP[k][0]])!=null ? fmtE(num(p[MAP[k][0]])) : '') : String(p[MAP[k][0]] ?? ''));
+    function pick(btn){ const [pid, k] = btn.dataset.ecp.split(':'), p = products.find(x=>x.id===pid); if(!p || !MAP[k]) return; let pop = document.getElementById('npCpPop'); if(pop) pop.remove();
+      const r = btn.getBoundingClientRect(); pop = document.createElement('div'); pop.id = 'npCpPop'; pop.style.cssText = `position:fixed;z-index:2147483000;left:${Math.max(8, Math.min(r.left - 260, innerWidth - 470))}px;top:${Math.min(r.bottom + 6, innerHeight - 170)}px;width:460px;background:#fff;border:2px solid #c62828;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.25);padding:10px 12px;font-size:13px`;
+      const has = q => MAP[k].some(f=>f==='fiyat' ? (q.fiyat||[]).some(v=>num(v)!=null) : (q[f]!=null && String(q[f]).trim()!==''));
+      pop.innerHTML = `<div style="font-weight:800;margin-bottom:4px">⧉ ${esc(tr('Sadece'))} «${esc(tr(LAB[k]))}» ${esc(tr('kopyalanacak'))}</div><div class="na" style="font-size:12px;margin-bottom:6px">${esc(p.ad||'')} · ${esc(tr('ürünün başka hiçbir alanına dokunulmaz'))}</div>
+        <input id="npCpQ" list="npCpL" placeholder="${esc(tr('kaynak ürün: adı ya da stok kodu yazıp seçin'))}" style="width:100%;box-sizing:border-box;padding:6px 9px;border:1px solid #cfd6de;border-radius:8px"><datalist id="npCpL">${products.filter(q=>q.id!==pid && has(q)).map(q=>`<option value="${esc((q.ad||'') + ' [' + (q.stok||'') + ']')}"></option>`).join('')}</datalist>
+        <div id="npCpPrev" class="na" style="font-size:12px;margin-top:6px;min-height:16px"></div><div style="text-align:right;margin-top:6px"><button type="button" id="npCpX">${esc(tr('Vazgeç'))}</button> <button type="button" id="npCpGo" class="primary" disabled>⧉ ${esc(tr('Kopyala'))}</button></div>`;
+      document.body.appendChild(pop); setTimeout(()=>$('npCpQ').focus(), 30); let src = null;
+      $('npCpX').onclick = ()=>pop.remove();
+      $('npCpQ').addEventListener('change', e=>{ const v = String(e.target.value||''), m = /\[([^\]]*)\]\s*$/.exec(v); src = products.find(q=>(q.ad||'') + ' [' + (q.stok||'') + ']'===v) || (m && products.find(q=>String(q.stok||'')===m[1])) || null;
+        $('npCpPrev').innerHTML = src ? `${esc(tr(LAB[k]))}: <b style="color:#c62828">${esc(show(k, src) || '—')}</b>` : ''; $('npCpGo').disabled = !src; });
+      $('npCpGo').onclick = ()=>{ if(!src) return; pop.remove(); const np = JSON.parse(JSON.stringify(p)), old = {};
+        MAP[k].forEach(f=>{ old[f] = p[f] ?? ''; np[f] = f==='fiyat' ? [0,1,2,3,4,5].map(i=>src.fiyat?.[i] ?? '') : src[f]; }); if(k==='hedef') np.hedefSrc = 'manuel';
+        np.cpy = Object.assign({}, p.cpy || {}, {[k]:{from:src.id, ad:src.ad||'', stok:src.stok||'', at:new Date().toISOString(), old}});
+        if(commitProducts([{old:p, np}], true)){ try{ ssToastSafe('⧉ ' + (p.ad||'') + ': ' + tr(LAB[k]) + ' ← ' + (src.ad||'')); }catch(_){} try{ renderKar(); }catch(_){} } }; }
+    document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-ecp]'); if(b){ e.preventDefault(); e.stopPropagation(); pick(b); return; }
+      const ok = e.target.closest && e.target.closest('[data-cpok],[data-cpun]'); if(!ok) return; e.preventDefault(); e.stopPropagation();
+      const [pid, k] = (ok.dataset.cpok || ok.dataset.cpun).split(':'), p = products.find(x=>x.id===pid); if(!p || !p.cpy || !p.cpy[k]) return; const np = JSON.parse(JSON.stringify(p));
+      if(ok.dataset.cpun){ if(!confirm((p.ad||'') + ': «' + tr(LAB[k]) + '» ' + tr('kopyalanmadan önceki haline dönsün mü?'))) return; Object.entries(p.cpy[k].old || {}).forEach(([f, v])=>{ np[f] = v; }); }
+      delete np.cpy[k]; if(!Object.keys(np.cpy).length) delete np.cpy; if(commitProducts([{old:p, np}], true)){ try{ renderKar(); }catch(_){} } }, true);
+    window.npCpyBox = () => { const L = []; products.forEach(p=>Object.entries(p.cpy || {}).forEach(([k, c])=>L.push({p, k, c}))); if(!L.length) return '';
+      return `<div style="border:2px solid #c62828;border-radius:12px;background:#fff5f5;padding:8px 12px;margin:8px 0 12px"><div style="font-weight:800;color:#c62828;margin-bottom:6px">⧉ ${esc(tr('Kopyalanan alanlar – kontrol edin'))} (${L.length})</div>
+        <table style="width:100%;border-collapse:collapse;font-size:12.5px">${L.map(({p, k, c})=>`<tr style="border-top:1px solid #f3c9c9"><td style="padding:4px 6px"><b>${esc(p.ad||'')}</b> <span class="na">${esc(p.stok||'')}</span></td><td style="padding:4px 6px">${esc(tr(LAB[k]||k))}</td><td style="padding:4px 6px;color:#c62828;font-weight:800">${esc(show(k, p) || '—')}</td><td style="padding:4px 6px" class="na">← ${esc(c.ad||'')} ${esc(c.stok||'')}</td>
+          <td style="padding:4px 6px;white-space:nowrap;text-align:right"><button type="button" data-cpok="${esc(p.id)}:${k}" style="color:#137333;font-weight:700">✓ ${esc(tr('Kontrol ettim'))}</button> <button type="button" data-cpun="${esc(p.id)}:${k}" style="color:#c62828">↩ ${esc(tr('Geri al'))}</button></td></tr>`).join('')}</table></div>`; };
+    /* ürün kartında kopyalanan alanlar kırmızı */
+    const FLD = {fiyat:['fp1','fp2','fp3','fp4','fp5','fp6','f_son'], barkod:['f_barkod'], grup:['f_grup'], hedef:['f_hedef'], basmal:['f_basMal'], img:['imgPrev']};
+    function mark(){ document.querySelectorAll('.npCpMark').forEach(x=>{ x.classList.remove('npCpMark'); x.title = ''; }); const p = typeof editId!=='undefined' && editId ? products.find(x=>x.id===editId) : null; if(!p || !p.cpy) return;
+      Object.entries(p.cpy).forEach(([k, c])=>(FLD[k]||[]).forEach(id=>{ const el = $(id); if(el){ el.classList.add('npCpMark'); el.title = tr('Kopyalandı') + ': ' + (c.ad||'') + ' – ' + tr('Raporlar → Eksik ürünler\'den «Kontrol ettim» deyin'); } })); }
+    { const _om = openModal; openModal = function(){ const r = _om.apply(this, arguments); try{ setTimeout(mark, 60); }catch(_){} return r; }; }
+    { const st = document.createElement('style'); st.textContent = '.npCpMark{border:2px solid #c62828!important;color:#c62828!important;background:#fff5f5!important}.ekCp{margin-left:4px;border:1px solid #c62828;color:#c62828;background:#fff;border-radius:6px;padding:1px 6px;font-weight:800;cursor:pointer}'; document.head.appendChild(st); }
+    i18nAdd({"Kopyalanan alanlar – kontrol edin":"Kopierte Felder – bitte prüfen","Kontrol ettim":"Geprüft","Sadece bu alanı başka bir üründen kopyala":"Nur dieses Feld von anderem Artikel kopieren","Kopyala":"Kopieren"});
   })();
   /* 14.12. (Sedat): Ürün Özel Listeleme – fiyat / marj / grup / birim / durum / eksik bilgiye göre süz, sütunları seç, kaydet (sadece admin).
      Ürün listesi standart görünüm olarak aynen kalır. */
