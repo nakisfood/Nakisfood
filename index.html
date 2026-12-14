@@ -9486,15 +9486,34 @@ new MutationObserver(()=>{ const kb = $('karBack'); if(kb && !karStack.length &&
 /* ---- Yeni ürün: boş mu, mevcut üründen kopya mı? · Ürün listesinde barkod ile bul ---- */
 (function(){
 const T = x => typeof tr==='function' ? tr(x) : x;
-i18nAdd({"Yeni ürün":"Neuer Artikel","Nasıl başlamak istersiniz?":"Wie möchten Sie beginnen?","Boş yeni ürün":"Leerer neuer Artikel","Mevcut üründen kopyala":"Von bestehendem Artikel kopieren","Bilgiler seçtiğiniz üründen gelir; barkod ve stok kodu boş açılır.":"Daten kommen vom gewählten Artikel; Barcode und Artikelnr. bleiben leer.","Tüm alanlar boş açılır.":"Alle Felder leer.","Barkod okut / kamera":"Barcode scannen / Kamera","Fiyat Raporları":"Preisberichte","Ürün Analizi":"Artikelanalyse","Alış Fiyatı Artış / Azalışları":"EK-Preis Erhöhungen / Senkungen","Fiyat Seviyesi Tutarsızlıkları":"Preisstufen-Unstimmigkeiten","Hedef Fiyatın Altındakiler":"Unter Zielpreis","Uzun Süredir Fiyatı Değişmeyenler":"Lange unveränderte Preise","Aktif / Pasif Ürünler":"Aktive / inaktive Artikel","Kârda / Zararda Ürünler":"Artikel mit Gewinn / Verlust","Düşük Marjlı Ürünler":"Artikel mit niedriger Marge","Satılmayan Ürünler":"Nicht verkaufte Artikel","Kâr Marjı Dağılımı":"Margenverteilung"});
+i18nAdd({"Hangi üründen bilgi çekilsin?":"Von welchem Artikel übernehmen?","alan dolduruldu":"Felder ausgefüllt","kontrol edip kaydedin":"prüfen und speichern","Yeni ürün":"Neuer Artikel","Nasıl başlamak istersiniz?":"Wie möchten Sie beginnen?","Boş yeni ürün":"Leerer neuer Artikel","Mevcut üründen kopyala":"Von bestehendem Artikel kopieren","Bilgiler seçtiğiniz üründen gelir; barkod ve stok kodu boş açılır.":"Daten kommen vom gewählten Artikel; Barcode und Artikelnr. bleiben leer.","Tüm alanlar boş açılır.":"Alle Felder leer.","Barkod okut / kamera":"Barcode scannen / Kamera","Fiyat Raporları":"Preisberichte","Ürün Analizi":"Artikelanalyse","Alış Fiyatı Artış / Azalışları":"EK-Preis Erhöhungen / Senkungen","Fiyat Seviyesi Tutarsızlıkları":"Preisstufen-Unstimmigkeiten","Hedef Fiyatın Altındakiler":"Unter Zielpreis","Uzun Süredir Fiyatı Değişmeyenler":"Lange unveränderte Preise","Aktif / Pasif Ürünler":"Aktive / inaktive Artikel","Kârda / Zararda Ürünler":"Artikel mit Gewinn / Verlust","Düşük Marjlı Ürünler":"Artikel mit niedriger Marge","Satılmayan Ürünler":"Nicht verkaufte Artikel","Kâr Marjı Dağılımı":"Margenverteilung"});
 window.newProdAsk = function(){
   if(!can('ekle')) return alert(T('Bu işlem için yetkiniz yok.'));
   openModal(null); npCopyBtn(true);   /* yeni ürün kartı doğrudan büyük açılır; kopyalamak isteyen karttaki düğmeyi kullanır */
 };
 function npCopyBtn(show){ const h = document.querySelector('#overlay .mhead'); if(!h) return; let b = document.getElementById('npCopyFrom');
-  if(!b){ b = document.createElement('button'); b.id = 'npCopyFrom'; b.type = 'button'; b.style.cssText = 'margin-left:14px;font-size:13px;padding:5px 12px'; b.onclick = ()=>{ closeModal(true); openFinder('copy'); };
+  if(!b){ b = document.createElement('button'); b.id = 'npCopyFrom'; b.type = 'button'; b.style.cssText = 'margin-left:14px;font-size:13px;padding:5px 12px'; b.onclick = ()=>npPullAsk();
     const t = document.getElementById('mTitle'); if(t) t.after(b); else h.appendChild(b); }
   b.textContent = '⧉ ' + T('Mevcut üründen kopyala'); b.title = T('Bilgiler seçtiğiniz üründen gelir; barkod ve stok kodu boş açılır.'); b.hidden = !show; }
+/* 14.12. (Sedat): «Mevcut üründen kopyala» artık kartı kapatmaz: seçilen üründen sadece BOŞ alanlar doldurulur (faturadan gelen stok kodu, ad, koli içi, fiyat vb. kalır); sonra elle düzeltilir. Barkod, stok kodu, ad hiç kopyalanmaz. */
+function npPullAsk(){ let pop = document.getElementById('npPullPop'); if(pop){ pop.remove(); return; } const h = document.querySelector('#overlay .mhead'); if(!h) return;
+  pop = document.createElement('div'); pop.id = 'npPullPop'; pop.style.cssText = 'position:absolute;z-index:50;background:#fff;border:2px solid #185FA5;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.25);padding:10px 12px;width:min(560px,90vw);right:60px;top:52px';
+  pop.innerHTML = `<div style="font-weight:800;margin-bottom:4px">⧉ ${esc(T('Hangi üründen bilgi çekilsin?'))}</div><div class="na" style="font-size:12px;margin-bottom:6px">${esc(T('Sadece boş alanlar doldurulur; dolu alanlara (stok kodu, ad, faturadan gelen bilgiler) dokunulmaz. Barkod, stok kodu ve ad kopyalanmaz.'))}</div>
+    <input id="npPullQ" list="npPullL" placeholder="${esc(T('ürün adı ya da stok kodu yazıp seçin'))}" style="width:100%;padding:7px 10px;border:1px solid #cfd6de;border-radius:8px;box-sizing:border-box"><datalist id="npPullL">${products.filter(x=>!editId || x.id!==editId).map(x=>`<option value="${esc((x.ad||'') + ' [' + (x.stok||'') + ']')}"></option>`).join('')}</datalist>
+    <div style="text-align:right;margin-top:8px"><button type="button" id="npPullX">${esc(T('Vazgeç'))}</button></div>`;
+  const md = h.closest('.modal') || h.parentElement; md.style.position = md.style.position || 'relative'; md.appendChild(pop); setTimeout(()=>$('npPullQ').focus(), 30);
+  $('npPullX').onclick = ()=>pop.remove();
+  $('npPullQ').addEventListener('change', e=>{ const v = String(e.target.value||''), m = /\[([^\]]*)\]\s*$/.exec(v), p = products.find(x=>(x.ad||'') + ' [' + (x.stok||'') + ']'===v) || (m && products.find(x=>String(x.stok||'')===m[1])); if(!p) return; setTimeout(()=>{ try{ if(pop.isConnected) pop.remove(); }catch(_){} }, 0); npPullFrom(p); }); }
+function npPullFrom(p){ const skip = new Set(['stok','barkod','ad','hedefL','basMal','hedef']), emp = el => String(el.value||'').trim()==='' || (el.tagName==='SELECT' && el.value===''); let n = 0;
+  FIELDS.forEach(f=>{ if(skip.has(f)) return; const el = $('f_'+f); if(!el || el.disabled || el.readOnly && !/^(ual|ums|usat|intr|iland|ibl|inot)$/.test(f)) return; let v = p[f]; if(v==null || String(v).trim()==='') return; if(!emp(el)) return;
+    if(['alis','maliyet','son','koli'].includes(f)) v = fmtIn(v);
+    if(el.tagName==='SELECT' && ![...el.options].some(o=>o.value===String(v))){ const o = document.createElement('option'); o.value = String(v); o.textContent = String(v); el.appendChild(o); }
+    el.value = String(v); el.dispatchEvent(new Event('change', {bubbles:true})); n++; });
+  if(!$('f_grup').value && p.grup){ fillGroupSelect(p.grup); $('f_grup').value = p.grup; $('f_grup').dispatchEvent(new Event('change', {bubbles:true})); n++; }
+  for(let i=1;i<=6;i++){ const el = $('fp'+i), v = p.fiyat?.[i-1]; if(el && String(el.value||'').trim()==='' && v!=null && String(v).trim()!==''){ el.value = fmtIn(v); el.dispatchEvent(new Event('input', {bubbles:true})); n++; } }
+  if(!draftImg && p.img){ draftImg = p.img; setImgPrev(); n++; }
+  try{ updateCalc(); }catch(_){} try{ ssToastSafe('⧉ ' + n + ' ' + T('alan dolduruldu') + ' – ' + (p.ad||'') + ' · ' + T('kontrol edip kaydedin')); }catch(_){} }
+window.npPullAsk = npPullAsk;
 { const _om = openModal; openModal = function(id){ const r = _om.apply(this, arguments); try{ npCopyBtn(!id && can('ekle')); }catch(e){} return r; }; }
 // ürün listesi arama kutusu: barkod / stok kodu okutup Enter → tam eşleşen ürün açılır; 📷 ile kamera
 const q = $('q');
