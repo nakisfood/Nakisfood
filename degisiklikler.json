@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-14 23:30",
+  "tr": "Ürün birimleri artık DELTA Excel'deki gibi 3 alan: ALIŞ · MÜŞTERİ SİPARİŞ · SATIŞ (KARTON/ADET, KARTON, ADET, KG). Ürün kartında yeni kilitli Intrastat kutusu (Warennummer, Land, Bundesland, Not). Raporlar → «DELTA Excel aktarımı»: önizleme (eski → yeni) ve Uygula / Geri al; eşleşmeyen Excel ürünleri için Eşleştir veya Yeni ürün aç; programda olup Excel'de olmayan ürünler listesi (seçip silme); Excel'de iki kez olan ürün numaraları için seçim. Excel'de boş hücre hiçbir değeri silmez.",
+  "de": "Artikeleinheiten jetzt wie in der DELTA-Excel: 3 Felder Einkauf · Kundenbestellung · Verkauf. Neues gesperrtes Intrastat-Feld. Berichte → «DELTA-Excel-Import»: Vorschau, Übernehmen / Rückgängig, Zuordnen oder neu anlegen, überzählige Artikel im Programm (löschbar), doppelte Nummern."
+ },
+ {
   "id": "2026-12-14 23:00",
   "tr": "Ürün Özel Listeleme sadeleşti: fiyat ve kâr marjı aralıkları, alış/satış birimi ve koli içi süzgeçleri kaldırıldı. Kalan: arama, durum, grup, eksik bilgi, sütun seçimi; sıralama başlığa tıklayarak.",
   "de": "Artikel-Sonderliste vereinfacht: Preis-/Margenbereiche, Einheiten und Karton-Inhalt entfernt. Bleibt: Suche, Status, Gruppe, fehlende Angaben, Spaltenwahl; Sortierung per Spaltenkopf."
