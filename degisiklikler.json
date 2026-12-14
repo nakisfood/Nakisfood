@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-14 22:30",
+  "tr": "«Satış fiyatı güncellenmesi gereken ürünler»: alış değişince sorulan soruda «Hayır, kalsın» denen ürün artık bu listede çıkmaz. Listede her satırda «✋ Kalsın» butonu var – basınca ürün listeden çıkar. Maliyet yeniden değişirse ürün tekrar gelir.",
+  "de": "«Artikel mit fälliger VK-Anpassung»: Bei «Nein, so lassen» erscheint der Artikel nicht mehr in der Liste. Neuer Knopf «✋ Kalsın» pro Zeile. Ändert sich der EK erneut, erscheint er wieder."
+ },
+ {
   "id": "2026-12-14 22:00",
   "tr": "Ürünler → yeni «Ürün Özel Listeleme» (sadece admin): fiyat ve kâr marjı aralıkları, grup, alış/satış birimi, koli içi, durum ve eksik bilgiye göre süzme; sütunları seçme; listeyi adıyla kaydetme; PDF / Excel, katalog ve afiş. Tur: Ludwigshafen ve Birlik Köfte 18.12.2026'dan itibaren her 14 günde Perşembe yerine Cuma.",
   "de": "Artikel → neu «Artikel-Sonderliste» (nur Admin): Filter nach Preis-/Margenbereich, Gruppe, Einheit, Karton-Inhalt, Status, fehlenden Angaben; Spaltenwahl; Listen speichern; PDF/Excel, Katalog, Plakat. Tour: Ludwigshafen und Birlik Köfte ab 18.12.2026 alle 14 Tage Freitag statt Donnerstag."

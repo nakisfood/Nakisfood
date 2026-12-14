@@ -4750,7 +4750,7 @@ function renderKar(){
   else if(v==='guncel'){
     ctl.push(`<label>Fiyat seviyesi <select data-k="L1">${lvOpts(L1)}</select></label>`);
     const xs = ps.map(p=>{
-      const ft = p.fiyatT || '', now = num(p.maliyet);
+      const ft = p.fiyatT || '', now = num(p.maliyet); if(npGRed(p)) return null;
       const after = fieldChanges(p,'maliyet').filter(c=>c.prev!=null && (!ft || String(c.t) > ft));
       if(!after.length || now==null) return null;
       const base = after[0].prev; if(r4(now)<=r4(base)) return null;
@@ -4767,7 +4767,8 @@ function renderKar(){
       {h:`${lvN(L1)} fiyat`, n:1, v:x=>x.price, f:x=>fmtE(x.price)},
       {h:'Eski marj', n:1, v:x=>x.om, f:x=>pill(x.om)}, {h:'Yeni marj', n:1, v:x=>x.nm, f:x=>pill(x.nm)},
       {h:'Eski marj için fiyat', n:1, v:x=>x.need, f:x=>`<b>${fmtE(x.need)}</b>`},
-      {h:'Gereken fiyat farkı €', n:1, v:x=>x.gap, f:x=>okN(x.gap)?sgnE(x.gap,false):'<span class="na">–</span>'}];
+      {h:'Gereken fiyat farkı €', n:1, v:x=>x.gap, f:x=>okN(x.gap)?sgnE(x.gap,false):'<span class="na">–</span>'},
+      {h:'', v:x=>'', f:x=>can('maliyet') || can('f1') ? `<button type="button" data-gred="${esc(x.p.id)}" title="${esc(tr('Fiyat güncellemesini kabul etmedim – bu maliyetle listeden çıkar'))}" style="white-space:nowrap;font-size:12px">✋ ${esc(tr('Kalsın'))}</button>` : ''}];
     html = `<div class="dtiles">${tile(xs.length,'Fiyatı güncellenmesi gereken ürün', xs.length?'bad':'ok')}${tile(toLoss,'Zarara geçen', toLoss?'bad':'ok')}</div>`
       + karTable('guncel', cols, xs, {k:-1}, {pid:x=>x.p.id, csv:'Fiyati_guncellenecekler', rowCls:x=>okN(x.np)&&x.np<0?'loss':'', empty:'Maliyeti artıp satış fiyatı güncellenmemiş ürün yok.'})
       + `<div class="dnote">Maliyetli alışı arttıktan sonra satış fiyatları (Fiyat 1–6 / Son Satış) hiç değiştirilmemiş ürünler. "Eski marj için fiyat" = maliyet artmadan önceki kâr marjını korumak için gereken fiyat. Satış fiyatı değişiklik tarihi bu sürümden itibaren kaydedilir; daha önce değiştirilmiş fiyatlar "kayıt yok" görünür.</div>`;
@@ -5741,8 +5742,12 @@ function npAlisAskNext(){ if(document.getElementById('npAlisAsk')) return; const
   ov.addEventListener('click', e=>{ const b = e.target.closest('[data-ak]'); if(!b) return; e.stopPropagation(); ov.remove(); const k = b.dataset.ak;
     if(k==='take'){ const old = products.find(x=>x.id===it.id); if(old){ const np = {...old, fiyat:[0,1,2,3,4,5].map(i=>it.prop.fiyat?.[i] ?? ''), son:it.prop.son ?? ''}; commitProducts([{old, np}], true); } setTimeout(npAlisAskNext, 300); return; }
     if(k==='open'){ try{ openModal(it.id); }catch(_){} const w = setInterval(()=>{ if(!document.getElementById('overlay')?.classList.contains('open')){ clearInterval(w); setTimeout(npAlisAskNext, 400); } }, 700); return; }
+    if(k==='no'){ const pp = products.find(x=>x.id===it.id); if(pp && num(pp.maliyet)!=null){ pp.gRed = num(pp.maliyet); try{ persist(); }catch(_){} } }
     setTimeout(npAlisAskNext, 200); }, true);
   document.body.appendChild(ov); }
+document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-gred]'); if(!b) return; e.preventDefault(); e.stopPropagation();
+  const p = products.find(x=>x.id===b.dataset.gred); if(!p || num(p.maliyet)==null) return; p.gRed = num(p.maliyet); p.updated = new Date().toISOString();
+  if(persist()){ try{ ssToastSafe('✋ ' + (p.ad||'') + ': ' + tr('fiyat kalsın – listeden çıkarıldı')); }catch(_){} try{ renderKar(); }catch(_){} try{ render(); }catch(_){} } }, true);
 function commitProducts(changed, noGuard){
   const askQ = noGuard ? [] : npAlisGuard(changed);
   if(askQ.length) setTimeout(()=>{ window.__npAskQ.push(...askQ); npAlisAskNext(); }, 800);
@@ -6016,8 +6021,10 @@ function ixApply(){
 }
 
 /* ---------- 3) FİYAT GÜNCELLEMESİ BEKLEYENLER (sayaç) ---------- */
+/* 14.12. (Sedat): «Hayır, kalsın» denen (fiyat güncellemesi kabul edilmeyen) ürün bu maliyetle listede çıkmaz; maliyet yeniden değişirse tekrar çıkar */
+const npGRed = p => num(p.gRed)!=null && num(p.maliyet)!=null && r4(num(p.gRed))===r4(num(p.maliyet));
 function cntGuncel(){
-  return products.filter(p=>!p.pasif).filter(p=>{ const ft = p.fiyatT||'', now = num(p.maliyet); if(now==null) return false;
+  return products.filter(p=>!p.pasif && !npGRed(p)).filter(p=>{ const ft = p.fiyatT||'', now = num(p.maliyet); if(now==null) return false;
     const after = fieldChanges(p,'maliyet').filter(c=>c.prev!=null && (!ft || String(c.t) > ft));
     return after.length && r4(now) > r4(after[0].prev); }).length;
 }
