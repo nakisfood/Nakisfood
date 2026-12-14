@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-14 17:30",
+  "tr": "Şube Son Satış Kâr Marjı: «Özel kullanıcılar ne görsün?» ayarı artık kendi yerinde saklanıyor, teklif ayarları kaydedilince geri «Sadece brüt»e dönmüyor. Kayıtlı analizlerde de brüt / net arasında geçiş yapılabiliyor (izin varsa). Rapordaki gereksiz «(Vakıf)» yazısı kaldırıldı.",
+  "de": "Filiale Gewinnmarge: Einstellung «Was sehen spezielle Benutzer?» wird separat gespeichert und springt nicht mehr auf «nur brutto» zurück. Auch gespeicherte Analysen können zwischen brutto/netto umgeschaltet werden (falls erlaubt). Überflüssiges «(Vakıf)» im Bericht entfernt."
+ },
+ {
   "id": "2026-12-14 17:00",
   "tr": "Ürün kartı: Alış birimi ve Satış birimi artık en üstte, Başlangıç değerlerinin yanında kendi çerçevelerinde (örn. KARTON / ADET). Çevirme sayısı (1 karton = ? adet) kutunun içinde. Tanımlanan birim kilitli gelir; kilidi sadece admin açar.",
   "de": "Artikelkarte: Einkaufs- und Verkaufseinheit jetzt oben neben den Startwerten in eigenen Rahmen (z. B. KARTON / STÜCK). Umrechnung (1 Karton = ? Stück) im Rahmen. Festgelegte Einheit ist gesperrt; nur Admin kann entsperren."
