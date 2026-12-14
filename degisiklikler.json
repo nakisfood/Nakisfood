@@ -1,1267 +1,1277 @@
 [
-  {
-    "id": "2026-12-14 11:30",
-    "tr": "«Şube Son Satış Kâr Marjı» genel menüden kaldırıldı; artık Yönetim → Özel Kullanıcılar panelinde ayrı bir kutu. Admin brüt ve net arasında seçer; özel kullanıcıların ne göreceğini (sadece brüt / sadece net / ikisi) admin o ekranın üstünden belirler.",
-    "de": "«Filiale Gewinnmarge» aus dem allgemeinen Menü entfernt; jetzt eigene Kachel unter Verwaltung → Spezielle Benutzer. Admin wählt brutto oder netto; was spezielle Benutzer sehen (nur brutto / nur netto / beides), legt der Admin oben auf diesem Bildschirm fest."
-  },
-  {
-    "id": "2026-12-14 11:00",
-    "tr": "«Şube Vakıf-Market Fiyat Karşılaştırma»nın adı artık «Şube Son Satış Kâr Marjı». Fatura yükleyince kâr KDV dahil (brüt) hesaplanır: alış + KDV ↔ son satış KDV dahil. «Net hesapla» kutusu ile KDV hariç. Nakliyede faturadaki KDV oranı, yoksa %7. Vakıf-Market alış karşılaştırması kaldırıldı; eski kayıtlı karşılaştırmalar silindi.",
-    "de": "«Filiale Vakıf-Market Preisvergleich» heißt jetzt «Filiale Gewinnmarge (Endpreis)». Nach dem Hochladen der Rechnung wird der Gewinn brutto berechnet: EK + MwSt. ↔ Endpreis inkl. MwSt. Mit «Netto rechnen» ohne MwSt. Fracht mit dem MwSt.-Satz der Rechnung, sonst 7 %. Vakıf-Market-Vergleich entfernt; alte gespeicherte Vergleiche gelöscht."
-  },
-  {
-    "id": "2026-12-11 22:30",
-    "tr": "Özel kullanıcıların ana sayfasında Açık Bakiye (OPOS), Bölge Hedef ve Sevkiyat Planı kutularında da «?» yardım var. Sol menüde Müşteriler bölümü pembe.",
-    "de": "Auf der Startseite spezieller Benutzer haben auch Offene Posten, Bölge-Ziele und Lieferplan eine «?»-Hilfe. Im linken Menü ist der Bereich Kunden rosa."
-  },
-  {
-    "id": "2026-12-11 21:00",
-    "tr": "Kayıtlı kampanyalar ve teklifler donduruldu: ürün listesinde fiyat veya koli içi değişince kayıtlı kampanya/teklif değişmez (Düzenle'de de). Afişte eski fiyat seçilmezse uyarı çıkmaz, afiş eski fiyatsız çıkar.",
-    "de": "Gespeicherte Aktionen und Angebote sind eingefroren: Preis- oder VE-Änderungen in der Artikelliste ändern sie nicht mehr (auch nicht beim Bearbeiten). Plakat ohne alten Preis: kein Hinweis mehr."
-  },
-  {
-    "id": "2026-12-11 20:00",
-    "tr": "Müşteriler: M-01…M-07'de Telefon 1 → Telefon, Telefon 2 → Mobil kopyalandı. Müşteri listesi şablonu: sadece «DELTA YENI» (34 sütun).",
-    "de": "Kunden: in M-01…M-07 Telefon 1 → Telefon, Telefon 2 → Mobil kopiert. Kundenlisten-Vorlage: nur «DELTA YENI» (34 Spalten)."
-  },
-  {
-    "id": "2026-12-11 19:00",
-    "tr": "Hazır kataloglar: «Liste değişti – yeniden gönder» uyarısı artık sadece o kataloğun içeriği (ürünleri, gösterdiği fiyatlar, adlar…) gerçekten değiştiyse çıkıyor; katalogla ilgisi olmayan değişikliklerde uyarı kendiliğinden kalkıyor.",
-    "de": "Fertige Kataloge: «Liste geändert – erneut senden» erscheint nur noch, wenn sich der Inhalt dieses Katalogs (Artikel, angezeigte Preise, Namen …) wirklich geändert hat; bei Änderungen ohne Bezug verschwindet der Hinweis automatisch."
-  },
-  {
-    "id": "2026-12-11 18:45",
-    "tr": "«Ne değişti?» penceresinde sadece o listeyi ilgilendiren değişiklikler: listede görünen fiyat seviyeleri (ör. Vakıf), Son Satış, ürün adı, koli içi… Listede olmayan fiyatlar (ör. Market, alış) gösterilmiyor.",
-    "de": "«Was hat sich geändert?» zeigt nur Änderungen, die diese Liste betreffen: angezeigte Preisstufen (z. B. Vakıf), Endverkaufspreis, Name, VE … Nicht enthaltene Preise (z. B. Market, EK) werden nicht gezeigt."
-  },
-  {
-    "id": "2026-12-11 18:30",
-    "tr": "Hazır kataloglar: «Liste değişti – yeniden gönder»e basınca önce ne değiştiği gösteriliyor (eklenen / çıkarılan ürün, değişen fiyat ve ad: gönderilen → şimdi), sonra «Yeniden gönder». «Gönderildi» yanındaki 🕘 «Ne değişti?» son gönderimde neyin değiştiğini gösterir.",
-    "de": "Fertige Kataloge: Bei «Liste geändert – erneut senden» wird zuerst angezeigt, was sich geändert hat (Artikel hinzugefügt / entfernt, geänderte Preise und Namen: gesendet → jetzt), dann «Erneut senden». 🕘 «Was hat sich geändert?» neben «Gesendet» zeigt die Änderungen der letzten Sendung."
-  },
-  {
-    "id": "2026-12-11 17:45",
-    "tr": "Güncelleme notları artık birkaç sayfada: her pencerede en fazla 2 not, «Devam ›» ile sonraki, en sonda «Tamam». ✕ hepsini kapatır.",
-    "de": "Update-Hinweise jetzt in mehreren Schritten: höchstens 2 pro Fenster, «Weiter ›» zum nächsten, am Ende «OK». ✕ schließt alles."
-  },
-  {
-    "id": "2026-12-11 17:30",
-    "tr": "iPhone: «Program güncellendi» penceresi ekrana sığıyor – notlar kendi içinde kayıyor, «Tamam» düğmesi hep görünür, sağ üstteki ✕ ile de kapanıyor.",
-    "de": "iPhone: Fenster «Programm wurde aktualisiert» passt auf den Bildschirm – Notizen scrollen in sich, «OK» ist immer sichtbar, Schließen auch mit ✕ oben rechts."
-  },
-  {
-    "id": "2026-12-11 17:00",
-    "tr": "Cep telefonu görünümü: ekranlar tam ekran, alt çubuk tek satır; Müşteriler listesi kart görünümünde (arama + «Filtreler» düğmesi), müşteri kartında etiketler üstte, Tur satırları alt alta. Raporlar kutularında başlık ve «Aşağıda daha kayıt var» şeridi donuk – arada satır görünmüyor.",
-    "de": "Handy-Ansicht: Bildschirme im Vollbild, Fußleiste einzeilig; Kundenliste als Karten (Suche + «Filter»-Knopf), Kundenkarte mit Beschriftung oben, Tourenzeilen untereinander. Berichtskästen: Kopf und «Weitere Einträge unten» fest – keine Zeilen dazwischen sichtbar."
-  },
-  {
-    "id": "2026-12-11 16:00",
-    "tr": "Özel kullanıcılar – afişler: eski gönderilmiş afişler bir kez silindi (asılları Afişler'de duruyor). «Klasörsüz» ve «Tüm dosyalar» kutularında 🗑 ile o gruptaki dosyalar silinebiliyor. Afişler'de klasör kartındaki 📤 ile klasördeki bütün afişler tek seferde özel kullanıcılara gönderiliyor.",
-    "de": "Spezielle Benutzer – Plakate: alte gesendete Plakate einmalig gelöscht (Originale bleiben unter Plakate). In «Ohne Ordner» und «Alle Dateien» lassen sich mit 🗑 die Dateien der Gruppe löschen. Unter Plakate sendet 📤 auf der Ordnerkarte alle Plakate des Ordners auf einmal an spezielle Benutzer."
-  },
-  {
-    "id": "2026-12-11 16:00",
-    "tr": "Raporlar paneli: «Bugün bakılacaklar» ve «Gruplara göre marj» ile «Tüm raporlar» kutuları eşit ve daha kısa yükseklikte; doldukça kendi içinde kayıyor, altta «▼ Aşağıda daha kayıt var» şeridi çıkıyor.",
-    "de": "Berichts-Übersicht: «Heute zu prüfen», «Marge nach Gruppen» und die Kästen unter «Alle Berichte» haben gleiche, kürzere Höhe; bei mehr Inhalt scrollen sie in sich, unten erscheint «▼ Weitere Einträge unten»."
-  },
-  {
-    "id": "2026-12-11 15:30",
-    "tr": "Bütün programda geri dönüş: bir ekrandan başka bir ekrana geçildiyse (ör. Tur → müşteri kartı) ← Geri, Esc, ✕ ve Kapat önceki ekrana, aynı kaydırma yerine döner – adım adım başladığınız yere kadar. ⌂ Ana sayfa her zaman ana sayfaya gider. Değişiklik varsa önce «kaydet?» sorulur.",
-    "de": "Im ganzen Programm: Wechselt man von einem Bildschirm in einen anderen (z. B. Tour → Kundenkarte), führen ← Zurück, Esc, ✕ und Schließen zum vorherigen Bildschirm an dieselbe Stelle zurück – Schritt für Schritt bis zum Anfang. ⌂ Startseite führt immer zur Startseite. Bei Änderungen wird zuerst «Speichern?» gefragt."
-  },
-  {
-    "id": "2026-12-11 14:30",
-    "tr": "Tur: her satırda 🗑 «Turdan çıkar» – sadece o günden ya da bugünden sonraki bütün günlerden çıkarılabilir. Müşteri kartına dokunulmaz; çıkarılanlar tur planı tekrar yüklenince geri gelmez.",
-    "de": "Tour: 🗑 «Aus der Tour entfernen» in jeder Zeile – nur an diesem Tag oder an allen kommenden Tagen. Die Kundenkarte bleibt unverändert; entfernte Zeilen kommen beim erneuten Laden des Tourenplans nicht zurück."
-  },
-  {
-    "id": "2026-12-11 13:45",
-    "tr": "Tur: müşterisi bulunamayan isimler tek listede (her isim bir kez) – tur ekranındaki «❓ Eşleşmeyen isimler» düğmesinden ve Raporlar'dan açılır. Bir kez müşteri seçip kaydedince o isim bütün günlerde ve haftalarda eşleşir.",
-    "de": "Tour: Namen ohne Kundenzuordnung in einer Liste (jeder Name einmal) – über «❓ Nicht zugeordnete Namen» in der Tourenansicht und in den Berichten. Einmal Kunden wählen und speichern – gilt für alle Tage und Wochen."
-  },
-  {
-    "id": "2026-12-11 13:00",
-    "tr": "Tur ekranı: müşteri eşleştirmesi artık 💾 Kaydet ile kaydediliyor, yanlışsa 🗑 ile siliniyor. Her tur satırının yanındaki ✎ ile ad, tur ve gün düzeltilebiliyor; düzeltilen ve manuel eklenen satırlar tur planı tekrar yüklenince kaybolmuyor.",
-    "de": "Tourenansicht: Kundenzuordnung wird jetzt mit 💾 Speichern gesichert und kann mit 🗑 gelöscht werden. Mit ✎ neben jeder Zeile lassen sich Name, Tour und Tag korrigieren; korrigierte und manuell hinzugefügte Zeilen bleiben beim erneuten Laden des Tourenplans erhalten."
-  },
-  {
-    "id": "2026-12-11 12:00",
-    "tr": "Tur ve Sipariş Takibi: dış piyasa ve dergah adlarının altında müşterinin CSB ve DATEV numarası görünüyor (tıklayınca müşteri kartı açılır). Eşleştirme önce Yorum (arama ismi), olmazsa Şirket adı ile; bulunamazsa sarı «❓» ile müşteri seçilir ve hatırlanır.",
-    "de": "Touren- und Bestellverfolgung: Unter Kunden- und Dergah-Namen stehen CSB- und DATEV-Nummer (Klick öffnet die Kundenkarte). Zuordnung zuerst über Bemerkung (Suchname), sonst Firmenname; wenn nicht gefunden, mit gelbem «❓» Kunden wählen – wird gespeichert."
-  },
-  {
-    "id": "2026-12-11 11:00",
-    "tr": "Müşteriler: M-01 … M-07 müşterilerinde kartın üstündeki Telefon silindi (Telefon 1 / 2'ye dokunulmadı). Telefon numaralarındaki çift ülke kodu (+4949) +49 olarak düzeltildi. Müşteri listesinde üstteki filtreler ve sütun başlıkları sabit kalıyor, sadece liste kayıyor.",
-    "de": "Kunden: Bei Kunden M-01 … M-07 wurde das Feld Telefon oben auf der Karte geleert (Telefon 1 / 2 unverändert). Doppelte Ländervorwahl (+4949) in Telefonnummern zu +49 korrigiert. In der Kundenliste bleiben Filter und Spaltenköpfe fest, nur die Liste scrollt."
-  },
-  {
-    "id": "2026-12-11 01:30",
-    "tr": "İndirme kontrolü: Hazır kataloglar ve iade faturalarında Excel/Word/resim dosyaları artık doğru uzantıyla iniyor (önceden sadece PDF uzantı alıyordu).",
-    "de": "Download-Prüfung: In Fertigen Katalogen und Retourenrechnungen werden Excel-/Word-/Bilddateien jetzt mit der richtigen Endung gespeichert (vorher nur PDF)."
-  },
-  {
-    "id": "2026-12-11 01:05",
-    "tr": "Excel indirme düzeltildi: kaydedilen dosya her zaman .xlsx uzantısıyla kaydediliyor (önceden Kaydet penceresinde uzantı kaybolabiliyor, dosya boş simgeyle açılmıyordu). Bütün indirmeler (Excel, CSV, PDF, yedek) için geçerli.",
-    "de": "Excel-Download korrigiert: Die Datei wird immer mit der Endung .xlsx gespeichert (vorher konnte die Endung im Speichern-Dialog verloren gehen). Gilt für alle Downloads (Excel, CSV, PDF, Backup)."
-  },
-  {
-    "id": "2026-12-11 00:45",
-    "tr": "Almanca dil güncellendi: yeni eklenen ekranlardaki (şablonlar, eşleştirme, eksik ayarı, satış temsilcisi, üretim/stok mesajları) metinler artık Almanca. Eski «Partner» ifadeleri «Kunde» yapıldı.",
-    "de": "Deutsche Sprache aktualisiert: Texte der neuen Bereiche (Vorlagen, Zuordnung, Fehlende Felder, Außendienst, Produktions-/Bestandsmeldungen) sind jetzt übersetzt. Alte Bezeichnung «Partner» durch «Kunde» ersetzt."
-  },
-  {
-    "id": "2026-12-11 00:20",
-    "tr": "Müşteri çıktısı: Excel'den alınan şablonun eşleştirmesi sonradan düzeltilebiliyor (şablonu seç → ✎ Eşleştirmeyi düzenle).",
-    "de": "Kundenexport: Die Zuordnung einer aus Excel übernommenen Vorlage kann nachträglich geändert werden (Vorlage wählen → ✎ Zuordnung bearbeiten)."
-  },
-  {
-    "id": "2026-12-10 23:50",
-    "tr": "Düzeltme: açılır pencerelerin içindeki aranabilir listeler (ör. Excel başlıklarını eşleştir) pencerenin arkasında kalıp donmuş gibi görünüyordu; artık en önde açılır.",
-    "de": "Fix: Suchlisten in Dialogen öffnen jetzt im Vordergrund."
-  },
-  {
-    "id": "2026-12-10 23:35",
-    "tr": "Excel'den şablon alırken bizde karşılığı olmayan her başlık en üstte sarı olarak sorulur («Bu başlık bizde yok. Ne yapalım?»): bir alanla eşleştir ya da «Boş sütun kalsın». Hepsine karar verilmeden «Tamamla» açılmaz.",
-    "de": "Vorlage aus Excel: unbekannte Spalten werden oben einzeln abgefragt."
-  },
-  {
-    "id": "2026-12-10 23:20",
-    "tr": "Müşteri listesi önizlemesinde başlık satırı kaydırırken sabit kalır; bütün sütunlar yana kaydırılarak görülebilir (sütunlar sıkışmaz).",
-    "de": "Vorschau Kundenliste: Kopfzeile fixiert, alle Spalten horizontal scrollbar."
-  },
-  {
-    "id": "2026-12-10 23:05",
-    "tr": "«Excel'den şablon al»: her Excel başlığı için eşleştirme penceresi (otomatik eşleşenler yeşil, benzer alan önerisi sarı, karşılığı olmayanlar boş sütun) ve «Tamamla». Çıktıda sütunlar Excel'deki sırayla ve Excel'deki başlık adlarıyla gelir; karşılığı olmayanlar boş kalır.",
-    "de": "Vorlage aus Excel: Zuordnungsdialog, Export mit Excel-Spaltennamen, fehlende Felder als leere Spalten."
-  },
-  {
-    "id": "2026-12-10 22:55",
-    "tr": "«📋 Hazır şablonlar» listesinde her şablonun yanında ✎ (düzenle) ve 🗑 (sil) düğmesi.",
-    "de": "Vorlagenliste: ✎ / 🗑 neben jeder Vorlage."
-  },
-  {
-    "id": "2026-12-10 22:45",
-    "tr": "«📋 Hazır şablonlar» kutusunda «✎ Şablon düzenle…» ve «🗑 Şablon sil…» her zaman görünür; şablon seçili değilse hangisi olduğu sorulur.",
-    "de": "Bearbeiten / Löschen immer sichtbar; ohne Auswahl wird die Vorlage gefragt."
-  },
-  {
-    "id": "2026-12-10 22:35",
-    "tr": "Menü → Hazır Şablonlar sadece katalog gibi gösterir (tıklayınca açılır). Şablon yapma, düzenleme, silme (M-01 … M-07 dahil) ve silinenleri geri getirme Müşteriler listesindeki «📋 Hazır şablonlar» kutusunda.",
-    "de": "Vorlagen-Menü nur zum Öffnen; Verwaltung im Auswahlfeld der Kundenliste."
-  },
-  {
-    "id": "2026-12-10 22:25",
-    "tr": "Müşteriler listesindeki «📋 Hazır şablonlar» kutusunda yine «＋ Yeni şablon yap (gruplardan / müşterilerden)», «✎ Bu şablonu düzenle» ve «⚙ Şablonları yönet / sil» var.",
-    "de": "Vorlagen-Auswahl: wieder «Neue Vorlage», «Bearbeiten», «Verwalten»."
-  },
-  {
-    "id": "2026-12-10 22:15",
-    "tr": "«Delta için taslak» düğmesi kaldırıldı; müşteri listesi çıktısı eskisi gibi (sütun seçimi ve kendi sütun şablonlarınız).",
-    "de": "Knopf «Vorlage für Delta» entfernt."
-  },
-  {
-    "id": "2026-12-10 21:35",
-    "tr": "Müşteri listesi çıktısında «İletişim personeli telefon» ve «İletişim personeli 2 telefon» sütunları açık gelir.",
-    "de": "Export: Telefon der Ansprechpartner 1 / 2 standardmäßig eingeschaltet."
-  },
-  {
-    "id": "2026-12-10 21:25",
-    "tr": "Menüde Müşteriler altında «Hazır Şablonlar»: bütün şablonlar tek ekranda – 👁 Aç, ✎ Düzenle, 🗑 Sil (müşterilere dokunmaz), ＋ Yeni şablon yap. Müşteriler listesindeki şablon kutusu artık sadece seçim için.",
-    "de": "Menü Kunden → «Vorlagen»: Öffnen, Bearbeiten, Löschen, Neu."
-  },
-  {
-    "id": "2026-12-10 21:05",
-    "tr": "Müşteriler: Önizle / PDF / Excel artık şablon sormaz; ekrandaki liste alınır, sadece hangi sütunların çıkacağı sorulur. Şablon yaparken kategori seçince müşterileri hemen listelenir, istenmeyen çıkarılabilir.",
-    "de": "Export ohne Vorlagenfrage: aktuelle Liste, nur Spaltenauswahl."
-  },
-  {
-    "id": "2026-12-10 20:45",
-    "tr": "Müşteriler: «📋 Hazır şablonlar» – M-01 … M-07 tek tıkla; «＋ Yeni şablon yap» ile kategorileri (bölge, ör. Metzgereien) işaretleyip ve/veya müşterileri tek tek seçip kendi şablonunuzu yaparsınız (✎ düzenle, 🗑 sil). Önizle / PDF / Excel'de önce şablon sorulur, sonra sütunlar seçilir.",
-    "de": "Kunden: Vorlagen M-01 … M-07 und eigene Vorlagen aus Kategorien und/oder einzelnen Kunden; beim Export zuerst Vorlage wählen."
-  },
-  {
-    "id": "2026-12-10 20:25",
-    "tr": "Yeni müşteri eklendi: Ihsan Yakup Kocer · DATEV 10640 · CSB 13114 · BUHARA-DORTMUND · Bölge Buhara (Pasif) · VKF2.",
-    "de": "Neuer Kunde: Ihsan Yakup Kocer (10640 / CSB 13114)."
-  },
-  {
-    "id": "2026-12-10 20:10",
-    "tr": "Müşteri kartında Satış Temsilcisi'nin yanında «＋ Yeni»: listede olmayan temsilci elle yazılır, listeye eklenir ve seçilir.",
-    "de": "Kundenkarte: Außendienst kann mit «＋ Neu» manuell eingetragen werden."
-  },
-  {
-    "id": "2026-12-10 20:00",
-    "tr": "«Müşteri eksikleri» ve Eksik sütun filtresinde sadece seçilen eksik alanları görünür (Telefon / Mobil, USt.-Id.-Nr., Vergi no, IBAN listeden çıktı).",
-    "de": "Fehlend-Listen zeigen nur noch die gewählten Felder."
-  },
-  {
-    "id": "2026-12-10 19:50",
-    "tr": "Telefon 1'i boş olan müşterilerde üstteki Telefon alanındaki numara İletişim personeli 1'in Telefon 1'ine taşındı, üstteki Telefon boşaltıldı (değişenler: Raporlar → Müşteri değişiklikleri).",
-    "de": "Telefon in Telefon 1 (Ansprechpartner 1) verschoben, wo Telefon 1 leer war."
-  },
-  {
-    "id": "2026-12-10 19:30",
-    "tr": "Bölge kodları M-01 … M-07 oldu. Satış temsilcileri bölgelerdeki müşterilere doğrudan yazıldı: M-01 Mustafa Altan, M-02 Burak, M-03 Baki Özkan, M-04 Sinan Bozdağ, M-05 Sırrı Duran, M-06 İbrahim Koyuncu, M-07 Talha Kılıçaslan.",
-    "de": "Regionscodes M-01 … M-07; Außendienst je Region eingetragen."
-  },
-  {
-    "id": "2026-12-10 19:10",
-    "tr": "Bölge kodları B-01 … B-07 → M-01 … M-07 oldu. Bölgeye göre satış temsilcisi: M-01 Mustafa Altan, M-02 Burak, M-03 Baki Özkan, M-04 Sinan Bozdağ, M-05 Sırrı Duran, M-06 İbrahim Koyuncu, M-07 Talha Kılıçaslan (önizleme + Kaydet).",
-    "de": "Regionscodes B → M; Außendienst je Region (Vorschau + Speichern)."
-  },
-  {
-    "id": "2026-12-10 18:50",
-    "tr": "B-05 eşleştirmesi güçlendirildi: arama ismindeki «M-05 » gibi kodlar ve küçük yazım farkları (Bergneusdadt ↔ Bergneustadt) tanınır; B-05 önizlemesi bir kez daha açılır.",
-    "de": "B-05-Abgleich verbessert (Präfixe wie «M-05», kleine Schreibfehler); Vorschau erscheint noch einmal."
-  },
-  {
-    "id": "2026-12-10 18:35",
-    "tr": "Eksik sayılan alanlar: Adres, Ülke, Telefon, E-posta, Fiyat seviyesi, Müşteri No (DATEV), Alacaklı Hesap (CSB), İletişim personeli 1, Telefon 1 (irtibat), Cadde, Posta kodu, Şehir, Bölge, Satış temsilcisi (değiştirmek için: Müşteriler → ⚙ Eksik ayarı).",
-    "de": "Als fehlend gelten jetzt die von Sedat gewählten 14 Felder (änderbar unter ⚙ Fehlend-Einstellung)."
-  },
-  {
-    "id": "2026-12-10 18:20",
-    "tr": "Müşteriler → «⚙ Eksik ayarı»: hangi alanların eksik sayılacağı kutucukla işaretlenir (Müşteri No, CSB, İletişim personeli 1, Telefon 1, adres, IBAN …). İşaretlenenler satırda / kartta «Eksik» etiketi olur, «Hepsi – tüm eksik müşteriler» ve raporlardaki eksik kutucukları bunlara göre gelir.",
-    "de": "Kunden → «⚙ Fehlend-Einstellung»: welche Felder als fehlend gelten, per Häkchen wählbar."
-  },
-  {
-    "id": "2026-12-10 18:00",
-    "tr": "Müşteriler her açılışta temiz gelir: sütun filtreleri, arama ve eksik seçimi sıfırlanır, bütün müşteriler görünür.",
-    "de": "Kundenliste öffnet immer ohne Filter."
-  },
-  {
-    "id": "2026-12-10 17:45",
-    "tr": "«Boş alana göre bul»: «İletişim personeli 1 boş» ve «Telefon 1 (irtibat) boş» sadece 1. kişiye bakar; 2. kişi eksikse gösterilmez.",
-    "de": "Suche leere Felder: nur Ansprechpartner 1 und Telefon 1 werden geprüft."
-  },
-  {
-    "id": "2026-12-10 17:25",
-    "tr": "Müşteriler listesinde açılır filtrelerde (Durum, Tür, Bölge, Ülke, Fiyat seviyesi, Eksik ve üstteki Müşteri eksikleri) birden fazla değer seçilip kaldırılabilir. «Tüm …» ile başlayan diğer filtreler zaten çoklu seçimli.",
-    "de": "Kundenliste: Mehrfachauswahl in allen Auswahlfiltern."
-  },
-  {
-    "id": "2026-12-10 17:05",
-    "tr": "B-05 eşleştirmesi: Hohenlimburg gibi alt şehirler kendi müşterisiyle eşleşir; «Hagen» satırı «Hagen-Hohenlimburg» müşterisine karışmaz.",
-    "de": "B-05: Ortsteile wie Hohenlimburg werden getrennt von Hagen abgeglichen."
-  },
-  {
-    "id": "2026-12-10 16:50",
-    "tr": "B-05 irtibat listesi programa eklendi: Müşteriler açılınca önizleme gelir; Excel'deki şehir müşterinin «Yorum (arama ismi)» ile (olmazsa posta kodu) eşleşir, sadece İrtibat 1 / 2 ve telefonları Kaydet ile güncellenir; deaktif satırlar alınmadı.",
-    "de": "B-05 Ansprechpartnerliste: Vorschau beim Öffnen der Kunden; Abgleich Stadt ↔ Suchname (sonst PLZ); nur Ansprechpartner 1 / 2 und Telefon."
-  },
-  {
-    "id": "2026-12-10 16:30",
-    "tr": "Yan menü yine her yerde açık kalır (sadece ☰ ile kapanır); Ürün Listesi üst çubuğu Müşteriler gibi daha belirgin, Aktif / Pasif / Hepsi sayılarla; «Fiyatlar & sütunlar» düğmesi kaldırıldı.",
-    "de": "Seitenmenü bleibt überall offen (☰); Artikelliste: Leiste oben deutlicher wie bei Kunden; «Preise & Spalten» entfernt."
-  },
-  {
-    "id": "2026-12-10 16:10",
-    "tr": "Ürün Listesi Müşteriler gibi çalışır: seçim ekranı yok, doğrudan bütün ürünlerle (Hepsi) açılır, arama sütun filtrelerinden yapılır; ürün kartından dönünce aramalar temizlenir, Hepsi seçilir, son açılan ürün sarı işaretli.",
-    "de": "Artikelliste wie Kundenliste: ohne Auswahlseite, öffnet mit allen Artikeln, Suche über Spaltenfilter; nach der Artikelkarte werden Filter zurückgesetzt."
-  },
-  {
-    "id": "2026-12-10 15:55",
-    "tr": "Ürün seçim ekranında grupların yanındaki toplu ✅ / ⛔ (aktif / pasif yap) işaretleri kaldırıldı; ürünler sadece Ürün Listesi'nde tek tek aktif / pasif yapılır.",
-    "de": "Auswahlseite: Gruppen-Sammelknöpfe ✅ / ⛔ entfernt; Aktiv / Passiv nur einzeln in der Artikelliste."
-  },
-  {
-    "id": "2026-12-10 15:45",
-    "tr": "Ürün Listesi üst çubuğundaki toplu «🔄 Aktif / Pasif» düğmesi kaldırıldı.",
-    "de": "Artikelliste: Sammelknopf «Aktiv / Passiv» entfernt."
-  },
-  {
-    "id": "2026-12-10 15:35",
-    "tr": "Ürün seçim ekranındaki toplu «Hepsini aktif yap / Hepsini pasif yap» düğmeleri kaldırıldı.",
-    "de": "Auswahlseite: Sammelknöpfe «Alle aktiv / Alle passiv» entfernt."
-  },
-  {
-    "id": "2026-12-10 15:20",
-    "tr": "Ürün Listesi: Düzenle / Kopyala / Sil düğmeleri en başta ve daha belirgin; Aktif / Pasif etiketli. Aktif / Pasif değişikliği hemen kaydedilmez: satır sarı işaretlenir, altta «💾 Kaydet» ve «↶ Geri al» çıkar, kaydetmeden çıkarken sorulur. Pasif ürünlerin yazıları daha okunaklı.",
-    "de": "Artikelliste: Bearbeiten / Kopieren / Löschen vorne und deutlicher; Aktiv / Passiv erst mit «Speichern» übernommen, beim Verlassen wird gefragt."
-  },
-  {
-    "id": "2026-12-10 15:00",
-    "tr": "Müşteriler listesinde Müşteri No altındaki tekrar eden «CSB» yazısı kaldırıldı (CSB yanındaki sütunda).",
-    "de": "Kundenliste: doppelte CSB-Angabe unter der Kundennr. entfernt."
-  },
-  {
-    "id": "2026-12-10 14:40",
-    "tr": "Müşteriler listesinde Aktif / Pasif değişikliği hemen kaydedilmez: değişen satır sarı işaretlenir, altta «💾 Kaydet» ve «↶ Geri al» çıkar; kaydetmeden çıkarken sorulur.",
-    "de": "Aktiv / Passiv in der Kundenliste wird erst mit «Speichern» übernommen; ungespeicherte Zeilen gelb markiert; beim Schließen wird gefragt."
-  },
-  {
-    "id": "2026-12-10 14:20",
-    "tr": "Müşteriler listesi zoom ayarında da alta kadar uzar; Aktif / Pasif / Hepsi düğmelerinde sayılar görünür; bütün programda kaydırılan listelerde aşağıda daha kayıt varsa altta «▼ Aşağıda daha kayıt var» şeridi.",
-    "de": "Kundenliste reicht auch bei Zoom bis unten; Anzahl bei Aktiv / Passiv / Alle; im ganzen Programm Hinweis «Weitere Einträge unten» bei scrollbaren Listen."
-  },
-  {
-    "id": "2026-12-10 14:05",
-    "tr": "Müşteriler: açılışta ve karttan dönünce üstteki seçimler her zaman «Hepsi / Hepsi».",
-    "de": "Kunden: Beim Öffnen und nach der Karte stehen die Auswahlen oben immer auf «Alle / Alle»."
-  },
-  {
-    "id": "2026-12-10 13:55",
-    "tr": "Müşteriler listesi alta kadar uzar ve çerçeveli; aşağıda daha müşteri varsa altta «▼ Aşağıda daha müşteri var» şeridi, listenin sonunda «liste sonu» yazısı görünür.",
-    "de": "Kundenliste reicht bis unten, mit Rahmen; Hinweis «Weitere Kunden unten» und «Ende der Liste»."
-  },
-  {
-    "id": "2026-12-10 13:40",
-    "tr": "Listelerde Aktif / Pasif (Durum) sütunu en başa, Kopyala / Sil düğmelerinin yanına alındı.",
-    "de": "Spalte Aktiv / Passiv (Status) steht jetzt vorne neben Kopieren / Löschen."
-  },
-  {
-    "id": "2026-12-10 13:20",
-    "tr": "Müşteriler bir kez Aktif / Pasif düzenlendi: Bölge (Müşteri kategorisi) Buhara, Metzgerei, Restaurants, Sonstige, Supermärkte olanlar Pasif, diğer bütün müşteriler Aktif (değişenler: Raporlar → Müşteri değişiklikleri).",
-    "de": "Kunden einmalig aktiv/passiv gesetzt: Buhara, Metzgerei, Restaurants, Sonstige, Supermärkte passiv, alle anderen aktiv."
-  },
-  {
-    "id": "2026-12-10 13:00",
-    "tr": "Müşteri kartında «Müşteri kategorisi» alanı kaldırıldı; «Bölge» alanının adı «Bölge (Müşteri kategorisi)» oldu.",
-    "de": "Kundenkarte: Feld «Kundenkategorie» entfernt; «Region» heißt jetzt «Region (Kundenkategorie)»."
-  },
-  {
-    "id": "2026-12-10 12:45",
-    "tr": "Müşteriler listesi alt çubuğa kadar uzar, altta boşluk kalmaz; «Yorum» alanının adı «Yorum (arama ismi)» oldu.",
-    "de": "Kundenliste reicht bis zur Fußleiste; «Kommentar» heißt jetzt «Kommentar (Suchname)»."
-  },
-  {
-    "id": "2026-12-10 12:30",
-    "tr": "Bir bölüme girince yan menü kendiliğinden kapanır (☰ ile açılır); Müşteriler listesi sıkılaştırıldı, bütün sütunlar ekrana sığar.",
-    "de": "Beim Öffnen eines Bereichs schließt sich das Seitenmenü (☰ öffnet es); Kundenliste kompakter, alle Spalten passen auf den Bildschirm."
-  },
-  {
-    "id": "2026-12-10 12:20",
-    "tr": "Alt çubukta «Kaydet» bütün programda Ana sayfa'nın yanında; rengi alt çubuk rengine (🎨) uyar.",
-    "de": "«Speichern» steht im ganzen Programm neben «Startseite»; Farbe folgt der Fußleiste (🎨)."
-  },
-  {
-    "id": "2026-12-10 12:10",
-    "tr": "Müşteri kartından listeye dönünce (Kaydet veya Geri) yazılan aramalar temizlenir.",
-    "de": "Nach Rückkehr aus der Kundenkarte werden die Suchfelder geleert."
-  },
-  {
-    "id": "2026-12-10 12:00",
-    "tr": "Müşteriler: üstteki fazla düğmeler kaldırıldı; arama yanında «eksik / boş alana göre bul» seçimi (CSB, Müşteri No, irtibat, telefon, adres, bölge, IBAN …).",
-    "de": "Kunden: überflüssige Knöpfe oben entfernt; neben der Suche «fehlende / leere Felder» (CSB, Kundennr., Ansprechpartner, Telefon, Adresse, Region, IBAN …)."
-  },
-  {
-    "id": "2026-12-10 11:50",
-    "tr": "«Cari» her yerde «Müşteri» oldu; kartta Müşteri No (DATEV) ve Alacaklı Hesap (CSB) aynı satırda yan yana, başlık anında güncellenir; Partner ID karttan kaldırıldı; üstteki Bölge / Fiyat seviyesi seçimleri kaldırıldı (filtreler tablo başlığında).",
-    "de": "«Partner» heißt jetzt «Kunde»; Kundennr. (DATEV) und Kreditorenkonto (CSB) nebeneinander; Partner-ID ausgeblendet; Filter nur im Tabellenkopf."
-  },
-  {
-    "id": "2026-12-10 11:30",
-    "tr": "«Telefon eksik» uyarısı irtibat telefonu varsa çıkmaz; ikinci irtibat boşsa uyarı yok.",
-    "de": "«Telefon fehlt» erscheint nicht, wenn ein Ansprechpartner-Telefon vorhanden ist."
-  },
-  {
-    "id": "2026-12-10 11:15",
-    "tr": "B-06 irtibat listesi programa eklendi: Müşteriler ilk açılışta önizleme gelir, Kaydet ile uygulanır (eşleştirme Alacaklı Hesap (CSB) ile, bulunamazsa isim + posta kodu).",
-    "de": "B-06 Ansprechpartnerliste im Programm: Vorschau beim ersten Öffnen, Übernahme mit Speichern (Abgleich über CSB, sonst Name + PLZ)."
-  },
-  {
-    "id": "2026-12-10 10:30",
-    "tr": "Alacaklı Hesap → «Alacaklı Hesap (CSB)»; müşterilerde baştaki 3 bir kez kaldırıldı (311883 → 11883); listede CSB Müşteri No altında; ikinci irtibat kişisi ve telefonu; «NakisPanel» adı «Nakis Portal» oldu.",
-    "de": "Kreditorenkonto (CSB): führende 3 einmalig entfernt; zweiter Ansprechpartner; «NakisPanel» heißt jetzt «Nakis Portal»."
-  },
-  {
-    "id": "2026-12-09 17:30",
-    "tr": "B-06 carilerinde İletişim Personeli ve Telefon güncel listeye göre güncellendi (değişenler: Raporlar → Cari değişiklikleri).",
-    "de": "B-06: Ansprechpartner und Telefon gemäß aktueller Liste aktualisiert."
-  },
-  {
-    "id": "2026-12-09 16:45",
-    "tr": "Cari değişikliklerinde Müşteri No ile birlikte Alacaklı Hesap (CSB) kodu da görünür.",
-    "de": "Partner-Änderungen: Kundennr. und Kreditorenkonto (CSB) sichtbar."
-  },
-  {
-    "id": "2026-12-09 16:30",
-    "tr": "B-03 (Fransa) carilerinde iletişim personeli ve telefon listeye göre kontrol edildi, farklı olanlar düzeltildi. Raporlar → «Cari değişiklikleri»: her değişiklik eski / yeni, kim, ne zaman.",
-    "de": "B-03: Ansprechpartner und Telefon gemäß Liste geprüft und korrigiert. Berichte → «Partner-Änderungen»: alt / neu, wer, wann."
-  },
-  {
-    "id": "2026-12-09 15:55",
-    "tr": "Cariler: karttan listeye dönünce en son açılan cari sarı renkle işaretli ve ekranın ortasında.",
-    "de": "Partner: Nach Rückkehr aus der Karte ist der zuletzt geöffnete Partner gelb markiert und sichtbar."
-  },
-  {
-    "id": "2026-12-09 15:40",
-    "tr": "Cariler: üstteki bir seçim değişince sütun filtreleri «Hepsi»ye döner; raporlardan açılınca diğer filtreler sıfırlanır.",
-    "de": "Partner: Bei Wechsel einer Auswahl oben werden die Spaltenfilter zurückgesetzt."
-  },
-  {
-    "id": "2026-12-09 15:20",
-    "tr": "Cariler: başlık altında sütun filtreleri, başlıklar sabit. Programın bütün büyük tablolarında başlık sabit ve sütun filtresi.",
-    "de": "Partner: Spaltenfilter unter der Kopfzeile, Kopfzeile fixiert. In allen großen Tabellen Kopfzeile fixiert und Spaltenfilter."
-  },
-  {
-    "id": "2026-12-09 14:50",
-    "tr": "B-07 bölgesindeki carilerde şehre göre İletişim Personeli ve Telefon güncellendi (Sedat'ın listesi).",
-    "de": "Region B-07: Ansprechpartner und Telefon nach Stadt aktualisiert."
-  },
-  {
-    "id": "2026-12-09 14:30",
-    "tr": "Cari listesi: Durum anahtarı (karta girmeden Aktif/Pasif), arama her alanda ve birden fazla kelimeyle, Fiyat seviyesi seçimi, Kopyala/Sil düğmeleri en başta.",
-    "de": "Partnerliste: Status-Schalter (Aktiv/Passiv ohne Karte), Suche in allen Feldern mit mehreren Wörtern, Preisstufen-Filter, Kopieren/Löschen vorne."
-  },
-  {
-    "id": "2026-12-09 14:00",
-    "tr": "Cariler: ⧉ Kopyala (listede, kartta) ve yeni caride «Başka cariden kopyala». Kartta ← Geri cari listesine döner. Listede Yorum ayrı sütun. İç kimlik hatası düzeltildi.",
-    "de": "Partner: ⧉ Kopieren und «Von anderem Partner kopieren». ← Zurück in der Karte führt zur Partnerliste. Kommentar als eigene Spalte. Interner ID-Fehler behoben."
-  },
-  {
-    "id": "2026-12-09 13:00",
-    "tr": "Cariler: Önizle / PDF / Excel – sütun seçimi, Hepsi, hazır şablonlar (adını siz verirsiniz, Excel'den de alınır). Ürün Listesi PDF/Excel'de de hazır şablon. Almanca çeviri eksikleri tamamlandı.",
-    "de": "Partner: Vorschau / PDF / Excel – Spaltenauswahl, Alle, Vorlagen (eigener Name, auch aus Excel). Vorlagen auch in der Produktliste. Fehlende deutsche Übersetzungen ergänzt."
-  },
-  {
-    "id": "2026-12-09 11:40",
-    "tr": "Cari kartı muhasebe programındaki düzende (iki sütun, sarı Şablon düğmesi, Evet/Hayır anahtarları). Debitör (CSB) Alacaklı Hesap alanında, kilitli. Cari eksiklerinde sayılar görünür.",
-    "de": "Partnerkarte im Layout der Buchhaltung. Debitor (CSB) im Feld Kreditorenkonto, gesperrt. Fehlende Partnerdaten mit Anzahl."
-  },
-  {
-    "id": "2026-12-09 11:00",
-    "tr": "Yeni «Cariler» (Müşteri / Tedarikçi kartları, sadece admin): muhasebe programındaki alanlar, Excel'den al, ⚙ Tanımlar, belgeler, Raporlar → «Cari eksikleri». «Faturalardan müşteri al» kaldırıldı.",
-    "de": "Neu «Geschäftspartner» (Kunden / Lieferanten, nur Admin): Felder wie in der Buchhaltung, Import aus Excel, Definitionen, Dokumente, Berichte → «Fehlende Partnerdaten»."
-  },
-  {
-    "id": "2026-12-09 10:30",
-    "tr": "Ürün Listesi seçim ekranı: «Hepsini aktif / pasif yap» ve her grubun yanında ✅ / ⛔. Veri değişince ekran hemen yenilenir, yeni gruplar seçili gelir.",
-    "de": "Auswahl der Produktliste: «Alle aktivieren / deaktivieren» und ✅ / ⛔ je Gruppe. Bildschirm aktualisiert sich sofort."
-  },
-  {
-    "id": "2026-12-09 10:00",
-    "tr": "Ürün Listesi: «🔄 Aktif / Pasif» düğmesi – ekranda görünen ürünlerin hepsi tek seferde aktif ya da pasif yapılır.",
-    "de": "Produktliste: Schaltfläche «🔄 Aktiv / Passiv» – alle angezeigten Produkte auf einmal aktivieren oder deaktivieren."
-  },
-  {
-    "id": "2026-12-08 21:40",
-    "tr": "Ürün kartı: Vakıf – İndirim % – Market birbirini hesaplar (Eksik ürünlerdeki gibi). «UNLU MAMULLER» Excel'deki «UNLU ÜRÜNLER» ile birleştirildi.",
-    "de": "Produktkarte: Vakıf – Rabatt % – Market berechnen sich gegenseitig. «UNLU MAMULLER» mit «UNLU ÜRÜNLER» zusammengeführt."
-  },
-  {
-    "id": "2026-12-08 21:10",
-    "tr": "Eksik ürünler: Vakıf – İndirim % – Market yan yana; biri yazılınca diğeri hesaplanır, ikisi elle yazılırsa indirim fiyatlardan bulunur. KIYMA %5, SAKATAT %8, KANDIL SIMIT %10.",
-    "de": "Fehlende Produkte: Vakıf – Rabatt % – Market nebeneinander; eines eingeben, das andere wird berechnet. KIYMA 5 %, SAKATAT 8 %, KANDIL SIMIT 10 %."
-  },
-  {
-    "id": "2026-12-08 20:30",
-    "tr": "Tüm çıktılarda sütun başlıkları verinin hizasında (sayılar sağda). Ürün kartında grup indirimi görünür; eski «Müşteriye Özel Fiyat» satırı ve adsız fiyat seviyeleri kaldırıldı.",
-    "de": "In allen Ausdrucken stehen Spaltenköpfe bündig zu den Daten. Gruppenrabatt in der Produktkarte sichtbar."
-  },
-  {
-    "id": "2026-12-08 19:47",
-    "tr": "Ürün Listesi → PDF / Excel: önce hangi sütunların olacağı mavi aç/kapa ile seçilir (hatırlanır), sonra Görünüm, PDF veya Excel.",
-    "de": "Produktliste → PDF / Excel: zuerst Spalten wählen (gemerkt), dann Ansicht, PDF oder Excel."
-  },
-  {
-    "id": "2026-12-08 19:38",
-    "tr": "Raporlar: «Ürün kontrolü» → «Eksik ürünler»; eksik türüne göre ayrı satırlar (satış fiyatı, barkod, grup, resim, başlangıç Vakıf) + Hepsi. «Satılmayan ürünler» Satış kârı'na taşındı.",
-    "de": "Berichte: «Fehlende Angaben» mit Zeilen je Art + Alle; «Nicht verkaufte Artikel» unter Verkaufsgewinn."
-  },
-  {
-    "id": "2026-12-08 19:33",
-    "tr": "Ürün Listesi seçim ekranında gruplar üstündeki arama kutusu kaldırıldı.",
-    "de": "Suchfeld über den Gruppen in der Produktlisten-Auswahl entfernt."
-  },
-  {
-    "id": "2026-12-08 19:20",
-    "tr": "DELTA çiftleri: 26 döner şişine Excel numarası yazıldı, 3 üründe numara Excel'e göre değişti; çift eklenen pasif kayıtlar silindi. Yeni ürün sayısı 127.",
-    "de": "DELTA-Duplikate: 26 Spieße mit Excel-Nummer, 3 Nummern laut Excel; doppelte inaktive Einträge entfernt."
-  },
-  {
-    "id": "2026-12-08 18:51",
-    "tr": "Eksik bilgi raporu: pasif (yeni) ürünler de görünür; «Göster: Önce eksikler / Hepsi (eksikler üstte)».",
-    "de": "Bericht fehlende Angaben: auch inaktive (neue) Artikel; Anzeige «nur fehlende / alle»."
-  },
-  {
-    "id": "2026-12-08 18:24",
-    "tr": "Ürün kartında Stok alanı (yetki: «Stok (görme / girme)»), Ürün Listesi'nde Stok sütunu. Satış birimi: Adet, Kg, Karton, Palet.",
-    "de": "Bestandsfeld in der Artikelkarte (Recht «Bestand»), Spalte in der Liste. Verkaufseinheit: Stück, kg, Karton, Palette."
-  },
-  {
-    "id": "2026-12-08 17:57",
-    "tr": "Tarayıcı geri (←) tuşu: açık pencereleri (Afişler dahil) adım adım kapatır; ana sayfada «Programdan çıkmak istiyor musunuz?» diye sorar. Afiş klasör kartlarında adlar düzgün görünür.",
-    "de": "Browser-Zurück: schließt Fenster schrittweise; auf der Startseite Rückfrage «Programm verlassen?». Ordnernamen bei Plakaten wieder lesbar."
-  },
-  {
-    "id": "2026-12-08 17:40",
-    "tr": "Bölge kullanıcıları (depo, muhasebe…): «Çıkış» düğmesi artık doğrudan çıkış yapıyor.",
-    "de": "Regionsbenutzer: «Abmelden» meldet jetzt direkt ab."
-  },
-  {
-    "id": "2026-12-08 15:02",
-    "tr": "Ürün Listesi ve kartta yetkisiz fiyat sütunları gizli; Son Satış herkese görünür. Grafik: sadece resim değiştirir + Afişler.",
-    "de": "Produktliste und -karte zeigen nur berechtigte Preise; Endpreis für alle sichtbar. Grafik: nur Bilder ändern + Plakate."
-  },
-  {
-    "id": "2026-12-08 14:53",
-    "tr": "Yetki: ürün kartında kullanıcı sadece yetkisi olan fiyat alanlarını görür (diğerleri gizli). «Şube Vakıf-Market Fiyat Karşılaştırma» menüsü sadece Fatura yükle yetkisi olanlara.",
-    "de": "Rechte: In der Artikelkarte sieht der Benutzer nur Preisfelder mit Berechtigung. «Filial-Preisvergleich» nur mit Recht «Rechnung hochladen»."
-  },
-  {
-    "id": "2026-12-08 14:44",
-    "tr": "Afiş kullanıcısı: başka yetkileri de varsa normal programı (verilen yetkilerle) ve Afişler'i görür; sadece Afiş yetkisi varsa yalnız Afişler.",
-    "de": "Plakat-Benutzer mit weiteren Rechten sieht das normale Programm plus Plakate; nur mit Plakat-Recht nur die Plakate."
-  },
-  {
-    "id": "2026-12-08 14:35",
-    "tr": "Sol menü: «Diğer» bölümü kaldırıldı, Afişler açılıştan itibaren Ürünler'in içinde.",
-    "de": "Seitenmenü: Bereich «Sonstiges» entfernt, Plakate von Anfang an unter Artikel."
-  },
-  {
-    "id": "2026-12-08 14:22",
-    "tr": "Afişler: klasör ve afiş kartlarında 🗑 Sil (admin ve afiş kullanıcısı). Klasör silinince içindekiler bir üst klasöre taşınır.",
-    "de": "Plakate: 🗑 Löschen direkt auf Ordner- und Plakatkarten (Admin und Plakat-Benutzer)."
-  },
-  {
-    "id": "2026-12-08 14:05",
-    "tr": "Afiş kullanıcısı girişte menüyü bir an bile görmeden doğrudan Afişler'e geçer.",
-    "de": "Plakat-Benutzer sehen beim Anmelden das Menü nicht mehr kurz aufblitzen."
-  },
-  {
-    "id": "2026-12-08 13:54",
-    "tr": "Yeni yetki «Afiş kullanıcısı»: girince sadece Afişler açılır, afiş ve video yükler; programın başka yerini görmez.",
-    "de": "Neues Recht «Plakat-Benutzer»: sieht nach der Anmeldung nur Plakate, lädt Plakate und Videos hoch; sonst nichts."
-  },
-  {
-    "id": "2026-12-08 13:28",
-    "tr": "Almanca kontrol: eksik çeviriler tamamlandı (fiyat listesi bildirimleri, liste KPI'ları, yetki açıklamaları, satış birimi).",
-    "de": "Deutsch-Prüfung: fehlende Übersetzungen ergänzt (Preislisten-Hinweise, Listen-Kennzahlen, Rechte-Beschreibungen, Verkaufseinheit)."
-  },
-  {
-    "id": "2026-12-08 13:05",
-    "tr": "Üst şeritten arama kutusu ve «+ Yeni Ürün» kaldırıldı; arama ana sayfada logonun altında (Ctrl K her yerde çalışır).",
-    "de": "Suchfeld und «+ Neuer Artikel» aus der Kopfleiste entfernt; Suche auf der Startseite unter dem Logo (Strg K funktioniert überall)."
-  },
-  {
-    "id": "2026-12-08 12:21",
-    "tr": "Tur: manuel müşteri eklerken yazmaya başlayınca mevcut müşteriler listelenir; listede yoksa yazdığınız ad eklenir.",
-    "de": "Tour: beim manuellen Kunden erscheinen beim Tippen vorhandene Kunden; sonst wird der getippte Name übernommen."
-  },
-  {
-    "id": "2026-12-08 12:14",
-    "tr": "Tur: Nafia Market 14.12.2026 haftasından itibaren (Çar + Cmt); Köln Divan Imbis 10.12'den de kaldırıldı.",
-    "de": "Tour: Nafia Market ab Woche 14.12.2026 (Mi + Sa); Köln Divan Imbis auch am 10.12. entfernt."
-  },
-  {
-    "id": "2026-12-08 12:03",
-    "tr": "Tur Takibi: Köln Divan Imbis sadece Fortuna Eck'in olduğu günlerde; Nafia Market her Çarşamba ve Cumartesi; her güne ✍️ manuel müşteri ekleme (turda olmasa da).",
-    "de": "Tourenverfolgung: Köln Divan Imbis nur an Fortuna-Eck-Tagen; Nafia Market jeden Mittwoch und Samstag; manuelle Kunden je Tag."
-  },
-  {
-    "id": "2026-12-08 11:42",
-    "tr": "Bölge kullanıcıları girişte programı bir an bile görmeden doğrudan kendi ekranına geçer.",
-    "de": "Regionsbenutzer sehen beim Anmelden das Programm nicht mehr kurz aufblitzen."
-  },
-  {
-    "id": "2026-12-08 11:37",
-    "tr": "Özel ve Bölge Kullanıcıları: şifre her satırda görünür (👁); ✏️ Düzenle (ad değiştir), 🔑 Şifre değiştir, 🗑 Sil.",
-    "de": "Spezielle und Regionsbenutzer: Passwort sichtbar (👁); ✏️ Bearbeiten, 🔑 Passwort ändern, 🗑 Löschen."
-  },
-  {
-    "id": "2026-12-08 11:29",
-    "tr": "Bölge Kullanıcıları: şifre satırda görünür (👁), «Şifre değiştir» ve «Sil» açıkça yanında.",
-    "de": "Regionsbenutzer: Passwort in der Zeile sichtbar (👁), «Passwort ändern» und «Löschen» direkt daneben."
-  },
-  {
-    "id": "2026-12-08 11:03",
-    "tr": "Bölge kullanıcıları veri yükleyici (bölge seçimi yok, hepsini görür). OPOS, Bölge Hedef ve Sevkiyat Planı'nda altta ortada «← Geri» ve «⌂ Ana sayfa»; Ana sayfa bölge ekranına döner.",
-    "de": "Regionsbenutzer = Daten-Uploader (alle Regionen). In OPOS, Bölge-Ziele und Lieferplan unten mittig «← Zurück» und «⌂ Startseite»."
-  },
-  {
-    "id": "2026-12-08 10:52",
-    "tr": "Özel Kullanıcılar listesinden «Verilerini temizle» düğmesi kaldırıldı (silme her bölümde 🗑 ile).",
-    "de": "Schaltfläche «Daten leeren» entfernt (Löschen je Bereich mit 🗑)."
-  },
-  {
-    "id": "2026-12-08 10:46",
-    "tr": "Şikayet ve Öneri tek yerde: kullanıcıda «Şikayet ve Önerileriniz», adminde «Şikayet ve Öneriler». Admin her kaydı 🗑 ile silebilir; Özel Kullanıcılar'da «🧹 Verilerini temizle».",
-    "de": "Beschwerden & Vorschläge zusammengeführt. Admin kann Einträge löschen; «🧹 Daten leeren» je Benutzer."
-  },
-  {
-    "id": "2026-12-08 10:32",
-    "tr": "b1…b7 Özel Kullanıcılar'a geri döndü. Özel Kullanıcılar kutuları büyük ve ortada. Bölge kullanıcıları OPOS'u da görür; admin üç ekrana Bölge Kullanıcıları'ndan girer.",
-    "de": "b1…b7 wieder bei Speziellen Benutzern. Kacheln größer und zentriert. Regionsbenutzer sehen auch OPOS; Admin öffnet die drei Ansichten über Regionsbenutzer."
-  },
-  {
-    "id": "2026-12-08 09:59",
-    "tr": "Yeni: Yönetim → Bölge Kullanıcıları (sadece Bölge Hedef + Sevkiyat Planı görür, b1…b7 taşındı). Özel Kullanıcılar paneli Raporlar gibi kutular, İade Formları panelin içinde, şifre 🔑 ile açılır.",
-    "de": "Neu: Verwaltung → Regionsbenutzer (sehen nur Bölge-Ziele + Lieferplan, b1…b7 übernommen). Spezielle Benutzer als Kacheln wie Berichte, Retouren im Panel, Passwort per 🔑."
-  },
-  {
-    "id": "2026-12-07 10:10",
-    "tr": "Sol menü açık ve uçuk renklerle; ürün adı büyük, kutular belirgin (yeni sürüm üzerine).",
-    "de": "Seitenmenü in hellen Pastellfarben; Artikelname groß, Eingabefelder kräftiger."
-  },
-  {
-    "id": "2026-12-03 23:38",
-    "tr": "Başlangıç değerleri: açılıp kapanan kilit düğmesi (🔒 Kilitli / 🔓 Açık), her açılışta kilitli.",
-    "de": "Startwerte: Schloss-Schalter (🔒 Gesperrt / 🔓 Offen), beim Öffnen immer gesperrt."
-  },
-  {
-    "id": "2026-12-03 23:29",
-    "tr": "Ürün kartı hangi yoldan açılırsa açılsın Başlangıç değerleri hep kilitli başlar.",
-    "de": "Startwerte in der Artikelkarte sind beim Öffnen immer gesperrt."
-  },
-  {
-    "id": "2026-12-03 23:22",
-    "tr": "Ürün adı her yerde büyük ve kalın; kutulardaki yazılar ve çerçeveler daha belirgin; İndirim Tanımlama'da gereksiz iki seçim düğmesi kaldırıldı.",
-    "de": "Artikelname überall groß und fett; Eingabefelder mit kräftigerer Schrift und Rahmen; zwei überflüssige Auswahl-Buttons in der Rabattdefinition entfernt."
-  },
-  {
-    "id": "2026-12-03 23:06",
-    "tr": "Sadece görüntüleme modu: yeni ürün ekleme, alan değiştirme ve silme tamamen kapalı; ürün kartı sadece okunur açılır, çıkarken soru sormaz.",
-    "de": "Nur-Ansicht: Neuanlage, Bearbeiten und Löschen komplett gesperrt; Artikelkarte nur lesbar, Schließen ohne Rückfrage."
-  },
-  {
-    "id": "2026-12-03 22:51",
-    "tr": "Cep telefonu görünümü: yan menü ☰ ile açılır, ürün listesi kart kart, pencereler tam ekran, geniş tablolar kaydırılır, Kullanıcılar ekranı alt alta.",
-    "de": "Handy-Ansicht: Seitenmenü über ☰, Produktliste als Karten, Fenster im Vollbild, breite Tabellen scrollbar, Benutzer-Ansicht untereinander."
-  },
-  {
-    "id": "2026-12-03 22:36",
-    "tr": "Kullanıcı ana sayfası: İade Formu en başta, kısa yol gösterici satır, büyük yazılar, «🔔 yeni cevabınız var» satırı, İade kutusunda durum (gönderildi / işlemde / onaylandı), her kutuda «?» yardım, telefonda tam ekran ve tek sütun. Kullanıcılar 5 dakika işlem yapmazsa çıkış (30 sn önce uyarı).",
-    "de": "Benutzer-Startseite: Retoure zuerst, Hinweiszeile, größere Schrift, Meldung neuer Antworten, Retourenstatus, «?»-Hilfe, Handy-Ansicht; Abmeldung nach 5 Minuten Inaktivität (Warnung 30 s vorher)."
-  },
-  {
-    "id": "2026-12-03 22:17",
-    "tr": "Hazır Kataloglar (ve afişler): «✔ Gönderildi» etiketinde klasör de yazar; tıklayınca menü: 📁 klasöre taşı, ⏸ durdur / ▶ tekrar yayınla, 🗑 kullanıcılardan kaldır. Durdurulan liste «⏸ Durduruldu» görünür.",
-    "de": "Fertige Kataloge: Etikett «Gesendet» zeigt den Ordner; Klick öffnet Menü: verschieben, stoppen / veröffentlichen, entfernen."
-  },
-  {
-    "id": "2026-12-03 22:00",
-    "tr": "Ürün kartı: grup indirim oranı tanımlıysa Market fiyatının altında «✔ uyuyor» ya da «⚠ Market olmalı X €  [uygula]» görünür. Uymayan ürün kaydedilirken sorar: «Market X € yap ve kaydet» / «Benim fiyatımla kaydet» / «Vazgeç».",
-    "de": "Artikelkarte: Hinweis zum Gruppenrabatt unter dem Marktpreis; beim Speichern Abfrage (Sollwert übernehmen / eigenen Preis behalten)."
-  },
-  {
-    "id": "2026-12-03 21:54",
-    "tr": "Bütün tablolarda: kaydırırken başlığın üstündeki boşluk (satırların arkadan görünmesi) giderildi; tablo başlıkları daha büyük, çerçeveli ve programın seçilen renginde (🎨).",
-    "de": "Alle Tabellen: Lücke über der fixierten Kopfzeile beim Scrollen behoben; Tabellenköpfe größer, umrandet und in der gewählten Programmfarbe (🎨)."
-  },
-  {
-    "id": "2026-12-03 21:51",
-    "tr": "Sürüm bilgisi sağ alttan üst çubuğa taşındı (kullanıcı adının solunda, belirgin); artık alttaki düğmelerin üstüne binmiyor.",
-    "de": "Versionsanzeige von unten rechts in die obere Leiste verschoben (links neben dem Benutzernamen)."
-  },
-  {
-    "id": "2026-12-03 21:46",
-    "tr": "Şube faturasında programda olmayan ürün varsa admin'e bildirim: polis lambası «🚨 n eksik ürün» yanar; tıklayınca fatura, kullanıcı, stok kodu ve ürün listelenir, «＋ Ürün olarak ekle» ile ürün kartı dolu açılır. Ürün kaydedilince kullanıcının karşılaştırması kendiliğinden güncellenir.",
-    "de": "Fehlende Artikel aus Filialrechnungen: Meldung über die Sirene; «＋ Als Artikel anlegen» öffnet die vorausgefüllte Artikelkarte; der Vergleich wird danach automatisch aktualisiert."
-  },
-  {
-    "id": "2026-12-03 21:26",
-    "tr": "Raporlar: «Bu ay fatura kârı» yerine her fiyat seviyesinin ortalama kâr marjı (Vakıf, Market, Müşteriye özel, Son Satış; yeni seviyeler kendiliğinden gelir). Bütün kutular kalın çerçeveli (🎨 renginde). «Vakıf İndirim Oranları» Raporlar → Kâr ve marj içine taşındı; «Satış Fiyatı Geri Al» menüden kaldırıldı.",
-    "de": "Berichte: statt Rechnungsgewinn Ø-Marge je Preisstufe; Kästen mit dickem Rahmen; Vakıf-Rabattsätze unter Berichte; «Verkaufspreise zurücksetzen» aus dem Menü entfernt."
-  },
-  {
-    "id": "2026-12-03 21:14",
-    "tr": "Tek seferlik veri temizliği (admin onayıyla): öneri/şikayet/notlar, gönderilmiş fiyat listeleri, iade formları ve şube karşılaştırmaları silinir; önce silinecekler yedek dosyası olarak indirilir. Kullanıcılar, yetkiler, afişler, ayarlar kalır.",
-    "de": "Einmalige Datenbereinigung (mit Bestätigung): Vorschläge/Beschwerden/Notizen, gesendete Preislisten, Retouren und Filialvergleiche werden gelöscht; vorher Sicherung als Datei. Benutzer, Rechte, Plakate, Einstellungen bleiben."
-  },
-  {
-    "id": "2026-12-03 20:55",
-    "tr": "Şube Vakıf-Market karşılaştırma: kayıtlı karşılaştırmalardaki Market fiyatları yeni Market fiyatlarıyla yenilenir (bir kez geriye dönük; bundan sonra İndirim Tanımlama'dan her Market güncellemesinde). Kayıtlı karşılaştırmada «Market fiyatı yenilendi: tarih» yazar.",
-    "de": "Filialvergleich: gespeicherte Vergleiche erhalten die neuen Marktpreise (einmalig rückwirkend und bei jeder Marktpreis-Aktualisierung)."
-  },
-  {
-    "id": "2026-12-03 20:52",
-    "tr": "Ürün Grupları İndirim Tanımlama: gruba girince sadece o grup açılır (diğerleri gizlenir), alttaki «← Gruplar» ile listeye dönülür. Renkler tek renk: alttaki 🎨 ile seçilen renk.",
-    "de": "Warengruppen-Rabatte: geöffnete Gruppe allein, «← Gruppen» zurück. Eine Farbe: die mit 🎨 gewählte."
-  },
-  {
-    "id": "2026-12-03 20:44",
-    "tr": "Ürün Grupları Tanımlama: liste daraltıldı ve Excel gibi satır satır (▸ · grup adı · ürün sayısı · oran · 🗑 yan yana, zebra satırlar).",
-    "de": "Warengruppen definieren: schmalere Liste, Zeilen wie in Excel."
-  },
-  {
-    "id": "2026-12-03 20:36",
-    "tr": "Ürün Grupları İndirim Tanımlama: her grup kendi renginde; açılan grubun başlığı ve ürün tablosunun başlığı aynı renkte.",
-    "de": "Warengruppen-Rabatte: jede Gruppe in eigener Farbe; geöffnete Gruppe und Tabellenkopf in derselben Farbe."
-  },
-  {
-    "id": "2026-12-03 20:29",
-    "tr": "Ürün Grupları İndirim Tanımlama: sadece pasif ürünlerden oluşan gruplar (ör. HURMA) güncellemeye dahil edilmiyordu, düğme (0) gösteriyordu – düzeltildi.",
-    "de": "Warengruppen-Rabatte: Gruppen nur mit inaktiven Artikeln (z. B. HURMA) wurden nicht aktualisiert – behoben."
-  },
-  {
-    "id": "2026-12-03 20:10",
-    "tr": "Ürün Grupları İndirim Tanımlama: üstte Aktif / Pasif / Hepsi seçimi (bütün gruplar için geçerli) – indirim ve Market güncellemesi seçilen ürünler için yapılır. Bu ekranda ürünlerin aktif/pasif durumu değiştirilmez.",
-    "de": "Warengruppen-Rabatte: Auswahl Aktiv / Inaktiv / Alle – Rabatt und Marktpreis-Aktualisierung für die gewählten Artikel."
-  },
-  {
-    "id": "2026-12-03 20:01",
-    "tr": "Ürün Grupları Tanımlama ve İndirim Tanımlama: grup açılınca pasif ürünler de görünür; her ürünün yanında Aktif / Pasif anahtarı, grupta «Hepsini aktif yap / pasif yap» düğmeleri. Pasif ürünler indirim hesabına katılmaz.",
-    "de": "Warengruppen und Rabatte: auch inaktive Artikel sichtbar; Aktiv/Inaktiv-Schalter je Artikel, «Alle aktivieren / deaktivieren» je Gruppe."
-  },
-  {
-    "id": "2026-12-03 19:29",
-    "tr": "Ürün Grupları Tanımlama: ▸ ile gruptaki bütün ürünler açılır (Vakıf, Market, indirim, Son Satış) ve döküm alınır (👁 Önizle / PDF · 📊 Excel). İndirim oranı burada sadece gösterilir, «Ürün Grupları İndirim Tanımlama»dan gelir. Grup silinince ürünler silinmez, grupları boş kalır. Ad kutuları daraltıldı.",
-    "de": "Warengruppen definieren: ▸ zeigt alle Artikel der Gruppe mit Liste (Vorschau / PDF / Excel). Rabattsatz nur Anzeige (aus «Warengruppen-Rabatte»). Gruppe löschen: Artikel bleiben, Gruppe wird leer."
-  },
-  {
-    "id": "2026-12-03 19:13",
-    "tr": "Hazır Kataloglar: değiştirilen her satış fiyatı artık kataloglara kendiliğinden geçer (onay sorulmaz); özel kullanıcılara gönderilmiş listelerde «yeniden gönder» uyarısı takip için kalır. Market güncellemesinde verilmiş tekliflerdeki fiyat eski haliyle sabitlenir (teklif değişmez); önceki güncellemeler için de bir kez uygulanır.",
-    "de": "Fertige Kataloge übernehmen jede VK-Änderung automatisch; bei gesendeten Listen bleibt «erneut senden». Bei Marktpreis-Aktualisierung bleiben Preise in bestehenden Angeboten unverändert (auch rückwirkend einmalig)."
-  },
-  {
-    "id": "2026-12-03 19:06",
-    "tr": "Ürün Grupları İndirim Tanımlama: gruba tıklayınca ürünler görünmüyordu (tablo kendi içinde kayıyordu) – düzeltildi; tablo tam boy, açılan grup ekranın üstüne gelir.",
-    "de": "Warengruppen-Rabatte: Artikel einer geöffneten Gruppe waren nicht sichtbar (interner Bildlauf) – behoben."
-  },
-  {
-    "id": "2026-12-03 18:38",
-    "tr": "Yeni: Ürünler → «Ürün Grupları İndirim Tanımlama» (grup oranları: kırmızı et / kuzu / bakliyat %5, diğerleri %8). Gruba tıklayınca ürünler açılır; Vakıf'a dokunmadan Market = Vakıf ÷ (1 − oran). İşaretli Market fiyatları güncellenir ve diğer program için Excel (Ürün adı · Ürün no · Eski · Yeni) iner. «Ürün Grupları» menüsünün adı «Ürün Grupları Tanımlama» oldu.",
-    "de": "Neu: Artikel → «Warengruppen-Rabatte definieren». Marktpreis = Vakıf ÷ (1 − Satz), Vakıf unverändert; Excel-Liste (Name · Nr. · alt · neu) für das andere Programm. «Warengruppen» heißt jetzt «Warengruppen definieren»."
-  },
-  {
-    "id": "2026-12-03 17:47",
-    "tr": "Vakıf indirim oranı: Ürün Grupları'nda her grubun yanında grup oranı (Market'e göre, yukarı yuvarlı; grupta en çok görülen oran) ve farklı ürün sayısı. Yeni rapor: Analiz & Rapor → Vakıf İndirim Oranları (grup özeti + ürünler, kategori: İndirimli / İndirimsiz). Satış fiyatlarına dokunulmaz.",
-    "de": "Vakıf-Rabatt: in Produktgruppen Gruppensatz (zu Markt, aufgerundet, häufigster Satz) und Anzahl Abweichungen. Neuer Bericht: Analyse & Bericht → Vakıf-Rabattsätze. Verkaufspreise unverändert."
-  },
-  {
-    "id": "2026-12-03 17:25",
-    "tr": "Ürün Listesi seçim ekranı: açılışta bütün gruplar seçili (mavi). Ürünler altta sadece «Ara» kutusuna yazınca çıkar (seçili gruplar içinde); ürüne tıklayınca kartı açılır.",
-    "de": "Artikelliste-Auswahl: beim Öffnen alle Gruppen aktiv. Artikel erscheinen unten erst bei Eingabe in «Suche» (innerhalb der Gruppen); Klick öffnet den Artikel."
-  },
-  {
-    "id": "2026-12-03 17:16",
-    "tr": "Hazır Kataloglar: geri alınan 3 tavuk ürününün yanlış fiyatları katalogların kayıtlı fiyat durumundan da düzeltildi. «❓ satış fiyatı» artık sadece listedeki fiyatlara (örn. Vakıf, Son Satış) bakar ve eski değerine dönen fiyatı değişmiş saymaz.",
-    "de": "Fertige Kataloge: falsche Preise der 3 Hähnchenartikel auch im gespeicherten Katalogstand korrigiert. «❓ VK-Preise» prüft nur Preise der Liste und zählt zurückgesetzte Preise nicht mehr als Änderung."
-  },
-  {
-    "id": "2026-12-03 17:09",
-    "tr": "Ürün kartı · Başlangıç değerleri: yanına «Başlangıç Kâr Marjı» eklendi (otomatik hesap). Kutu 🔒 kilitli; sadece admin «✎ Düzenle» ile açıp değiştirebilir, diğer kullanıcılar değiştiremez.",
-    "de": "Artikelkarte · Anfangswerte: «Anfangsmarge» ergänzt (automatisch). Feld 🔒 gesperrt; nur admin kann mit «✎ Bearbeiten» ändern."
-  },
-  {
-    "id": "2026-12-03 16:47",
-    "tr": "TAVUK KALP, TAVUK TASLIK ve TAVUK CIGER 5 KG KARTON: yanlışlıkla artan satış fiyatları (Vakıf, Market, Müşteriye özel, Son Satış) 03.12 öncesine döndürüldü; alış fiyatları aynı kaldı.",
-    "de": "TAVUK KALP, TASLIK, CIGER 5 KG: versehentlich erhöhte VK-Preise auf den Stand vor 03.12 zurückgesetzt; EK unverändert."
-  },
-  {
-    "id": "2026-12-03 16:43",
-    "tr": "Ürün kartı: alış artınca çıkan «Satış fiyatları güncellensin mi?» penceresinde artık hiçbir fiyat hazır işaretli gelmez; işaretlemezseniz satış fiyatı değişmez. Satış Fiyatı Geri Al: alıştan hemen sonra değişen satış fiyatları da «alışla aynı anda» olarak işaretli gelir.",
-    "de": "Artikelkarte: im Fenster «Verkaufspreise aktualisieren?» ist nichts mehr vorausgewählt. Verkaufspreise zurücksetzen: VK-Änderungen direkt nach EK-Änderung werden als «zusammen mit EK» vorausgewählt."
-  },
-  {
-    "id": "2026-12-03 16:34",
-    "tr": "Alış değişince satış fiyatı asla kendiliğinden değişmez: içe aktarma / toplu işlem alışla birlikte satışı da değiştirirse satış eski kalır ve her ürün tek tek sorulur (Hayır kalsın / Evet gelen fiyatı al / Evet ürünü aç). Toplu Fiyat Güncelleme'de alış ve satış aynı anda seçilemez. Yeni ekran: Fiyat Araçları → Satış Fiyatı Geri Al (alışla aynı anda veya toplu değişen satış fiyatlarını eskiye döndürür).",
-    "de": "EK-Änderungen ändern nie automatisch VK-Preise: bei Import / Massenänderung mit EK bleibt VK unverändert und jeder Artikel wird einzeln abgefragt. In der Massenpreisänderung können EK und VK nicht zusammen gewählt werden. Neu: Preis-Tools → Verkaufspreise zurücksetzen."
-  },
-  {
-    "id": "2026-12-03 16:24",
-    "tr": "Toplu Fiyat Güncelleme: açılışta hiçbir fiyat seçili gelmez (önceden Vakıf hazır seçiliydi). Onayda satış fiyatları da değişecekse büyük uyarı çıkar.",
-    "de": "Massenpreisänderung: beim Öffnen ist kein Preis vorausgewählt (bisher Vakıf). Bei Bestätigung deutliche Warnung, wenn auch Verkaufspreise geändert werden."
-  },
-  {
-    "id": "2026-12-03 16:19",
-    "tr": "Hazır Kataloglar: gönderilen listede değişiklik varsa yanında «❓» düğmesi: son gönderimden sonra satış fiyatı değişen ürünleri tek tek gösterir; sadece alış / maliyetli alış değiştiyse «Satış fiyatı aynı» yazar.",
-    "de": "Fertige Kataloge: bei Änderungen nach dem Senden «❓»-Schaltfläche: zeigt Artikel mit geändertem VK-Preis; bei nur EK-Änderungen steht «VK-Preise gleich»."
-  },
-  {
-    "id": "2026-12-03 15:16",
-    "tr": "Müşteriye Teklif: «Tabloda göster» anahtarları (Alış maliyetli fiyat, Alış + %, marjlar) artık hatırlanır; yeni teklifte kapanmaz.",
-    "de": "Kundenangebot: Schalter «In Tabelle anzeigen» (EK, EK + %, Margen) werden gespeichert und bei neuem Angebot nicht zurückgesetzt."
-  },
-  {
-    "id": "2026-12-03 14:55",
-    "tr": "Müşteriye Teklif: «Alış + %» yazılınca o satırdaki sabit fiyat (katalogdan gelen) silinir, teklif fiyatı = alış + % olur. Sütun başlığına «% hepsi» kutusu: bir yüzde yazınca bütün satırlara uygulanır.",
-    "de": "Kundenangebot: Bei Eingabe von «EK + %» wird der feste Preis der Zeile (aus Katalog) entfernt, Angebotspreis = EK + %. Im Spaltenkopf Feld «% alle»: Prozentsatz für alle Zeilen."
-  },
-  {
-    "id": "2026-11-28 00:32",
-    "tr": "Ürün Listesi: «📚 Katalog yap» düğmesi (ekrandaki ürünlerden Hazır Katalog). Arama artık sadece seçili ürünlerin içinde yapılır. Üstteki uyarılar sadece seçili ürünlerle ilgili (0 olanlar, açık teklif ve fatura kârı gösterilmez).",
-    "de": "Artikelliste: Schaltfläche «📚 Katalog erstellen» (fertiger Katalog aus den angezeigten Artikeln). Suche nur noch innerhalb der Auswahl. Hinweise oben nur zur Auswahl (keine Nullwerte, keine offenen Angebote / Rechnungsgewinn)."
-  },
-  {
-    "id": "2026-11-28 00:14",
-    "tr": "Özel Kullanıcılar → Afişler / Fiyat Listeleri: Afişler modülündeki gibi sarı klasör kartları (adet, yayında sayısı, klasörü tek tıkla yayınla, ✎ 🗑, sürükle). Klasörün içinde afişler resimli kartlar halinde (Yayınla, klasör, Önizle, Ad, Sil); ▦ Kart / ☰ Liste geçişi.",
-    "de": "Spezialbenutzer → Plakate / Preislisten: gelbe Ordnerkarten wie im Plakat-Modul (Anzahl, veröffentlicht, Ordner mit einem Klick veröffentlichen, ✎ 🗑, ziehen). Im Ordner Plakate als Bildkarten (Veröffentlichen, Ordner, Vorschau, Name, Löschen); Umschalter ▦ Karten / ☰ Liste."
-  },
-  {
-    "id": "2026-11-28 00:00",
-    "tr": "Özel Kullanıcılar: Afiş ve Fiyat Listeleri önce klasör kartları olarak gelir, tıklayınca klasörün dosyaları açılır (← Klasörler ile geri). Bildirim arşivi (Kapanan / Tümü) önce kullanıcı kartları olarak gelir, tıklayınca o kullanıcının kayıtları ayrı açılır.",
-    "de": "Spezialbenutzer: Plakate und Preislisten zeigen zuerst Ordnerkarten, ein Klick öffnet die Dateien (← Ordner zurück). Meldungsarchiv (Geschlossen / Alle) zeigt zuerst Benutzerkarten, ein Klick öffnet die Einträge dieses Benutzers."
-  },
-  {
-    "id": "2026-11-27 23:24",
-    "tr": "Özel Kullanıcılar: sekmeler tek satırda, tam genişlikte ve daha belirgin; Notlar/Şikayetler/Öneriler/Tüm bildirimler ana sekmelere taşındı; sekmeler fareyle sürüklenerek sıralanabilir (sıra hatırlanır).",
-    "de": "Spezialbenutzer: Tabs in einer Zeile, volle Breite und deutlicher; Notizen/Beschwerden/Vorschläge/Alle Meldungen als Haupttabs; Reihenfolge per Maus ziehbar (wird gespeichert)."
-  },
-  {
-    "id": "2026-11-27 23:20",
-    "tr": "Bildirimler: sekmelerde açık ve toplam sayı birlikte (örn. «Şikayetler (0 açık · 5 toplam)»); yeni «📚 Hepsi» sekmesi notları, şikayetleri ve önerileri tek listede gösterir. Hiçbir kayıt silinmez.",
-    "de": "Meldungen: Reiter zeigen offen und gesamt (z. B. «Beschwerden (0 offen · 5 gesamt)»); neuer Reiter «📚 Alle» zeigt Notizen, Beschwerden und Vorschläge zusammen. Nichts wird gelöscht."
-  },
-  {
-    "id": "2026-11-27 23:11",
-    "tr": "Şikayet, öneri ve notlarda Ş-0001 / Ö-0001 numaraları yerine yazan kişinin kullanıcı adı tam olarak gösteriliyor (her yerde).",
-    "de": "Bei Beschwerden, Vorschlägen und Notizen wird statt Ş-0001 / Ö-0001 überall der vollständige Benutzername des Verfassers angezeigt."
-  },
-  {
-    "id": "2026-11-27 23:04",
-    "tr": "Giriş sayfasında (portal.nakisfood.de/login) şifre kutusuna 👁 göster / gizle eklendi; giriş sayfası programdaki dil ayarını (TR/DE) kullanıyor.",
-    "de": "Anmeldeseite (portal.nakisfood.de/login): 👁 Passwort anzeigen / verbergen; die Seite nutzt die Spracheinstellung des Programms (TR/DE)."
-  },
-  {
-    "id": "2026-11-27 22:54",
-    "tr": "Afiş klasörlerinde ✂ (kes) düğmesi artık yazının üstüne binmiyor; kartın sağında ayrı duruyor.",
-    "de": "In Plakat-Ordnern überdeckt die ✂-Schaltfläche den Namen nicht mehr; sie steht rechts separat."
-  },
-  {
-    "id": "2026-11-27 22:50",
-    "tr": "Bütün şifre kutularında 👁 göster / gizle düğmesi (giriş ekranı, Özel Kullanıcılar → yeni kullanıcı şifresi dahil).",
-    "de": "Alle Passwortfelder mit 👁 anzeigen / verbergen (Anmeldung, Sonderbenutzer → neues Passwort usw.)."
-  },
-  {
-    "id": "2026-11-27 22:26",
-    "tr": "Şikayet ve Öneri formu sadeleşti: sadece açıklama ve resim yükle (kategori, ürün ve ilgili şube alanları kaldırıldı).",
-    "de": "Beschwerde- und Vorschlagsformular vereinfacht: nur Beschreibung und Foto (Kategorie, Artikel und Filiale entfernt)."
-  },
-  {
-    "id": "2026-11-27 22:23",
-    "tr": "Şikayet / Öneri formu: «İlgili şube / kullanıcı» alanı normal kullanıcılarda kaldırıldı (sadece denetçide var); zorunlu alan yıldızları düzeltildi.",
-    "de": "Beschwerde- / Vorschlagsformular: Feld «Betroffene Filiale / Benutzer» bei normalen Benutzern entfernt (nur Prüfer); Pflichtfeld-Sterne korrigiert."
-  },
-  {
-    "id": "2026-11-27 22:18",
-    "tr": "Yeni: Öneri Formu — şikayet formuyla aynı sistem (kategori hazır ya da elle, şube, ürün, açıklama, fotoğraf; denetçiler diğer kullanıcıların önerilerini görür). Admin: Bildirimler → 💡 Öneriler sekmesi; 🚨 lamba, İşleme al → Cevapla ve kapat.",
-    "de": "Neu: Vorschlagsformular — gleiches System wie Beschwerden (Kategorie vorgegeben oder frei, Filiale, Artikel, Beschreibung, Foto; Prüfer sehen Vorschläge der anderen). Admin: Meldungen → 💡 Vorschläge; 🚨-Licht, In Bearbeitung → Antworten und schließen."
-  },
-  {
-    "id": "2026-11-27 22:13",
-    "tr": "Yeni: Şikayet Formu — bütün özel kullanıcılar (b1–b7, denetçiler) ana sayfadan yöneticiye şikayet gönderir: kategori (hazır ya da elle), ilgili şube, ürün, açıklama, fotoğraf. Denetçiler diğer kullanıcıların şikayetlerini kendi alanında görür. Admin: Bildirimler → ⚠️ Şikayetler sekmesi, 🚨 lamba, İşleme al → Cevapla ve kapat; silinmez.",
-    "de": "Neu: Beschwerdeformular — alle Sonderbenutzer (b1–b7, Prüfer) senden Beschwerden an den Admin: Kategorie (vorgegeben oder frei), Filiale, Artikel, Beschreibung, Foto. Prüfer sehen die Beschwerden der anderen Benutzer. Admin: Meldungen → ⚠️ Beschwerden, 🚨-Licht, In Bearbeitung → Antworten und schließen; kein Löschen."
-  },
-  {
-    "id": "2026-11-27 22:05",
-    "tr": "Denetçi notları: üst çubukta yanıp sönen 🚨 lamba (yeni not varsa, tıklayınca Bildirimler açılır); notlar sayfa yenilemeden gelir; akış Yeni → 🛠 İşleme al → ↩ Cevapla ve kapat; denetçi notunu işleme alınana kadar düzenleyebilir. Denetçi listesinde «📝 Not yaz» ve formda not kutusuna götüren düğme. Özel kullanıcı ekranlarının hepsinde ← Geri ve ⌂ Ana sayfa.",
-    "de": "Prüfer-Notizen: blinkendes 🚨-Licht oben bei neuen Notizen (Klick öffnet Meldungen); Notizen kommen ohne Neuladen; Ablauf Neu → 🛠 In Bearbeitung → ↩ Antworten und schließen; Prüfer kann die Notiz bis zur Übernahme bearbeiten. «📝 Notiz schreiben» in der Liste und Sprung-Button im Formular. Alle Sonderbenutzer-Ansichten mit ← Zurück und ⌂ Startseite."
-  },
-  {
-    "id": "2026-11-27 21:53",
-    "tr": "serdar ve senol denetçi yapıldı (admin olarak ilk girişte bir kez, otomatik).",
-    "de": "serdar und senol als Prüfer festgelegt (einmalig automatisch bei der ersten Admin-Anmeldung)."
-  },
-  {
-    "id": "2026-11-27 21:51",
-    "tr": "Özel Kullanıcılar: yeni eklerken «👁 Denetçi olsun» seçeneği; Denetçi anahtarı satırda düzgün hizalandı. Özel kullanıcılar ana Kullanıcılar listesinde artık görünmüyor (sadece Özel Kullanıcılar'da yönetilir).",
-    "de": "Sonderbenutzer: beim Anlegen Option «👁 Als Prüfer»; Prüfer-Schalter korrekt in der Zeile. Sonderbenutzer erscheinen nicht mehr in der allgemeinen Benutzerliste (nur unter Sonderbenutzer verwaltet)."
-  },
-  {
-    "id": "2026-11-27 21:45",
-    "tr": "Program açılınca ana sayfa ve sol menü açık gelir; menü sadece ☰ ile kapanır / açılır.",
-    "de": "Beim Start erscheinen Startseite und offenes Seitenmenü; das Menü wird nur mit ☰ geschlossen / geöffnet."
-  },
-  {
-    "id": "2026-11-27 21:41",
-    "tr": "Yeni: Denetçi rolü (Özel Kullanıcılar → «👁 Denetçi» anahtarı). Denetçi bütün özel kullanıcıların iade formlarını ve şube karşılaştırmalarını sadece görür, değiştiremez, kendisi iade açamaz; her kayda «Yöneticiye not» yazabilir (sadece admin görür). Admin: Özel Kullanıcılar → «🔔 Bildirimler», kısa cevap, Formu aç, Okundu; notlar silinmez. Program açılınca yan menü kapalı gelir (☰ ile açılır).",
-    "de": "Neu: Prüfer-Rolle (Sonderbenutzer → Schalter «👁 Prüfer»). Prüfer sehen alle Retourenformulare und Filialvergleiche nur an, können nichts ändern und keine Retoure anlegen; zu jedem Eintrag «Notiz an den Admin» (nur Admin sieht sie). Admin: Sonderbenutzer → «🔔 Meldungen», kurze Antwort, Formular öffnen, Gelesen; Notizen werden nicht gelöscht. Beim Start ist das Seitenmenü geschlossen (☰ öffnet)."
-  },
-  {
-    "id": "2026-11-27 21:32",
-    "tr": "Yan menü artık kendiliğinden gizlenmiyor; sadece üstteki ☰ düğmesiyle açılıp kapanıyor (ince şerit kaldırıldı).",
-    "de": "Seitenmenü blendet sich nicht mehr automatisch aus; nur noch über ☰ öffnen / schließen (schmaler Streifen entfernt)."
-  },
-  {
-    "id": "2026-11-27 21:19",
-    "tr": "Program açılınca artık Ürün Listesi değil ana sayfa geliyor (sol menü açık; ☰ ile kapatılabilir, program hatırlar).",
-    "de": "Beim Öffnen erscheint jetzt die Startseite statt der Artikelliste (Seitenmenü offen; mit ☰ schließbar, wird gemerkt)."
-  },
-  {
-    "id": "2026-11-27 20:28",
-    "tr": "Tur takibi: müşteri adıyla arayınca bütün yılın turları (geçmiş ve gelecek) tarihleriyle listelenir; her tarihte arandı / sipariş durumu oradan girilebilir. Üstte özet: kaç tur, arandı, sipariş var / yok / bekliyor, son sipariş tarihi.",
-    "de": "Tourenverfolgung: Suche nach Kundennamen listet alle Touren des Jahres (vergangen und künftig) mit Datum; Anruf / Bestellstatus direkt dort eingeben. Oben Zusammenfassung: Touren, angerufen, Bestellung ja / nein / offen, letzte Bestellung."
-  },
-  {
-    "id": "2026-11-27 20:03",
-    "tr": "Düzeltme: «Program güncellendi» penceresi Türkçe seçiliyken Almanca çıkıyordu; artık programdaki dil ayarına göre gösteriliyor.",
-    "de": "Fix: Das Fenster «Programm wurde aktualisiert» erschien bei Türkisch auf Deutsch; jetzt folgt es der Spracheinstellung des Programms."
-  },
-  {
-    "id": "2026-11-27 19:55",
-    "tr": "Tur takibi: durum filtresi düğmeler yerine açılır liste (programdaki diğer filtreler gibi).",
-    "de": "Tourenverfolgung: Statusfilter als Auswahlliste statt Schaltflächen (wie die übrigen Filter)."
-  },
-  {
-    "id": "2026-11-27 19:52",
-    "tr": "Tur takibi: sipariş durumu seçilmeden kaydedilmez; «Haber bekleniyor» satırında haber gelince → Var / → Yok ile devam; hafta raporu kaydedilince hafta kilitlenir, ✎ Düzenle ile açılır ve rapor tekrar kaydedilir; takvim 30.11.2026'dan geriye gitmez.",
-    "de": "Tourenverfolgung: ohne Bestellstatus kein Speichern; bei «Rückmeldung offen» → Ja / → Nein zum Fortsetzen; nach Speichern des Wochenberichts ist die Woche gesperrt, ✎ Bearbeiten öffnet sie, Bericht erneut speichern; Kalender geht nicht vor 30.11.2026 zurück."
-  },
-  {
-    "id": "2026-11-27 19:17",
-    "tr": "Tur ve Sipariş Takibi: Dış piyasa önde, Dergah isteğe bağlı («Dergahları göster», açılışta kapalı) ve hiçbir sayım / rapora girmez. Her satır: aranmadıkça işlem yok → «Aranmadı»ya tıkla → durum + açıklama → 💾 Kaydet; kaydedilen satır ✎ Düzenle ile değişir, silinmez.",
-    "de": "Touren- und Bestellverfolgung: Externer Markt zuerst, Dergahs optional («Dergahs anzeigen», beim Öffnen aus) und ohne Zählung / Bericht. Jede Zeile: ohne Anruf keine Funktion → «Nicht angerufen» klicken → Status + Bemerkung → 💾 Speichern; gespeicherte Zeilen mit ✎ Bearbeiten ändern, kein Löschen."
-  },
-  {
-    "id": "2026-11-27 19:06",
-    "tr": "Tur ve Sipariş Takibi: Dergah ve Dış piyasa iki kategori, yan yana (her dergah yeri ayrı satır); sipariş durumu ancak «Arandı» sonrası seçilir; silme / taşıma / ekleme kaldırıldı, tur değişince «Tur planı yükle (Excel)» (işaretler korunur); hafta raporu — hafta bitince otomatik açılır, kaydedilir, düzeltilebilir, silinemez.",
-    "de": "Touren- und Bestellverfolgung: Dergah und Externer Markt nebeneinander (jeder Dergah-Ort eine Zeile); Bestellstatus erst nach «Angerufen»; Löschen / Verschieben / Hinzufügen entfernt, Planänderung per «Tourenplan laden (Excel)» (Markierungen bleiben); Wochenbericht — öffnet sich bei Wochenabschluss, speicherbar, korrigierbar, nicht löschbar."
-  },
-  {
-    "id": "2026-11-27 18:51",
-    "tr": "Yeni: Müşteriler → «Tur ve Sipariş Takibi» (sadece admin). Tur planı 30.11.2026'dan 2027 sonuna kadar yüklendi; haftalık (Pzt–Cmt) arandı / aranmadı, sipariş var / yok / haber bekleniyor, açıklama; filtre ve arama; hafta Önizle / PDF / Excel.",
-    "de": "Neu: Kunden → «Touren- und Bestellverfolgung» (nur admin). Tourenplan ab 30.11.2026 bis Ende 2027 geladen; wöchentlich (Mo–Sa) angerufen / nicht angerufen, Bestellung ja / nein / Rückmeldung offen, Bemerkung; Filter und Suche; Woche als Vorschau / PDF / Excel."
-  },
-  {
-    "id": "2026-11-27 18:25",
-    "tr": "Yan menü: ana sayfada açık; başka bir ekran açılınca kendiliğinden gizlenir, solda ince ≡ şeridi kalır — fareyle üstüne gelince açılır. Ürün listesi ve araçlardaki kalan tedarikçi filtreleri kaldırıldı.",
-    "de": "Seitenmenü: auf der Startseite offen; in anderen Ansichten automatisch ausgeblendet, links bleibt ein schmaler ≡-Streifen — mit der Maus darüber öffnet es sich. Verbliebene Lieferantenfilter entfernt."
-  },
-  {
-    "id": "2026-11-27 18:13",
-    "tr": "Düzeltme: admin başka bir bilgisayardan / tarayıcıdan girince bir geçiş işlemi tekrar çalışıp hazır kataloglara yazıyordu (değişiklik uyarısı buydu). Artık hiçbir bilgisayarda tekrar çalışmaz; etkilenen kataloglarda 3. fiyat seviyesi otomatik geri yazılır. Teklif sütun ayarları da yeni bilgisayarda ezilmez.",
-    "de": "Fix: Wenn sich admin an einem anderen PC / Browser anmeldete, lief eine Umstellung erneut und schrieb in die fertigen Kataloge (daher der Änderungshinweis). Läuft jetzt auf keinem PC mehr erneut; in betroffenen Katalogen wird die 3. Preisstufe automatisch wiederhergestellt. Angebots-Spalteneinstellungen werden auf neuen PCs nicht mehr überschrieben."
-  },
-  {
-    "id": "2026-11-27 17:46",
-    "tr": "Ürün kartındaki «Başlangıç değerleri» kutusu küçültüldü (genişliğin yaklaşık dörtte biri).",
-    "de": "Kasten «Startwerte» in der Artikelkarte verkleinert (etwa ein Viertel der Breite)."
-  },
-  {
-    "id": "2026-11-27 17:38",
-    "tr": "Ürün kartı: en üstte çerçeveli «Başlangıç değerleri» (Başlangıç Nakış maliyetli alış, Başlangıç Vakıf satış); boş olanlar ilk kayıtlı değerlerle dolduruldu. «Alış Fiyatı» → «Fatura (Alış) Fiyatı». Hedef fiyat seviyesi ve hedef marj kaldırıldı. Tedarikçi ve stok bilgileri (tedarikçi, sipariş kodu, teslim süresi, stok, kritik stok, sipariş önerisi) tamamen kaldırıldı. Menüden «Fiyat Raporları» çıkarıldı (Raporlar'da var).",
-    "de": "Artikelkarte: oben umrandete «Startwerte» (Start-EK Nakış inkl. Kosten, Start-VK Vakıf); leere Werte mit den ersten gespeicherten Werten gefüllt. «Einkaufspreis» → «Rechnungspreis (EK)». Zielpreis-Stufe und Zielmarge entfernt. Lieferanten- und Bestandsdaten (Lieferant, Bestellnummer, Lieferzeit, Bestand, kritischer Bestand, Bestellvorschlag) vollständig entfernt. «Preisberichte» aus dem Menü entfernt (in Berichten vorhanden)."
-  },
-  {
-    "id": "2026-11-27 16:44",
-    "tr": "Hedef marj kaldırıldı (ileride belirlenecek): Kâr hedefi takibi raporu ve hedef karşılaştırmaları çıkarıldı. Rapor panelinde gruplara göre sadece marj gösteriliyor.",
-    "de": "Zielmarge entfernt (wird später festgelegt): Gewinnziel-Verfolgung und Zielvergleiche entfernt. Die Berichts-Übersicht zeigt je Gruppe nur die Marge."
-  },
-  {
-    "id": "2026-11-27 16:34",
-    "tr": "Raporlardaki sol yan panel kaldırıldı; raporlar tam genişlikte, Geri ile rapor paneline dönülür. Aynı Fiyatlı Ürünler: A / B yerine fiyat adları (ör. Vakıf, Market) yazıyor.",
-    "de": "Seitenleiste in den Berichten entfernt; Berichte in voller Breite, Zurück führt zur Berichts-Übersicht. Artikel mit gleichem Preis: statt A / B stehen die Preisnamen (z. B. Vakıf, Market)."
-  },
-  {
-    "id": "2026-11-27 16:32",
-    "tr": "Programdaki tüm grafikler kaldırıldı; yerine sade tablolar ve sayılar (gruplara göre marj tablosu, aylık değerler yazıyla).",
-    "de": "Alle Grafiken im Programm entfernt; stattdessen einfache Tabellen und Zahlen (Marge nach Gruppen als Tabelle, Monatswerte als Text)."
-  },
-  {
-    "id": "2026-11-27 16:00",
-    "tr": "Raporlar ekranı yenilendi: açılışta kontrol paneli (kâr, marj, hedef, iade sayıları, bugün bakılacaklar, gruplara göre marj grafiği); rapor açılınca solda tüm raporların listesi, raporlar arası tek tıkla geçiş. Fiyat kontrolü: sıra (büyük/küçük/eşit) kontrolü kaldırıldı, «Boş fiyat seviyeleri» ve «Aynı fiyatlı ürünler» ayrı rapor.",
-    "de": "Berichte neu: beim Öffnen eine Übersicht (Gewinn, Marge, Ziele, Retouren, heute zu prüfen, Margen nach Gruppen); im Bericht links die Liste aller Berichte, Wechsel mit einem Klick. Preiskontrolle: keine Prüfung der Reihenfolge (größer/kleiner/gleich) mehr; «Leere Preisstufen» und «Artikel mit gleichem Preis» als eigene Berichte."
-  },
-  {
-    "id": "2026-11-27 15:38",
-    "tr": "Yeni raporlar: Fiyat değişiklik geçmişi (kim, ne zaman, hangi fiyatı değiştirdi), Kâr hedefi takibi (grup hedefleri, aylık gidişat, hedef için gereken fiyat), Haftalık özet (pazartesi açılışta otomatik). İade raporuna tahmini iade maliyeti eklendi.",
-    "de": "Neue Berichte: Preisänderungsverlauf (wer hat wann welchen Preis geändert), Gewinnziel-Verfolgung (Gruppenziele, Monatsverlauf, Preis für Ziel), Wochenübersicht (montags automatisch). Retourenbericht mit geschätzten Retourenkosten."
-  },
-  {
-    "id": "2026-11-27 15:29",
-    "tr": "Raporlar yenilendi: üstte uyarı şeridi, kategori sekmeleri, büyük sayılı kartlar; benzer raporlar birleşti (Marj analizi, Fiyat tutarlılığı, Alış değişimleri). Yeni: İade raporu ve Şube karşılaştırma özeti. Özel kullanıcı listelerinde kim açtı / indirdi görünür. Alt çubukta gizli kalan düğmeler düzeltildi; Önizle / PDF / Excel alırken sütun seçimi.",
-    "de": "Berichte neu gestaltet: Hinweisleiste oben, Kategorie-Reiter, große Kennzahlkarten; ähnliche Berichte zusammengeführt (Margenanalyse, Preiskonsistenz, EK-Änderungen). Neu: Retourenbericht und Filialvergleich-Übersicht. Bei Sonderbenutzer-Listen sichtbar, wer geöffnet / heruntergeladen hat. Verdeckte Schaltflächen in der unteren Leiste behoben; Spaltenauswahl bei Vorschau / PDF / Excel."
-  },
-  {
-    "id": "2026-11-27 15:08",
-    "tr": "Hazır Kataloglar: fiyat seviyesi değişikliğinden sonra yanlış çıkan «fiyat değişti» uyarıları düzeltildi (eski karşılaştırma eski Toptan fiyatını kullanıyordu).",
-    "de": "Fertige Kataloge: falsche «Preis geändert»-Hinweise nach der Preisstufen-Umstellung behoben."
-  },
-  {
-    "id": "2026-11-27 15:04",
-    "tr": "Sadeleştirme: Excel’den İçe Aktar, Rapor (Excel/PDF) ve Excel’e Aktar menüden kalktı; Ürün Listesi’ne PDF/Excel (tüm alanlar dahil) ve kâr marjı aralığı filtresi eklendi; Ürün Listesi’nde altta Geri/Ana sayfa çubuğu; menüler sadece elle açılıp kapanır; sıralama sürükle-bırak; etiket ekranında teklif kısayolu kalktı.",
-    "de": "Vereinfachung: Excel-Import, Bericht (Excel/PDF) und Excel-Export aus dem Menü entfernt; Artikelliste mit PDF/Excel (auch alle Felder) und Margen-Filter; Zurück/Startseite-Leiste in der Artikelliste; Menüs öffnen/schließen nur manuell; Sortieren per Drag & Drop; Angebots-Kurzlink im Etikettenfenster entfernt."
-  },
-  {
-    "id": "2026-11-27 14:02",
-    "tr": "Fiyat seviyeleri yeni düzen: «Fiyat 1/2…» yerine sadece sizin verdiğiniz adlar; Toptan ve Özel-1/2/3 kaldırıldı; Müşteriye özel fiyat 3. seviye oldu; Ürünler → Fiyat Seviyeleri’nden en fazla 6 seviye eklenebilir; boş seviyeler hiçbir yerde görünmez.",
-    "de": "Preisstufen neu: nur noch Ihre eigenen Namen statt «Preis 1/2…»; Großhandel und Spezial-1/2/3 entfernt; Kundenpreis ist Stufe 3; unter Artikel → Preisstufen bis zu 6 Stufen; leere Stufen werden nirgends angezeigt."
-  },
-  {
-    "id": "2026-11-27 13:40",
-    "tr": "İade formu: bir satırda Miktar (adet) veya Kg – sadece biri girilebilir; «Diğer» iade sebebi kaldırıldı.",
-    "de": "Retourenformular: pro Zeile nur Menge (Stk.) oder kg; Grund «Sonstiges» entfernt."
-  },
-  {
-    "id": "2026-11-27 13:19",
-    "tr": "İade formu: kullanıcıya «Yeni güncelleme» uyarısı sadece durum değişince (işleme alındı, reddedildi, iade yapıldı) çıkar.",
-    "de": "Retourenformular: Hinweis «Neue Aktualisierung» nur bei Statuswechsel."
-  },
-  {
-    "id": "2026-11-27 13:18",
-    "tr": "İade Formları: her satır ayrı ✔ Kabul / ✖ Red (red için neden zorunlu). Hepsi red → red cevabı; en az biri kabul → iade faturası ve «Kısmen kabul». Kullanıcı mesajında kabul ve red edilenler ayrı listelenir.",
-    "de": "Retourenformulare: jede Zeile einzeln ✔ annehmen / ✖ ablehnen (Grund Pflicht). Alle abgelehnt → Ablehnung; mind. eine angenommen → Retourenrechnung und «Teilweise angenommen». Nachricht listet angenommene und abgelehnte Zeilen."
-  },
-  {
-    "id": "2026-11-27 13:13",
-    "tr": "«Veri Aktarımı (Import)» menüden kaldırıldı, import sayfası kapatıldı (taşıma tamamlandı).",
-    "de": "«Datenübernahme (Import)» aus dem Menü entfernt, Import-Seite deaktiviert (Umzug abgeschlossen)."
-  },
-  {
-    "id": "2026-11-27 13:11",
-    "tr": "Menü: Afişler «Ürünler» altına, Veri Aktarımı «Veri» altına taşındı; «Diğer» bölümü kaldırıldı.",
-    "de": "Menü: Plakate unter «Artikel», Datenübernahme unter «Daten»; Bereich «Sonstiges» entfernt."
-  },
-  {
-    "id": "2026-11-27 13:09",
-    "tr": "Alt çubukta Geri/Ana sayfa olan tüm pencerelerde gereksiz «Kapat» butonu kaldırıldı.",
-    "de": "Überflüssiger Knopf «Schließen» in allen Fenstern mit Zurück/Startseite entfernt."
-  },
-  {
-    "id": "2026-11-27 11:47",
-    "tr": "İade formu: her satırda belirgin «📷 Resim yükle» butonu geri geldi.",
-    "de": "Retourenformular: deutlicher Knopf «📷 Bild hochladen» in jeder Zeile."
-  },
-  {
-    "id": "2026-11-27 11:30",
-    "tr": "Raporlar yeni düzen: solda kategoriler, sağda raporlar. Tüm programda büyük renkli alt çubuk (Geri + Ana sayfa), 🎨 ile renk seçimi; raporlardaki üst geri butonları alta alındı.",
-    "de": "Berichte neu: links Kategorien, rechts Berichte. Im ganzen Programm große farbige Leiste unten (Zurück + Startseite), Farbwahl mit 🎨; Zurück-Knöpfe der Berichte nach unten verschoben."
-  },
-  {
-    "id": "2026-11-27 11:22",
-    "tr": "İade formu: tarih otomatik; Bölge, Şube, Ürün, İade sebebi, SKT zorunlu; Miktar (adet) ve Kg ayrı (en az biri); Teslimat tarihi ve fotoğraf kaldırıldı.",
-    "de": "Retourenformular: Datum automatisch; Region, Filiale, Artikel, Grund, MHD Pflicht; Menge (Stk.) und kg getrennt (mind. eines); Lieferdatum und Foto entfernt."
-  },
-  {
-    "id": "2026-11-27 11:07",
-    "tr": "İade Formları: admin ekranı adım adım (İşleme al → Kabul/Red → Red cevabı veya İade faturası → Tamamlandı). Kullanıcı red cevabını ve onay bildirimini mesaj olarak görür (Önizle, PDF); fatura sadece tamamlanınca görünür.",
-    "de": "Retourenformulare: Admin Schritt für Schritt (In Bearbeitung → Annehmen/Ablehnen → Ablehnungsantwort oder Retourenrechnung → Abgeschlossen). Benutzer sieht Ablehnung/Bestätigung als Nachricht (Vorschau, PDF); Rechnung erst nach Abschluss."
-  },
-  {
-    "id": "2026-11-27 10:46",
-    "tr": "İade formu: admin fatura eklediğinde veya satır kararı/düzeltme yaptığında kullanıcı formu artık düzeltemez/silemez; faturada sadece Önizle ve PDF. Fatura eklenince form otomatik «İşleme alındı».",
-    "de": "Retourenformular: Sobald der Admin eine Rechnung hinzufügt oder Zeilen entscheidet/korrigiert, kann der Benutzer nicht mehr ändern/löschen; Rechnung nur Vorschau und PDF. Mit Rechnung automatisch «In Bearbeitung»."
-  },
-  {
-    "id": "2026-11-27 10:08",
-    "tr": "İade Formları (Adım 3–4): İade yapıldı + iade faturası (no, tutar, PDF), kullanıcıda fatura ve «güncelleme» uyarısı, form PDF/Excel, toplu Excel, iade sebepleri düzenleme.",
-    "de": "Retourenformulare (Schritt 3–4): Retoure erledigt + Retourenrechnung (Nr., Betrag, PDF), Rechnung und «Aktualisierung»-Hinweis beim Benutzer, PDF/Excel je Formular, Sammel-Excel, Retourengründe bearbeiten."
-  },
-  {
-    "id": "2026-11-27 10:05",
-    "tr": "İade Formları (Adım 2): admin listesi ve filtreler, İşleme al, Reddet, satır Kabul/Ret, düzeltme (kullanıcıya not olarak), form silme, menüde yeni form sayısı.",
-    "de": "Retourenformulare (Schritt 2): Admin-Liste mit Filtern, In Bearbeitung nehmen, Ablehnen, Zeilen annehmen/ablehnen, Korrekturen (als Hinweis für den Benutzer), Löschen, Zähler im Menü."
-  },
-  {
-    "id": "2026-11-27 10:01",
-    "tr": "İade Formu (Adım 1): özel kullanıcı iade formu doldurup gönderir, işleme alınana kadar düzeltebilir/silebilir; fotoğraf eklenebilir.",
-    "de": "Retourenformular (Schritt 1): Spezielle Benutzer füllen Formulare aus und senden sie; bis zur Bearbeitung änderbar/löschbar; Fotos möglich."
-  },
-  {
-    "id": "2026-11-27 09:52",
-    "tr": "Yönetim menüsüne «İade Formları» eklendi (hazırlanıyor).",
-    "de": "Menü Verwaltung: «Retourenformulare» hinzugefügt (in Vorbereitung)."
-  },
-  {
-    "id": "2026-11-27 09:49",
-    "tr": "Özel kullanıcı ana sayfası: yeni «↩️ İade Formu» kutusu (form hazırlanıyor).",
-    "de": "Startseite spezieller Benutzer: neue Kachel «↩️ Retourenformular» (in Vorbereitung)."
-  },
-  {
-    "id": "2026-11-26 05:20",
-    "tr": "Özel kullanıcı: fiyat listelerinde Excel butonu her zaman (eski listelerin Excel’i otomatik hazırlanır); afişlerde resim (JPG/PNG) ve PDF butonları.",
-    "de": "Spezielle Benutzer: Excel-Knopf bei allen Preislisten (für ältere automatisch erstellt); Plakate als Bild (JPG/PNG) und PDF."
-  },
-  {
-    "id": "2026-11-26 05:05",
-    "tr": "Özel kullanıcı fiyat listeleri: kartta yan yana «👁 Önizle · 📄 PDF · 📊 Excel» butonları.",
-    "de": "Preislisten (spezielle Benutzer): Knöpfe «👁 Vorschau · 📄 PDF · 📊 Excel» nebeneinander."
-  },
-  {
-    "id": "2026-11-26 04:50",
-    "tr": "Özel kullanıcı fiyat listeleri: İndir → PDF veya Excel sorulur (Excel gönderim anındaki fiyatlarla). PDF’te «Toplam» satırı artık her sayfada tekrar etmez, sadece tablonun sonunda.",
-    "de": "Preislisten (spezielle Benutzer): Herunterladen → PDF oder Excel (Excel mit Preisen beim Senden). Im PDF erscheint «Summe» nur noch am Tabellenende, nicht auf jeder Seite."
-  },
-  {
-    "id": "2026-11-26 04:25",
-    "tr": "Özel kullanıcı: ön izlemede «Excel indir» ve «PDF oluştur» artık çalışıyor.",
-    "de": "Spezieller Benutzer: «Excel herunterladen» und «PDF erstellen» in der Vorschau funktionieren jetzt."
-  },
-  {
-    "id": "2026-11-26 04:05",
-    "tr": "Şube karşılaştırma: özel kullanıcı kendi kayıtlı karşılaştırmasını görüntüleyebilir ve silebilir (düzenleyemez).",
-    "de": "Filialvergleich: Spezieller Benutzer kann eigene gespeicherte Vergleiche ansehen und löschen (nicht bearbeiten)."
-  },
-  {
-    "id": "2026-11-26 03:50",
-    "tr": "Şube karşılaştırma: başka kullanıcının (ör. admin) kaydettiği fatura özel kullanıcı tarafından yeniden karşılaştırılıp kendi adına kaydedilebilir.",
-    "de": "Filialvergleich: Eine von einem anderen Benutzer (z. B. Admin) gespeicherte Rechnung kann vom speziellen Benutzer neu verglichen und gespeichert werden."
-  },
-  {
-    "id": "2026-11-26 03:35",
-    "tr": "Tüm pencerelerde alt çubuğun ortasında turkuaz «← Geri» ve «⌂ Ana sayfa» butonları.",
-    "de": "In allen Fenstern unten mittig türkise Knöpfe «← Zurück» und «⌂ Startseite»."
-  },
-  {
-    "id": "2026-11-26 03:15",
-    "tr": "Özel kullanıcı ana sayfası: Afişler ikonu değişti (📢).",
-    "de": "Startseite spezieller Benutzer: neues Plakat-Symbol (📢)."
-  },
-  {
-    "id": "2026-11-26 03:05",
-    "tr": "Afişler ve Hazır Kataloglar: «📤 Toplu gönder» – seç, klasörü bir kez seç, hepsini özel kullanıcılara gönder (değişmeyenler atlanır).",
-    "de": "Plakate und Fertige Kataloge: «📤 Sammelversand» – auswählen, Ordner einmal wählen, alle an spezielle Benutzer senden (unveränderte werden übersprungen)."
-  },
-  {
-    "id": "2026-11-26 02:40",
-    "tr": "Özel Kullanıcılar → Fiyat Listeleri / Afişler: arama, klasör ve durum filtresi; toplu seç → klasöre taşı, yayınla, yayından kaldır, sil. «Diğer» klasörü kaldırıldı.",
-    "de": "Spezielle Benutzer → Preislisten / Plakate: Suche, Ordner- und Statusfilter; Mehrfachauswahl → verschieben, veröffentlichen, aufheben, löschen. Ordner «Sonstiges» entfernt."
-  },
-  {
-    "id": "2026-11-26 02:10",
-    "tr": "Özel kullanıcılar: fiyat listeleri ve afişler klasörlü. Gönderirken klasör sorulur; Yönetim → Özel Kullanıcılar’da klasör ekle / sırala / sil ve dosya taşı.",
-    "de": "Spezielle Benutzer: Preislisten und Plakate in Ordnern. Beim Senden wird der Ordner abgefragt; Ordner verwalten und Dateien verschieben unter Verwaltung → Spezielle Benutzer."
-  },
-  {
-    "id": "2026-11-26 01:35",
-    "tr": "Özel kullanıcı: alttaki «← Ana sayfa» butonu ortada ve turkuaz. Sürüm yazısı sadece admin’de görünür.",
-    "de": "Spezieller Benutzer: Knopf «← Startseite» unten mittig und türkis. Versionsanzeige nur für Admin."
-  },
-  {
-    "id": "2026-11-26 01:15",
-    "tr": "Özel kullanıcı: NAKIS FOOD logosuna basınca özel ana sayfa açılır (boş sayfa sorunu giderildi). Başlık ortada.",
-    "de": "Spezieller Benutzer: Klick auf das NAKIS-FOOD-Logo öffnet die eigene Startseite (leere Seite behoben). Titel zentriert."
-  },
-  {
-    "id": "2026-11-26 00:55",
-    "tr": "Özel kullanıcılara gönder: gönderilmiş ve değişmemişse sadece «✔ Gönderildi» görünür. Fiyat (veya afiş) değişince turuncu «⚠ Fiyat değişti – yeniden gönder» butonu çıkar.",
-    "de": "An spezielle Benutzer senden: unverändert nur «✔ Gesendet». Bei Preis- (oder Plakat-)änderung orangefarbener Knopf «⚠ Preise geändert – erneut senden»."
-  },
-  {
-    "id": "2026-11-26 00:30",
-    "tr": "Özel kullanıcılara gönder: değişiklik yoksa tekrar gönderilmez, «zaten gönderildi» uyarısı çıkar. Gönderilenlerde «✔ Gönderildi» etiketi.",
-    "de": "An spezielle Benutzer senden: ohne Änderung kein erneutes Senden, Hinweis «bereits gesendet». Gesendete zeigen «✔ Gesendet»."
-  },
-  {
-    "id": "2026-11-26 00:05",
-    "tr": "«Özel kullanıcılara gönder» butonları sadece admin ve kullanıcı yönetimi yetkisi olanlarda görünür.",
-    "de": "Knöpfe «An spezielle Benutzer senden» nur für Admin und Benutzerverwaltung sichtbar."
-  },
-  {
-    "id": "2026-11-25 23:55",
-    "tr": "Özel kullanıcı: ürün kartı (maliyet, kâr marjları) ve programın diğer pencereleri artık hiç açılmaz.",
-    "de": "Spezieller Benutzer: Artikelkarte (Kosten, Margen) und andere Programmfenster öffnen sich nicht mehr."
-  },
-  {
-    "id": "2026-11-25 23:45",
-    "tr": "Özel kullanıcılar: fiyat listeleri ve afişler artık ayrı dosyalar. Yönetim → Özel Kullanıcılar'dan PDF/resim yükleyin ya da Hazır Kataloglar ve Afişler'deki «📤 Özel kullanıcılara gönder» ile tek tıkla gönderin. Özel kullanıcı girişinde kendi ana sayfasının bazen açılmaması düzeltildi.",
-    "de": "Spezielle Benutzer: Preislisten und Plakate sind jetzt eigene Dateien. Unter Verwaltung → Spezielle Benutzer hochladen oder mit «📤 An spezielle Benutzer senden» in Fertigen Katalogen und Plakaten senden. Fehler behoben: eigene Startseite öffnete sich teils nicht."
-  },
-  {
-    "id": "2026-11-25 23:20",
-    "tr": "Yönetim → yeni «Özel Kullanıcılar» ekranı: özel kullanıcı ekle/şifre/sil, fiyat listeleri ve afişleri tek yerden yayınla. «Şube Vakıf-Market» artık tüm kullanıcılarda menüde. Kullanıcı yetkilerinin yeniden açılışta silinmesi hatası düzeltildi.",
-    "de": "Verwaltung → neue Ansicht «Spezielle Benutzer»: Benutzer anlegen/Passwort/löschen, Preislisten und Plakate zentral veröffentlichen. «Filiale Vakıf-Market» jetzt bei allen Benutzern im Menü. Fehler behoben: Benutzerrechte gingen beim Neuladen verloren."
-  },
-  {
-    "id": "2026-11-25 23:00",
-    "tr": "Özel kullanıcılar: Kullanıcılar → «Özel kullanıcı» yetkisi. Bu kişi girince kendi ana sayfasını görür: Şube Vakıf-Market Karşılaştırma, Ürün Fiyat Listeleri, Afişler (sadece bakar/indirir). Hazır Kataloglar ve Afişler'de yeni «Yayınla» anahtarı.",
-    "de": "Spezielle Benutzer: Recht «Spezieller Benutzer». Sieht eine eigene Startseite: Filial-Vergleich, Artikel-Preislisten, Plakate (nur ansehen/herunterladen). Neuer Schalter «Veröffentlichen» bei Fertigen Katalogen und Plakaten."
-  },
-  {
-    "id": "2026-11-25 22:35",
-    "tr": "Kâr özeti artık ayrıntılı: Ürünlerden kazancınız − Nakliye (gider) = Sonuç (net kâr); leergut hesaba katılmaz.",
-    "de": "Gewinnübersicht jetzt detailliert: Gewinn aus den Artikeln − Fracht (Kosten) = Ergebnis (Nettogewinn); Leergut nicht berücksichtigt."
-  },
-  {
-    "id": "2026-11-25 22:25",
-    "tr": "Şube: 2. adım artık «Satış kârı (Vakıf)» – Vakıf fiyatıyla alıp müşteriye satınca kâr ve marj; Market yok, Kâr € sütunu var. Eksik Almanca çeviriler tamamlandı.",
-    "de": "Filiale: 2. Schritt jetzt «Verkaufsgewinn (Vakıf)» – Gewinn und Marge bei Einkauf zum Vakıf-Preis; ohne Market, mit Spalte Gewinn €. Fehlende deutsche Übersetzungen ergänzt."
-  },
-  {
-    "id": "2026-11-25 22:10",
-    "tr": "Şube: 2 adım – 1. Alış karşılaştırması, 2. Kâr karşılaştırması (son satış fiyatı, Vakıf ile kâr, Market ile kâr). Leergut tablolarda «iade» olarak görünür, kârdan düşülmez.",
-    "de": "Filiale: 2 Schritte – 1. Einkaufsvergleich, 2. Gewinnvergleich (Endpreis, Gewinn mit Vakıf, Gewinn mit Market). Leergut erscheint als «Rückgabe» und wird nicht vom Gewinn abgezogen."
-  },
-  {
-    "id": "2026-11-25 21:55",
-    "tr": "Tüm pencerelerde geri butonu artık altta, diğer butonların yanında, koyu lacivert ve yazılı «← Geri»; üstteki küçük ok kaldırıldı.",
-    "de": "In allen Fenstern ist der Zurück-Knopf jetzt unten neben den anderen Knöpfen, dunkelblau mit Text «← Zurück»; kleiner Pfeil oben entfernt."
-  },
-  {
-    "id": "2026-11-25 21:45",
-    "tr": "Şube: «Önizle» kaldırıldı; «Tüm rapor (3 adım)» sadece 3. adımda ve kayıtlı karşılaştırmalarda görünür. Listede «Tüm rapor».",
-    "de": "Filiale: «Vorschau» entfernt; «Gesamtbericht (3 Schritte)» nur im 3. Schritt und bei gespeicherten Vergleichen. In der Liste «Gesamtbericht»."
-  },
-  {
-    "id": "2026-11-25 21:35",
-    "tr": "Önizleme ve Şube ekranı: «Geri / Vazgeç / Listeye dön» koyu lacivert ve belirgin; tüm butonlar sağ altta yan yana.",
-    "de": "Vorschau und Filial-Ansicht: «Zurück / Abbrechen / Zur Liste» dunkelblau und deutlich; alle Knöpfe unten rechts nebeneinander."
-  },
-  {
-    "id": "2026-11-25 21:25",
-    "tr": "Tüm önizlemelerde butonlar artık altta, büyük ve renkli: gri «Geri», yeşil «Excel indir», kırmızı «PDF oluştur». Şube ekranında altta renkli Önizle / PDF / Excel / Tüm rapor butonları.",
-    "de": "In allen Vorschauen sind die Knöpfe jetzt unten, groß und farbig: grau «Zurück», grün «Excel», rot «PDF». In der Filial-Ansicht farbige Knöpfe Vorschau / PDF / Excel / Gesamtbericht."
-  },
-  {
-    "id": "2026-11-25 21:10",
-    "tr": "Şube: Önizle ve PDF artık bulunduğunuz adımı gösterir; 3 adım birlikte için yeni «📑 Tüm rapor (3 adım)» butonu. Listedeki Önizle/PDF tüm raporu verir.",
-    "de": "Filiale: Vorschau und PDF zeigen jetzt den aktuellen Schritt; neuer Knopf «📑 Gesamtbericht (3 Schritte)». Vorschau/PDF in der Liste liefern den Gesamtbericht."
-  },
-  {
-    "id": "2026-11-25 21:00",
-    "tr": "Şube: Önizle ve PDF artık tek belge – 1. Alış karşılaştırması, 2. Satış kârı, 3. Yan yana arka arkaya.",
-    "de": "Filiale: Vorschau und PDF jetzt ein Dokument – 1. Einkaufsvergleich, 2. Verkaufsgewinn, 3. Nebeneinander."
-  },
-  {
-    "id": "2026-11-25 20:50",
-    "tr": "İndirme (Excel vb.): Chrome'da artık «Farklı kaydet» penceresi açılır, nereye kaydedileceğini siz seçersiniz. Bir işlem hata verirse altta kırmızı bir not çıkar.",
-    "de": "Download (Excel usw.): In Chrome öffnet sich jetzt «Speichern unter» – Sie wählen den Ort. Bei einem Fehler erscheint unten ein roter Hinweis."
-  },
-  {
-    "id": "2026-11-25 20:35",
-    "tr": "Şube: yeni yetki «Şube (kısıtlı kullanıcı)» – bu kullanıcı sadece Şube Vakıf-Market ekranını, dil seçimini, kendi adını ve Çıkış'ı görür (arama ayrı yetkiyle). Kayıtlı listede Önizle/PDF/Sil; aynı fatura tekrar kaydedilemez.",
-    "de": "Filiale: neues Recht «Filiale (eingeschränkter Benutzer)» – sieht nur den Filial-Vergleich, Sprache, eigenen Namen und Abmelden (Suche mit eigenem Recht). Gespeicherte Liste mit Vorschau/PDF/Löschen; gleiche Rechnung nicht doppelt."
-  },
-  {
-    "id": "2026-11-25 20:15",
-    "tr": "Şube Vakıf-Market: sade ekran – sadece fatura yükle; Vakıf↔Market sabit; resim sütunu; Fark ve Kâr € sütunları kaldırıldı; adımlar arası «Devam et», sonda «Kaydet ve bitir»; kayıtlılar kilitli (Önizle, PDF, admin için Sil).",
-    "de": "Filiale Vakıf-Market: schlanke Ansicht – nur Rechnung hochladen; Vakıf↔Market fest; Bildspalte; Spalten Differenz und Gewinn € entfernt; «Weiter» zwischen den Schritten, am Ende «Speichern und beenden»; gespeicherte gesperrt (Vorschau, PDF, Löschen nur Admin)."
-  },
-  {
-    "id": "2026-11-25 20:00",
-    "tr": "Müşteriler → yeni «Şube Vakıf-Market Fiyat Karşılaştırma»: Fiyat Karşılaştırma ile aynı seçenekler, Vakıf ve Market hazır seçili gelir. Fiyat Karşılaştırma'daki şablon butonu kaldırıldı.",
-    "de": "Kunden → neu «Filiale Vakıf-Market Preisvergleich»: gleiche Optionen wie Preisvergleich, Vakıf und Market sind vorausgewählt. Vorlagen-Schaltfläche im Preisvergleich entfernt."
-  },
-  {
-    "id": "2026-11-25 19:43",
-    "tr": "Fiyat Karşılaştırma: «Şablon: Vakıf – Market» butonu (taslak) – sadece fatura yüklenir, seçenekler sabit.",
-    "de": "Preisvergleich: Schaltfläche «Vorlage: Vakıf – Market» (Entwurf) – nur Rechnung hochladen, feste Einstellungen."
-  },
-  {
-    "id": "2026-11-25 19:42",
-    "tr": "Kaydedilen karşılaştırma ve teklifler kaydedildiği andaki fiyatlarla açılır; değiştirmek için «Düzenle», silmek için «Sil».",
-    "de": "Gespeicherte Vergleiche und Angebote öffnen mit den Preisen beim Speichern; «Bearbeiten» zum Ändern, «Löschen» zum Entfernen."
-  },
-  {
-    "id": "2026-11-25 19:41",
-    "tr": "Leergut artık müşterinin kârından düşülmüyor (iade edildiği için); sadece nakliye düşülüyor.",
-    "de": "Leergut wird nicht mehr vom Gewinn abgezogen (Rückgabe); nur Fracht."
-  },
-  {
-    "id": "2026-11-25 19:40",
-    "tr": "Fatura karşılaştırma: özet cümlesinde fark tutarı yazıyor (örn. «Market fiyatlarıyla alsaydınız 18,95 € daha az öderdiniz»).",
-    "de": "Rechnungsvergleich: Die Zusammenfassung nennt jetzt den Differenzbetrag."
-  },
-  {
-    "id": "2026-11-25 19:00",
-    "tr": "Dil: tarih alanları ve takvim artık seçilen dilde (TR/DE); Chrome'un çeviri önerisi kapatıldı.",
-    "de": "Sprache: Datumsfelder und Kalender jetzt in der gewählten Sprache (TR/DE); Chrome-Übersetzungsvorschlag deaktiviert."
-  },
-  {
-    "id": "2026-11-25 18:30",
-    "tr": "Güncelleme bildirimi: yeni sürüm gelince yenilemeden önce sorar ve neyin değiştiğini kısa notla gösterir.",
-    "de": "Update-Hinweis: Vor dem Neuladen wird gefragt und kurz angezeigt, was sich geändert hat."
-  },
-  {
-    "id": "2026-11-25 18:20",
-    "tr": "Sol menü: her bölüm başlığına ikon eklendi.",
-    "de": "Linkes Menü: Jede Bereichsüberschrift hat jetzt ein Symbol."
-  },
-  {
-    "id": "2026-11-25 18:10",
-    "tr": "Fatura karşılaştırma: faturadaki fiyat (Vakıf, Market …) otomatik bulunur; alttaki açıklama sadeleşti.",
-    "de": "Rechnungsvergleich: Der Preis auf der Rechnung (Vakıf, Market …) wird automatisch erkannt; Zusammenfassung vereinfacht."
-  },
-  {
-    "id": "2026-11-25 17:50",
-    "tr": "Fatura karşılaştırma: «Faturadaki fiyat» müşteri başına hatırlanır.",
-    "de": "Rechnungsvergleich: «Preis auf der Rechnung» wird je Kunde gespeichert."
-  },
-  {
-    "id": "2026-11-25 17:45",
-    "tr": "Sol menü: Müşteriler pembe, Diğer mavi renk.",
-    "de": "Linkes Menü: Kunden rosa, Sonstiges blau."
-  }
+ {
+  "id": "2026-12-14 16:00",
+  "tr": "Kampanya taslağı sadeleşti: Tarih/Geçerlilik yerine «Kampanya süresi» (başlangıç – bitiş); Ödeme ve Teslimat koşulu kaldırıldı (Notlar ve Kapanış metni kaldı); taslaktaki dahili marj anahtarları kaldırıldı (kâr 4. adımda görünür). Teklif ekranı değişmedi.",
+  "de": "Aktionsentwurf vereinfacht: «Aktionszeitraum» (Beginn – Ende) statt Datum/Gültig bis; Zahlungs- und Lieferbedingungen entfernt (Notizen und Schlusstext bleiben); interne Margen-Schalter im Entwurf entfernt (Gewinn in Schritt 4). Angebot unverändert."
+ },
+ {
+  "id": "2026-12-14 15:00",
+  "tr": "Sadeleştirme: «Hazır Şablonlar» → «Müşteri Hazır Katalog». Tur ve Sipariş Takibi 3 adıma ayrıldı (① Arama ② Sipariş ③ Sonuç); Excel ile tur yükleme kaldırıldı; «Haber bekleniyor» varken hafta kapatılamaz, kapatılan hafta bittikten 1 gün sonra arşive geçer. Kampanyada teklif fiyatı bazı, imza, adres ve toplam blokları kaldırıldı; 4. adımda sade kâr tablosu (zarar satırları kırmızı, kâr sadece sizde görünür). Logo artık her çıktıda otomatik. «Geri» her zaman bir önceki açılan sayfaya döner. Ürünlerde yeni Alış birimi / Satış birimi seçimi ve «Birimi eksik ürünler» eşleştirme ekranı.",
+  "de": "Vereinfachung: «Fertige Vorlagen» → «Kunden-Fertigkatalog». Tour- und Bestellverfolgung in 3 Schritten (① Anruf ② Bestellung ③ Ergebnis); Tour-Import per Excel entfernt; Woche kann nicht geschlossen werden, solange «Rückmeldung ausstehend» besteht. Aktion: Preisbasis, Unterschrift, Adress- und Summenblock entfernt; Schritt 4 als einfache Gewinntabelle. Logo immer in jeder Ausgabe. «Zurück» führt immer zur vorherigen Seite. Produkte: neue Einkaufs-/Verkaufseinheit und Abgleich «Produkte ohne Einheit»."
+ },
+ {
+  "id": "2026-12-14 11:30",
+  "tr": "«Şube Son Satış Kâr Marjı» genel menüden kaldırıldı; artık Yönetim → Özel Kullanıcılar panelinde ayrı bir kutu. Admin brüt ve net arasında seçer; özel kullanıcıların ne göreceğini (sadece brüt / sadece net / ikisi) admin o ekranın üstünden belirler.",
+  "de": "«Filiale Gewinnmarge» aus dem allgemeinen Menü entfernt; jetzt eigene Kachel unter Verwaltung → Spezielle Benutzer. Admin wählt brutto oder netto; was spezielle Benutzer sehen (nur brutto / nur netto / beides), legt der Admin oben auf diesem Bildschirm fest."
+ },
+ {
+  "id": "2026-12-14 11:00",
+  "tr": "«Şube Vakıf-Market Fiyat Karşılaştırma»nın adı artık «Şube Son Satış Kâr Marjı». Fatura yükleyince kâr KDV dahil (brüt) hesaplanır: alış + KDV ↔ son satış KDV dahil. «Net hesapla» kutusu ile KDV hariç. Nakliyede faturadaki KDV oranı, yoksa %7. Vakıf-Market alış karşılaştırması kaldırıldı; eski kayıtlı karşılaştırmalar silindi.",
+  "de": "«Filiale Vakıf-Market Preisvergleich» heißt jetzt «Filiale Gewinnmarge (Endpreis)». Nach dem Hochladen der Rechnung wird der Gewinn brutto berechnet: EK + MwSt. ↔ Endpreis inkl. MwSt. Mit «Netto rechnen» ohne MwSt. Fracht mit dem MwSt.-Satz der Rechnung, sonst 7 %. Vakıf-Market-Vergleich entfernt; alte gespeicherte Vergleiche gelöscht."
+ },
+ {
+  "id": "2026-12-11 22:30",
+  "tr": "Özel kullanıcıların ana sayfasında Açık Bakiye (OPOS), Bölge Hedef ve Sevkiyat Planı kutularında da «?» yardım var. Sol menüde Müşteriler bölümü pembe.",
+  "de": "Auf der Startseite spezieller Benutzer haben auch Offene Posten, Bölge-Ziele und Lieferplan eine «?»-Hilfe. Im linken Menü ist der Bereich Kunden rosa."
+ },
+ {
+  "id": "2026-12-11 21:00",
+  "tr": "Kayıtlı kampanyalar ve teklifler donduruldu: ürün listesinde fiyat veya koli içi değişince kayıtlı kampanya/teklif değişmez (Düzenle'de de). Afişte eski fiyat seçilmezse uyarı çıkmaz, afiş eski fiyatsız çıkar.",
+  "de": "Gespeicherte Aktionen und Angebote sind eingefroren: Preis- oder VE-Änderungen in der Artikelliste ändern sie nicht mehr (auch nicht beim Bearbeiten). Plakat ohne alten Preis: kein Hinweis mehr."
+ },
+ {
+  "id": "2026-12-11 20:00",
+  "tr": "Müşteriler: M-01…M-07'de Telefon 1 → Telefon, Telefon 2 → Mobil kopyalandı. Müşteri listesi şablonu: sadece «DELTA YENI» (34 sütun).",
+  "de": "Kunden: in M-01…M-07 Telefon 1 → Telefon, Telefon 2 → Mobil kopiert. Kundenlisten-Vorlage: nur «DELTA YENI» (34 Spalten)."
+ },
+ {
+  "id": "2026-12-11 19:00",
+  "tr": "Hazır kataloglar: «Liste değişti – yeniden gönder» uyarısı artık sadece o kataloğun içeriği (ürünleri, gösterdiği fiyatlar, adlar…) gerçekten değiştiyse çıkıyor; katalogla ilgisi olmayan değişikliklerde uyarı kendiliğinden kalkıyor.",
+  "de": "Fertige Kataloge: «Liste geändert – erneut senden» erscheint nur noch, wenn sich der Inhalt dieses Katalogs (Artikel, angezeigte Preise, Namen …) wirklich geändert hat; bei Änderungen ohne Bezug verschwindet der Hinweis automatisch."
+ },
+ {
+  "id": "2026-12-11 18:45",
+  "tr": "«Ne değişti?» penceresinde sadece o listeyi ilgilendiren değişiklikler: listede görünen fiyat seviyeleri (ör. Vakıf), Son Satış, ürün adı, koli içi… Listede olmayan fiyatlar (ör. Market, alış) gösterilmiyor.",
+  "de": "«Was hat sich geändert?» zeigt nur Änderungen, die diese Liste betreffen: angezeigte Preisstufen (z. B. Vakıf), Endverkaufspreis, Name, VE … Nicht enthaltene Preise (z. B. Market, EK) werden nicht gezeigt."
+ },
+ {
+  "id": "2026-12-11 18:30",
+  "tr": "Hazır kataloglar: «Liste değişti – yeniden gönder»e basınca önce ne değiştiği gösteriliyor (eklenen / çıkarılan ürün, değişen fiyat ve ad: gönderilen → şimdi), sonra «Yeniden gönder». «Gönderildi» yanındaki 🕘 «Ne değişti?» son gönderimde neyin değiştiğini gösterir.",
+  "de": "Fertige Kataloge: Bei «Liste geändert – erneut senden» wird zuerst angezeigt, was sich geändert hat (Artikel hinzugefügt / entfernt, geänderte Preise und Namen: gesendet → jetzt), dann «Erneut senden». 🕘 «Was hat sich geändert?» neben «Gesendet» zeigt die Änderungen der letzten Sendung."
+ },
+ {
+  "id": "2026-12-11 17:45",
+  "tr": "Güncelleme notları artık birkaç sayfada: her pencerede en fazla 2 not, «Devam ›» ile sonraki, en sonda «Tamam». ✕ hepsini kapatır.",
+  "de": "Update-Hinweise jetzt in mehreren Schritten: höchstens 2 pro Fenster, «Weiter ›» zum nächsten, am Ende «OK». ✕ schließt alles."
+ },
+ {
+  "id": "2026-12-11 17:30",
+  "tr": "iPhone: «Program güncellendi» penceresi ekrana sığıyor – notlar kendi içinde kayıyor, «Tamam» düğmesi hep görünür, sağ üstteki ✕ ile de kapanıyor.",
+  "de": "iPhone: Fenster «Programm wurde aktualisiert» passt auf den Bildschirm – Notizen scrollen in sich, «OK» ist immer sichtbar, Schließen auch mit ✕ oben rechts."
+ },
+ {
+  "id": "2026-12-11 17:00",
+  "tr": "Cep telefonu görünümü: ekranlar tam ekran, alt çubuk tek satır; Müşteriler listesi kart görünümünde (arama + «Filtreler» düğmesi), müşteri kartında etiketler üstte, Tur satırları alt alta. Raporlar kutularında başlık ve «Aşağıda daha kayıt var» şeridi donuk – arada satır görünmüyor.",
+  "de": "Handy-Ansicht: Bildschirme im Vollbild, Fußleiste einzeilig; Kundenliste als Karten (Suche + «Filter»-Knopf), Kundenkarte mit Beschriftung oben, Tourenzeilen untereinander. Berichtskästen: Kopf und «Weitere Einträge unten» fest – keine Zeilen dazwischen sichtbar."
+ },
+ {
+  "id": "2026-12-11 16:00",
+  "tr": "Özel kullanıcılar – afişler: eski gönderilmiş afişler bir kez silindi (asılları Afişler'de duruyor). «Klasörsüz» ve «Tüm dosyalar» kutularında 🗑 ile o gruptaki dosyalar silinebiliyor. Afişler'de klasör kartındaki 📤 ile klasördeki bütün afişler tek seferde özel kullanıcılara gönderiliyor.",
+  "de": "Spezielle Benutzer – Plakate: alte gesendete Plakate einmalig gelöscht (Originale bleiben unter Plakate). In «Ohne Ordner» und «Alle Dateien» lassen sich mit 🗑 die Dateien der Gruppe löschen. Unter Plakate sendet 📤 auf der Ordnerkarte alle Plakate des Ordners auf einmal an spezielle Benutzer."
+ },
+ {
+  "id": "2026-12-11 16:00",
+  "tr": "Raporlar paneli: «Bugün bakılacaklar» ve «Gruplara göre marj» ile «Tüm raporlar» kutuları eşit ve daha kısa yükseklikte; doldukça kendi içinde kayıyor, altta «▼ Aşağıda daha kayıt var» şeridi çıkıyor.",
+  "de": "Berichts-Übersicht: «Heute zu prüfen», «Marge nach Gruppen» und die Kästen unter «Alle Berichte» haben gleiche, kürzere Höhe; bei mehr Inhalt scrollen sie in sich, unten erscheint «▼ Weitere Einträge unten»."
+ },
+ {
+  "id": "2026-12-11 15:30",
+  "tr": "Bütün programda geri dönüş: bir ekrandan başka bir ekrana geçildiyse (ör. Tur → müşteri kartı) ← Geri, Esc, ✕ ve Kapat önceki ekrana, aynı kaydırma yerine döner – adım adım başladığınız yere kadar. ⌂ Ana sayfa her zaman ana sayfaya gider. Değişiklik varsa önce «kaydet?» sorulur.",
+  "de": "Im ganzen Programm: Wechselt man von einem Bildschirm in einen anderen (z. B. Tour → Kundenkarte), führen ← Zurück, Esc, ✕ und Schließen zum vorherigen Bildschirm an dieselbe Stelle zurück – Schritt für Schritt bis zum Anfang. ⌂ Startseite führt immer zur Startseite. Bei Änderungen wird zuerst «Speichern?» gefragt."
+ },
+ {
+  "id": "2026-12-11 14:30",
+  "tr": "Tur: her satırda 🗑 «Turdan çıkar» – sadece o günden ya da bugünden sonraki bütün günlerden çıkarılabilir. Müşteri kartına dokunulmaz; çıkarılanlar tur planı tekrar yüklenince geri gelmez.",
+  "de": "Tour: 🗑 «Aus der Tour entfernen» in jeder Zeile – nur an diesem Tag oder an allen kommenden Tagen. Die Kundenkarte bleibt unverändert; entfernte Zeilen kommen beim erneuten Laden des Tourenplans nicht zurück."
+ },
+ {
+  "id": "2026-12-11 13:45",
+  "tr": "Tur: müşterisi bulunamayan isimler tek listede (her isim bir kez) – tur ekranındaki «❓ Eşleşmeyen isimler» düğmesinden ve Raporlar'dan açılır. Bir kez müşteri seçip kaydedince o isim bütün günlerde ve haftalarda eşleşir.",
+  "de": "Tour: Namen ohne Kundenzuordnung in einer Liste (jeder Name einmal) – über «❓ Nicht zugeordnete Namen» in der Tourenansicht und in den Berichten. Einmal Kunden wählen und speichern – gilt für alle Tage und Wochen."
+ },
+ {
+  "id": "2026-12-11 13:00",
+  "tr": "Tur ekranı: müşteri eşleştirmesi artık 💾 Kaydet ile kaydediliyor, yanlışsa 🗑 ile siliniyor. Her tur satırının yanındaki ✎ ile ad, tur ve gün düzeltilebiliyor; düzeltilen ve manuel eklenen satırlar tur planı tekrar yüklenince kaybolmuyor.",
+  "de": "Tourenansicht: Kundenzuordnung wird jetzt mit 💾 Speichern gesichert und kann mit 🗑 gelöscht werden. Mit ✎ neben jeder Zeile lassen sich Name, Tour und Tag korrigieren; korrigierte und manuell hinzugefügte Zeilen bleiben beim erneuten Laden des Tourenplans erhalten."
+ },
+ {
+  "id": "2026-12-11 12:00",
+  "tr": "Tur ve Sipariş Takibi: dış piyasa ve dergah adlarının altında müşterinin CSB ve DATEV numarası görünüyor (tıklayınca müşteri kartı açılır). Eşleştirme önce Yorum (arama ismi), olmazsa Şirket adı ile; bulunamazsa sarı «❓» ile müşteri seçilir ve hatırlanır.",
+  "de": "Touren- und Bestellverfolgung: Unter Kunden- und Dergah-Namen stehen CSB- und DATEV-Nummer (Klick öffnet die Kundenkarte). Zuordnung zuerst über Bemerkung (Suchname), sonst Firmenname; wenn nicht gefunden, mit gelbem «❓» Kunden wählen – wird gespeichert."
+ },
+ {
+  "id": "2026-12-11 11:00",
+  "tr": "Müşteriler: M-01 … M-07 müşterilerinde kartın üstündeki Telefon silindi (Telefon 1 / 2'ye dokunulmadı). Telefon numaralarındaki çift ülke kodu (+4949) +49 olarak düzeltildi. Müşteri listesinde üstteki filtreler ve sütun başlıkları sabit kalıyor, sadece liste kayıyor.",
+  "de": "Kunden: Bei Kunden M-01 … M-07 wurde das Feld Telefon oben auf der Karte geleert (Telefon 1 / 2 unverändert). Doppelte Ländervorwahl (+4949) in Telefonnummern zu +49 korrigiert. In der Kundenliste bleiben Filter und Spaltenköpfe fest, nur die Liste scrollt."
+ },
+ {
+  "id": "2026-12-11 01:30",
+  "tr": "İndirme kontrolü: Hazır kataloglar ve iade faturalarında Excel/Word/resim dosyaları artık doğru uzantıyla iniyor (önceden sadece PDF uzantı alıyordu).",
+  "de": "Download-Prüfung: In Fertigen Katalogen und Retourenrechnungen werden Excel-/Word-/Bilddateien jetzt mit der richtigen Endung gespeichert (vorher nur PDF)."
+ },
+ {
+  "id": "2026-12-11 01:05",
+  "tr": "Excel indirme düzeltildi: kaydedilen dosya her zaman .xlsx uzantısıyla kaydediliyor (önceden Kaydet penceresinde uzantı kaybolabiliyor, dosya boş simgeyle açılmıyordu). Bütün indirmeler (Excel, CSV, PDF, yedek) için geçerli.",
+  "de": "Excel-Download korrigiert: Die Datei wird immer mit der Endung .xlsx gespeichert (vorher konnte die Endung im Speichern-Dialog verloren gehen). Gilt für alle Downloads (Excel, CSV, PDF, Backup)."
+ },
+ {
+  "id": "2026-12-11 00:45",
+  "tr": "Almanca dil güncellendi: yeni eklenen ekranlardaki (şablonlar, eşleştirme, eksik ayarı, satış temsilcisi, üretim/stok mesajları) metinler artık Almanca. Eski «Partner» ifadeleri «Kunde» yapıldı.",
+  "de": "Deutsche Sprache aktualisiert: Texte der neuen Bereiche (Vorlagen, Zuordnung, Fehlende Felder, Außendienst, Produktions-/Bestandsmeldungen) sind jetzt übersetzt. Alte Bezeichnung «Partner» durch «Kunde» ersetzt."
+ },
+ {
+  "id": "2026-12-11 00:20",
+  "tr": "Müşteri çıktısı: Excel'den alınan şablonun eşleştirmesi sonradan düzeltilebiliyor (şablonu seç → ✎ Eşleştirmeyi düzenle).",
+  "de": "Kundenexport: Die Zuordnung einer aus Excel übernommenen Vorlage kann nachträglich geändert werden (Vorlage wählen → ✎ Zuordnung bearbeiten)."
+ },
+ {
+  "id": "2026-12-10 23:50",
+  "tr": "Düzeltme: açılır pencerelerin içindeki aranabilir listeler (ör. Excel başlıklarını eşleştir) pencerenin arkasında kalıp donmuş gibi görünüyordu; artık en önde açılır.",
+  "de": "Fix: Suchlisten in Dialogen öffnen jetzt im Vordergrund."
+ },
+ {
+  "id": "2026-12-10 23:35",
+  "tr": "Excel'den şablon alırken bizde karşılığı olmayan her başlık en üstte sarı olarak sorulur («Bu başlık bizde yok. Ne yapalım?»): bir alanla eşleştir ya da «Boş sütun kalsın». Hepsine karar verilmeden «Tamamla» açılmaz.",
+  "de": "Vorlage aus Excel: unbekannte Spalten werden oben einzeln abgefragt."
+ },
+ {
+  "id": "2026-12-10 23:20",
+  "tr": "Müşteri listesi önizlemesinde başlık satırı kaydırırken sabit kalır; bütün sütunlar yana kaydırılarak görülebilir (sütunlar sıkışmaz).",
+  "de": "Vorschau Kundenliste: Kopfzeile fixiert, alle Spalten horizontal scrollbar."
+ },
+ {
+  "id": "2026-12-10 23:05",
+  "tr": "«Excel'den şablon al»: her Excel başlığı için eşleştirme penceresi (otomatik eşleşenler yeşil, benzer alan önerisi sarı, karşılığı olmayanlar boş sütun) ve «Tamamla». Çıktıda sütunlar Excel'deki sırayla ve Excel'deki başlık adlarıyla gelir; karşılığı olmayanlar boş kalır.",
+  "de": "Vorlage aus Excel: Zuordnungsdialog, Export mit Excel-Spaltennamen, fehlende Felder als leere Spalten."
+ },
+ {
+  "id": "2026-12-10 22:55",
+  "tr": "«📋 Hazır şablonlar» listesinde her şablonun yanında ✎ (düzenle) ve 🗑 (sil) düğmesi.",
+  "de": "Vorlagenliste: ✎ / 🗑 neben jeder Vorlage."
+ },
+ {
+  "id": "2026-12-10 22:45",
+  "tr": "«📋 Hazır şablonlar» kutusunda «✎ Şablon düzenle…» ve «🗑 Şablon sil…» her zaman görünür; şablon seçili değilse hangisi olduğu sorulur.",
+  "de": "Bearbeiten / Löschen immer sichtbar; ohne Auswahl wird die Vorlage gefragt."
+ },
+ {
+  "id": "2026-12-10 22:35",
+  "tr": "Menü → Hazır Şablonlar sadece katalog gibi gösterir (tıklayınca açılır). Şablon yapma, düzenleme, silme (M-01 … M-07 dahil) ve silinenleri geri getirme Müşteriler listesindeki «📋 Hazır şablonlar» kutusunda.",
+  "de": "Vorlagen-Menü nur zum Öffnen; Verwaltung im Auswahlfeld der Kundenliste."
+ },
+ {
+  "id": "2026-12-10 22:25",
+  "tr": "Müşteriler listesindeki «📋 Hazır şablonlar» kutusunda yine «＋ Yeni şablon yap (gruplardan / müşterilerden)», «✎ Bu şablonu düzenle» ve «⚙ Şablonları yönet / sil» var.",
+  "de": "Vorlagen-Auswahl: wieder «Neue Vorlage», «Bearbeiten», «Verwalten»."
+ },
+ {
+  "id": "2026-12-10 22:15",
+  "tr": "«Delta için taslak» düğmesi kaldırıldı; müşteri listesi çıktısı eskisi gibi (sütun seçimi ve kendi sütun şablonlarınız).",
+  "de": "Knopf «Vorlage für Delta» entfernt."
+ },
+ {
+  "id": "2026-12-10 21:35",
+  "tr": "Müşteri listesi çıktısında «İletişim personeli telefon» ve «İletişim personeli 2 telefon» sütunları açık gelir.",
+  "de": "Export: Telefon der Ansprechpartner 1 / 2 standardmäßig eingeschaltet."
+ },
+ {
+  "id": "2026-12-10 21:25",
+  "tr": "Menüde Müşteriler altında «Hazır Şablonlar»: bütün şablonlar tek ekranda – 👁 Aç, ✎ Düzenle, 🗑 Sil (müşterilere dokunmaz), ＋ Yeni şablon yap. Müşteriler listesindeki şablon kutusu artık sadece seçim için.",
+  "de": "Menü Kunden → «Vorlagen»: Öffnen, Bearbeiten, Löschen, Neu."
+ },
+ {
+  "id": "2026-12-10 21:05",
+  "tr": "Müşteriler: Önizle / PDF / Excel artık şablon sormaz; ekrandaki liste alınır, sadece hangi sütunların çıkacağı sorulur. Şablon yaparken kategori seçince müşterileri hemen listelenir, istenmeyen çıkarılabilir.",
+  "de": "Export ohne Vorlagenfrage: aktuelle Liste, nur Spaltenauswahl."
+ },
+ {
+  "id": "2026-12-10 20:45",
+  "tr": "Müşteriler: «📋 Hazır şablonlar» – M-01 … M-07 tek tıkla; «＋ Yeni şablon yap» ile kategorileri (bölge, ör. Metzgereien) işaretleyip ve/veya müşterileri tek tek seçip kendi şablonunuzu yaparsınız (✎ düzenle, 🗑 sil). Önizle / PDF / Excel'de önce şablon sorulur, sonra sütunlar seçilir.",
+  "de": "Kunden: Vorlagen M-01 … M-07 und eigene Vorlagen aus Kategorien und/oder einzelnen Kunden; beim Export zuerst Vorlage wählen."
+ },
+ {
+  "id": "2026-12-10 20:25",
+  "tr": "Yeni müşteri eklendi: Ihsan Yakup Kocer · DATEV 10640 · CSB 13114 · BUHARA-DORTMUND · Bölge Buhara (Pasif) · VKF2.",
+  "de": "Neuer Kunde: Ihsan Yakup Kocer (10640 / CSB 13114)."
+ },
+ {
+  "id": "2026-12-10 20:10",
+  "tr": "Müşteri kartında Satış Temsilcisi'nin yanında «＋ Yeni»: listede olmayan temsilci elle yazılır, listeye eklenir ve seçilir.",
+  "de": "Kundenkarte: Außendienst kann mit «＋ Neu» manuell eingetragen werden."
+ },
+ {
+  "id": "2026-12-10 20:00",
+  "tr": "«Müşteri eksikleri» ve Eksik sütun filtresinde sadece seçilen eksik alanları görünür (Telefon / Mobil, USt.-Id.-Nr., Vergi no, IBAN listeden çıktı).",
+  "de": "Fehlend-Listen zeigen nur noch die gewählten Felder."
+ },
+ {
+  "id": "2026-12-10 19:50",
+  "tr": "Telefon 1'i boş olan müşterilerde üstteki Telefon alanındaki numara İletişim personeli 1'in Telefon 1'ine taşındı, üstteki Telefon boşaltıldı (değişenler: Raporlar → Müşteri değişiklikleri).",
+  "de": "Telefon in Telefon 1 (Ansprechpartner 1) verschoben, wo Telefon 1 leer war."
+ },
+ {
+  "id": "2026-12-10 19:30",
+  "tr": "Bölge kodları M-01 … M-07 oldu. Satış temsilcileri bölgelerdeki müşterilere doğrudan yazıldı: M-01 Mustafa Altan, M-02 Burak, M-03 Baki Özkan, M-04 Sinan Bozdağ, M-05 Sırrı Duran, M-06 İbrahim Koyuncu, M-07 Talha Kılıçaslan.",
+  "de": "Regionscodes M-01 … M-07; Außendienst je Region eingetragen."
+ },
+ {
+  "id": "2026-12-10 19:10",
+  "tr": "Bölge kodları B-01 … B-07 → M-01 … M-07 oldu. Bölgeye göre satış temsilcisi: M-01 Mustafa Altan, M-02 Burak, M-03 Baki Özkan, M-04 Sinan Bozdağ, M-05 Sırrı Duran, M-06 İbrahim Koyuncu, M-07 Talha Kılıçaslan (önizleme + Kaydet).",
+  "de": "Regionscodes B → M; Außendienst je Region (Vorschau + Speichern)."
+ },
+ {
+  "id": "2026-12-10 18:50",
+  "tr": "B-05 eşleştirmesi güçlendirildi: arama ismindeki «M-05 » gibi kodlar ve küçük yazım farkları (Bergneusdadt ↔ Bergneustadt) tanınır; B-05 önizlemesi bir kez daha açılır.",
+  "de": "B-05-Abgleich verbessert (Präfixe wie «M-05», kleine Schreibfehler); Vorschau erscheint noch einmal."
+ },
+ {
+  "id": "2026-12-10 18:35",
+  "tr": "Eksik sayılan alanlar: Adres, Ülke, Telefon, E-posta, Fiyat seviyesi, Müşteri No (DATEV), Alacaklı Hesap (CSB), İletişim personeli 1, Telefon 1 (irtibat), Cadde, Posta kodu, Şehir, Bölge, Satış temsilcisi (değiştirmek için: Müşteriler → ⚙ Eksik ayarı).",
+  "de": "Als fehlend gelten jetzt die von Sedat gewählten 14 Felder (änderbar unter ⚙ Fehlend-Einstellung)."
+ },
+ {
+  "id": "2026-12-10 18:20",
+  "tr": "Müşteriler → «⚙ Eksik ayarı»: hangi alanların eksik sayılacağı kutucukla işaretlenir (Müşteri No, CSB, İletişim personeli 1, Telefon 1, adres, IBAN …). İşaretlenenler satırda / kartta «Eksik» etiketi olur, «Hepsi – tüm eksik müşteriler» ve raporlardaki eksik kutucukları bunlara göre gelir.",
+  "de": "Kunden → «⚙ Fehlend-Einstellung»: welche Felder als fehlend gelten, per Häkchen wählbar."
+ },
+ {
+  "id": "2026-12-10 18:00",
+  "tr": "Müşteriler her açılışta temiz gelir: sütun filtreleri, arama ve eksik seçimi sıfırlanır, bütün müşteriler görünür.",
+  "de": "Kundenliste öffnet immer ohne Filter."
+ },
+ {
+  "id": "2026-12-10 17:45",
+  "tr": "«Boş alana göre bul»: «İletişim personeli 1 boş» ve «Telefon 1 (irtibat) boş» sadece 1. kişiye bakar; 2. kişi eksikse gösterilmez.",
+  "de": "Suche leere Felder: nur Ansprechpartner 1 und Telefon 1 werden geprüft."
+ },
+ {
+  "id": "2026-12-10 17:25",
+  "tr": "Müşteriler listesinde açılır filtrelerde (Durum, Tür, Bölge, Ülke, Fiyat seviyesi, Eksik ve üstteki Müşteri eksikleri) birden fazla değer seçilip kaldırılabilir. «Tüm …» ile başlayan diğer filtreler zaten çoklu seçimli.",
+  "de": "Kundenliste: Mehrfachauswahl in allen Auswahlfiltern."
+ },
+ {
+  "id": "2026-12-10 17:05",
+  "tr": "B-05 eşleştirmesi: Hohenlimburg gibi alt şehirler kendi müşterisiyle eşleşir; «Hagen» satırı «Hagen-Hohenlimburg» müşterisine karışmaz.",
+  "de": "B-05: Ortsteile wie Hohenlimburg werden getrennt von Hagen abgeglichen."
+ },
+ {
+  "id": "2026-12-10 16:50",
+  "tr": "B-05 irtibat listesi programa eklendi: Müşteriler açılınca önizleme gelir; Excel'deki şehir müşterinin «Yorum (arama ismi)» ile (olmazsa posta kodu) eşleşir, sadece İrtibat 1 / 2 ve telefonları Kaydet ile güncellenir; deaktif satırlar alınmadı.",
+  "de": "B-05 Ansprechpartnerliste: Vorschau beim Öffnen der Kunden; Abgleich Stadt ↔ Suchname (sonst PLZ); nur Ansprechpartner 1 / 2 und Telefon."
+ },
+ {
+  "id": "2026-12-10 16:30",
+  "tr": "Yan menü yine her yerde açık kalır (sadece ☰ ile kapanır); Ürün Listesi üst çubuğu Müşteriler gibi daha belirgin, Aktif / Pasif / Hepsi sayılarla; «Fiyatlar & sütunlar» düğmesi kaldırıldı.",
+  "de": "Seitenmenü bleibt überall offen (☰); Artikelliste: Leiste oben deutlicher wie bei Kunden; «Preise & Spalten» entfernt."
+ },
+ {
+  "id": "2026-12-10 16:10",
+  "tr": "Ürün Listesi Müşteriler gibi çalışır: seçim ekranı yok, doğrudan bütün ürünlerle (Hepsi) açılır, arama sütun filtrelerinden yapılır; ürün kartından dönünce aramalar temizlenir, Hepsi seçilir, son açılan ürün sarı işaretli.",
+  "de": "Artikelliste wie Kundenliste: ohne Auswahlseite, öffnet mit allen Artikeln, Suche über Spaltenfilter; nach der Artikelkarte werden Filter zurückgesetzt."
+ },
+ {
+  "id": "2026-12-10 15:55",
+  "tr": "Ürün seçim ekranında grupların yanındaki toplu ✅ / ⛔ (aktif / pasif yap) işaretleri kaldırıldı; ürünler sadece Ürün Listesi'nde tek tek aktif / pasif yapılır.",
+  "de": "Auswahlseite: Gruppen-Sammelknöpfe ✅ / ⛔ entfernt; Aktiv / Passiv nur einzeln in der Artikelliste."
+ },
+ {
+  "id": "2026-12-10 15:45",
+  "tr": "Ürün Listesi üst çubuğundaki toplu «🔄 Aktif / Pasif» düğmesi kaldırıldı.",
+  "de": "Artikelliste: Sammelknopf «Aktiv / Passiv» entfernt."
+ },
+ {
+  "id": "2026-12-10 15:35",
+  "tr": "Ürün seçim ekranındaki toplu «Hepsini aktif yap / Hepsini pasif yap» düğmeleri kaldırıldı.",
+  "de": "Auswahlseite: Sammelknöpfe «Alle aktiv / Alle passiv» entfernt."
+ },
+ {
+  "id": "2026-12-10 15:20",
+  "tr": "Ürün Listesi: Düzenle / Kopyala / Sil düğmeleri en başta ve daha belirgin; Aktif / Pasif etiketli. Aktif / Pasif değişikliği hemen kaydedilmez: satır sarı işaretlenir, altta «💾 Kaydet» ve «↶ Geri al» çıkar, kaydetmeden çıkarken sorulur. Pasif ürünlerin yazıları daha okunaklı.",
+  "de": "Artikelliste: Bearbeiten / Kopieren / Löschen vorne und deutlicher; Aktiv / Passiv erst mit «Speichern» übernommen, beim Verlassen wird gefragt."
+ },
+ {
+  "id": "2026-12-10 15:00",
+  "tr": "Müşteriler listesinde Müşteri No altındaki tekrar eden «CSB» yazısı kaldırıldı (CSB yanındaki sütunda).",
+  "de": "Kundenliste: doppelte CSB-Angabe unter der Kundennr. entfernt."
+ },
+ {
+  "id": "2026-12-10 14:40",
+  "tr": "Müşteriler listesinde Aktif / Pasif değişikliği hemen kaydedilmez: değişen satır sarı işaretlenir, altta «💾 Kaydet» ve «↶ Geri al» çıkar; kaydetmeden çıkarken sorulur.",
+  "de": "Aktiv / Passiv in der Kundenliste wird erst mit «Speichern» übernommen; ungespeicherte Zeilen gelb markiert; beim Schließen wird gefragt."
+ },
+ {
+  "id": "2026-12-10 14:20",
+  "tr": "Müşteriler listesi zoom ayarında da alta kadar uzar; Aktif / Pasif / Hepsi düğmelerinde sayılar görünür; bütün programda kaydırılan listelerde aşağıda daha kayıt varsa altta «▼ Aşağıda daha kayıt var» şeridi.",
+  "de": "Kundenliste reicht auch bei Zoom bis unten; Anzahl bei Aktiv / Passiv / Alle; im ganzen Programm Hinweis «Weitere Einträge unten» bei scrollbaren Listen."
+ },
+ {
+  "id": "2026-12-10 14:05",
+  "tr": "Müşteriler: açılışta ve karttan dönünce üstteki seçimler her zaman «Hepsi / Hepsi».",
+  "de": "Kunden: Beim Öffnen und nach der Karte stehen die Auswahlen oben immer auf «Alle / Alle»."
+ },
+ {
+  "id": "2026-12-10 13:55",
+  "tr": "Müşteriler listesi alta kadar uzar ve çerçeveli; aşağıda daha müşteri varsa altta «▼ Aşağıda daha müşteri var» şeridi, listenin sonunda «liste sonu» yazısı görünür.",
+  "de": "Kundenliste reicht bis unten, mit Rahmen; Hinweis «Weitere Kunden unten» und «Ende der Liste»."
+ },
+ {
+  "id": "2026-12-10 13:40",
+  "tr": "Listelerde Aktif / Pasif (Durum) sütunu en başa, Kopyala / Sil düğmelerinin yanına alındı.",
+  "de": "Spalte Aktiv / Passiv (Status) steht jetzt vorne neben Kopieren / Löschen."
+ },
+ {
+  "id": "2026-12-10 13:20",
+  "tr": "Müşteriler bir kez Aktif / Pasif düzenlendi: Bölge (Müşteri kategorisi) Buhara, Metzgerei, Restaurants, Sonstige, Supermärkte olanlar Pasif, diğer bütün müşteriler Aktif (değişenler: Raporlar → Müşteri değişiklikleri).",
+  "de": "Kunden einmalig aktiv/passiv gesetzt: Buhara, Metzgerei, Restaurants, Sonstige, Supermärkte passiv, alle anderen aktiv."
+ },
+ {
+  "id": "2026-12-10 13:00",
+  "tr": "Müşteri kartında «Müşteri kategorisi» alanı kaldırıldı; «Bölge» alanının adı «Bölge (Müşteri kategorisi)» oldu.",
+  "de": "Kundenkarte: Feld «Kundenkategorie» entfernt; «Region» heißt jetzt «Region (Kundenkategorie)»."
+ },
+ {
+  "id": "2026-12-10 12:45",
+  "tr": "Müşteriler listesi alt çubuğa kadar uzar, altta boşluk kalmaz; «Yorum» alanının adı «Yorum (arama ismi)» oldu.",
+  "de": "Kundenliste reicht bis zur Fußleiste; «Kommentar» heißt jetzt «Kommentar (Suchname)»."
+ },
+ {
+  "id": "2026-12-10 12:30",
+  "tr": "Bir bölüme girince yan menü kendiliğinden kapanır (☰ ile açılır); Müşteriler listesi sıkılaştırıldı, bütün sütunlar ekrana sığar.",
+  "de": "Beim Öffnen eines Bereichs schließt sich das Seitenmenü (☰ öffnet es); Kundenliste kompakter, alle Spalten passen auf den Bildschirm."
+ },
+ {
+  "id": "2026-12-10 12:20",
+  "tr": "Alt çubukta «Kaydet» bütün programda Ana sayfa'nın yanında; rengi alt çubuk rengine (🎨) uyar.",
+  "de": "«Speichern» steht im ganzen Programm neben «Startseite»; Farbe folgt der Fußleiste (🎨)."
+ },
+ {
+  "id": "2026-12-10 12:10",
+  "tr": "Müşteri kartından listeye dönünce (Kaydet veya Geri) yazılan aramalar temizlenir.",
+  "de": "Nach Rückkehr aus der Kundenkarte werden die Suchfelder geleert."
+ },
+ {
+  "id": "2026-12-10 12:00",
+  "tr": "Müşteriler: üstteki fazla düğmeler kaldırıldı; arama yanında «eksik / boş alana göre bul» seçimi (CSB, Müşteri No, irtibat, telefon, adres, bölge, IBAN …).",
+  "de": "Kunden: überflüssige Knöpfe oben entfernt; neben der Suche «fehlende / leere Felder» (CSB, Kundennr., Ansprechpartner, Telefon, Adresse, Region, IBAN …)."
+ },
+ {
+  "id": "2026-12-10 11:50",
+  "tr": "«Cari» her yerde «Müşteri» oldu; kartta Müşteri No (DATEV) ve Alacaklı Hesap (CSB) aynı satırda yan yana, başlık anında güncellenir; Partner ID karttan kaldırıldı; üstteki Bölge / Fiyat seviyesi seçimleri kaldırıldı (filtreler tablo başlığında).",
+  "de": "«Partner» heißt jetzt «Kunde»; Kundennr. (DATEV) und Kreditorenkonto (CSB) nebeneinander; Partner-ID ausgeblendet; Filter nur im Tabellenkopf."
+ },
+ {
+  "id": "2026-12-10 11:30",
+  "tr": "«Telefon eksik» uyarısı irtibat telefonu varsa çıkmaz; ikinci irtibat boşsa uyarı yok.",
+  "de": "«Telefon fehlt» erscheint nicht, wenn ein Ansprechpartner-Telefon vorhanden ist."
+ },
+ {
+  "id": "2026-12-10 11:15",
+  "tr": "B-06 irtibat listesi programa eklendi: Müşteriler ilk açılışta önizleme gelir, Kaydet ile uygulanır (eşleştirme Alacaklı Hesap (CSB) ile, bulunamazsa isim + posta kodu).",
+  "de": "B-06 Ansprechpartnerliste im Programm: Vorschau beim ersten Öffnen, Übernahme mit Speichern (Abgleich über CSB, sonst Name + PLZ)."
+ },
+ {
+  "id": "2026-12-10 10:30",
+  "tr": "Alacaklı Hesap → «Alacaklı Hesap (CSB)»; müşterilerde baştaki 3 bir kez kaldırıldı (311883 → 11883); listede CSB Müşteri No altında; ikinci irtibat kişisi ve telefonu; «NakisPanel» adı «Nakis Portal» oldu.",
+  "de": "Kreditorenkonto (CSB): führende 3 einmalig entfernt; zweiter Ansprechpartner; «NakisPanel» heißt jetzt «Nakis Portal»."
+ },
+ {
+  "id": "2026-12-09 17:30",
+  "tr": "B-06 carilerinde İletişim Personeli ve Telefon güncel listeye göre güncellendi (değişenler: Raporlar → Cari değişiklikleri).",
+  "de": "B-06: Ansprechpartner und Telefon gemäß aktueller Liste aktualisiert."
+ },
+ {
+  "id": "2026-12-09 16:45",
+  "tr": "Cari değişikliklerinde Müşteri No ile birlikte Alacaklı Hesap (CSB) kodu da görünür.",
+  "de": "Partner-Änderungen: Kundennr. und Kreditorenkonto (CSB) sichtbar."
+ },
+ {
+  "id": "2026-12-09 16:30",
+  "tr": "B-03 (Fransa) carilerinde iletişim personeli ve telefon listeye göre kontrol edildi, farklı olanlar düzeltildi. Raporlar → «Cari değişiklikleri»: her değişiklik eski / yeni, kim, ne zaman.",
+  "de": "B-03: Ansprechpartner und Telefon gemäß Liste geprüft und korrigiert. Berichte → «Partner-Änderungen»: alt / neu, wer, wann."
+ },
+ {
+  "id": "2026-12-09 15:55",
+  "tr": "Cariler: karttan listeye dönünce en son açılan cari sarı renkle işaretli ve ekranın ortasında.",
+  "de": "Partner: Nach Rückkehr aus der Karte ist der zuletzt geöffnete Partner gelb markiert und sichtbar."
+ },
+ {
+  "id": "2026-12-09 15:40",
+  "tr": "Cariler: üstteki bir seçim değişince sütun filtreleri «Hepsi»ye döner; raporlardan açılınca diğer filtreler sıfırlanır.",
+  "de": "Partner: Bei Wechsel einer Auswahl oben werden die Spaltenfilter zurückgesetzt."
+ },
+ {
+  "id": "2026-12-09 15:20",
+  "tr": "Cariler: başlık altında sütun filtreleri, başlıklar sabit. Programın bütün büyük tablolarında başlık sabit ve sütun filtresi.",
+  "de": "Partner: Spaltenfilter unter der Kopfzeile, Kopfzeile fixiert. In allen großen Tabellen Kopfzeile fixiert und Spaltenfilter."
+ },
+ {
+  "id": "2026-12-09 14:50",
+  "tr": "B-07 bölgesindeki carilerde şehre göre İletişim Personeli ve Telefon güncellendi (Sedat'ın listesi).",
+  "de": "Region B-07: Ansprechpartner und Telefon nach Stadt aktualisiert."
+ },
+ {
+  "id": "2026-12-09 14:30",
+  "tr": "Cari listesi: Durum anahtarı (karta girmeden Aktif/Pasif), arama her alanda ve birden fazla kelimeyle, Fiyat seviyesi seçimi, Kopyala/Sil düğmeleri en başta.",
+  "de": "Partnerliste: Status-Schalter (Aktiv/Passiv ohne Karte), Suche in allen Feldern mit mehreren Wörtern, Preisstufen-Filter, Kopieren/Löschen vorne."
+ },
+ {
+  "id": "2026-12-09 14:00",
+  "tr": "Cariler: ⧉ Kopyala (listede, kartta) ve yeni caride «Başka cariden kopyala». Kartta ← Geri cari listesine döner. Listede Yorum ayrı sütun. İç kimlik hatası düzeltildi.",
+  "de": "Partner: ⧉ Kopieren und «Von anderem Partner kopieren». ← Zurück in der Karte führt zur Partnerliste. Kommentar als eigene Spalte. Interner ID-Fehler behoben."
+ },
+ {
+  "id": "2026-12-09 13:00",
+  "tr": "Cariler: Önizle / PDF / Excel – sütun seçimi, Hepsi, hazır şablonlar (adını siz verirsiniz, Excel'den de alınır). Ürün Listesi PDF/Excel'de de hazır şablon. Almanca çeviri eksikleri tamamlandı.",
+  "de": "Partner: Vorschau / PDF / Excel – Spaltenauswahl, Alle, Vorlagen (eigener Name, auch aus Excel). Vorlagen auch in der Produktliste. Fehlende deutsche Übersetzungen ergänzt."
+ },
+ {
+  "id": "2026-12-09 11:40",
+  "tr": "Cari kartı muhasebe programındaki düzende (iki sütun, sarı Şablon düğmesi, Evet/Hayır anahtarları). Debitör (CSB) Alacaklı Hesap alanında, kilitli. Cari eksiklerinde sayılar görünür.",
+  "de": "Partnerkarte im Layout der Buchhaltung. Debitor (CSB) im Feld Kreditorenkonto, gesperrt. Fehlende Partnerdaten mit Anzahl."
+ },
+ {
+  "id": "2026-12-09 11:00",
+  "tr": "Yeni «Cariler» (Müşteri / Tedarikçi kartları, sadece admin): muhasebe programındaki alanlar, Excel'den al, ⚙ Tanımlar, belgeler, Raporlar → «Cari eksikleri». «Faturalardan müşteri al» kaldırıldı.",
+  "de": "Neu «Geschäftspartner» (Kunden / Lieferanten, nur Admin): Felder wie in der Buchhaltung, Import aus Excel, Definitionen, Dokumente, Berichte → «Fehlende Partnerdaten»."
+ },
+ {
+  "id": "2026-12-09 10:30",
+  "tr": "Ürün Listesi seçim ekranı: «Hepsini aktif / pasif yap» ve her grubun yanında ✅ / ⛔. Veri değişince ekran hemen yenilenir, yeni gruplar seçili gelir.",
+  "de": "Auswahl der Produktliste: «Alle aktivieren / deaktivieren» und ✅ / ⛔ je Gruppe. Bildschirm aktualisiert sich sofort."
+ },
+ {
+  "id": "2026-12-09 10:00",
+  "tr": "Ürün Listesi: «🔄 Aktif / Pasif» düğmesi – ekranda görünen ürünlerin hepsi tek seferde aktif ya da pasif yapılır.",
+  "de": "Produktliste: Schaltfläche «🔄 Aktiv / Passiv» – alle angezeigten Produkte auf einmal aktivieren oder deaktivieren."
+ },
+ {
+  "id": "2026-12-08 21:40",
+  "tr": "Ürün kartı: Vakıf – İndirim % – Market birbirini hesaplar (Eksik ürünlerdeki gibi). «UNLU MAMULLER» Excel'deki «UNLU ÜRÜNLER» ile birleştirildi.",
+  "de": "Produktkarte: Vakıf – Rabatt % – Market berechnen sich gegenseitig. «UNLU MAMULLER» mit «UNLU ÜRÜNLER» zusammengeführt."
+ },
+ {
+  "id": "2026-12-08 21:10",
+  "tr": "Eksik ürünler: Vakıf – İndirim % – Market yan yana; biri yazılınca diğeri hesaplanır, ikisi elle yazılırsa indirim fiyatlardan bulunur. KIYMA %5, SAKATAT %8, KANDIL SIMIT %10.",
+  "de": "Fehlende Produkte: Vakıf – Rabatt % – Market nebeneinander; eines eingeben, das andere wird berechnet. KIYMA 5 %, SAKATAT 8 %, KANDIL SIMIT 10 %."
+ },
+ {
+  "id": "2026-12-08 20:30",
+  "tr": "Tüm çıktılarda sütun başlıkları verinin hizasında (sayılar sağda). Ürün kartında grup indirimi görünür; eski «Müşteriye Özel Fiyat» satırı ve adsız fiyat seviyeleri kaldırıldı.",
+  "de": "In allen Ausdrucken stehen Spaltenköpfe bündig zu den Daten. Gruppenrabatt in der Produktkarte sichtbar."
+ },
+ {
+  "id": "2026-12-08 19:47",
+  "tr": "Ürün Listesi → PDF / Excel: önce hangi sütunların olacağı mavi aç/kapa ile seçilir (hatırlanır), sonra Görünüm, PDF veya Excel.",
+  "de": "Produktliste → PDF / Excel: zuerst Spalten wählen (gemerkt), dann Ansicht, PDF oder Excel."
+ },
+ {
+  "id": "2026-12-08 19:38",
+  "tr": "Raporlar: «Ürün kontrolü» → «Eksik ürünler»; eksik türüne göre ayrı satırlar (satış fiyatı, barkod, grup, resim, başlangıç Vakıf) + Hepsi. «Satılmayan ürünler» Satış kârı'na taşındı.",
+  "de": "Berichte: «Fehlende Angaben» mit Zeilen je Art + Alle; «Nicht verkaufte Artikel» unter Verkaufsgewinn."
+ },
+ {
+  "id": "2026-12-08 19:33",
+  "tr": "Ürün Listesi seçim ekranında gruplar üstündeki arama kutusu kaldırıldı.",
+  "de": "Suchfeld über den Gruppen in der Produktlisten-Auswahl entfernt."
+ },
+ {
+  "id": "2026-12-08 19:20",
+  "tr": "DELTA çiftleri: 26 döner şişine Excel numarası yazıldı, 3 üründe numara Excel'e göre değişti; çift eklenen pasif kayıtlar silindi. Yeni ürün sayısı 127.",
+  "de": "DELTA-Duplikate: 26 Spieße mit Excel-Nummer, 3 Nummern laut Excel; doppelte inaktive Einträge entfernt."
+ },
+ {
+  "id": "2026-12-08 18:51",
+  "tr": "Eksik bilgi raporu: pasif (yeni) ürünler de görünür; «Göster: Önce eksikler / Hepsi (eksikler üstte)».",
+  "de": "Bericht fehlende Angaben: auch inaktive (neue) Artikel; Anzeige «nur fehlende / alle»."
+ },
+ {
+  "id": "2026-12-08 18:24",
+  "tr": "Ürün kartında Stok alanı (yetki: «Stok (görme / girme)»), Ürün Listesi'nde Stok sütunu. Satış birimi: Adet, Kg, Karton, Palet.",
+  "de": "Bestandsfeld in der Artikelkarte (Recht «Bestand»), Spalte in der Liste. Verkaufseinheit: Stück, kg, Karton, Palette."
+ },
+ {
+  "id": "2026-12-08 17:57",
+  "tr": "Tarayıcı geri (←) tuşu: açık pencereleri (Afişler dahil) adım adım kapatır; ana sayfada «Programdan çıkmak istiyor musunuz?» diye sorar. Afiş klasör kartlarında adlar düzgün görünür.",
+  "de": "Browser-Zurück: schließt Fenster schrittweise; auf der Startseite Rückfrage «Programm verlassen?». Ordnernamen bei Plakaten wieder lesbar."
+ },
+ {
+  "id": "2026-12-08 17:40",
+  "tr": "Bölge kullanıcıları (depo, muhasebe…): «Çıkış» düğmesi artık doğrudan çıkış yapıyor.",
+  "de": "Regionsbenutzer: «Abmelden» meldet jetzt direkt ab."
+ },
+ {
+  "id": "2026-12-08 15:02",
+  "tr": "Ürün Listesi ve kartta yetkisiz fiyat sütunları gizli; Son Satış herkese görünür. Grafik: sadece resim değiştirir + Afişler.",
+  "de": "Produktliste und -karte zeigen nur berechtigte Preise; Endpreis für alle sichtbar. Grafik: nur Bilder ändern + Plakate."
+ },
+ {
+  "id": "2026-12-08 14:53",
+  "tr": "Yetki: ürün kartında kullanıcı sadece yetkisi olan fiyat alanlarını görür (diğerleri gizli). «Şube Vakıf-Market Fiyat Karşılaştırma» menüsü sadece Fatura yükle yetkisi olanlara.",
+  "de": "Rechte: In der Artikelkarte sieht der Benutzer nur Preisfelder mit Berechtigung. «Filial-Preisvergleich» nur mit Recht «Rechnung hochladen»."
+ },
+ {
+  "id": "2026-12-08 14:44",
+  "tr": "Afiş kullanıcısı: başka yetkileri de varsa normal programı (verilen yetkilerle) ve Afişler'i görür; sadece Afiş yetkisi varsa yalnız Afişler.",
+  "de": "Plakat-Benutzer mit weiteren Rechten sieht das normale Programm plus Plakate; nur mit Plakat-Recht nur die Plakate."
+ },
+ {
+  "id": "2026-12-08 14:35",
+  "tr": "Sol menü: «Diğer» bölümü kaldırıldı, Afişler açılıştan itibaren Ürünler'in içinde.",
+  "de": "Seitenmenü: Bereich «Sonstiges» entfernt, Plakate von Anfang an unter Artikel."
+ },
+ {
+  "id": "2026-12-08 14:22",
+  "tr": "Afişler: klasör ve afiş kartlarında 🗑 Sil (admin ve afiş kullanıcısı). Klasör silinince içindekiler bir üst klasöre taşınır.",
+  "de": "Plakate: 🗑 Löschen direkt auf Ordner- und Plakatkarten (Admin und Plakat-Benutzer)."
+ },
+ {
+  "id": "2026-12-08 14:05",
+  "tr": "Afiş kullanıcısı girişte menüyü bir an bile görmeden doğrudan Afişler'e geçer.",
+  "de": "Plakat-Benutzer sehen beim Anmelden das Menü nicht mehr kurz aufblitzen."
+ },
+ {
+  "id": "2026-12-08 13:54",
+  "tr": "Yeni yetki «Afiş kullanıcısı»: girince sadece Afişler açılır, afiş ve video yükler; programın başka yerini görmez.",
+  "de": "Neues Recht «Plakat-Benutzer»: sieht nach der Anmeldung nur Plakate, lädt Plakate und Videos hoch; sonst nichts."
+ },
+ {
+  "id": "2026-12-08 13:28",
+  "tr": "Almanca kontrol: eksik çeviriler tamamlandı (fiyat listesi bildirimleri, liste KPI'ları, yetki açıklamaları, satış birimi).",
+  "de": "Deutsch-Prüfung: fehlende Übersetzungen ergänzt (Preislisten-Hinweise, Listen-Kennzahlen, Rechte-Beschreibungen, Verkaufseinheit)."
+ },
+ {
+  "id": "2026-12-08 13:05",
+  "tr": "Üst şeritten arama kutusu ve «+ Yeni Ürün» kaldırıldı; arama ana sayfada logonun altında (Ctrl K her yerde çalışır).",
+  "de": "Suchfeld und «+ Neuer Artikel» aus der Kopfleiste entfernt; Suche auf der Startseite unter dem Logo (Strg K funktioniert überall)."
+ },
+ {
+  "id": "2026-12-08 12:21",
+  "tr": "Tur: manuel müşteri eklerken yazmaya başlayınca mevcut müşteriler listelenir; listede yoksa yazdığınız ad eklenir.",
+  "de": "Tour: beim manuellen Kunden erscheinen beim Tippen vorhandene Kunden; sonst wird der getippte Name übernommen."
+ },
+ {
+  "id": "2026-12-08 12:14",
+  "tr": "Tur: Nafia Market 14.12.2026 haftasından itibaren (Çar + Cmt); Köln Divan Imbis 10.12'den de kaldırıldı.",
+  "de": "Tour: Nafia Market ab Woche 14.12.2026 (Mi + Sa); Köln Divan Imbis auch am 10.12. entfernt."
+ },
+ {
+  "id": "2026-12-08 12:03",
+  "tr": "Tur Takibi: Köln Divan Imbis sadece Fortuna Eck'in olduğu günlerde; Nafia Market her Çarşamba ve Cumartesi; her güne ✍️ manuel müşteri ekleme (turda olmasa da).",
+  "de": "Tourenverfolgung: Köln Divan Imbis nur an Fortuna-Eck-Tagen; Nafia Market jeden Mittwoch und Samstag; manuelle Kunden je Tag."
+ },
+ {
+  "id": "2026-12-08 11:42",
+  "tr": "Bölge kullanıcıları girişte programı bir an bile görmeden doğrudan kendi ekranına geçer.",
+  "de": "Regionsbenutzer sehen beim Anmelden das Programm nicht mehr kurz aufblitzen."
+ },
+ {
+  "id": "2026-12-08 11:37",
+  "tr": "Özel ve Bölge Kullanıcıları: şifre her satırda görünür (👁); ✏️ Düzenle (ad değiştir), 🔑 Şifre değiştir, 🗑 Sil.",
+  "de": "Spezielle und Regionsbenutzer: Passwort sichtbar (👁); ✏️ Bearbeiten, 🔑 Passwort ändern, 🗑 Löschen."
+ },
+ {
+  "id": "2026-12-08 11:29",
+  "tr": "Bölge Kullanıcıları: şifre satırda görünür (👁), «Şifre değiştir» ve «Sil» açıkça yanında.",
+  "de": "Regionsbenutzer: Passwort in der Zeile sichtbar (👁), «Passwort ändern» und «Löschen» direkt daneben."
+ },
+ {
+  "id": "2026-12-08 11:03",
+  "tr": "Bölge kullanıcıları veri yükleyici (bölge seçimi yok, hepsini görür). OPOS, Bölge Hedef ve Sevkiyat Planı'nda altta ortada «← Geri» ve «⌂ Ana sayfa»; Ana sayfa bölge ekranına döner.",
+  "de": "Regionsbenutzer = Daten-Uploader (alle Regionen). In OPOS, Bölge-Ziele und Lieferplan unten mittig «← Zurück» und «⌂ Startseite»."
+ },
+ {
+  "id": "2026-12-08 10:52",
+  "tr": "Özel Kullanıcılar listesinden «Verilerini temizle» düğmesi kaldırıldı (silme her bölümde 🗑 ile).",
+  "de": "Schaltfläche «Daten leeren» entfernt (Löschen je Bereich mit 🗑)."
+ },
+ {
+  "id": "2026-12-08 10:46",
+  "tr": "Şikayet ve Öneri tek yerde: kullanıcıda «Şikayet ve Önerileriniz», adminde «Şikayet ve Öneriler». Admin her kaydı 🗑 ile silebilir; Özel Kullanıcılar'da «🧹 Verilerini temizle».",
+  "de": "Beschwerden & Vorschläge zusammengeführt. Admin kann Einträge löschen; «🧹 Daten leeren» je Benutzer."
+ },
+ {
+  "id": "2026-12-08 10:32",
+  "tr": "b1…b7 Özel Kullanıcılar'a geri döndü. Özel Kullanıcılar kutuları büyük ve ortada. Bölge kullanıcıları OPOS'u da görür; admin üç ekrana Bölge Kullanıcıları'ndan girer.",
+  "de": "b1…b7 wieder bei Speziellen Benutzern. Kacheln größer und zentriert. Regionsbenutzer sehen auch OPOS; Admin öffnet die drei Ansichten über Regionsbenutzer."
+ },
+ {
+  "id": "2026-12-08 09:59",
+  "tr": "Yeni: Yönetim → Bölge Kullanıcıları (sadece Bölge Hedef + Sevkiyat Planı görür, b1…b7 taşındı). Özel Kullanıcılar paneli Raporlar gibi kutular, İade Formları panelin içinde, şifre 🔑 ile açılır.",
+  "de": "Neu: Verwaltung → Regionsbenutzer (sehen nur Bölge-Ziele + Lieferplan, b1…b7 übernommen). Spezielle Benutzer als Kacheln wie Berichte, Retouren im Panel, Passwort per 🔑."
+ },
+ {
+  "id": "2026-12-07 10:10",
+  "tr": "Sol menü açık ve uçuk renklerle; ürün adı büyük, kutular belirgin (yeni sürüm üzerine).",
+  "de": "Seitenmenü in hellen Pastellfarben; Artikelname groß, Eingabefelder kräftiger."
+ },
+ {
+  "id": "2026-12-03 23:38",
+  "tr": "Başlangıç değerleri: açılıp kapanan kilit düğmesi (🔒 Kilitli / 🔓 Açık), her açılışta kilitli.",
+  "de": "Startwerte: Schloss-Schalter (🔒 Gesperrt / 🔓 Offen), beim Öffnen immer gesperrt."
+ },
+ {
+  "id": "2026-12-03 23:29",
+  "tr": "Ürün kartı hangi yoldan açılırsa açılsın Başlangıç değerleri hep kilitli başlar.",
+  "de": "Startwerte in der Artikelkarte sind beim Öffnen immer gesperrt."
+ },
+ {
+  "id": "2026-12-03 23:22",
+  "tr": "Ürün adı her yerde büyük ve kalın; kutulardaki yazılar ve çerçeveler daha belirgin; İndirim Tanımlama'da gereksiz iki seçim düğmesi kaldırıldı.",
+  "de": "Artikelname überall groß und fett; Eingabefelder mit kräftigerer Schrift und Rahmen; zwei überflüssige Auswahl-Buttons in der Rabattdefinition entfernt."
+ },
+ {
+  "id": "2026-12-03 23:06",
+  "tr": "Sadece görüntüleme modu: yeni ürün ekleme, alan değiştirme ve silme tamamen kapalı; ürün kartı sadece okunur açılır, çıkarken soru sormaz.",
+  "de": "Nur-Ansicht: Neuanlage, Bearbeiten und Löschen komplett gesperrt; Artikelkarte nur lesbar, Schließen ohne Rückfrage."
+ },
+ {
+  "id": "2026-12-03 22:51",
+  "tr": "Cep telefonu görünümü: yan menü ☰ ile açılır, ürün listesi kart kart, pencereler tam ekran, geniş tablolar kaydırılır, Kullanıcılar ekranı alt alta.",
+  "de": "Handy-Ansicht: Seitenmenü über ☰, Produktliste als Karten, Fenster im Vollbild, breite Tabellen scrollbar, Benutzer-Ansicht untereinander."
+ },
+ {
+  "id": "2026-12-03 22:36",
+  "tr": "Kullanıcı ana sayfası: İade Formu en başta, kısa yol gösterici satır, büyük yazılar, «🔔 yeni cevabınız var» satırı, İade kutusunda durum (gönderildi / işlemde / onaylandı), her kutuda «?» yardım, telefonda tam ekran ve tek sütun. Kullanıcılar 5 dakika işlem yapmazsa çıkış (30 sn önce uyarı).",
+  "de": "Benutzer-Startseite: Retoure zuerst, Hinweiszeile, größere Schrift, Meldung neuer Antworten, Retourenstatus, «?»-Hilfe, Handy-Ansicht; Abmeldung nach 5 Minuten Inaktivität (Warnung 30 s vorher)."
+ },
+ {
+  "id": "2026-12-03 22:17",
+  "tr": "Hazır Kataloglar (ve afişler): «✔ Gönderildi» etiketinde klasör de yazar; tıklayınca menü: 📁 klasöre taşı, ⏸ durdur / ▶ tekrar yayınla, 🗑 kullanıcılardan kaldır. Durdurulan liste «⏸ Durduruldu» görünür.",
+  "de": "Fertige Kataloge: Etikett «Gesendet» zeigt den Ordner; Klick öffnet Menü: verschieben, stoppen / veröffentlichen, entfernen."
+ },
+ {
+  "id": "2026-12-03 22:00",
+  "tr": "Ürün kartı: grup indirim oranı tanımlıysa Market fiyatının altında «✔ uyuyor» ya da «⚠ Market olmalı X €  [uygula]» görünür. Uymayan ürün kaydedilirken sorar: «Market X € yap ve kaydet» / «Benim fiyatımla kaydet» / «Vazgeç».",
+  "de": "Artikelkarte: Hinweis zum Gruppenrabatt unter dem Marktpreis; beim Speichern Abfrage (Sollwert übernehmen / eigenen Preis behalten)."
+ },
+ {
+  "id": "2026-12-03 21:54",
+  "tr": "Bütün tablolarda: kaydırırken başlığın üstündeki boşluk (satırların arkadan görünmesi) giderildi; tablo başlıkları daha büyük, çerçeveli ve programın seçilen renginde (🎨).",
+  "de": "Alle Tabellen: Lücke über der fixierten Kopfzeile beim Scrollen behoben; Tabellenköpfe größer, umrandet und in der gewählten Programmfarbe (🎨)."
+ },
+ {
+  "id": "2026-12-03 21:51",
+  "tr": "Sürüm bilgisi sağ alttan üst çubuğa taşındı (kullanıcı adının solunda, belirgin); artık alttaki düğmelerin üstüne binmiyor.",
+  "de": "Versionsanzeige von unten rechts in die obere Leiste verschoben (links neben dem Benutzernamen)."
+ },
+ {
+  "id": "2026-12-03 21:46",
+  "tr": "Şube faturasında programda olmayan ürün varsa admin'e bildirim: polis lambası «🚨 n eksik ürün» yanar; tıklayınca fatura, kullanıcı, stok kodu ve ürün listelenir, «＋ Ürün olarak ekle» ile ürün kartı dolu açılır. Ürün kaydedilince kullanıcının karşılaştırması kendiliğinden güncellenir.",
+  "de": "Fehlende Artikel aus Filialrechnungen: Meldung über die Sirene; «＋ Als Artikel anlegen» öffnet die vorausgefüllte Artikelkarte; der Vergleich wird danach automatisch aktualisiert."
+ },
+ {
+  "id": "2026-12-03 21:26",
+  "tr": "Raporlar: «Bu ay fatura kârı» yerine her fiyat seviyesinin ortalama kâr marjı (Vakıf, Market, Müşteriye özel, Son Satış; yeni seviyeler kendiliğinden gelir). Bütün kutular kalın çerçeveli (🎨 renginde). «Vakıf İndirim Oranları» Raporlar → Kâr ve marj içine taşındı; «Satış Fiyatı Geri Al» menüden kaldırıldı.",
+  "de": "Berichte: statt Rechnungsgewinn Ø-Marge je Preisstufe; Kästen mit dickem Rahmen; Vakıf-Rabattsätze unter Berichte; «Verkaufspreise zurücksetzen» aus dem Menü entfernt."
+ },
+ {
+  "id": "2026-12-03 21:14",
+  "tr": "Tek seferlik veri temizliği (admin onayıyla): öneri/şikayet/notlar, gönderilmiş fiyat listeleri, iade formları ve şube karşılaştırmaları silinir; önce silinecekler yedek dosyası olarak indirilir. Kullanıcılar, yetkiler, afişler, ayarlar kalır.",
+  "de": "Einmalige Datenbereinigung (mit Bestätigung): Vorschläge/Beschwerden/Notizen, gesendete Preislisten, Retouren und Filialvergleiche werden gelöscht; vorher Sicherung als Datei. Benutzer, Rechte, Plakate, Einstellungen bleiben."
+ },
+ {
+  "id": "2026-12-03 20:55",
+  "tr": "Şube Vakıf-Market karşılaştırma: kayıtlı karşılaştırmalardaki Market fiyatları yeni Market fiyatlarıyla yenilenir (bir kez geriye dönük; bundan sonra İndirim Tanımlama'dan her Market güncellemesinde). Kayıtlı karşılaştırmada «Market fiyatı yenilendi: tarih» yazar.",
+  "de": "Filialvergleich: gespeicherte Vergleiche erhalten die neuen Marktpreise (einmalig rückwirkend und bei jeder Marktpreis-Aktualisierung)."
+ },
+ {
+  "id": "2026-12-03 20:52",
+  "tr": "Ürün Grupları İndirim Tanımlama: gruba girince sadece o grup açılır (diğerleri gizlenir), alttaki «← Gruplar» ile listeye dönülür. Renkler tek renk: alttaki 🎨 ile seçilen renk.",
+  "de": "Warengruppen-Rabatte: geöffnete Gruppe allein, «← Gruppen» zurück. Eine Farbe: die mit 🎨 gewählte."
+ },
+ {
+  "id": "2026-12-03 20:44",
+  "tr": "Ürün Grupları Tanımlama: liste daraltıldı ve Excel gibi satır satır (▸ · grup adı · ürün sayısı · oran · 🗑 yan yana, zebra satırlar).",
+  "de": "Warengruppen definieren: schmalere Liste, Zeilen wie in Excel."
+ },
+ {
+  "id": "2026-12-03 20:36",
+  "tr": "Ürün Grupları İndirim Tanımlama: her grup kendi renginde; açılan grubun başlığı ve ürün tablosunun başlığı aynı renkte.",
+  "de": "Warengruppen-Rabatte: jede Gruppe in eigener Farbe; geöffnete Gruppe und Tabellenkopf in derselben Farbe."
+ },
+ {
+  "id": "2026-12-03 20:29",
+  "tr": "Ürün Grupları İndirim Tanımlama: sadece pasif ürünlerden oluşan gruplar (ör. HURMA) güncellemeye dahil edilmiyordu, düğme (0) gösteriyordu – düzeltildi.",
+  "de": "Warengruppen-Rabatte: Gruppen nur mit inaktiven Artikeln (z. B. HURMA) wurden nicht aktualisiert – behoben."
+ },
+ {
+  "id": "2026-12-03 20:10",
+  "tr": "Ürün Grupları İndirim Tanımlama: üstte Aktif / Pasif / Hepsi seçimi (bütün gruplar için geçerli) – indirim ve Market güncellemesi seçilen ürünler için yapılır. Bu ekranda ürünlerin aktif/pasif durumu değiştirilmez.",
+  "de": "Warengruppen-Rabatte: Auswahl Aktiv / Inaktiv / Alle – Rabatt und Marktpreis-Aktualisierung für die gewählten Artikel."
+ },
+ {
+  "id": "2026-12-03 20:01",
+  "tr": "Ürün Grupları Tanımlama ve İndirim Tanımlama: grup açılınca pasif ürünler de görünür; her ürünün yanında Aktif / Pasif anahtarı, grupta «Hepsini aktif yap / pasif yap» düğmeleri. Pasif ürünler indirim hesabına katılmaz.",
+  "de": "Warengruppen und Rabatte: auch inaktive Artikel sichtbar; Aktiv/Inaktiv-Schalter je Artikel, «Alle aktivieren / deaktivieren» je Gruppe."
+ },
+ {
+  "id": "2026-12-03 19:29",
+  "tr": "Ürün Grupları Tanımlama: ▸ ile gruptaki bütün ürünler açılır (Vakıf, Market, indirim, Son Satış) ve döküm alınır (👁 Önizle / PDF · 📊 Excel). İndirim oranı burada sadece gösterilir, «Ürün Grupları İndirim Tanımlama»dan gelir. Grup silinince ürünler silinmez, grupları boş kalır. Ad kutuları daraltıldı.",
+  "de": "Warengruppen definieren: ▸ zeigt alle Artikel der Gruppe mit Liste (Vorschau / PDF / Excel). Rabattsatz nur Anzeige (aus «Warengruppen-Rabatte»). Gruppe löschen: Artikel bleiben, Gruppe wird leer."
+ },
+ {
+  "id": "2026-12-03 19:13",
+  "tr": "Hazır Kataloglar: değiştirilen her satış fiyatı artık kataloglara kendiliğinden geçer (onay sorulmaz); özel kullanıcılara gönderilmiş listelerde «yeniden gönder» uyarısı takip için kalır. Market güncellemesinde verilmiş tekliflerdeki fiyat eski haliyle sabitlenir (teklif değişmez); önceki güncellemeler için de bir kez uygulanır.",
+  "de": "Fertige Kataloge übernehmen jede VK-Änderung automatisch; bei gesendeten Listen bleibt «erneut senden». Bei Marktpreis-Aktualisierung bleiben Preise in bestehenden Angeboten unverändert (auch rückwirkend einmalig)."
+ },
+ {
+  "id": "2026-12-03 19:06",
+  "tr": "Ürün Grupları İndirim Tanımlama: gruba tıklayınca ürünler görünmüyordu (tablo kendi içinde kayıyordu) – düzeltildi; tablo tam boy, açılan grup ekranın üstüne gelir.",
+  "de": "Warengruppen-Rabatte: Artikel einer geöffneten Gruppe waren nicht sichtbar (interner Bildlauf) – behoben."
+ },
+ {
+  "id": "2026-12-03 18:38",
+  "tr": "Yeni: Ürünler → «Ürün Grupları İndirim Tanımlama» (grup oranları: kırmızı et / kuzu / bakliyat %5, diğerleri %8). Gruba tıklayınca ürünler açılır; Vakıf'a dokunmadan Market = Vakıf ÷ (1 − oran). İşaretli Market fiyatları güncellenir ve diğer program için Excel (Ürün adı · Ürün no · Eski · Yeni) iner. «Ürün Grupları» menüsünün adı «Ürün Grupları Tanımlama» oldu.",
+  "de": "Neu: Artikel → «Warengruppen-Rabatte definieren». Marktpreis = Vakıf ÷ (1 − Satz), Vakıf unverändert; Excel-Liste (Name · Nr. · alt · neu) für das andere Programm. «Warengruppen» heißt jetzt «Warengruppen definieren»."
+ },
+ {
+  "id": "2026-12-03 17:47",
+  "tr": "Vakıf indirim oranı: Ürün Grupları'nda her grubun yanında grup oranı (Market'e göre, yukarı yuvarlı; grupta en çok görülen oran) ve farklı ürün sayısı. Yeni rapor: Analiz & Rapor → Vakıf İndirim Oranları (grup özeti + ürünler, kategori: İndirimli / İndirimsiz). Satış fiyatlarına dokunulmaz.",
+  "de": "Vakıf-Rabatt: in Produktgruppen Gruppensatz (zu Markt, aufgerundet, häufigster Satz) und Anzahl Abweichungen. Neuer Bericht: Analyse & Bericht → Vakıf-Rabattsätze. Verkaufspreise unverändert."
+ },
+ {
+  "id": "2026-12-03 17:25",
+  "tr": "Ürün Listesi seçim ekranı: açılışta bütün gruplar seçili (mavi). Ürünler altta sadece «Ara» kutusuna yazınca çıkar (seçili gruplar içinde); ürüne tıklayınca kartı açılır.",
+  "de": "Artikelliste-Auswahl: beim Öffnen alle Gruppen aktiv. Artikel erscheinen unten erst bei Eingabe in «Suche» (innerhalb der Gruppen); Klick öffnet den Artikel."
+ },
+ {
+  "id": "2026-12-03 17:16",
+  "tr": "Hazır Kataloglar: geri alınan 3 tavuk ürününün yanlış fiyatları katalogların kayıtlı fiyat durumundan da düzeltildi. «❓ satış fiyatı» artık sadece listedeki fiyatlara (örn. Vakıf, Son Satış) bakar ve eski değerine dönen fiyatı değişmiş saymaz.",
+  "de": "Fertige Kataloge: falsche Preise der 3 Hähnchenartikel auch im gespeicherten Katalogstand korrigiert. «❓ VK-Preise» prüft nur Preise der Liste und zählt zurückgesetzte Preise nicht mehr als Änderung."
+ },
+ {
+  "id": "2026-12-03 17:09",
+  "tr": "Ürün kartı · Başlangıç değerleri: yanına «Başlangıç Kâr Marjı» eklendi (otomatik hesap). Kutu 🔒 kilitli; sadece admin «✎ Düzenle» ile açıp değiştirebilir, diğer kullanıcılar değiştiremez.",
+  "de": "Artikelkarte · Anfangswerte: «Anfangsmarge» ergänzt (automatisch). Feld 🔒 gesperrt; nur admin kann mit «✎ Bearbeiten» ändern."
+ },
+ {
+  "id": "2026-12-03 16:47",
+  "tr": "TAVUK KALP, TAVUK TASLIK ve TAVUK CIGER 5 KG KARTON: yanlışlıkla artan satış fiyatları (Vakıf, Market, Müşteriye özel, Son Satış) 03.12 öncesine döndürüldü; alış fiyatları aynı kaldı.",
+  "de": "TAVUK KALP, TASLIK, CIGER 5 KG: versehentlich erhöhte VK-Preise auf den Stand vor 03.12 zurückgesetzt; EK unverändert."
+ },
+ {
+  "id": "2026-12-03 16:43",
+  "tr": "Ürün kartı: alış artınca çıkan «Satış fiyatları güncellensin mi?» penceresinde artık hiçbir fiyat hazır işaretli gelmez; işaretlemezseniz satış fiyatı değişmez. Satış Fiyatı Geri Al: alıştan hemen sonra değişen satış fiyatları da «alışla aynı anda» olarak işaretli gelir.",
+  "de": "Artikelkarte: im Fenster «Verkaufspreise aktualisieren?» ist nichts mehr vorausgewählt. Verkaufspreise zurücksetzen: VK-Änderungen direkt nach EK-Änderung werden als «zusammen mit EK» vorausgewählt."
+ },
+ {
+  "id": "2026-12-03 16:34",
+  "tr": "Alış değişince satış fiyatı asla kendiliğinden değişmez: içe aktarma / toplu işlem alışla birlikte satışı da değiştirirse satış eski kalır ve her ürün tek tek sorulur (Hayır kalsın / Evet gelen fiyatı al / Evet ürünü aç). Toplu Fiyat Güncelleme'de alış ve satış aynı anda seçilemez. Yeni ekran: Fiyat Araçları → Satış Fiyatı Geri Al (alışla aynı anda veya toplu değişen satış fiyatlarını eskiye döndürür).",
+  "de": "EK-Änderungen ändern nie automatisch VK-Preise: bei Import / Massenänderung mit EK bleibt VK unverändert und jeder Artikel wird einzeln abgefragt. In der Massenpreisänderung können EK und VK nicht zusammen gewählt werden. Neu: Preis-Tools → Verkaufspreise zurücksetzen."
+ },
+ {
+  "id": "2026-12-03 16:24",
+  "tr": "Toplu Fiyat Güncelleme: açılışta hiçbir fiyat seçili gelmez (önceden Vakıf hazır seçiliydi). Onayda satış fiyatları da değişecekse büyük uyarı çıkar.",
+  "de": "Massenpreisänderung: beim Öffnen ist kein Preis vorausgewählt (bisher Vakıf). Bei Bestätigung deutliche Warnung, wenn auch Verkaufspreise geändert werden."
+ },
+ {
+  "id": "2026-12-03 16:19",
+  "tr": "Hazır Kataloglar: gönderilen listede değişiklik varsa yanında «❓» düğmesi: son gönderimden sonra satış fiyatı değişen ürünleri tek tek gösterir; sadece alış / maliyetli alış değiştiyse «Satış fiyatı aynı» yazar.",
+  "de": "Fertige Kataloge: bei Änderungen nach dem Senden «❓»-Schaltfläche: zeigt Artikel mit geändertem VK-Preis; bei nur EK-Änderungen steht «VK-Preise gleich»."
+ },
+ {
+  "id": "2026-12-03 15:16",
+  "tr": "Müşteriye Teklif: «Tabloda göster» anahtarları (Alış maliyetli fiyat, Alış + %, marjlar) artık hatırlanır; yeni teklifte kapanmaz.",
+  "de": "Kundenangebot: Schalter «In Tabelle anzeigen» (EK, EK + %, Margen) werden gespeichert und bei neuem Angebot nicht zurückgesetzt."
+ },
+ {
+  "id": "2026-12-03 14:55",
+  "tr": "Müşteriye Teklif: «Alış + %» yazılınca o satırdaki sabit fiyat (katalogdan gelen) silinir, teklif fiyatı = alış + % olur. Sütun başlığına «% hepsi» kutusu: bir yüzde yazınca bütün satırlara uygulanır.",
+  "de": "Kundenangebot: Bei Eingabe von «EK + %» wird der feste Preis der Zeile (aus Katalog) entfernt, Angebotspreis = EK + %. Im Spaltenkopf Feld «% alle»: Prozentsatz für alle Zeilen."
+ },
+ {
+  "id": "2026-11-28 00:32",
+  "tr": "Ürün Listesi: «📚 Katalog yap» düğmesi (ekrandaki ürünlerden Hazır Katalog). Arama artık sadece seçili ürünlerin içinde yapılır. Üstteki uyarılar sadece seçili ürünlerle ilgili (0 olanlar, açık teklif ve fatura kârı gösterilmez).",
+  "de": "Artikelliste: Schaltfläche «📚 Katalog erstellen» (fertiger Katalog aus den angezeigten Artikeln). Suche nur noch innerhalb der Auswahl. Hinweise oben nur zur Auswahl (keine Nullwerte, keine offenen Angebote / Rechnungsgewinn)."
+ },
+ {
+  "id": "2026-11-28 00:14",
+  "tr": "Özel Kullanıcılar → Afişler / Fiyat Listeleri: Afişler modülündeki gibi sarı klasör kartları (adet, yayında sayısı, klasörü tek tıkla yayınla, ✎ 🗑, sürükle). Klasörün içinde afişler resimli kartlar halinde (Yayınla, klasör, Önizle, Ad, Sil); ▦ Kart / ☰ Liste geçişi.",
+  "de": "Spezialbenutzer → Plakate / Preislisten: gelbe Ordnerkarten wie im Plakat-Modul (Anzahl, veröffentlicht, Ordner mit einem Klick veröffentlichen, ✎ 🗑, ziehen). Im Ordner Plakate als Bildkarten (Veröffentlichen, Ordner, Vorschau, Name, Löschen); Umschalter ▦ Karten / ☰ Liste."
+ },
+ {
+  "id": "2026-11-28 00:00",
+  "tr": "Özel Kullanıcılar: Afiş ve Fiyat Listeleri önce klasör kartları olarak gelir, tıklayınca klasörün dosyaları açılır (← Klasörler ile geri). Bildirim arşivi (Kapanan / Tümü) önce kullanıcı kartları olarak gelir, tıklayınca o kullanıcının kayıtları ayrı açılır.",
+  "de": "Spezialbenutzer: Plakate und Preislisten zeigen zuerst Ordnerkarten, ein Klick öffnet die Dateien (← Ordner zurück). Meldungsarchiv (Geschlossen / Alle) zeigt zuerst Benutzerkarten, ein Klick öffnet die Einträge dieses Benutzers."
+ },
+ {
+  "id": "2026-11-27 23:24",
+  "tr": "Özel Kullanıcılar: sekmeler tek satırda, tam genişlikte ve daha belirgin; Notlar/Şikayetler/Öneriler/Tüm bildirimler ana sekmelere taşındı; sekmeler fareyle sürüklenerek sıralanabilir (sıra hatırlanır).",
+  "de": "Spezialbenutzer: Tabs in einer Zeile, volle Breite und deutlicher; Notizen/Beschwerden/Vorschläge/Alle Meldungen als Haupttabs; Reihenfolge per Maus ziehbar (wird gespeichert)."
+ },
+ {
+  "id": "2026-11-27 23:20",
+  "tr": "Bildirimler: sekmelerde açık ve toplam sayı birlikte (örn. «Şikayetler (0 açık · 5 toplam)»); yeni «📚 Hepsi» sekmesi notları, şikayetleri ve önerileri tek listede gösterir. Hiçbir kayıt silinmez.",
+  "de": "Meldungen: Reiter zeigen offen und gesamt (z. B. «Beschwerden (0 offen · 5 gesamt)»); neuer Reiter «📚 Alle» zeigt Notizen, Beschwerden und Vorschläge zusammen. Nichts wird gelöscht."
+ },
+ {
+  "id": "2026-11-27 23:11",
+  "tr": "Şikayet, öneri ve notlarda Ş-0001 / Ö-0001 numaraları yerine yazan kişinin kullanıcı adı tam olarak gösteriliyor (her yerde).",
+  "de": "Bei Beschwerden, Vorschlägen und Notizen wird statt Ş-0001 / Ö-0001 überall der vollständige Benutzername des Verfassers angezeigt."
+ },
+ {
+  "id": "2026-11-27 23:04",
+  "tr": "Giriş sayfasında (portal.nakisfood.de/login) şifre kutusuna 👁 göster / gizle eklendi; giriş sayfası programdaki dil ayarını (TR/DE) kullanıyor.",
+  "de": "Anmeldeseite (portal.nakisfood.de/login): 👁 Passwort anzeigen / verbergen; die Seite nutzt die Spracheinstellung des Programms (TR/DE)."
+ },
+ {
+  "id": "2026-11-27 22:54",
+  "tr": "Afiş klasörlerinde ✂ (kes) düğmesi artık yazının üstüne binmiyor; kartın sağında ayrı duruyor.",
+  "de": "In Plakat-Ordnern überdeckt die ✂-Schaltfläche den Namen nicht mehr; sie steht rechts separat."
+ },
+ {
+  "id": "2026-11-27 22:50",
+  "tr": "Bütün şifre kutularında 👁 göster / gizle düğmesi (giriş ekranı, Özel Kullanıcılar → yeni kullanıcı şifresi dahil).",
+  "de": "Alle Passwortfelder mit 👁 anzeigen / verbergen (Anmeldung, Sonderbenutzer → neues Passwort usw.)."
+ },
+ {
+  "id": "2026-11-27 22:26",
+  "tr": "Şikayet ve Öneri formu sadeleşti: sadece açıklama ve resim yükle (kategori, ürün ve ilgili şube alanları kaldırıldı).",
+  "de": "Beschwerde- und Vorschlagsformular vereinfacht: nur Beschreibung und Foto (Kategorie, Artikel und Filiale entfernt)."
+ },
+ {
+  "id": "2026-11-27 22:23",
+  "tr": "Şikayet / Öneri formu: «İlgili şube / kullanıcı» alanı normal kullanıcılarda kaldırıldı (sadece denetçide var); zorunlu alan yıldızları düzeltildi.",
+  "de": "Beschwerde- / Vorschlagsformular: Feld «Betroffene Filiale / Benutzer» bei normalen Benutzern entfernt (nur Prüfer); Pflichtfeld-Sterne korrigiert."
+ },
+ {
+  "id": "2026-11-27 22:18",
+  "tr": "Yeni: Öneri Formu — şikayet formuyla aynı sistem (kategori hazır ya da elle, şube, ürün, açıklama, fotoğraf; denetçiler diğer kullanıcıların önerilerini görür). Admin: Bildirimler → 💡 Öneriler sekmesi; 🚨 lamba, İşleme al → Cevapla ve kapat.",
+  "de": "Neu: Vorschlagsformular — gleiches System wie Beschwerden (Kategorie vorgegeben oder frei, Filiale, Artikel, Beschreibung, Foto; Prüfer sehen Vorschläge der anderen). Admin: Meldungen → 💡 Vorschläge; 🚨-Licht, In Bearbeitung → Antworten und schließen."
+ },
+ {
+  "id": "2026-11-27 22:13",
+  "tr": "Yeni: Şikayet Formu — bütün özel kullanıcılar (b1–b7, denetçiler) ana sayfadan yöneticiye şikayet gönderir: kategori (hazır ya da elle), ilgili şube, ürün, açıklama, fotoğraf. Denetçiler diğer kullanıcıların şikayetlerini kendi alanında görür. Admin: Bildirimler → ⚠️ Şikayetler sekmesi, 🚨 lamba, İşleme al → Cevapla ve kapat; silinmez.",
+  "de": "Neu: Beschwerdeformular — alle Sonderbenutzer (b1–b7, Prüfer) senden Beschwerden an den Admin: Kategorie (vorgegeben oder frei), Filiale, Artikel, Beschreibung, Foto. Prüfer sehen die Beschwerden der anderen Benutzer. Admin: Meldungen → ⚠️ Beschwerden, 🚨-Licht, In Bearbeitung → Antworten und schließen; kein Löschen."
+ },
+ {
+  "id": "2026-11-27 22:05",
+  "tr": "Denetçi notları: üst çubukta yanıp sönen 🚨 lamba (yeni not varsa, tıklayınca Bildirimler açılır); notlar sayfa yenilemeden gelir; akış Yeni → 🛠 İşleme al → ↩ Cevapla ve kapat; denetçi notunu işleme alınana kadar düzenleyebilir. Denetçi listesinde «📝 Not yaz» ve formda not kutusuna götüren düğme. Özel kullanıcı ekranlarının hepsinde ← Geri ve ⌂ Ana sayfa.",
+  "de": "Prüfer-Notizen: blinkendes 🚨-Licht oben bei neuen Notizen (Klick öffnet Meldungen); Notizen kommen ohne Neuladen; Ablauf Neu → 🛠 In Bearbeitung → ↩ Antworten und schließen; Prüfer kann die Notiz bis zur Übernahme bearbeiten. «📝 Notiz schreiben» in der Liste und Sprung-Button im Formular. Alle Sonderbenutzer-Ansichten mit ← Zurück und ⌂ Startseite."
+ },
+ {
+  "id": "2026-11-27 21:53",
+  "tr": "serdar ve senol denetçi yapıldı (admin olarak ilk girişte bir kez, otomatik).",
+  "de": "serdar und senol als Prüfer festgelegt (einmalig automatisch bei der ersten Admin-Anmeldung)."
+ },
+ {
+  "id": "2026-11-27 21:51",
+  "tr": "Özel Kullanıcılar: yeni eklerken «👁 Denetçi olsun» seçeneği; Denetçi anahtarı satırda düzgün hizalandı. Özel kullanıcılar ana Kullanıcılar listesinde artık görünmüyor (sadece Özel Kullanıcılar'da yönetilir).",
+  "de": "Sonderbenutzer: beim Anlegen Option «👁 Als Prüfer»; Prüfer-Schalter korrekt in der Zeile. Sonderbenutzer erscheinen nicht mehr in der allgemeinen Benutzerliste (nur unter Sonderbenutzer verwaltet)."
+ },
+ {
+  "id": "2026-11-27 21:45",
+  "tr": "Program açılınca ana sayfa ve sol menü açık gelir; menü sadece ☰ ile kapanır / açılır.",
+  "de": "Beim Start erscheinen Startseite und offenes Seitenmenü; das Menü wird nur mit ☰ geschlossen / geöffnet."
+ },
+ {
+  "id": "2026-11-27 21:41",
+  "tr": "Yeni: Denetçi rolü (Özel Kullanıcılar → «👁 Denetçi» anahtarı). Denetçi bütün özel kullanıcıların iade formlarını ve şube karşılaştırmalarını sadece görür, değiştiremez, kendisi iade açamaz; her kayda «Yöneticiye not» yazabilir (sadece admin görür). Admin: Özel Kullanıcılar → «🔔 Bildirimler», kısa cevap, Formu aç, Okundu; notlar silinmez. Program açılınca yan menü kapalı gelir (☰ ile açılır).",
+  "de": "Neu: Prüfer-Rolle (Sonderbenutzer → Schalter «👁 Prüfer»). Prüfer sehen alle Retourenformulare und Filialvergleiche nur an, können nichts ändern und keine Retoure anlegen; zu jedem Eintrag «Notiz an den Admin» (nur Admin sieht sie). Admin: Sonderbenutzer → «🔔 Meldungen», kurze Antwort, Formular öffnen, Gelesen; Notizen werden nicht gelöscht. Beim Start ist das Seitenmenü geschlossen (☰ öffnet)."
+ },
+ {
+  "id": "2026-11-27 21:32",
+  "tr": "Yan menü artık kendiliğinden gizlenmiyor; sadece üstteki ☰ düğmesiyle açılıp kapanıyor (ince şerit kaldırıldı).",
+  "de": "Seitenmenü blendet sich nicht mehr automatisch aus; nur noch über ☰ öffnen / schließen (schmaler Streifen entfernt)."
+ },
+ {
+  "id": "2026-11-27 21:19",
+  "tr": "Program açılınca artık Ürün Listesi değil ana sayfa geliyor (sol menü açık; ☰ ile kapatılabilir, program hatırlar).",
+  "de": "Beim Öffnen erscheint jetzt die Startseite statt der Artikelliste (Seitenmenü offen; mit ☰ schließbar, wird gemerkt)."
+ },
+ {
+  "id": "2026-11-27 20:28",
+  "tr": "Tur takibi: müşteri adıyla arayınca bütün yılın turları (geçmiş ve gelecek) tarihleriyle listelenir; her tarihte arandı / sipariş durumu oradan girilebilir. Üstte özet: kaç tur, arandı, sipariş var / yok / bekliyor, son sipariş tarihi.",
+  "de": "Tourenverfolgung: Suche nach Kundennamen listet alle Touren des Jahres (vergangen und künftig) mit Datum; Anruf / Bestellstatus direkt dort eingeben. Oben Zusammenfassung: Touren, angerufen, Bestellung ja / nein / offen, letzte Bestellung."
+ },
+ {
+  "id": "2026-11-27 20:03",
+  "tr": "Düzeltme: «Program güncellendi» penceresi Türkçe seçiliyken Almanca çıkıyordu; artık programdaki dil ayarına göre gösteriliyor.",
+  "de": "Fix: Das Fenster «Programm wurde aktualisiert» erschien bei Türkisch auf Deutsch; jetzt folgt es der Spracheinstellung des Programms."
+ },
+ {
+  "id": "2026-11-27 19:55",
+  "tr": "Tur takibi: durum filtresi düğmeler yerine açılır liste (programdaki diğer filtreler gibi).",
+  "de": "Tourenverfolgung: Statusfilter als Auswahlliste statt Schaltflächen (wie die übrigen Filter)."
+ },
+ {
+  "id": "2026-11-27 19:52",
+  "tr": "Tur takibi: sipariş durumu seçilmeden kaydedilmez; «Haber bekleniyor» satırında haber gelince → Var / → Yok ile devam; hafta raporu kaydedilince hafta kilitlenir, ✎ Düzenle ile açılır ve rapor tekrar kaydedilir; takvim 30.11.2026'dan geriye gitmez.",
+  "de": "Tourenverfolgung: ohne Bestellstatus kein Speichern; bei «Rückmeldung offen» → Ja / → Nein zum Fortsetzen; nach Speichern des Wochenberichts ist die Woche gesperrt, ✎ Bearbeiten öffnet sie, Bericht erneut speichern; Kalender geht nicht vor 30.11.2026 zurück."
+ },
+ {
+  "id": "2026-11-27 19:17",
+  "tr": "Tur ve Sipariş Takibi: Dış piyasa önde, Dergah isteğe bağlı («Dergahları göster», açılışta kapalı) ve hiçbir sayım / rapora girmez. Her satır: aranmadıkça işlem yok → «Aranmadı»ya tıkla → durum + açıklama → 💾 Kaydet; kaydedilen satır ✎ Düzenle ile değişir, silinmez.",
+  "de": "Touren- und Bestellverfolgung: Externer Markt zuerst, Dergahs optional («Dergahs anzeigen», beim Öffnen aus) und ohne Zählung / Bericht. Jede Zeile: ohne Anruf keine Funktion → «Nicht angerufen» klicken → Status + Bemerkung → 💾 Speichern; gespeicherte Zeilen mit ✎ Bearbeiten ändern, kein Löschen."
+ },
+ {
+  "id": "2026-11-27 19:06",
+  "tr": "Tur ve Sipariş Takibi: Dergah ve Dış piyasa iki kategori, yan yana (her dergah yeri ayrı satır); sipariş durumu ancak «Arandı» sonrası seçilir; silme / taşıma / ekleme kaldırıldı, tur değişince «Tur planı yükle (Excel)» (işaretler korunur); hafta raporu — hafta bitince otomatik açılır, kaydedilir, düzeltilebilir, silinemez.",
+  "de": "Touren- und Bestellverfolgung: Dergah und Externer Markt nebeneinander (jeder Dergah-Ort eine Zeile); Bestellstatus erst nach «Angerufen»; Löschen / Verschieben / Hinzufügen entfernt, Planänderung per «Tourenplan laden (Excel)» (Markierungen bleiben); Wochenbericht — öffnet sich bei Wochenabschluss, speicherbar, korrigierbar, nicht löschbar."
+ },
+ {
+  "id": "2026-11-27 18:51",
+  "tr": "Yeni: Müşteriler → «Tur ve Sipariş Takibi» (sadece admin). Tur planı 30.11.2026'dan 2027 sonuna kadar yüklendi; haftalık (Pzt–Cmt) arandı / aranmadı, sipariş var / yok / haber bekleniyor, açıklama; filtre ve arama; hafta Önizle / PDF / Excel.",
+  "de": "Neu: Kunden → «Touren- und Bestellverfolgung» (nur admin). Tourenplan ab 30.11.2026 bis Ende 2027 geladen; wöchentlich (Mo–Sa) angerufen / nicht angerufen, Bestellung ja / nein / Rückmeldung offen, Bemerkung; Filter und Suche; Woche als Vorschau / PDF / Excel."
+ },
+ {
+  "id": "2026-11-27 18:25",
+  "tr": "Yan menü: ana sayfada açık; başka bir ekran açılınca kendiliğinden gizlenir, solda ince ≡ şeridi kalır — fareyle üstüne gelince açılır. Ürün listesi ve araçlardaki kalan tedarikçi filtreleri kaldırıldı.",
+  "de": "Seitenmenü: auf der Startseite offen; in anderen Ansichten automatisch ausgeblendet, links bleibt ein schmaler ≡-Streifen — mit der Maus darüber öffnet es sich. Verbliebene Lieferantenfilter entfernt."
+ },
+ {
+  "id": "2026-11-27 18:13",
+  "tr": "Düzeltme: admin başka bir bilgisayardan / tarayıcıdan girince bir geçiş işlemi tekrar çalışıp hazır kataloglara yazıyordu (değişiklik uyarısı buydu). Artık hiçbir bilgisayarda tekrar çalışmaz; etkilenen kataloglarda 3. fiyat seviyesi otomatik geri yazılır. Teklif sütun ayarları da yeni bilgisayarda ezilmez.",
+  "de": "Fix: Wenn sich admin an einem anderen PC / Browser anmeldete, lief eine Umstellung erneut und schrieb in die fertigen Kataloge (daher der Änderungshinweis). Läuft jetzt auf keinem PC mehr erneut; in betroffenen Katalogen wird die 3. Preisstufe automatisch wiederhergestellt. Angebots-Spalteneinstellungen werden auf neuen PCs nicht mehr überschrieben."
+ },
+ {
+  "id": "2026-11-27 17:46",
+  "tr": "Ürün kartındaki «Başlangıç değerleri» kutusu küçültüldü (genişliğin yaklaşık dörtte biri).",
+  "de": "Kasten «Startwerte» in der Artikelkarte verkleinert (etwa ein Viertel der Breite)."
+ },
+ {
+  "id": "2026-11-27 17:38",
+  "tr": "Ürün kartı: en üstte çerçeveli «Başlangıç değerleri» (Başlangıç Nakış maliyetli alış, Başlangıç Vakıf satış); boş olanlar ilk kayıtlı değerlerle dolduruldu. «Alış Fiyatı» → «Fatura (Alış) Fiyatı». Hedef fiyat seviyesi ve hedef marj kaldırıldı. Tedarikçi ve stok bilgileri (tedarikçi, sipariş kodu, teslim süresi, stok, kritik stok, sipariş önerisi) tamamen kaldırıldı. Menüden «Fiyat Raporları» çıkarıldı (Raporlar'da var).",
+  "de": "Artikelkarte: oben umrandete «Startwerte» (Start-EK Nakış inkl. Kosten, Start-VK Vakıf); leere Werte mit den ersten gespeicherten Werten gefüllt. «Einkaufspreis» → «Rechnungspreis (EK)». Zielpreis-Stufe und Zielmarge entfernt. Lieferanten- und Bestandsdaten (Lieferant, Bestellnummer, Lieferzeit, Bestand, kritischer Bestand, Bestellvorschlag) vollständig entfernt. «Preisberichte» aus dem Menü entfernt (in Berichten vorhanden)."
+ },
+ {
+  "id": "2026-11-27 16:44",
+  "tr": "Hedef marj kaldırıldı (ileride belirlenecek): Kâr hedefi takibi raporu ve hedef karşılaştırmaları çıkarıldı. Rapor panelinde gruplara göre sadece marj gösteriliyor.",
+  "de": "Zielmarge entfernt (wird später festgelegt): Gewinnziel-Verfolgung und Zielvergleiche entfernt. Die Berichts-Übersicht zeigt je Gruppe nur die Marge."
+ },
+ {
+  "id": "2026-11-27 16:34",
+  "tr": "Raporlardaki sol yan panel kaldırıldı; raporlar tam genişlikte, Geri ile rapor paneline dönülür. Aynı Fiyatlı Ürünler: A / B yerine fiyat adları (ör. Vakıf, Market) yazıyor.",
+  "de": "Seitenleiste in den Berichten entfernt; Berichte in voller Breite, Zurück führt zur Berichts-Übersicht. Artikel mit gleichem Preis: statt A / B stehen die Preisnamen (z. B. Vakıf, Market)."
+ },
+ {
+  "id": "2026-11-27 16:32",
+  "tr": "Programdaki tüm grafikler kaldırıldı; yerine sade tablolar ve sayılar (gruplara göre marj tablosu, aylık değerler yazıyla).",
+  "de": "Alle Grafiken im Programm entfernt; stattdessen einfache Tabellen und Zahlen (Marge nach Gruppen als Tabelle, Monatswerte als Text)."
+ },
+ {
+  "id": "2026-11-27 16:00",
+  "tr": "Raporlar ekranı yenilendi: açılışta kontrol paneli (kâr, marj, hedef, iade sayıları, bugün bakılacaklar, gruplara göre marj grafiği); rapor açılınca solda tüm raporların listesi, raporlar arası tek tıkla geçiş. Fiyat kontrolü: sıra (büyük/küçük/eşit) kontrolü kaldırıldı, «Boş fiyat seviyeleri» ve «Aynı fiyatlı ürünler» ayrı rapor.",
+  "de": "Berichte neu: beim Öffnen eine Übersicht (Gewinn, Marge, Ziele, Retouren, heute zu prüfen, Margen nach Gruppen); im Bericht links die Liste aller Berichte, Wechsel mit einem Klick. Preiskontrolle: keine Prüfung der Reihenfolge (größer/kleiner/gleich) mehr; «Leere Preisstufen» und «Artikel mit gleichem Preis» als eigene Berichte."
+ },
+ {
+  "id": "2026-11-27 15:38",
+  "tr": "Yeni raporlar: Fiyat değişiklik geçmişi (kim, ne zaman, hangi fiyatı değiştirdi), Kâr hedefi takibi (grup hedefleri, aylık gidişat, hedef için gereken fiyat), Haftalık özet (pazartesi açılışta otomatik). İade raporuna tahmini iade maliyeti eklendi.",
+  "de": "Neue Berichte: Preisänderungsverlauf (wer hat wann welchen Preis geändert), Gewinnziel-Verfolgung (Gruppenziele, Monatsverlauf, Preis für Ziel), Wochenübersicht (montags automatisch). Retourenbericht mit geschätzten Retourenkosten."
+ },
+ {
+  "id": "2026-11-27 15:29",
+  "tr": "Raporlar yenilendi: üstte uyarı şeridi, kategori sekmeleri, büyük sayılı kartlar; benzer raporlar birleşti (Marj analizi, Fiyat tutarlılığı, Alış değişimleri). Yeni: İade raporu ve Şube karşılaştırma özeti. Özel kullanıcı listelerinde kim açtı / indirdi görünür. Alt çubukta gizli kalan düğmeler düzeltildi; Önizle / PDF / Excel alırken sütun seçimi.",
+  "de": "Berichte neu gestaltet: Hinweisleiste oben, Kategorie-Reiter, große Kennzahlkarten; ähnliche Berichte zusammengeführt (Margenanalyse, Preiskonsistenz, EK-Änderungen). Neu: Retourenbericht und Filialvergleich-Übersicht. Bei Sonderbenutzer-Listen sichtbar, wer geöffnet / heruntergeladen hat. Verdeckte Schaltflächen in der unteren Leiste behoben; Spaltenauswahl bei Vorschau / PDF / Excel."
+ },
+ {
+  "id": "2026-11-27 15:08",
+  "tr": "Hazır Kataloglar: fiyat seviyesi değişikliğinden sonra yanlış çıkan «fiyat değişti» uyarıları düzeltildi (eski karşılaştırma eski Toptan fiyatını kullanıyordu).",
+  "de": "Fertige Kataloge: falsche «Preis geändert»-Hinweise nach der Preisstufen-Umstellung behoben."
+ },
+ {
+  "id": "2026-11-27 15:04",
+  "tr": "Sadeleştirme: Excel’den İçe Aktar, Rapor (Excel/PDF) ve Excel’e Aktar menüden kalktı; Ürün Listesi’ne PDF/Excel (tüm alanlar dahil) ve kâr marjı aralığı filtresi eklendi; Ürün Listesi’nde altta Geri/Ana sayfa çubuğu; menüler sadece elle açılıp kapanır; sıralama sürükle-bırak; etiket ekranında teklif kısayolu kalktı.",
+  "de": "Vereinfachung: Excel-Import, Bericht (Excel/PDF) und Excel-Export aus dem Menü entfernt; Artikelliste mit PDF/Excel (auch alle Felder) und Margen-Filter; Zurück/Startseite-Leiste in der Artikelliste; Menüs öffnen/schließen nur manuell; Sortieren per Drag & Drop; Angebots-Kurzlink im Etikettenfenster entfernt."
+ },
+ {
+  "id": "2026-11-27 14:02",
+  "tr": "Fiyat seviyeleri yeni düzen: «Fiyat 1/2…» yerine sadece sizin verdiğiniz adlar; Toptan ve Özel-1/2/3 kaldırıldı; Müşteriye özel fiyat 3. seviye oldu; Ürünler → Fiyat Seviyeleri’nden en fazla 6 seviye eklenebilir; boş seviyeler hiçbir yerde görünmez.",
+  "de": "Preisstufen neu: nur noch Ihre eigenen Namen statt «Preis 1/2…»; Großhandel und Spezial-1/2/3 entfernt; Kundenpreis ist Stufe 3; unter Artikel → Preisstufen bis zu 6 Stufen; leere Stufen werden nirgends angezeigt."
+ },
+ {
+  "id": "2026-11-27 13:40",
+  "tr": "İade formu: bir satırda Miktar (adet) veya Kg – sadece biri girilebilir; «Diğer» iade sebebi kaldırıldı.",
+  "de": "Retourenformular: pro Zeile nur Menge (Stk.) oder kg; Grund «Sonstiges» entfernt."
+ },
+ {
+  "id": "2026-11-27 13:19",
+  "tr": "İade formu: kullanıcıya «Yeni güncelleme» uyarısı sadece durum değişince (işleme alındı, reddedildi, iade yapıldı) çıkar.",
+  "de": "Retourenformular: Hinweis «Neue Aktualisierung» nur bei Statuswechsel."
+ },
+ {
+  "id": "2026-11-27 13:18",
+  "tr": "İade Formları: her satır ayrı ✔ Kabul / ✖ Red (red için neden zorunlu). Hepsi red → red cevabı; en az biri kabul → iade faturası ve «Kısmen kabul». Kullanıcı mesajında kabul ve red edilenler ayrı listelenir.",
+  "de": "Retourenformulare: jede Zeile einzeln ✔ annehmen / ✖ ablehnen (Grund Pflicht). Alle abgelehnt → Ablehnung; mind. eine angenommen → Retourenrechnung und «Teilweise angenommen». Nachricht listet angenommene und abgelehnte Zeilen."
+ },
+ {
+  "id": "2026-11-27 13:13",
+  "tr": "«Veri Aktarımı (Import)» menüden kaldırıldı, import sayfası kapatıldı (taşıma tamamlandı).",
+  "de": "«Datenübernahme (Import)» aus dem Menü entfernt, Import-Seite deaktiviert (Umzug abgeschlossen)."
+ },
+ {
+  "id": "2026-11-27 13:11",
+  "tr": "Menü: Afişler «Ürünler» altına, Veri Aktarımı «Veri» altına taşındı; «Diğer» bölümü kaldırıldı.",
+  "de": "Menü: Plakate unter «Artikel», Datenübernahme unter «Daten»; Bereich «Sonstiges» entfernt."
+ },
+ {
+  "id": "2026-11-27 13:09",
+  "tr": "Alt çubukta Geri/Ana sayfa olan tüm pencerelerde gereksiz «Kapat» butonu kaldırıldı.",
+  "de": "Überflüssiger Knopf «Schließen» in allen Fenstern mit Zurück/Startseite entfernt."
+ },
+ {
+  "id": "2026-11-27 11:47",
+  "tr": "İade formu: her satırda belirgin «📷 Resim yükle» butonu geri geldi.",
+  "de": "Retourenformular: deutlicher Knopf «📷 Bild hochladen» in jeder Zeile."
+ },
+ {
+  "id": "2026-11-27 11:30",
+  "tr": "Raporlar yeni düzen: solda kategoriler, sağda raporlar. Tüm programda büyük renkli alt çubuk (Geri + Ana sayfa), 🎨 ile renk seçimi; raporlardaki üst geri butonları alta alındı.",
+  "de": "Berichte neu: links Kategorien, rechts Berichte. Im ganzen Programm große farbige Leiste unten (Zurück + Startseite), Farbwahl mit 🎨; Zurück-Knöpfe der Berichte nach unten verschoben."
+ },
+ {
+  "id": "2026-11-27 11:22",
+  "tr": "İade formu: tarih otomatik; Bölge, Şube, Ürün, İade sebebi, SKT zorunlu; Miktar (adet) ve Kg ayrı (en az biri); Teslimat tarihi ve fotoğraf kaldırıldı.",
+  "de": "Retourenformular: Datum automatisch; Region, Filiale, Artikel, Grund, MHD Pflicht; Menge (Stk.) und kg getrennt (mind. eines); Lieferdatum und Foto entfernt."
+ },
+ {
+  "id": "2026-11-27 11:07",
+  "tr": "İade Formları: admin ekranı adım adım (İşleme al → Kabul/Red → Red cevabı veya İade faturası → Tamamlandı). Kullanıcı red cevabını ve onay bildirimini mesaj olarak görür (Önizle, PDF); fatura sadece tamamlanınca görünür.",
+  "de": "Retourenformulare: Admin Schritt für Schritt (In Bearbeitung → Annehmen/Ablehnen → Ablehnungsantwort oder Retourenrechnung → Abgeschlossen). Benutzer sieht Ablehnung/Bestätigung als Nachricht (Vorschau, PDF); Rechnung erst nach Abschluss."
+ },
+ {
+  "id": "2026-11-27 10:46",
+  "tr": "İade formu: admin fatura eklediğinde veya satır kararı/düzeltme yaptığında kullanıcı formu artık düzeltemez/silemez; faturada sadece Önizle ve PDF. Fatura eklenince form otomatik «İşleme alındı».",
+  "de": "Retourenformular: Sobald der Admin eine Rechnung hinzufügt oder Zeilen entscheidet/korrigiert, kann der Benutzer nicht mehr ändern/löschen; Rechnung nur Vorschau und PDF. Mit Rechnung automatisch «In Bearbeitung»."
+ },
+ {
+  "id": "2026-11-27 10:08",
+  "tr": "İade Formları (Adım 3–4): İade yapıldı + iade faturası (no, tutar, PDF), kullanıcıda fatura ve «güncelleme» uyarısı, form PDF/Excel, toplu Excel, iade sebepleri düzenleme.",
+  "de": "Retourenformulare (Schritt 3–4): Retoure erledigt + Retourenrechnung (Nr., Betrag, PDF), Rechnung und «Aktualisierung»-Hinweis beim Benutzer, PDF/Excel je Formular, Sammel-Excel, Retourengründe bearbeiten."
+ },
+ {
+  "id": "2026-11-27 10:05",
+  "tr": "İade Formları (Adım 2): admin listesi ve filtreler, İşleme al, Reddet, satır Kabul/Ret, düzeltme (kullanıcıya not olarak), form silme, menüde yeni form sayısı.",
+  "de": "Retourenformulare (Schritt 2): Admin-Liste mit Filtern, In Bearbeitung nehmen, Ablehnen, Zeilen annehmen/ablehnen, Korrekturen (als Hinweis für den Benutzer), Löschen, Zähler im Menü."
+ },
+ {
+  "id": "2026-11-27 10:01",
+  "tr": "İade Formu (Adım 1): özel kullanıcı iade formu doldurup gönderir, işleme alınana kadar düzeltebilir/silebilir; fotoğraf eklenebilir.",
+  "de": "Retourenformular (Schritt 1): Spezielle Benutzer füllen Formulare aus und senden sie; bis zur Bearbeitung änderbar/löschbar; Fotos möglich."
+ },
+ {
+  "id": "2026-11-27 09:52",
+  "tr": "Yönetim menüsüne «İade Formları» eklendi (hazırlanıyor).",
+  "de": "Menü Verwaltung: «Retourenformulare» hinzugefügt (in Vorbereitung)."
+ },
+ {
+  "id": "2026-11-27 09:49",
+  "tr": "Özel kullanıcı ana sayfası: yeni «↩️ İade Formu» kutusu (form hazırlanıyor).",
+  "de": "Startseite spezieller Benutzer: neue Kachel «↩️ Retourenformular» (in Vorbereitung)."
+ },
+ {
+  "id": "2026-11-26 05:20",
+  "tr": "Özel kullanıcı: fiyat listelerinde Excel butonu her zaman (eski listelerin Excel’i otomatik hazırlanır); afişlerde resim (JPG/PNG) ve PDF butonları.",
+  "de": "Spezielle Benutzer: Excel-Knopf bei allen Preislisten (für ältere automatisch erstellt); Plakate als Bild (JPG/PNG) und PDF."
+ },
+ {
+  "id": "2026-11-26 05:05",
+  "tr": "Özel kullanıcı fiyat listeleri: kartta yan yana «👁 Önizle · 📄 PDF · 📊 Excel» butonları.",
+  "de": "Preislisten (spezielle Benutzer): Knöpfe «👁 Vorschau · 📄 PDF · 📊 Excel» nebeneinander."
+ },
+ {
+  "id": "2026-11-26 04:50",
+  "tr": "Özel kullanıcı fiyat listeleri: İndir → PDF veya Excel sorulur (Excel gönderim anındaki fiyatlarla). PDF’te «Toplam» satırı artık her sayfada tekrar etmez, sadece tablonun sonunda.",
+  "de": "Preislisten (spezielle Benutzer): Herunterladen → PDF oder Excel (Excel mit Preisen beim Senden). Im PDF erscheint «Summe» nur noch am Tabellenende, nicht auf jeder Seite."
+ },
+ {
+  "id": "2026-11-26 04:25",
+  "tr": "Özel kullanıcı: ön izlemede «Excel indir» ve «PDF oluştur» artık çalışıyor.",
+  "de": "Spezieller Benutzer: «Excel herunterladen» und «PDF erstellen» in der Vorschau funktionieren jetzt."
+ },
+ {
+  "id": "2026-11-26 04:05",
+  "tr": "Şube karşılaştırma: özel kullanıcı kendi kayıtlı karşılaştırmasını görüntüleyebilir ve silebilir (düzenleyemez).",
+  "de": "Filialvergleich: Spezieller Benutzer kann eigene gespeicherte Vergleiche ansehen und löschen (nicht bearbeiten)."
+ },
+ {
+  "id": "2026-11-26 03:50",
+  "tr": "Şube karşılaştırma: başka kullanıcının (ör. admin) kaydettiği fatura özel kullanıcı tarafından yeniden karşılaştırılıp kendi adına kaydedilebilir.",
+  "de": "Filialvergleich: Eine von einem anderen Benutzer (z. B. Admin) gespeicherte Rechnung kann vom speziellen Benutzer neu verglichen und gespeichert werden."
+ },
+ {
+  "id": "2026-11-26 03:35",
+  "tr": "Tüm pencerelerde alt çubuğun ortasında turkuaz «← Geri» ve «⌂ Ana sayfa» butonları.",
+  "de": "In allen Fenstern unten mittig türkise Knöpfe «← Zurück» und «⌂ Startseite»."
+ },
+ {
+  "id": "2026-11-26 03:15",
+  "tr": "Özel kullanıcı ana sayfası: Afişler ikonu değişti (📢).",
+  "de": "Startseite spezieller Benutzer: neues Plakat-Symbol (📢)."
+ },
+ {
+  "id": "2026-11-26 03:05",
+  "tr": "Afişler ve Hazır Kataloglar: «📤 Toplu gönder» – seç, klasörü bir kez seç, hepsini özel kullanıcılara gönder (değişmeyenler atlanır).",
+  "de": "Plakate und Fertige Kataloge: «📤 Sammelversand» – auswählen, Ordner einmal wählen, alle an spezielle Benutzer senden (unveränderte werden übersprungen)."
+ },
+ {
+  "id": "2026-11-26 02:40",
+  "tr": "Özel Kullanıcılar → Fiyat Listeleri / Afişler: arama, klasör ve durum filtresi; toplu seç → klasöre taşı, yayınla, yayından kaldır, sil. «Diğer» klasörü kaldırıldı.",
+  "de": "Spezielle Benutzer → Preislisten / Plakate: Suche, Ordner- und Statusfilter; Mehrfachauswahl → verschieben, veröffentlichen, aufheben, löschen. Ordner «Sonstiges» entfernt."
+ },
+ {
+  "id": "2026-11-26 02:10",
+  "tr": "Özel kullanıcılar: fiyat listeleri ve afişler klasörlü. Gönderirken klasör sorulur; Yönetim → Özel Kullanıcılar’da klasör ekle / sırala / sil ve dosya taşı.",
+  "de": "Spezielle Benutzer: Preislisten und Plakate in Ordnern. Beim Senden wird der Ordner abgefragt; Ordner verwalten und Dateien verschieben unter Verwaltung → Spezielle Benutzer."
+ },
+ {
+  "id": "2026-11-26 01:35",
+  "tr": "Özel kullanıcı: alttaki «← Ana sayfa» butonu ortada ve turkuaz. Sürüm yazısı sadece admin’de görünür.",
+  "de": "Spezieller Benutzer: Knopf «← Startseite» unten mittig und türkis. Versionsanzeige nur für Admin."
+ },
+ {
+  "id": "2026-11-26 01:15",
+  "tr": "Özel kullanıcı: NAKIS FOOD logosuna basınca özel ana sayfa açılır (boş sayfa sorunu giderildi). Başlık ortada.",
+  "de": "Spezieller Benutzer: Klick auf das NAKIS-FOOD-Logo öffnet die eigene Startseite (leere Seite behoben). Titel zentriert."
+ },
+ {
+  "id": "2026-11-26 00:55",
+  "tr": "Özel kullanıcılara gönder: gönderilmiş ve değişmemişse sadece «✔ Gönderildi» görünür. Fiyat (veya afiş) değişince turuncu «⚠ Fiyat değişti – yeniden gönder» butonu çıkar.",
+  "de": "An spezielle Benutzer senden: unverändert nur «✔ Gesendet». Bei Preis- (oder Plakat-)änderung orangefarbener Knopf «⚠ Preise geändert – erneut senden»."
+ },
+ {
+  "id": "2026-11-26 00:30",
+  "tr": "Özel kullanıcılara gönder: değişiklik yoksa tekrar gönderilmez, «zaten gönderildi» uyarısı çıkar. Gönderilenlerde «✔ Gönderildi» etiketi.",
+  "de": "An spezielle Benutzer senden: ohne Änderung kein erneutes Senden, Hinweis «bereits gesendet». Gesendete zeigen «✔ Gesendet»."
+ },
+ {
+  "id": "2026-11-26 00:05",
+  "tr": "«Özel kullanıcılara gönder» butonları sadece admin ve kullanıcı yönetimi yetkisi olanlarda görünür.",
+  "de": "Knöpfe «An spezielle Benutzer senden» nur für Admin und Benutzerverwaltung sichtbar."
+ },
+ {
+  "id": "2026-11-25 23:55",
+  "tr": "Özel kullanıcı: ürün kartı (maliyet, kâr marjları) ve programın diğer pencereleri artık hiç açılmaz.",
+  "de": "Spezieller Benutzer: Artikelkarte (Kosten, Margen) und andere Programmfenster öffnen sich nicht mehr."
+ },
+ {
+  "id": "2026-11-25 23:45",
+  "tr": "Özel kullanıcılar: fiyat listeleri ve afişler artık ayrı dosyalar. Yönetim → Özel Kullanıcılar'dan PDF/resim yükleyin ya da Hazır Kataloglar ve Afişler'deki «📤 Özel kullanıcılara gönder» ile tek tıkla gönderin. Özel kullanıcı girişinde kendi ana sayfasının bazen açılmaması düzeltildi.",
+  "de": "Spezielle Benutzer: Preislisten und Plakate sind jetzt eigene Dateien. Unter Verwaltung → Spezielle Benutzer hochladen oder mit «📤 An spezielle Benutzer senden» in Fertigen Katalogen und Plakaten senden. Fehler behoben: eigene Startseite öffnete sich teils nicht."
+ },
+ {
+  "id": "2026-11-25 23:20",
+  "tr": "Yönetim → yeni «Özel Kullanıcılar» ekranı: özel kullanıcı ekle/şifre/sil, fiyat listeleri ve afişleri tek yerden yayınla. «Şube Vakıf-Market» artık tüm kullanıcılarda menüde. Kullanıcı yetkilerinin yeniden açılışta silinmesi hatası düzeltildi.",
+  "de": "Verwaltung → neue Ansicht «Spezielle Benutzer»: Benutzer anlegen/Passwort/löschen, Preislisten und Plakate zentral veröffentlichen. «Filiale Vakıf-Market» jetzt bei allen Benutzern im Menü. Fehler behoben: Benutzerrechte gingen beim Neuladen verloren."
+ },
+ {
+  "id": "2026-11-25 23:00",
+  "tr": "Özel kullanıcılar: Kullanıcılar → «Özel kullanıcı» yetkisi. Bu kişi girince kendi ana sayfasını görür: Şube Vakıf-Market Karşılaştırma, Ürün Fiyat Listeleri, Afişler (sadece bakar/indirir). Hazır Kataloglar ve Afişler'de yeni «Yayınla» anahtarı.",
+  "de": "Spezielle Benutzer: Recht «Spezieller Benutzer». Sieht eine eigene Startseite: Filial-Vergleich, Artikel-Preislisten, Plakate (nur ansehen/herunterladen). Neuer Schalter «Veröffentlichen» bei Fertigen Katalogen und Plakaten."
+ },
+ {
+  "id": "2026-11-25 22:35",
+  "tr": "Kâr özeti artık ayrıntılı: Ürünlerden kazancınız − Nakliye (gider) = Sonuç (net kâr); leergut hesaba katılmaz.",
+  "de": "Gewinnübersicht jetzt detailliert: Gewinn aus den Artikeln − Fracht (Kosten) = Ergebnis (Nettogewinn); Leergut nicht berücksichtigt."
+ },
+ {
+  "id": "2026-11-25 22:25",
+  "tr": "Şube: 2. adım artık «Satış kârı (Vakıf)» – Vakıf fiyatıyla alıp müşteriye satınca kâr ve marj; Market yok, Kâr € sütunu var. Eksik Almanca çeviriler tamamlandı.",
+  "de": "Filiale: 2. Schritt jetzt «Verkaufsgewinn (Vakıf)» – Gewinn und Marge bei Einkauf zum Vakıf-Preis; ohne Market, mit Spalte Gewinn €. Fehlende deutsche Übersetzungen ergänzt."
+ },
+ {
+  "id": "2026-11-25 22:10",
+  "tr": "Şube: 2 adım – 1. Alış karşılaştırması, 2. Kâr karşılaştırması (son satış fiyatı, Vakıf ile kâr, Market ile kâr). Leergut tablolarda «iade» olarak görünür, kârdan düşülmez.",
+  "de": "Filiale: 2 Schritte – 1. Einkaufsvergleich, 2. Gewinnvergleich (Endpreis, Gewinn mit Vakıf, Gewinn mit Market). Leergut erscheint als «Rückgabe» und wird nicht vom Gewinn abgezogen."
+ },
+ {
+  "id": "2026-11-25 21:55",
+  "tr": "Tüm pencerelerde geri butonu artık altta, diğer butonların yanında, koyu lacivert ve yazılı «← Geri»; üstteki küçük ok kaldırıldı.",
+  "de": "In allen Fenstern ist der Zurück-Knopf jetzt unten neben den anderen Knöpfen, dunkelblau mit Text «← Zurück»; kleiner Pfeil oben entfernt."
+ },
+ {
+  "id": "2026-11-25 21:45",
+  "tr": "Şube: «Önizle» kaldırıldı; «Tüm rapor (3 adım)» sadece 3. adımda ve kayıtlı karşılaştırmalarda görünür. Listede «Tüm rapor».",
+  "de": "Filiale: «Vorschau» entfernt; «Gesamtbericht (3 Schritte)» nur im 3. Schritt und bei gespeicherten Vergleichen. In der Liste «Gesamtbericht»."
+ },
+ {
+  "id": "2026-11-25 21:35",
+  "tr": "Önizleme ve Şube ekranı: «Geri / Vazgeç / Listeye dön» koyu lacivert ve belirgin; tüm butonlar sağ altta yan yana.",
+  "de": "Vorschau und Filial-Ansicht: «Zurück / Abbrechen / Zur Liste» dunkelblau und deutlich; alle Knöpfe unten rechts nebeneinander."
+ },
+ {
+  "id": "2026-11-25 21:25",
+  "tr": "Tüm önizlemelerde butonlar artık altta, büyük ve renkli: gri «Geri», yeşil «Excel indir», kırmızı «PDF oluştur». Şube ekranında altta renkli Önizle / PDF / Excel / Tüm rapor butonları.",
+  "de": "In allen Vorschauen sind die Knöpfe jetzt unten, groß und farbig: grau «Zurück», grün «Excel», rot «PDF». In der Filial-Ansicht farbige Knöpfe Vorschau / PDF / Excel / Gesamtbericht."
+ },
+ {
+  "id": "2026-11-25 21:10",
+  "tr": "Şube: Önizle ve PDF artık bulunduğunuz adımı gösterir; 3 adım birlikte için yeni «📑 Tüm rapor (3 adım)» butonu. Listedeki Önizle/PDF tüm raporu verir.",
+  "de": "Filiale: Vorschau und PDF zeigen jetzt den aktuellen Schritt; neuer Knopf «📑 Gesamtbericht (3 Schritte)». Vorschau/PDF in der Liste liefern den Gesamtbericht."
+ },
+ {
+  "id": "2026-11-25 21:00",
+  "tr": "Şube: Önizle ve PDF artık tek belge – 1. Alış karşılaştırması, 2. Satış kârı, 3. Yan yana arka arkaya.",
+  "de": "Filiale: Vorschau und PDF jetzt ein Dokument – 1. Einkaufsvergleich, 2. Verkaufsgewinn, 3. Nebeneinander."
+ },
+ {
+  "id": "2026-11-25 20:50",
+  "tr": "İndirme (Excel vb.): Chrome'da artık «Farklı kaydet» penceresi açılır, nereye kaydedileceğini siz seçersiniz. Bir işlem hata verirse altta kırmızı bir not çıkar.",
+  "de": "Download (Excel usw.): In Chrome öffnet sich jetzt «Speichern unter» – Sie wählen den Ort. Bei einem Fehler erscheint unten ein roter Hinweis."
+ },
+ {
+  "id": "2026-11-25 20:35",
+  "tr": "Şube: yeni yetki «Şube (kısıtlı kullanıcı)» – bu kullanıcı sadece Şube Vakıf-Market ekranını, dil seçimini, kendi adını ve Çıkış'ı görür (arama ayrı yetkiyle). Kayıtlı listede Önizle/PDF/Sil; aynı fatura tekrar kaydedilemez.",
+  "de": "Filiale: neues Recht «Filiale (eingeschränkter Benutzer)» – sieht nur den Filial-Vergleich, Sprache, eigenen Namen und Abmelden (Suche mit eigenem Recht). Gespeicherte Liste mit Vorschau/PDF/Löschen; gleiche Rechnung nicht doppelt."
+ },
+ {
+  "id": "2026-11-25 20:15",
+  "tr": "Şube Vakıf-Market: sade ekran – sadece fatura yükle; Vakıf↔Market sabit; resim sütunu; Fark ve Kâr € sütunları kaldırıldı; adımlar arası «Devam et», sonda «Kaydet ve bitir»; kayıtlılar kilitli (Önizle, PDF, admin için Sil).",
+  "de": "Filiale Vakıf-Market: schlanke Ansicht – nur Rechnung hochladen; Vakıf↔Market fest; Bildspalte; Spalten Differenz und Gewinn € entfernt; «Weiter» zwischen den Schritten, am Ende «Speichern und beenden»; gespeicherte gesperrt (Vorschau, PDF, Löschen nur Admin)."
+ },
+ {
+  "id": "2026-11-25 20:00",
+  "tr": "Müşteriler → yeni «Şube Vakıf-Market Fiyat Karşılaştırma»: Fiyat Karşılaştırma ile aynı seçenekler, Vakıf ve Market hazır seçili gelir. Fiyat Karşılaştırma'daki şablon butonu kaldırıldı.",
+  "de": "Kunden → neu «Filiale Vakıf-Market Preisvergleich»: gleiche Optionen wie Preisvergleich, Vakıf und Market sind vorausgewählt. Vorlagen-Schaltfläche im Preisvergleich entfernt."
+ },
+ {
+  "id": "2026-11-25 19:43",
+  "tr": "Fiyat Karşılaştırma: «Şablon: Vakıf – Market» butonu (taslak) – sadece fatura yüklenir, seçenekler sabit.",
+  "de": "Preisvergleich: Schaltfläche «Vorlage: Vakıf – Market» (Entwurf) – nur Rechnung hochladen, feste Einstellungen."
+ },
+ {
+  "id": "2026-11-25 19:42",
+  "tr": "Kaydedilen karşılaştırma ve teklifler kaydedildiği andaki fiyatlarla açılır; değiştirmek için «Düzenle», silmek için «Sil».",
+  "de": "Gespeicherte Vergleiche und Angebote öffnen mit den Preisen beim Speichern; «Bearbeiten» zum Ändern, «Löschen» zum Entfernen."
+ },
+ {
+  "id": "2026-11-25 19:41",
+  "tr": "Leergut artık müşterinin kârından düşülmüyor (iade edildiği için); sadece nakliye düşülüyor.",
+  "de": "Leergut wird nicht mehr vom Gewinn abgezogen (Rückgabe); nur Fracht."
+ },
+ {
+  "id": "2026-11-25 19:40",
+  "tr": "Fatura karşılaştırma: özet cümlesinde fark tutarı yazıyor (örn. «Market fiyatlarıyla alsaydınız 18,95 € daha az öderdiniz»).",
+  "de": "Rechnungsvergleich: Die Zusammenfassung nennt jetzt den Differenzbetrag."
+ },
+ {
+  "id": "2026-11-25 19:00",
+  "tr": "Dil: tarih alanları ve takvim artık seçilen dilde (TR/DE); Chrome'un çeviri önerisi kapatıldı.",
+  "de": "Sprache: Datumsfelder und Kalender jetzt in der gewählten Sprache (TR/DE); Chrome-Übersetzungsvorschlag deaktiviert."
+ },
+ {
+  "id": "2026-11-25 18:30",
+  "tr": "Güncelleme bildirimi: yeni sürüm gelince yenilemeden önce sorar ve neyin değiştiğini kısa notla gösterir.",
+  "de": "Update-Hinweis: Vor dem Neuladen wird gefragt und kurz angezeigt, was sich geändert hat."
+ },
+ {
+  "id": "2026-11-25 18:20",
+  "tr": "Sol menü: her bölüm başlığına ikon eklendi.",
+  "de": "Linkes Menü: Jede Bereichsüberschrift hat jetzt ein Symbol."
+ },
+ {
+  "id": "2026-11-25 18:10",
+  "tr": "Fatura karşılaştırma: faturadaki fiyat (Vakıf, Market …) otomatik bulunur; alttaki açıklama sadeleşti.",
+  "de": "Rechnungsvergleich: Der Preis auf der Rechnung (Vakıf, Market …) wird automatisch erkannt; Zusammenfassung vereinfacht."
+ },
+ {
+  "id": "2026-11-25 17:50",
+  "tr": "Fatura karşılaştırma: «Faturadaki fiyat» müşteri başına hatırlanır.",
+  "de": "Rechnungsvergleich: «Preis auf der Rechnung» wird je Kunde gespeichert."
+ },
+ {
+  "id": "2026-11-25 17:45",
+  "tr": "Sol menü: Müşteriler pembe, Diğer mavi renk.",
+  "de": "Linkes Menü: Kunden rosa, Sonstiges blau."
+ }
 ]
