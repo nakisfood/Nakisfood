@@ -1,8 +1,8 @@
 [
  {
-  "id": "2026-12-15 00:30",
-  "tr": "Müşteriler → yeni «Bayi Fiyat Teklifi»: bayi seç, ürünlere tek tek ya da toplu (Vakıf − % / Maliyetli alış + %) fiyat ver; istersen gruplara göre göster ve grup kuralı uygula. Taban marj boşsa sadece zarar kırmızı; zarar edenlerde «maliyete / tabana çek». Özet: ortalama ve en düşük kâr, zarar sayısı. Kaydet, durum (Taslak / Gönderildi / Kabul edildi), başka bayiye kopyala, PDF / Excel (sadece müşteri sütunları). «Kabul edildi» olan fiyatlar Müşteriye Teklif'te o müşteri için «Bayi özel fiyatı» olarak gelir. Ayrıca: DELTA aktarımında Geri al / Yeniden son hale getir (kilitli), eşleşmeyen satırı silme; Mevcut üründen kopyala artık bütün alanları getirir.",
-  "de": "Kunden → neu «Händler-Preisangebot»: Preise pro Artikel oder gesammelt (Vakıf − % / EK + %), optional nach Gruppen, Mindestmarge, Zusammenfassung, Speichern, Status, Kopieren, PDF/Excel. Angenommene Preise erscheinen im Kundenangebot als «Händler-Sonderpreis»."
+  "id": "2026-12-15 01:00",
+  "tr": "Bayi Fiyat Teklifi yeni düzen: girince doğrudan çalışma ekranı – bayi ve baz fiyat (müşteriye tanımlı seviye önce gelir), gruplar kapalı (Hepsini aç), gruba % indirim (baz fiyattan), zarar edeni elle düzelt; ekranda maliyetli alış ve kâr marjı (grupta ortalama). Her aşamada Kaydet / Önizle / 📂 Kayıtlılar (düzenle, sil, kopyala); durum: Devam ediyor / Tamamlandı / Kabul edildi. Belge alırken nüsha seçilir: Müşteri (eski fiyat + bayi fiyatı) ya da İç (alış ve kâr dahil). Ayrıca: eksik ürünlerde ürünün yanında tek «⧉ Kopyala» – sadece eksik alanlar gelir, kırmızı kalır.",
+  "de": "Händler-Preisangebot neu: Basispreis, Gruppen mit %-Rabatt, Speichern/Vorschau/Gespeicherte, Status, Kunden- oder internes Exemplar."
  },
  {
   "id": "2026-12-14 23:30",
