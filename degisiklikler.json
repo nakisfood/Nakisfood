@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-14 18:30",
+  "tr": "Raporlar → yeni «Ürün birimleri» bölümü: Ürün birim raporu (Karton / Adet, Kg ürünler, Kg / Kg, elle tanımlı, eksik). Birime ya da ürün grubuna (kategori) göre gruplanır; her ürünün yanında birimin nasıl verildiği ya da neden eksik kaldığı yazar. Yeni eklenen ürünler de aynı kurala göre otomatik birim alır.",
+  "de": "Berichte → neuer Bereich «Artikeleinheiten»: Einheiten-Bericht (Karton / Stück, Kg-Artikel, Kg / Kg, manuell, fehlend), gruppiert nach Einheit oder Warengruppe, mit Begründung pro Artikel. Neue Artikel erhalten automatisch Einheiten nach derselben Regel."
+ },
+ {
   "id": "2026-12-14 18:00",
   "tr": "Ürün birimleri otomatik dolduruldu (bir kez, admin girişinde): fiyat birimi Adet ve koli içi dolu → Karton / Adet; kg ürünlerde alış Kg / Kg, satış koli içi varsa Karton / Kg, yoksa Kg / Kg. Koli içi yok, koli içi 1 veya fiyat birimi karton olan ürünler boş bırakıldı ve «Birimi eksik ürünler» listesinde nedeniyle gösteriliyor. Koli içi sayılarına dokunulmadı.",
   "de": "Artikeleinheiten automatisch ausgefüllt (einmalig beim Admin-Login): Preiseinheit Stück mit Karton-Inhalt → Karton / Stück; kg-Artikel: Einkauf Kg / Kg, Verkauf Karton / Kg (falls Karton-Inhalt), sonst Kg / Kg. Artikel ohne Karton-Inhalt, mit Inhalt 1 oder Preiseinheit Karton bleiben leer und erscheinen mit Grund in «Artikel ohne Einheit»."
