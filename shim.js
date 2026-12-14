@@ -146,7 +146,9 @@
     const adm = () => { try { return typeof me !== 'undefined' && !!me && String(me.u || '').trim().toLowerCase() === 'admin'; } catch (e) { return false; } };
     const vis = () => { b.style.display = adm() ? '' : 'none'; }; vis(); if (!b.__t) b.__t = setInterval(vis, 1000);
   }
-  const newNotes = notes => { const s = lsG(SEEN_ID) || ''; const n = (notes || []).filter(x => x && x.id && (!s || String(x.id) > s)); return n.length ? n.slice(0, 6) : (s ? [] : (notes || []).slice(0, 1)); };
+  /* 14.12. (Sedat): notlar en yeniden eskiye sıralanır; «görüldü» en yeni notun tarihidir (eskiden listenin ilk notu alınıyordu – eski notlar her seferinde yeniden çıkıyordu) */
+  const srt = notes => (notes || []).filter(x => x && x.id).slice().sort((a, b) => String(b.id).localeCompare(String(a.id)));
+  const newNotes = notes => { const s = lsG(SEEN_ID) || ''; const L = srt(notes), n = L.filter(x => !s || String(x.id) > s); return n.length ? n.slice(0, 6) : (s ? [] : L.slice(0, 1)); };
   function card(title, notes, btns, onX) {
     if (open) return; open = true;
     const d = document.createElement('div'); d.id = 'npNewVer';
@@ -160,7 +162,7 @@
     document.body.appendChild(d);
   }
   async function waitSaved() { try { if (window.npSyncState) for (let i = 0; i < 40 && (window.npSyncState().dirty.length || window.npSyncState().pushing); i++) await new Promise(r => setTimeout(r, 250)); } catch (e) { } }
-  function markSeen(j) { lsS(SEEN, j.v); if (j.notes && j.notes[0]) lsS(SEEN_ID, String(j.notes[0].id)); }
+  function markSeen(j) { lsS(SEEN, j.v); const L = srt(j.notes); if (L[0]) lsS(SEEN_ID, String(L[0].id)); }
   async function check() {
     try {
       const r = await fetch('/api/version', { credentials: 'same-origin', cache: 'no-store' }); if (!r.ok) return;
