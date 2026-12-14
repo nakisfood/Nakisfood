@@ -14834,20 +14834,61 @@ i18nAdd({"Adı:": "Name:", "eski afiş özel kullanıcılardan silindi": "alte P
     if(!p.sb1 || !p.sb2) e.push(tr('Satış birimi eksik')); else if(needConv(p.sb1, p.sb2) && !(num(p.koli) > 0)) e.push(tr('Satış birimi: kg çevirme sayısı eksik'));
     return e.join(' · '); };
   window.npUnitLab = (a, b) => a && b ? (U[a]||a).toUpperCase() + ' / ' + (U[b]||b).toUpperCase() : '';
-  /* ürün kartı: alanlar «Birim» bölümüne */
-  function addFields(){ const ref = $('f_pkKg'); if(!ref || $('f_ab1')) return; const box = ref.closest('.grid'); if(!box) return;
-    const sel = id => `<select id="${id}" style="min-width:0;flex:1"><option value="">—</option>${Object.entries(U).map(([k,l])=>`<option value="${k}">${esc(tr(l))}</option>`).join('')}</select>`;
-    const mk = (lab, a, b, tip) => { const l = document.createElement('label'); l.className = 'span2'; l.style.fontWeight = '700'; l.title = tip; l.innerHTML = `${esc(tr(lab))}<span style="display:flex;gap:4px;align-items:center">${sel(a)}<b>/</b>${sel(b)}</span>`; return l; };
-    box.appendChild(mk('Alış birimi', 'f_ab1', 'f_ab2', tr('İki kutu da seçilmeli. 1. = mal / fatura hangi birimle gelir, 2. = alış fiyatı hangi birime göre. Örnek: Karton / Adet, Adet / Kg, Kg / Kg')));
-    box.appendChild(mk('Satış birimi', 'f_sb1', 'f_sb2', tr('İki kutu da seçilmeli. 1. = hangi birimle satılır, 2. = satış fiyatı hangi birime göre.')));
+  /* 14.12. (Sedat): ürün kartı – Alış birimi ve Satış birimi «Başlangıç değerleri» kutusunun yanında, kendi çerçevelerinde.
+     Tanımlanınca kilitli gelir; kilidi sadece admin açar. Çevirme sayısı (Koli İçi) kutunun içinde, birlikte kilitlenir. */
+  const isAdm = () => typeof me!=='undefined' && me && uKey(me.u)==='admin';
+  const UBLK = {a:true, s:true};
+  const convNeed = (a, b) => needConv(a, b) || pair(a, b)==='adet+koli';
+  function addFields(){ const mb = document.querySelector('#overlay .mbody') || ($('f_koli') && $('f_koli').closest('.mbody')); if(!mb || $('f_ab1')) return;
+    const sel = id => `<select id="${id}"><option value="">—</option>${Object.entries(U).map(([k,l])=>`<option value="${k}">${esc(tr(l))}</option>`).join('')}</select>`;
+    const mk = (k, ic, lab, a, b, tip) => { const d = document.createElement('div'); d.className = 'npUB'; d.id = 'npUB_' + k; d.title = tip;
+      d.innerHTML = `<div class="npub-t">${ic} <span data-ubl="${esc(lab)}">${esc(tr(lab))}</span><button type="button" class="npub-lk" data-ublk="${k}"></button></div><div class="npub-s">${sel(a)}<b>/</b>${sel(b)}</div><div class="npub-big"></div><div class="npub-cv"></div>`; return d; };
+    const A = mk('a', '📥', 'Alış birimi', 'f_ab1', 'f_ab2', tr('İki kutu da seçilmeli. 1. = mal / fatura hangi birimle gelir, 2. = alış fiyatı hangi birime göre. Örnek: Karton / Adet, Adet / Kg, Kg / Kg'));
+    const S = mk('s', '📤', 'Satış birimi', 'f_sb1', 'f_sb2', tr('İki kutu da seçilmeli. 1. = hangi birimle satılır, 2. = satış fiyatı hangi birime göre.'));
+    const row = document.createElement('div'); row.id = 'npTopRow'; row.append(A, S); mb.insertBefore(row, mb.firstChild);
     const fb = $('f_birim') && $('f_birim').closest('label'); if(fb && fb.firstChild && fb.firstChild.nodeType===3) fb.firstChild.textContent = tr('Fiyat birimi *');
-    ['f_ab1','f_ab2','f_sb1','f_sb2'].forEach(id=>$(id).addEventListener('change', relab)); }
-  function relab(){ const k = $('f_koli'); if(!k) return; const l = k.closest('label'); if(!l || !l.firstChild || l.firstChild.nodeType!==3) return; const a = $('f_ab1') && $('f_ab1').value, b = $('f_ab2') && $('f_ab2').value;
-    l.firstChild.textContent = convLab(a, b); const need = needConv(a, b) || needConv($('f_sb1') && $('f_sb1').value, $('f_sb2') && $('f_sb2').value); k.style.borderColor = need && !(num(k.value) > 0) ? '#c62828' : ''; }
+    ['f_ab1','f_ab2','f_sb1','f_sb2'].forEach(id=>$(id).addEventListener('change', relab));
+    row.addEventListener('click', e=>{ const b = e.target.closest('[data-ublk]'); if(!b) return; e.preventDefault(); const k = b.dataset.ublk; if(!isAdm()) return;
+      if(!UBLK[k]){ const v = k==='a' ? [$('f_ab1').value, $('f_ab2').value] : [$('f_sb1').value, $('f_sb2').value]; if(!v[0] || !v[1]) return alert(tr('Önce iki kutuyu da seçin.'));
+        const c = row.querySelector('#npUB_' + k + ' [data-ubc]'); if(c && convNeed(v[0], v[1]) && !(num(c.value) > 0)) return alert(tr('Çevirme sayısını yazın.')); }
+      UBLK[k] = !UBLK[k]; relab(); });
+    row.addEventListener('input', e=>{ const c = e.target.closest('[data-ubc]'); if(!c) return; const k = $('f_koli'); if(k){ k.value = c.value; } relab(true); }); }
+  /* satırı Başlangıç değerleri kutusu ile yan yana koy */
+  function place(){ const row = $('npTopRow'), bb = $('npBasBox'); if(!row) return; const mb = row.parentElement; if(mb && mb.firstChild!==row) mb.insertBefore(row, mb.firstChild); if(bb && bb.parentElement!==row) row.insertBefore(bb, row.firstChild); }
+  function lockInit(){ const ok = (a, b) => !!(a && b); UBLK.a = ok($('f_ab1') && $('f_ab1').value, $('f_ab2') && $('f_ab2').value); UBLK.s = ok($('f_sb1') && $('f_sb1').value, $('f_sb2') && $('f_sb2').value); relab(); }
+  function relab(keepConv){ const k = $('f_koli'); if(!k || !$('f_ab1')) return; const a1 = $('f_ab1').value, a2 = $('f_ab2').value, s1 = $('f_sb1').value, s2 = $('f_sb2').value, kv = k.value;
+    const l = k.closest('label'); if(l && l.firstChild && l.firstChild.nodeType===3) l.firstChild.textContent = convLab(a1, a2)!==tr('Koli İçi Adet') ? convLab(a1, a2) : convLab(s1, s2);
+    const aN = convNeed(a1, a2), sN = convNeed(s1, s2), cvIn = aN ? 'a' : sN ? 's' : '';
+    const ro = ($('btnSave') && $('btnSave').hidden) || !(can('koli') || isAdm());
+    const fill = (key, x1, x2, need) => { const d = $('npUB_' + key); if(!d) return; const lk = !!UBLK[key] || ro, full = !!(x1 && x2);
+      d.classList.toggle('lk', lk); d.classList.toggle('bos', !full);
+      [x1, x2].forEach((_, i)=>{ const s = $((key==='a' ? 'f_ab' : 'f_sb') + (i+1)); s.disabled = lk; });
+      d.querySelector('.npub-big').textContent = full ? window.npUnitLab(x1, x2) : tr('Tanımlanmadı');
+      const btn = d.querySelector('.npub-lk'); btn.hidden = !isAdm() || ro || (!full && !lk); btn.textContent = lk ? '🔒 ' + tr('Kilitli') : '🔓 ' + tr('Açık'); btn.classList.toggle('op', !lk); btn.title = lk ? tr('Kilidi açmak için tıklayın') : tr('Kilitlemek için tıklayın');
+      const cv = d.querySelector('.npub-cv'), lab = convLab(x1, x2), pre = lab.split('?')[0], post = lab.split('?')[1] || '';
+      if(!full){ cv.innerHTML = `<span class="na">${esc(tr('İki kutuyu da seçin'))}</span>`; return; }
+      if(need && cvIn===key){ if(keepConv===true && cv.querySelector('[data-ubc]')){ cv.querySelector('[data-ubc]').classList.toggle('bad', !(num(kv) > 0)); return; }
+        cv.innerHTML = lk ? `${esc(pre)}<b>${esc(kv || '?')}</b>${esc(post)}` : `${esc(pre)}<input data-ubc="1" value="${esc(kv)}" inputmode="decimal" class="${num(kv) > 0 ? '' : 'bad'}">${esc(post)}`; return; }
+      if(need && aN && cvIn==='a' && pair(x1, x2)!==pair(a1, a2)){ cv.innerHTML = `<span style="color:#c62828">⚠ ${esc(tr('Alıştan farklı çevirme gerekiyor; şu an tek çevirme sayısı var (alıştaki).'))}</span>`; return; }
+      cv.textContent = tr('Fiyat') + ': 1 ' + tr(U[x2] || x2).toLowerCase() + ' ' + tr('için'); };
+    fill('a', a1, a2, aN); fill('s', s1, s2, sN);
+    const kLock = cvIn ? (!!UBLK[cvIn] || ro) : false; if(ro && !cvIn) return; k.readOnly = kLock; k.tabIndex = kLock ? -1 : 0; k.style.background = kLock ? '#eef1f5' : ''; k.style.cursor = kLock ? 'not-allowed' : ''; k.title = kLock ? tr('Birim kutusunda kilitli') : '';
+    k.style.borderColor = cvIn && !(num(kv) > 0) ? '#c62828' : ''; }
   addFields();
   ['ab1','ab2','sb1','sb2'].forEach(f=>{ if(!FIELDS.includes(f)) FIELDS.push(f); });
-  { const _om = openModal; openModal = function(){ addFields(); const r = _om.apply(this, arguments); try{ relab(); }catch(_){} return r; }; }
+  { const _om = openModal; openModal = function(){ addFields(); const r = _om.apply(this, arguments); try{ place(); lockInit(); setTimeout(()=>{ place(); lockInit(); }, 120); }catch(_){} return r; }; }
+  { const ov = $('overlay'); if(ov){ let was = ov.classList.contains('open'); new MutationObserver(()=>{ const o = ov.classList.contains('open'); if(o && !was){ try{ addFields(); setTimeout(()=>{ place(); lockInit(); }, 150); }catch(e){} } was = o; }).observe(ov, {attributes:true, attributeFilter:['class']}); } }
+  setTimeout(place, 1600);
   document.addEventListener('input', e=>{ if(e.target && e.target.id==='f_koli') relab(); }, true);
+  { const st = document.createElement('style'); st.textContent = `#npTopRow{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap;margin:0 0 14px}#npTopRow #npBasBox{margin:0}
+    .npUB{border:3px solid #0f766e;border-radius:12px;background:#effaf8;padding:8px 12px 10px;box-sizing:border-box;width:270px;display:flex;flex-direction:column;gap:6px}
+    .npUB .npub-t{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13.5px;color:#0f5f58}
+    .npUB .npub-lk{margin-left:auto;font-size:13px;font-weight:700;padding:3px 11px;border-radius:20px;background:#f1f5f9;color:#334155;border:1.5px solid #94a3b8;cursor:pointer}.npUB .npub-lk.op{background:#dcfce7;color:#166534;border-color:#22c55e}
+    .npUB .npub-s{display:flex;align-items:center;gap:6px}.npUB .npub-s select{width:104px!important;min-width:0!important;flex:none!important;border:2px solid #0f766e!important;border-radius:8px;font-weight:700;padding:3px 6px!important;background:#fff}
+    .npUB.lk .npub-s select{background:#eef1f5!important;color:#334155;cursor:not-allowed;opacity:1}
+    .npUB .npub-big{font-size:21px;font-weight:900;color:#b5121b;letter-spacing:.4px;line-height:1.1}.npUB.bos .npub-big{color:#94a3b8;font-size:16px}
+    .npUB .npub-cv{font-size:13px;color:#0C447C;font-weight:700}.npUB .npub-cv input{width:64px!important;border:2px solid #0f766e!important;border-radius:8px;padding:2px 6px!important;font-weight:800;text-align:right;margin:0 4px}.npUB .npub-cv input.bad{border-color:#c62828!important;background:#fff5f5}
+    @media (max-width:700px){.npUB{width:100%}}`; document.head.appendChild(st); }
   /* eşleştirme: öneri */
   function guess(p){ const n = String(p.ad||''), b = String(p.birim||'').toLowerCase(), k = num(p.koli), w = num(p.pkKg), g = String(p.grup||'').toLowerCase(), m = /(\d{1,3})\s*[x×]\s*\d/i.exec(n);
     if(b==='kg') return {a:['kg','kg'], s:['kg','kg'], why:tr('Fiyat birimi kg'), ok:true};
@@ -14867,7 +14908,7 @@ i18nAdd({"Adı:": "Name:", "eski afiş özel kullanıcılardan silindi": "alte P
         <td style="white-space:nowrap">${sel(p.id,'ab1',d.ab1)} / ${sel(p.id,'ab2',d.ab2)}</td><td style="white-space:nowrap">${sel(p.id,'sb1',d.sb1)} / ${sel(p.id,'sb2',d.sb2)}</td>
         <td style="white-space:nowrap">${nc ? `<span style="font-size:11.5px" class="na">${esc(convLab(d.ab1, d.ab2)!==tr('Koli İçi Adet') ? convLab(d.ab1, d.ab2) : convLab(d.sb1, d.sb2))}</span><br><input data-ue="${p.id}" data-uf="c" value="${esc(d.c)}" inputmode="decimal" style="width:70px;text-align:right">` : '<span class="na">–</span>'}</td>
         <td style="font-size:12px">${g.ok ? '✔ ' : '❓ '}${esc(g.why)}</td>
-        <td style="white-space:nowrap">${e ? `<button type="button" class="primary" data-ueok="${p.id}">✔ ${esc(tr('Kabul'))}</button>` : `<span style="color:#1a7f3c;font-weight:700">✔ ${esc(window.npUnitLab(p.ab1,p.ab2))}</span> <button type="button" data-ueok="${p.id}" title="${esc(tr('Değişikliği kaydet'))}">💾</button>`}</td></tr>`; };
+        <td style="white-space:nowrap">${e ? `<button type="button" class="primary" data-ueok="${p.id}">✔ ${esc(tr('Kabul'))}</button>` : `<span style="color:#1a7f3c;font-weight:700">🔒 ${esc(window.npUnitLab(p.ab1,p.ab2))}</span>${isAdm() ? ` <button type="button" data-ueok="${p.id}" title="${esc(tr('Değişikliği kaydet (admin)'))}">💾</button>` : ''}`}</td></tr>`; };
     return `<div class="tbar" style="gap:10px;flex-wrap:wrap;margin-bottom:10px"><b style="font-size:16px">📐 ${esc(tr('Birimi eksik ürünler'))} (${prodsE().length})</b><span class="grow"></span>
         <input data-ueq value="${esc(UE.q)}" placeholder="🔎 ${esc(tr('Ürün, stok kodu, grup…'))}" style="width:220px"><select data-ueonly><option value="eksik" ${UE.only==='eksik'?'selected':''}>${esc(tr('Sadece eksikler'))}</option><option value="hepsi" ${UE.only==='hepsi'?'selected':''}>${esc(tr('Bütün aktif ürünler'))}</option></select>
         ${ok.length ? `<button type="button" data-ueall="1" class="primary" style="font-weight:800">✔ ${esc(tr('Emin olunanların hepsini kabul et'))} (${ok.length})</button>` : ''}</div>
@@ -14881,12 +14922,12 @@ i18nAdd({"Adı:": "Name:", "eski afiş özel kullanıcılardan silindi": "alte P
     openTool(tr('Birimi eksik ürünler'), 1300, { render(){ $('toolBody').innerHTML = body(); $('toolFoot').innerHTML = `<span class="grow"></span><button data-ta="cancel">${esc(tr('Kapat'))}</button>`; },
       click(e){ const b = e.target.closest('[data-ueok],[data-ueall],[data-ta="cancel"]'); if(!b) return;
         if(b.dataset.ta==='cancel'){ toolClose(); return; }
-        if(b.dataset.ueok){ const p = products.find(x=>x.id===b.dataset.ueok); if(!p) return; const err = apply(p, UE.d[p.id] || {}); if(err) return alert(err); if(persist()){ delete UE.d[p.id]; try{ ssToastSafe('✔ ' + p.ad + ': ' + window.npUnitLab(p.ab1,p.ab2)); }catch(_){} TOOL.render(); } return; }
+        if(b.dataset.ueok){ const p = products.find(x=>x.id===b.dataset.ueok); if(!p) return; if(!window.npUnitEksik(p) && !isAdm()) return alert(tr('Bu ürünün birimi kilitli – sadece admin değiştirebilir.')); const err = apply(p, UE.d[p.id] || {}); if(err) return alert(err); if(persist()){ delete UE.d[p.id]; try{ ssToastSafe('✔ ' + p.ad + ': ' + window.npUnitLab(p.ab1,p.ab2)); }catch(_){} TOOL.render(); } return; }
         if(b.dataset.ueall){ const L = prodsE().filter(p=>guess(p).ok); if(!confirm(L.length + ' ' + tr('ürünün önerisi kabul edilsin mi?'))) return; let n = 0; L.forEach(p=>{ const g = guess(p), d = UE.d[p.id] || {ab1:g.a[0], ab2:g.a[1], sb1:g.s[0], sb2:g.s[1], c:g.c!=null ? g.c : (num(p.koli)>0 ? num(p.koli) : '')}; if(!apply(p, d)) n++; }); if(persist()){ UE.d = {}; try{ ssToastSafe('✔ ' + n + ' ' + tr('ürünün birimi tanımlandı')); }catch(_){} TOOL.render(); } } },
       change(e){ const t = e.target; if(t.dataset.ue){ const d = UE.d[t.dataset.ue] || (UE.d[t.dataset.ue] = {}); d[t.dataset.uf] = t.value; if(t.tagName==='SELECT') TOOL.render(); return; } if(t.dataset.ueonly!=null){ UE.only = t.value; TOOL.render(); } },
       input(e){ const t = e.target; if(t.dataset.ue && t.dataset.uf==='c'){ (UE.d[t.dataset.ue] || (UE.d[t.dataset.ue] = {})).c = t.value; return; } if(t.dataset.ueq!=null){ UE.q = t.value; const pos = t.selectionStart; TOOL.render(); const i = $('toolBody').querySelector('[data-ueq]'); if(i){ i.focus(); i.setSelectionRange(pos,pos); } } } }); };
   { const _hs = homeSections; homeSections = function(){ const r = _hs.apply(this, arguments); try{ const g = r.find(x=>x[0]==='prd'); if(g && !g[3].some(t=>t[1]==='Birimi eksik ürünler')) g[3].push(['layers','Birimi eksik ürünler','koli',()=>window.npUnitsOpen(),()=>prodsE().length]); }catch(e){} return r; }; }
-  i18nAdd({"Alış birimi":"Einkaufseinheit","Satış birimi":"Verkaufseinheit","Fiyat birimi *":"Preiseinheit *","Fiyat birimi":"Preiseinheit","Birimi eksik ürünler":"Artikel ohne Einheit","Karton":"Karton","Adet":"Stück","Kg":"Kg","1 karton = ? adet":"1 Karton = ? Stück","1 adet = ? kg":"1 Stück = ? kg","1 karton = ? kg":"1 Karton = ? kg","Kabul":"Übernehmen","Emin olunanların hepsini kabul et":"Alle sicheren übernehmen","Sadece eksikler":"Nur fehlende","Bütün aktif ürünler":"Alle aktiven Artikel","Çevirme":"Umrechnung","Neden":"Grund","Şu an":"Aktuell"});
+  i18nAdd({"Alış birimi":"Einkaufseinheit","Satış birimi":"Verkaufseinheit","Fiyat birimi *":"Preiseinheit *","Fiyat birimi":"Preiseinheit","Birimi eksik ürünler":"Artikel ohne Einheit","Karton":"Karton","Adet":"Stück","Kg":"Kg","1 karton = ? adet":"1 Karton = ? Stück","1 adet = ? kg":"1 Stück = ? kg","1 karton = ? kg":"1 Karton = ? kg","Kabul":"Übernehmen","Emin olunanların hepsini kabul et":"Alle sicheren übernehmen","Sadece eksikler":"Nur fehlende","Bütün aktif ürünler":"Alle aktiven Artikel","Çevirme":"Umrechnung","Neden":"Grund","Şu an":"Aktuell","Kilitli":"Gesperrt","Açık":"Offen","Tanımlanmadı":"Nicht festgelegt","İki kutuyu da seçin":"Beide Felder wählen","Önce iki kutuyu da seçin.":"Bitte zuerst beide Felder wählen.","Çevirme sayısını yazın.":"Bitte Umrechnungszahl eingeben.","için":"je","Birim kutusunda kilitli":"Im Einheiten-Feld gesperrt","Bu ürünün birimi kilitli – sadece admin değiştirebilir.":"Einheit gesperrt – nur Admin kann ändern."});
 })();
 </script>
 <script type="text/x-np">
