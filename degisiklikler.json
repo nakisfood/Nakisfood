@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-14 23:00",
+  "tr": "Ürün Özel Listeleme sadeleşti: fiyat ve kâr marjı aralıkları, alış/satış birimi ve koli içi süzgeçleri kaldırıldı. Kalan: arama, durum, grup, eksik bilgi, sütun seçimi; sıralama başlığa tıklayarak.",
+  "de": "Artikel-Sonderliste vereinfacht: Preis-/Margenbereiche, Einheiten und Karton-Inhalt entfernt. Bleibt: Suche, Status, Gruppe, fehlende Angaben, Spaltenwahl; Sortierung per Spaltenkopf."
+ },
+ {
   "id": "2026-12-14 22:30",
   "tr": "«Satış fiyatı güncellenmesi gereken ürünler»: alış değişince sorulan soruda «Hayır, kalsın» denen ürün artık bu listede çıkmaz. Listede her satırda «✋ Kalsın» butonu var – basınca ürün listeden çıkar. Maliyet yeniden değişirse ürün tekrar gelir.",
   "de": "«Artikel mit fälliger VK-Anpassung»: Bei «Nein, so lassen» erscheint der Artikel nicht mehr in der Liste. Neuer Knopf «✋ Kalsın» pro Zeile. Ändert sich der EK erneut, erscheint er wieder."
