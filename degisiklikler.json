@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-14 18:00",
+  "tr": "Ürün birimleri otomatik dolduruldu (bir kez, admin girişinde): fiyat birimi Adet ve koli içi dolu → Karton / Adet; kg ürünlerde alış Kg / Kg, satış koli içi varsa Karton / Kg, yoksa Kg / Kg. Koli içi yok, koli içi 1 veya fiyat birimi karton olan ürünler boş bırakıldı ve «Birimi eksik ürünler» listesinde nedeniyle gösteriliyor. Koli içi sayılarına dokunulmadı.",
+  "de": "Artikeleinheiten automatisch ausgefüllt (einmalig beim Admin-Login): Preiseinheit Stück mit Karton-Inhalt → Karton / Stück; kg-Artikel: Einkauf Kg / Kg, Verkauf Karton / Kg (falls Karton-Inhalt), sonst Kg / Kg. Artikel ohne Karton-Inhalt, mit Inhalt 1 oder Preiseinheit Karton bleiben leer und erscheinen mit Grund in «Artikel ohne Einheit»."
+ },
+ {
   "id": "2026-12-14 17:30",
   "tr": "Şube Son Satış Kâr Marjı: «Özel kullanıcılar ne görsün?» ayarı artık kendi yerinde saklanıyor, teklif ayarları kaydedilince geri «Sadece brüt»e dönmüyor. Kayıtlı analizlerde de brüt / net arasında geçiş yapılabiliyor (izin varsa). Rapordaki gereksiz «(Vakıf)» yazısı kaldırıldı.",
   "de": "Filiale Gewinnmarge: Einstellung «Was sehen spezielle Benutzer?» wird separat gespeichert und springt nicht mehr auf «nur brutto» zurück. Auch gespeicherte Analysen können zwischen brutto/netto umgeschaltet werden (falls erlaubt). Überflüssiges «(Vakıf)» im Bericht entfernt."

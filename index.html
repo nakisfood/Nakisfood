@@ -168,7 +168,7 @@
   window.print = function(){};
 
   /* ---------------- 3) GEMEINSAME DATEN ---------------- */
-  const SH = /^nakis_(sube_mod_v1|urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|cariler_v1|liste_sablon_v1|cari_tanim_v1|cari_log_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_grafik_0812|mig_delta_0812|mig_delta2_0812|mig_delta3_0812|mig_delta4_0812|mig_gir_0812|mig_unlu_0812|mig_b07_0912|mig_b03_0912|mig_b06_0912|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
+  const SH = /^nakis_(mig_birim_1412|sube_mod_v1|urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|cariler_v1|liste_sablon_v1|cari_tanim_v1|cari_log_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_grafik_0812|mig_delta_0812|mig_delta2_0812|mig_delta3_0812|mig_delta4_0812|mig_gir_0812|mig_unlu_0812|mig_b07_0912|mig_b03_0912|mig_b06_0912|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
   const isSh = k => SH.test(String(k)); window.npIsSh = isSh;
   const RAW_SET = Storage.prototype.setItem, RAW_REM = Storage.prototype.removeItem, RAW_GET = Storage.prototype.getItem;
   const LS = (()=>{ try{ const s = window.localStorage; RAW_SET.call(s,'np_t','1'); RAW_REM.call(s,'np_t'); return s; }catch(e){ return null; } })();
@@ -14892,10 +14892,35 @@ i18nAdd({"Adı:": "Name:", "eski afiş özel kullanıcılardan silindi": "alte P
     .npUB .npub-cv{font-size:13px;color:#0C447C;font-weight:700}.npUB .npub-cv input{width:64px!important;border:2px solid #0f766e!important;border-radius:8px;padding:2px 6px!important;font-weight:800;text-align:right;margin:0 4px}.npUB .npub-cv input.bad{border-color:#c62828!important;background:#fff5f5}
     @media (max-width:700px){.npUB{width:100%}}`; document.head.appendChild(st); }
   /* eşleştirme: öneri */
+  /* 14.12. (Sedat): bütün ürünlere birim – tek seferlik (admin açınca). Koli içi sayısına dokunulmaz.
+     Fiyat birimi Adet + koli içi > 1 → Alış Karton/Adet · Satış Karton/Adet
+     Fiyat birimi Kg → Alış Kg/Kg · Satış: koli içi > 1 ise Karton/Kg (1 karton = ? kg), yoksa Kg/Kg
+     Diğerleri (koli içi yok / 1, fiyat birimi karton ya da boş) boş kalır ve listelenir. */
+  const autoU = p => { if(!p || (typeof isHiz==='function' && isHiz(p))) return null; const b = String(p.birim||'').toLowerCase(), k = num(p.koli);
+    if(b==='kg') return k > 1 ? {ab1:'kg', ab2:'kg', sb1:'koli', sb2:'kg'} : {ab1:'kg', ab2:'kg', sb1:'kg', sb2:'kg'};
+    if(b==='adet' && k > 1) return {ab1:'koli', ab2:'adet', sb1:'koli', sb2:'adet'};
+    return null; };
+  window.npUnitWhy = p => { const b = String(p.birim||'').toLowerCase(), k = num(p.koli);
+    if(b==='koli') return tr('Fiyat birimi karton – sizin kararınız');
+    if(!b) return tr('Fiyat birimi boş');
+    if(k==null || k<=0) return tr('Koli içi yok');
+    if(k===1) return tr('Koli içi 1 – kontrol edin');
+    return ''; };
+  const MIGK = 'nakis_mig_birim_1412';
+  function unitMig(){ try{ if(typeof me==='undefined' || !me || !isAdm() || !Array.isArray(products) || !products.length) return; if(localStorage.getItem(MIGK)) return;
+      let nA = 0, nK = 0, nKK = 0;
+      products.forEach(p=>{ if(p.ab1 || p.ab2 || p.sb1 || p.sb2) return; const u = autoU(p); if(!u) return; Object.assign(p, u); if(u.ab1==='koli') nA++; else if(u.sb1==='koli') nKK++; else nK++; });
+      if(nA + nK + nKK) persist();
+      localStorage.setItem(MIGK, JSON.stringify({at:new Date().toISOString(), nA, nK, nKK}));
+      const rest = products.filter(p=>!p.pasif && window.npUnitEksik(p)).length;
+      setTimeout(()=>{ if(confirm(tr('Ürün birimleri otomatik dolduruldu') + ':\n\n• ' + nA + ' ' + tr('ürün: Karton / Adet') + '\n• ' + nKK + ' ' + tr('kg ürün: alış Kg / Kg, satış Karton / Kg') + '\n• ' + nK + ' ' + tr('kg ürün: Kg / Kg') + '\n\n⚠ ' + rest + ' ' + tr('aktif ürün boş bırakıldı (koli içi yok, koli içi 1 ya da fiyat birimi karton).') + '\n\n' + tr('Listeyi şimdi açayım mı?'))) window.npUnitsOpen(); }, 400);
+    }catch(e){ console.error('mig birim', e); } }
+  setInterval(()=>{ try{ if(!document.body.classList.contains('locked')) unitMig(); }catch(_){} }, 5000);
   function guess(p){ const n = String(p.ad||''), b = String(p.birim||'').toLowerCase(), k = num(p.koli), w = num(p.pkKg), g = String(p.grup||'').toLowerCase(), m = /(\d{1,3})\s*[x×]\s*\d/i.exec(n);
-    if(b==='kg') return {a:['kg','kg'], s:['kg','kg'], why:tr('Fiyat birimi kg'), ok:true};
-    if(m && +m[1] > 1) return {a:['koli','adet'], s:['koli','adet'], c:+m[1], why:tr('Adında') + ' «' + m[0].trim() + '» ' + tr('var') + ' → 1 ' + tr('karton') + ' = ' + m[1] + ' ' + tr('adet'), ok:!k || k===+m[1]};
-    if(k > 1 && (b==='adet' || b==='koli')) return {a:['koli','adet'], s:['koli','adet'], why:tr('Koli içi') + ' ' + k + ' ' + tr('adet'), ok:true};
+    if(b==='kg') return k > 1 ? {a:['kg','kg'], s:['koli','kg'], c:k, why:tr('Fiyat birimi kg') + ' · 1 ' + tr('karton') + ' = ' + k + ' kg', ok:true} : {a:['kg','kg'], s:['kg','kg'], why:tr('Fiyat birimi kg'), ok:true};
+    if(b==='koli') return {a:['koli','koli'], s:['koli','koli'], why:tr('Fiyat karton başına → Karton / Karton önerilir'), ok:false};
+    if(m && +m[1] > 1) return {a:['koli','adet'], s:['koli','adet'], c:+m[1], why:tr('Adında') + ' «' + m[0].trim() + '» ' + tr('var') + ' → 1 ' + tr('karton') + ' = ' + m[1] + ' ' + tr('adet'), ok:k===+m[1] && b==='adet'};
+    if(k > 1 && b==='adet') return {a:['koli','adet'], s:['koli','adet'], why:tr('Koli içi') + ' ' + k + ' ' + tr('adet'), ok:true};
     if(w > 0 && /kuzu|lamm|\bet\b|fleisch|tavuk|h(ä|ae)hn|ganz|kasap/.test(g + ' ' + n.toLowerCase())) return {a:['adet','kg'], s:['adet','kg'], c:w, why:tr('Birim ağırlığı') + ' ' + w + ' kg → 1 ' + tr('adet') + ' = ' + w + ' kg', ok:false};
     if(b==='koli') return {a:['koli','koli'], s:['koli','koli'], why:tr('Fiyat birimi karton'), ok:false};
     return {a:['koli','adet'], s:['koli','adet'], why:tr('Tahmin – kontrol edin'), ok:false}; }
@@ -14909,7 +14934,7 @@ i18nAdd({"Adı:": "Name:", "eski afiş özel kullanıcılardan silindi": "alte P
         <td style="font-size:12px;white-space:nowrap">${esc(tr('Fiyat birimi'))}: <b>${esc(p.birim||'–')}</b><br>${esc(tr('Koli içi'))}: <b>${num(p.koli)!=null ? fmtIn(num(p.koli)) : '–'}</b>${num(p.pkKg)!=null ? ' · ' + fmtIn(num(p.pkKg)) + ' kg' : ''}</td>
         <td style="white-space:nowrap">${sel(p.id,'ab1',d.ab1)} / ${sel(p.id,'ab2',d.ab2)}</td><td style="white-space:nowrap">${sel(p.id,'sb1',d.sb1)} / ${sel(p.id,'sb2',d.sb2)}</td>
         <td style="white-space:nowrap">${nc ? `<span style="font-size:11.5px" class="na">${esc(convLab(d.ab1, d.ab2)!==tr('Koli İçi Adet') ? convLab(d.ab1, d.ab2) : convLab(d.sb1, d.sb2))}</span><br><input data-ue="${p.id}" data-uf="c" value="${esc(d.c)}" inputmode="decimal" style="width:70px;text-align:right">` : '<span class="na">–</span>'}</td>
-        <td style="font-size:12px">${g.ok ? '✔ ' : '❓ '}${esc(g.why)}</td>
+        <td style="font-size:12px">${e && window.npUnitWhy(p) ? `<b style="color:#c62828">⚠ ${esc(window.npUnitWhy(p))}</b><br>` : ''}${g.ok ? '✔ ' : '❓ '}${esc(g.why)}</td>
         <td style="white-space:nowrap">${e ? `<button type="button" class="primary" data-ueok="${p.id}">✔ ${esc(tr('Kabul'))}</button>` : `<span style="color:#1a7f3c;font-weight:700">🔒 ${esc(window.npUnitLab(p.ab1,p.ab2))}</span>${isAdm() ? ` <button type="button" data-ueok="${p.id}" title="${esc(tr('Değişikliği kaydet (admin)'))}">💾</button>` : ''}`}</td></tr>`; };
     return `<div class="tbar" style="gap:10px;flex-wrap:wrap;margin-bottom:10px"><b style="font-size:16px">📐 ${esc(tr('Birimi eksik ürünler'))} (${prodsE().length})</b><span class="grow"></span>
         <input data-ueq value="${esc(UE.q)}" placeholder="🔎 ${esc(tr('Ürün, stok kodu, grup…'))}" style="width:220px"><select data-ueonly><option value="eksik" ${UE.only==='eksik'?'selected':''}>${esc(tr('Sadece eksikler'))}</option><option value="hepsi" ${UE.only==='hepsi'?'selected':''}>${esc(tr('Bütün aktif ürünler'))}</option></select>
@@ -14929,7 +14954,7 @@ i18nAdd({"Adı:": "Name:", "eski afiş özel kullanıcılardan silindi": "alte P
       change(e){ const t = e.target; if(t.dataset.ue){ const d = UE.d[t.dataset.ue] || (UE.d[t.dataset.ue] = {}); d[t.dataset.uf] = t.value; if(t.tagName==='SELECT') TOOL.render(); return; } if(t.dataset.ueonly!=null){ UE.only = t.value; TOOL.render(); } },
       input(e){ const t = e.target; if(t.dataset.ue && t.dataset.uf==='c'){ (UE.d[t.dataset.ue] || (UE.d[t.dataset.ue] = {})).c = t.value; return; } if(t.dataset.ueq!=null){ UE.q = t.value; const pos = t.selectionStart; TOOL.render(); const i = $('toolBody').querySelector('[data-ueq]'); if(i){ i.focus(); i.setSelectionRange(pos,pos); } } } }); };
   { const _hs = homeSections; homeSections = function(){ const r = _hs.apply(this, arguments); try{ const g = r.find(x=>x[0]==='prd'); if(g && !g[3].some(t=>t[1]==='Birimi eksik ürünler')) g[3].push(['layers','Birimi eksik ürünler','koli',()=>window.npUnitsOpen(),()=>prodsE().length]); }catch(e){} return r; }; }
-  i18nAdd({"Alış birimi":"Einkaufseinheit","Satış birimi":"Verkaufseinheit","Fiyat birimi *":"Preiseinheit *","Fiyat birimi":"Preiseinheit","Birimi eksik ürünler":"Artikel ohne Einheit","Karton":"Karton","Adet":"Stück","Kg":"Kg","1 karton = ? adet":"1 Karton = ? Stück","1 adet = ? kg":"1 Stück = ? kg","1 karton = ? kg":"1 Karton = ? kg","Kabul":"Übernehmen","Emin olunanların hepsini kabul et":"Alle sicheren übernehmen","Sadece eksikler":"Nur fehlende","Bütün aktif ürünler":"Alle aktiven Artikel","Çevirme":"Umrechnung","Neden":"Grund","Şu an":"Aktuell","Kilitli":"Gesperrt","Açık":"Offen","Tanımlanmadı":"Nicht festgelegt","İki kutuyu da seçin":"Beide Felder wählen","Önce iki kutuyu da seçin.":"Bitte zuerst beide Felder wählen.","Çevirme sayısını yazın.":"Bitte Umrechnungszahl eingeben.","için":"je","Birim kutusunda kilitli":"Im Einheiten-Feld gesperrt","Bu ürünün birimi kilitli – sadece admin değiştirebilir.":"Einheit gesperrt – nur Admin kann ändern."});
+  i18nAdd({"Alış birimi":"Einkaufseinheit","Satış birimi":"Verkaufseinheit","Fiyat birimi *":"Preiseinheit *","Fiyat birimi":"Preiseinheit","Birimi eksik ürünler":"Artikel ohne Einheit","Karton":"Karton","Adet":"Stück","Kg":"Kg","1 karton = ? adet":"1 Karton = ? Stück","1 adet = ? kg":"1 Stück = ? kg","1 karton = ? kg":"1 Karton = ? kg","Kabul":"Übernehmen","Emin olunanların hepsini kabul et":"Alle sicheren übernehmen","Sadece eksikler":"Nur fehlende","Bütün aktif ürünler":"Alle aktiven Artikel","Çevirme":"Umrechnung","Neden":"Grund","Şu an":"Aktuell","Fiyat birimi karton – sizin kararınız":"Preiseinheit Karton – Ihre Entscheidung","Fiyat birimi boş":"Preiseinheit leer","Koli içi yok":"Kein Karton-Inhalt","Koli içi 1 – kontrol edin":"Karton-Inhalt 1 – bitte prüfen","Ürün birimleri otomatik dolduruldu":"Artikeleinheiten automatisch ausgefüllt","Listeyi şimdi açayım mı?":"Liste jetzt öffnen?","Kilitli":"Gesperrt","Açık":"Offen","Tanımlanmadı":"Nicht festgelegt","İki kutuyu da seçin":"Beide Felder wählen","Önce iki kutuyu da seçin.":"Bitte zuerst beide Felder wählen.","Çevirme sayısını yazın.":"Bitte Umrechnungszahl eingeben.","için":"je","Birim kutusunda kilitli":"Im Einheiten-Feld gesperrt","Bu ürünün birimi kilitli – sadece admin değiştirebilir.":"Einheit gesperrt – nur Admin kann ändern."});
 })();
 </script>
 <script type="text/x-np">
