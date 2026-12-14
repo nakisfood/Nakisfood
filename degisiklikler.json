@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-15 00:30",
+  "tr": "Müşteriler → yeni «Bayi Fiyat Teklifi»: bayi seç, ürünlere tek tek ya da toplu (Vakıf − % / Maliyetli alış + %) fiyat ver; istersen gruplara göre göster ve grup kuralı uygula. Taban marj boşsa sadece zarar kırmızı; zarar edenlerde «maliyete / tabana çek». Özet: ortalama ve en düşük kâr, zarar sayısı. Kaydet, durum (Taslak / Gönderildi / Kabul edildi), başka bayiye kopyala, PDF / Excel (sadece müşteri sütunları). «Kabul edildi» olan fiyatlar Müşteriye Teklif'te o müşteri için «Bayi özel fiyatı» olarak gelir. Ayrıca: DELTA aktarımında Geri al / Yeniden son hale getir (kilitli), eşleşmeyen satırı silme; Mevcut üründen kopyala artık bütün alanları getirir.",
+  "de": "Kunden → neu «Händler-Preisangebot»: Preise pro Artikel oder gesammelt (Vakıf − % / EK + %), optional nach Gruppen, Mindestmarge, Zusammenfassung, Speichern, Status, Kopieren, PDF/Excel. Angenommene Preise erscheinen im Kundenangebot als «Händler-Sonderpreis»."
+ },
+ {
   "id": "2026-12-14 23:30",
   "tr": "Ürün birimleri artık DELTA Excel'deki gibi 3 alan: ALIŞ · MÜŞTERİ SİPARİŞ · SATIŞ (KARTON/ADET, KARTON, ADET, KG). Ürün kartında yeni kilitli Intrastat kutusu (Warennummer, Land, Bundesland, Not). Raporlar → «DELTA Excel aktarımı»: önizleme (eski → yeni) ve Uygula / Geri al; eşleşmeyen Excel ürünleri için Eşleştir veya Yeni ürün aç; programda olup Excel'de olmayan ürünler listesi (seçip silme); Excel'de iki kez olan ürün numaraları için seçim. Excel'de boş hücre hiçbir değeri silmez.",
   "de": "Artikeleinheiten jetzt wie in der DELTA-Excel: 3 Felder Einkauf · Kundenbestellung · Verkauf. Neues gesperrtes Intrastat-Feld. Berichte → «DELTA-Excel-Import»: Vorschau, Übernehmen / Rückgängig, Zuordnen oder neu anlegen, überzählige Artikel im Programm (löschbar), doppelte Nummern."
