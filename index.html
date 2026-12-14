@@ -15201,7 +15201,7 @@ i18nAdd({"Adı:": "Name:", "eski afiş özel kullanıcılardan silindi": "alte P
           <div class="na" style="font-size:10.5px">${esc(tr('baz'))} ${L.b!=null?esc(fmtE(L.b)):'–'}</div></td>
         <td class="num" style="white-space:nowrap"><input data-bp="${esc(p.id)}" value="${L.pr!=null?esc(String(L.pr).replace('.',',')):''}" placeholder="—" inputmode="decimal" style="width:76px;text-align:right;font-weight:800;border:2px solid ${L.bad?'#c62828':L.pr!=null?'#185FA5':'#cbd5e1'};border-radius:6px;padding:3px 6px">
           ${L.bad && L.c!=null ? `<div><button type="button" data-bfloor="${esc(p.id)}" style="color:#137333;font-size:11px;margin-top:2px">↑ ${esc(tr(num(BF.taban)>0?'tabana çek':'maliyete çek'))} (${esc(fmtE(floorP(p)))})</button></div>` : ''}</td>
-        ${CO()?`<td class="num" style="${IH};${col(L.kp, L.bad)}">${esc(P(L.kp))}</td>`:''}</tr>`; }
+        ${CO()?`<td class="num" data-bkp="${esc(p.id)}" style="${IH};${col(L.kp, L.bad)}">${esc(P(L.kp))}</td>`:''}</tr>`; }
     function editBody(){ const G = groupsOf(), keys = Object.keys(G).sort((a,b)=>a.localeCompare(b,'tr')), S = stats(prods()), cs = typeof ofCustSources==='function' ? ofCustSources().filter(x=>x.grp==='Müşteriler') : [], q = BF.q.trim();
       const nC = CO() ? 5 : 3;
       const rows = keys.map(g=>{ const ps = G[g], s = stats(ps), r = BF.rules[g] || {p:''}, op = BF.open.has(g) || !!q;
@@ -15298,7 +15298,17 @@ i18nAdd({"Adı:": "Name:", "eski afiş özel kullanıcılardan silindi": "alte P
           if(d.brp){ (BF.rules[d.brp] = BF.rules[d.brp] || {p:''}).p = t.value.trim(); BF.dirty = true; return; }
           if(d.bind){ const v = num(t.value), p = products.find(q=>q.id===d.bind), b = p ? baseOf(p) : null; if(v==null){ if(BF.prices[d.bind]) delete BF.prices[d.bind].ind; } else if(b!=null) BF.prices[d.bind] = {p:r2(b*(1-v/100)), man:true, ind:t.value.trim()}; BF.dirty = true; setTimeout(()=>TOOL.render(), 0); return; }
           if(d.bp){ const v = num(t.value); if(v==null) delete BF.prices[d.bp]; else BF.prices[d.bp] = {p:r2(v), man:true}; BF.dirty = true; setTimeout(()=>TOOL.render(), 0); return; } },
-        input(e){ const t = e.target; if(t.dataset.bq!=null){ BF.q = t.value; const pos = t.selectionStart; TOOL.render(); const i = $('toolBody').querySelector('[data-bq]'); if(i){ i.focus(); i.setSelectionRange(pos,pos); } } } }); };
+        input(e){ const t = e.target;
+          /* 14.12.: yazarken anında – % yazınca bayi fiyatı, fiyat yazınca % ve kâr hemen değişir (tablo yeniden çizilmez, imleç kaçmaz) */
+          if(t.dataset.bind || t.dataset.bp){ const id = t.dataset.bind || t.dataset.bp, p = products.find(q=>q.id===id); if(!p) return; const v = num(t.value), b = baseOf(p);
+            if(t.dataset.bind){ if(v!=null && b!=null) BF.prices[id] = {p:r2(b*(1-v/100)), man:true, ind:t.value.trim()}; }
+            else { if(v==null) delete BF.prices[id]; else BF.prices[id] = {p:r2(v), man:true}; }
+            BF.dirty = true; const tr0 = t.closest('tr'), L = line(p);
+            if(t.dataset.bind){ const pi = tr0.querySelector('[data-bp]'); if(pi){ pi.value = L.pr!=null ? String(L.pr).replace('.',',') : ''; pi.style.borderColor = L.bad ? '#c62828' : '#185FA5'; } }
+            else { const ii = tr0.querySelector('[data-bind]'); if(ii){ ii.value = ''; ii.placeholder = L.ind!=null ? L.ind.toLocaleString('de-DE',{maximumFractionDigits:1}) : '%'; } t.style.borderColor = L.bad ? '#c62828' : '#185FA5'; }
+            const kc = tr0.querySelector('[data-bkp]'); if(kc){ kc.textContent = P(L.kp); kc.style.color = L.kp==null ? '' : (L.bad || L.kp < 0) ? '#c62828' : '#137333'; kc.style.fontWeight = '800'; }
+            tr0.style.background = L.bad ? '#fdecec' : ''; return; }
+          if(t.dataset.bq!=null){ BF.q = t.value; const pos = t.selectionStart; TOOL.render(); const i = $('toolBody').querySelector('[data-bq]'); if(i){ i.focus(); i.setSelectionRange(pos,pos); } } } }); };
     { const _hs = homeSections; homeSections = function(){ const r = _hs.apply(this, arguments); try{ const g = r.find(x=>x[0]==='mus'); if(g && !g[3].some(t=>t[1]==='Bayi Fiyat Teklifi')){ const i = g[3].findIndex(t=>t[1]==='Müşteriye Teklif'); g[3].splice(i>=0 ? i+1 : g[3].length, 0, ['offer','Bayi Fiyat Teklifi','teklif',()=>window.npBayiOpen(),()=>bGet().filter(o=>durOf(o)==='devam').length]); } }catch(e){} return r; }; }
     i18nAdd({"Bayi Fiyat Teklifi":"Händler-Preisangebot","Bayi":"Händler","Baz fiyat":"Basispreis","Kayıtlılar":"Gespeicherte","Kayıtlı bayi teklifleri":"Gespeicherte Händlerangebote","Yeni bayi teklifi":"Neues Händlerangebot","Bayi Fiyat Listesi":"Händler-Preisliste","Taban marj":"Mindestmarge","Hepsini aç":"Alle öffnen","Hepsini kapat":"Alle schließen","Bayi fiyatı":"Händlerpreis","Kârım €":"Mein Gewinn €","Kâr %":"Gewinn %","Tamamla":"Abschließen","Tamamlandı":"Abgeschlossen","Müşteri nüshası":"Kundenexemplar","İç nüsha (muhasebe / benim için)":"Internes Exemplar (Buchhaltung)","Eski fiyat":"Bisheriger Preis","teklif fiyatı":"Angebotspreis","Bayi özel fiyatı":"Händler-Sonderpreis","maliyete çek":"auf EK anheben","tabana çek":"auf Mindestmarge anheben","Çalışmaya dön":"Zurück zur Bearbeitung","İndirim % (ürüne özel)":"Rabatt % (pro Artikel)"});
   })();
