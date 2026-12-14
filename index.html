@@ -15092,7 +15092,7 @@ i18nAdd({"Adı:": "Name:", "eski afiş özel kullanıcılardan silindi": "alte P
     const UOPT = [['koli_adet','KARTON / ADET'],['koli_kg','KARTON / KG'],['adet_kg','ADET / KG'],['kg_kg','KG / KG'],['koli_koli','KARTON / KARTON'],['adet_adet','ADET / ADET'],['bos', tr('Eksik')]];
     const uKeyOf = (a, b) => a && b ? a + '_' + b : 'bos';
     /* sütunlar */
-    const COLS = () => [['img', tr('Resim')], ['barkod', tr('Barkod')], ['stok', tr('Stok kodu')], ['grup', tr('Grup')], ['koli', tr('Koli içi')], ['ab', tr('Alış birimi')], ['sb', tr('Satış birimi')], ['kdv', 'KDV'],
+    const COLS = () => [['img', tr('Resim')], ['barkod', tr('Barkod')], ['stok', tr('Stok kodu')], ['grup', tr('Grup')], ['koli', tr('Koli içi')], ['kdv', 'KDV'],
       ['maliyet', tr('Maliyetli alış')], ['basMal', tr('Başlangıç alış')]].concat(LV().map(L=>['f'+L, lvName(L)]), [['son', tr('Son satış (KDV dahil)')]], LV().map(L=>['mm'+L, tr('Nakis marjı') + ' ' + lvName(L)]), LV().map(L=>['cm'+L, tr('Müşt. marjı') + ' ' + lvName(L)]), [['durum', tr('Durum')]]);
     const cellV = (p, k) => { const f = NUMF().find(x=>x[0]===k); if(f) return f[2](p); if(k==='ab') return window.npUnitLab ? window.npUnitLab(p.ab1, p.ab2) : ''; if(k==='sb') return window.npUnitLab ? window.npUnitLab(p.sb1, p.sb2) : '';
       if(k==='kdv') return p.kdv ? '%' + p.kdv : ''; if(k==='durum') return p.pasif ? tr('Pasif') : tr('Aktif'); return p[k] ?? ''; };
