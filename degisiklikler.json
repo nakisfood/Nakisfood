@@ -6,8 +6,8 @@
  },
  {
   "id": "2026-12-14 20:00",
-  "tr": "Müşteriye teklif, 3. adım: «Teklif fiyatı nereden başlasın?» – Fiyat alternatifi (örn. Vakıf), Maliyetli alış + % ya da Başlangıç alış + % (admin) ve varsayılan %. Bütün ürünler buradan başlar; ürünleri hazırlarken her satırda % yazarak ya da fiyata tıklayarak değiştirilebilir.",
-  "de": "Kundenangebot, Schritt 3: «Angebotspreis startet ab» – Preisalternative, EK inkl. Kosten + % oder Start-EK + % (Admin) mit Standard-%. Pro Artikel weiterhin änderbar."
+  "tr": "Müşteriye teklif, 3. adım: «Maliyetli alış + %» ve «Başlangıç alış + %» anahtarlarının yanına % kutusu geldi. Bütün ürünler bu yüzdeyle başlar (ikisi açıksa başlangıç önce); ürünleri hazırlarken her satırda % yazarak ya da fiyata tıklayarak değiştirilebilir.",
+  "de": "Kundenangebot, Schritt 3: neben den Schaltern «EK inkl. Kosten + %» und «Start-EK + %» ein %-Feld als Startwert für alle Artikel; pro Artikel änderbar."
  },
  {
   "id": "2026-12-14 19:30",
