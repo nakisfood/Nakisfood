@@ -4216,7 +4216,7 @@ window.npKarSecs = () => [
   ['fiy','Fiyat kontrolü','#BA7517','target',[['guncel'],['fseviye'],['@same'],['@fg']]],
   ['alis','Alış değişimleri','#185FA5','history',[['degisim']]],
   ['sat','Satış kârı','#3B6D11','invoice',[['fatura'],['musteri'],['urunsat'],['donem'],['usatilmayan']]],
-  ['urn','Eksik ürünler','#C2410C','check',[['@eks_fiyat'],['@eks_barkod'],['@eks_grup'],['@eks_img'],['@eks_hedef'],['@eks_basmal'],['eksik']]],
+  ['urn','Eksik ürünler','#C2410C','check',[['@eks_fiyat'],['@eks_barkod'],['@eks_grup'],['@eks_img'],['@eks_hedef'],['@eks_basmal'],['@eks_birim'],['eksik']]],
   ['iade','İade ve şube','#993556','users',[['@iade'],['@sube']]],
   ['brma','Ürün birimleri – alışa göre','#0f766e','layers',[['@bra']].concat((window.npBirimKeys ? window.npBirimKeys('a') : ['eks']).map(k=>['@bra_'+k]))],
   ['brmm','Ürün birimleri – müşteri siparişine göre','#854F0B','layers',[['@brm']].concat((window.npBirimKeys ? window.npBirimKeys('m') : ['eks']).map(k=>['@brm_'+k]))],
@@ -13003,13 +13003,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     '@bra_eks':['Alış birimi eksik','Tıklayın, tamamlayın'], '@brm_eks':['Müşteri sipariş birimi eksik','Tıklayın, tamamlayın'], '@brs_eks':['Satış birimi eksik','Tıklayın, tamamlayın'],
     '@delta':['Önizleme ve uygula','Eşleşen ürünlerde Excel\'den değişecek alanlar'], '@delta_nm':['Eşleşmeyen ürünler','Eşleştir ya da yeni ürün aç'], '@delta_du':['Excel\'de iki kez olanlar','Hangisi doğru, seçin'], '@delta_px':['Programda olup Excel\'de olmayan','Fazla ürünler – gerekirse silin']});
   [['ka','KARTON/ADET'],['k','KARTON'],['a','ADET'],['kg','KG']].forEach(([c,l])=>{ SPECIAL['@bra_'+c] = [l, 'Alış birimi']; SPECIAL['@brm_'+c] = [l, 'Müşteri sipariş birimi']; SPECIAL['@brs_'+c] = [l, 'Satış birimi']; });
+  SPECIAL['@eks_birim'] = ['Birimi eksik ürünler', 'Alış / Müşteri sipariş / Satış birimi boş olanlar'];
   Object.entries(EKS).forEach(([k,x])=>{ SPECIAL[k] = [x[1], 'Aktif ve pasif ürünler · tıklayın, düzeltin']; }); SPECIAL['eksik'] = ['Hepsi – tüm eksik ürünler', 'Eksikler üstte; «Göster: Hepsi» ile bütün ürünler'];
   const kT = v => SPECIAL[v] || NKT[v] || KAR_INFO[v] || [v, ''];
-  const kCan = v => /^@delta/.test(v) ? adm() : /^@br[ams]/.test(v) ? (can('koli') || can('rapor') || can('dash') || adm()) : v.startsWith('@eks_') ? can('kv_eksik') : v==='@disc' ? (can('dash') || can('rapor')) : v==='@fg' ? can('degisiklik') : v==='@hedef' ? can('kv_top') : v==='@same' ? can('kv_fseviye') : v.startsWith('@') ? can('kullanici') : can('kv_'+(KAR_ALIAS[v]||v));
+  const kCan = v => v==='@eks_birim' ? (can('koli') || adm()) : /^@delta/.test(v) ? adm() : /^@br[ams]/.test(v) ? (can('koli') || can('rapor') || can('dash') || adm()) : v.startsWith('@eks_') ? can('kv_eksik') : v==='@disc' ? (can('dash') || can('rapor')) : v==='@fg' ? can('degisiklik') : v==='@hedef' ? can('kv_top') : v==='@same' ? can('kv_fseviye') : v.startsWith('@') ? can('kullanici') : can('kv_'+(KAR_ALIAS[v]||v));
   const bosCnt = () => { try{ const Ls = NPLV(), act = products.filter(p=>!p.pasif); const used = Ls.filter(L=>act.filter(p=>num(p.fiyat?.[L-1])!=null).length >= Math.max(1, act.length*0.5));
     return act.filter(p=>Ls.some(L=>num(p.fiyat?.[L-1])!=null) && used.some(L=>num(p.fiyat?.[L-1])==null)).length; }catch(e){ return null; } };
   const kNum = v => { try{
     if(v==='@iade'){ const L = window.npIadeList ? window.npIadeList() : []; const o = L.filter(f=>f.durum==='gonderildi' || f.durum==='islemde').length; return [o, o ? 'açık' : 'form', o ? 'warn' : '']; }
+    if(v==='@eks_birim' && window.npUnitEksCnt){ const n = window.npUnitEksCnt(); return n==null ? null : [n, '', n ? 'warn' : '']; }
     if(/^@delta/.test(String(v)) && window.npDeltaCnt){ const k = String(v).slice(7) || 'on', n = window.npDeltaCnt(k); return n==null ? null : [n, k==='on' ? 'değişecek' : 'ürün', n ? (k==='on' ? '' : 'warn') : '']; }
     if(/^@br[ams]/.test(String(v)) && window.npBirimCnt){ const m = /^@br([ams])(?:_(.+))?$/.exec(v), k = m && m[2]; const n = window.npBirimCnt(m[1], k); return n==null ? null : [n, k ? 'ürün' : 'aktif', k==='eks' && n ? 'warn' : '']; }
     if(v==='@sube') return [(typeof faturalar!=='undefined' ? faturalar : []).filter(f=>f && f.cmpAn && f.cmpAn.sube && f.cmpAn.snap).length, '', ''];
@@ -13023,7 +13025,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if(v==='zarar' || v==='guncel' || v==='eksik'){ const n = karCnt(v); return n ? [n[0], '', n[0] ? (v==='zarar' ? 'bad' : 'warn') : ''] : null; }
     return null; }catch(e){ return null; } };
   const SEC = () => (window.npKarSecs ? window.npKarSecs() : []).map(([id,t,col,ic,items])=>({id, t, col, ic, items:items.map(x=>x[0]).filter(kCan)})).filter(x=>x.items.length);
-  window.npKarGo = v => { if(/^@delta/.test(String(v)) && window.npDeltaOpen) return window.npDeltaOpen({'@delta':'on','@delta_nm':'nm','@delta_du':'du','@delta_px':'px'}[v]); if(/^@br[ams]/.test(String(v)) && window.npBirimRapor) return window.npBirimRapor(v); if(EKS[v]){ openKarRep('eksik'); karCfg.eks = EKS[v][0]; try{ saveKarCfg(); }catch(_){} renderKar(); return; } if(v==='@disc') return window.openDiscRep(); if(v==='@iade') return window.npIadeRapor(); if(v==='@sube') return window.npSubeOzet(); if(v==='@fg') return window.npFiyatGecmis(); if(v==='@hedef') return window.npKarHedef(); if(v==='@ho') return window.npHaftalik();
+  window.npKarGo = v => { if(v==='@eks_birim' && window.npUnitsOpen) return window.npUnitsOpen(); if(/^@delta/.test(String(v)) && window.npDeltaOpen) return window.npDeltaOpen({'@delta':'on','@delta_nm':'nm','@delta_du':'du','@delta_px':'px'}[v]); if(/^@br[ams]/.test(String(v)) && window.npBirimRapor) return window.npBirimRapor(v); if(EKS[v]){ openKarRep('eksik'); karCfg.eks = EKS[v][0]; try{ saveKarCfg(); }catch(_){} renderKar(); return; } if(v==='@disc') return window.openDiscRep(); if(v==='@iade') return window.npIadeRapor(); if(v==='@sube') return window.npSubeOzet(); if(v==='@fg') return window.npFiyatGecmis(); if(v==='@hedef') return window.npKarHedef(); if(v==='@ho') return window.npHaftalik();
     if(v==='@same') return openSame(); if(v==='@iadeyeni') return window.openIadeAdmin(); if(v==='@hk') return openHK(); openKarRep(v); };
 
   /* ---------- A) kontrol paneli ---------- */
@@ -15033,13 +15035,14 @@ i18nAdd({"Adı:": "Name:", "eski afiş özel kullanıcılardan silindi": "alte P
   const UE = {q:'', only:'eksik', d:{}};
   const prodsE = () => products.filter(p=>!p.pasif && !hz(p) && window.npUnitEksik(p));
   function body(){ const L = (UE.only==='hepsi' ? products.filter(p=>!p.pasif && !hz(p)) : prodsE()).filter(p=>{ const q = norm(UE.q.trim()); return !q || norm([p.ad, p.stok, p.grup].join(' ')).includes(q); });
-    const sel = (id, f, v) => `<select data-ue="${esc(id)}" data-uf="${f}" style="padding:3px"><option value="">—</option>${UV.map(o=>`<option value="${o}" ${v===o?'selected':''}>${o}</option>`).join('')}</select>`;
-    const row = p => { const d = UE.d[p.id] || (UE.d[p.id] = {ual:p.ual||'', ums:p.ums||'', usat:p.usat||''}), e = window.npUnitEksik(p);
-      return `<tr style="${e ? '' : 'background:#f0faf3'}"><td><b>${esc(p.ad)}</b><div class="na" style="font-size:11.5px">${esc([p.stok, p.grup].filter(Boolean).join(' · '))}</div></td>${UF.map(([k])=>`<td>${sel(p.id, k, d[k])}</td>`).join('')}
+    const sel = (id, f, v) => `<select data-ue="${esc(id)}" data-uf="${f}" style="padding:3px" class="${(products.find(x=>x.id===id)||{}).cpy?.[f] ? 'npCpMark' : ''}"><option value="">—</option>${UV.map(o=>`<option value="${o}" ${v===o?'selected':''}>${o}</option>`).join('')}</select>`;
+    const row = p => { const d = UE.d[p.id] || (UE.d[p.id] = {ual:p.ual||'', ums:p.ums||'', usat:p.usat||''}), e = window.npUnitEksik(p); UF.forEach(([k])=>{ if(p[k] && !d[k]) d[k] = p[k]; });
+      return `<tr style="${e ? '' : 'background:#f0faf3'}"><td><b>${esc(p.ad)}</b><div class="na" style="font-size:11.5px">${esc([p.stok, p.grup].filter(Boolean).join(' · '))}</div></td>${UF.map(([k])=>`<td style="white-space:nowrap">${sel(p.id, k, d[k])}${!p[k] ? ` <button type="button" class="ekCp" data-ecp="${esc(p.id)}:${k}" title="${esc(tr('Sadece bu birimi başka bir üründen kopyala'))}">⧉</button>` : (p.cpy && p.cpy[k] ? ' <b style="color:#c62828" title="'+esc(tr('kopyalandı'))+'">⧉</b>' : '')}</td>`).join('')}
         <td style="text-align:right">${num(p.koli)!=null ? esc(fmtIn(num(p.koli))) : '–'}</td><td><button type="button" class="primary" data-ueok="${esc(p.id)}">💾 ${esc(tr('Kaydet'))}</button></td></tr>`; };
     return `<div class="tbar" style="gap:10px;flex-wrap:wrap;margin-bottom:10px"><b style="font-size:16px">📐 ${esc(tr('Birimi eksik ürünler'))} (${prodsE().length})</b><span class="grow"></span>
         <input data-ueq value="${esc(UE.q)}" placeholder="🔎 ${esc(tr('Ürün, stok kodu, grup…'))}" style="width:220px"><select data-ueonly><option value="eksik" ${UE.only==='eksik'?'selected':''}>${esc(tr('Sadece eksikler'))}</option><option value="hepsi" ${UE.only==='hepsi'?'selected':''}>${esc(tr('Bütün aktif ürünler'))}</option></select>
         ${isAdm() && window.npDeltaOpen ? `<button type="button" data-uedelta>📥 ${esc(tr('DELTA Excel\'den al'))}</button>` : ''}</div>
+      ${window.npCpyBox ? window.npCpyBox(['ual','ums','usat']) : ''}
       <div class="ttab" style="max-height:66vh"><table><thead><tr><th>${esc(tr('Ürün'))}</th>${UF.map(([k,l])=>`<th>${esc(tr(l))}</th>`).join('')}<th style="text-align:right">${esc(tr('Koli içi'))}</th><th></th></tr></thead><tbody>
       ${L.slice(0, 400).map(row).join('') || `<tr><td colspan="6" class="na" style="text-align:center;padding:24px">✔ ${esc(tr(UE.q ? 'Aramaya uyan ürün yok.' : 'Birimi eksik ürün yok.'))}</td></tr>`}</tbody></table></div>`; }
   window.npUnitsOpen = function(){ if(!(can('koli') || isAdm())) return alert(tr('Bu işlem için yetkiniz yok.')); UE.d = {};
@@ -15050,7 +15053,8 @@ i18nAdd({"Adı:": "Name:", "eski afiş özel kullanıcılardan silindi": "alte P
         if(UF.some(([k])=>!d[k])) return alert(tr('Üç birimi de seçin.')); UF.forEach(([k])=>{ p[k] = d[k]; }); p.updated = new Date().toISOString(); if(persist()){ delete UE.d[p.id]; try{ ssToastSafe('✔ ' + p.ad); }catch(_){} TOOL.render(); } },
       change(e){ const t = e.target; if(t.dataset.ue){ (UE.d[t.dataset.ue] || (UE.d[t.dataset.ue] = {}))[t.dataset.uf] = t.value; return; } if(t.dataset.ueonly!=null){ UE.only = t.value; TOOL.render(); } },
       input(e){ const t = e.target; if(t.dataset.ueq!=null){ UE.q = t.value; const pos = t.selectionStart; TOOL.render(); const i = $('toolBody').querySelector('[data-ueq]'); if(i){ i.focus(); i.setSelectionRange(pos,pos); } } } }); };
-  { const _hs = homeSections; homeSections = function(){ const r = _hs.apply(this, arguments); try{ const g = r.find(x=>x[0]==='prd'); if(g && !g[3].some(t=>t[1]==='Birimi eksik ürünler')) g[3].push(['layers','Birimi eksik ürünler','koli',()=>window.npUnitsOpen(),()=>prodsE().length]); }catch(e){} return r; }; }
+  /* 14.12. (Sedat): «Birimi eksik ürünler» sadece Raporlar → Eksik ürünler içinde (Ürünler menüsünden kaldırıldı) */
+  window.npUnitEksCnt = () => { try{ return prodsE().length; }catch(e){ return null; } };
   i18nAdd({"Ürün birimleri":"Artikeleinheiten","Alış":"Einkauf","Müşteri sipariş":"Kundenbestellung","Satış":"Verkauf","birimi eksik":"Einheit fehlt","eksik":"fehlt","Önce üç birimi de seçin.":"Bitte zuerst alle drei Einheiten wählen.","Üç birimi de seçin.":"Bitte alle drei Einheiten wählen.","Kaynak":"Quelle","Elle":"Manuell","Bundesland":"Bundesland","Not":"Notiz","Warennummer / Intrastat":"Warennummer / Intrastat","Intrastat Land":"Intrastat Land","Birimi eksik ürünler":"Artikel ohne Einheit","Fiyat birimi *":"Preiseinheit *","Sadece eksikler":"Nur fehlende","Bütün aktif ürünler":"Alle aktiven Artikel","Ürün birim raporu":"Einheiten-Bericht","Grupla":"Gruppieren","Birime göre":"Nach Einheit","Ürün grubuna (kategori) göre":"Nach Warengruppe","Ürün grubu + birim (ikisi birlikte)":"Warengruppe + Einheit","Eksikleri tamamla":"Fehlende ergänzen","Grupsuz":"Ohne Gruppe","Aktif + pasif":"Aktiv + passiv"});
   /* ---------- 14.12. (Sedat): DELTA Excel aktarımı (DELTA_URUNLER_mit_Intrastat) – önce önizleme, sonra «Uygula»; Excel'de boş hücre hiçbir şeyi silmez; «Geri al» eski değerleri geri getirir.
      Eşleşme: Ürün Numarası = Stok kodu (ya da elle «Eşleştir»). Eşleşmeyen → «Yeni ürün aç» Excel bilgileriyle. ---------- */
@@ -15274,8 +15278,8 @@ i18nAdd({"Adı:": "Name:", "eski afiş özel kullanıcılardan silindi": "alte P
   })();
   /* 14.12. (Sedat): Raporlar → Eksik ürünler: eksik alanın yanında «⧉» – SADECE o alan başka bir üründen kopyalanır (ürünün başka hiçbir alanına dokunulmaz).
      Hemen kaydedilir ama «kopyalandı» diye kırmızı kalır (raporun üstünde ve ürün kartında) – «✓ Kontrol ettim» ile kalkar, «↩ Geri al» ile eski haline döner. */
-  (function(){ const MAP = {fiyat:['fiyat','son'], barkod:['barkod'], grup:['grup'], img:['img'], hedef:['hedef'], basmal:['basMal']};
-    const LAB = {fiyat:'Satış fiyatı', barkod:'Barkod', grup:'Ürün grubu', img:'Resim', hedef:'Başlangıç Vakıf Satış', basmal:'Başlangıç Nakış Maliyetli Alış'};
+  (function(){ const MAP = {fiyat:['fiyat','son'], barkod:['barkod'], grup:['grup'], img:['img'], hedef:['hedef'], basmal:['basMal'], ual:['ual'], ums:['ums'], usat:['usat']};
+    const LAB = {fiyat:'Satış fiyatı', barkod:'Barkod', grup:'Ürün grubu', img:'Resim', hedef:'Başlangıç Vakıf Satış', basmal:'Başlangıç Nakış Maliyetli Alış', ual:'Alış birimi', ums:'Müşteri sipariş birimi', usat:'Satış birimi'};
     const show = (k, p) => k==='img' ? (p.img ? '🖼' : '') : k==='fiyat' ? [ (p.fiyat||[]).map((v,i)=>num(v)!=null ? lvName(i+1) + ' ' + fmtE(num(v)) : '').filter(Boolean).join(' · '), num(p.son)!=null ? tr('Son satış') + ' ' + fmtE(num(p.son)) : '' ].filter(Boolean).join(' · ') : (/^(hedef|basmal)$/.test(k) ? (num(p[MAP[k][0]])!=null ? fmtE(num(p[MAP[k][0]])) : '') : String(p[MAP[k][0]] ?? ''));
     function pick(btn){ const [pid, k] = btn.dataset.ecp.split(':'), p = products.find(x=>x.id===pid); if(!p || !MAP[k]) return; let pop = document.getElementById('npCpPop'); if(pop) pop.remove();
       const r = btn.getBoundingClientRect(); pop = document.createElement('div'); pop.id = 'npCpPop'; pop.style.cssText = `position:fixed;z-index:2147483000;left:${Math.max(8, Math.min(r.left - 260, innerWidth - 470))}px;top:${Math.min(r.bottom + 6, innerHeight - 170)}px;width:460px;background:#fff;border:2px solid #c62828;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.25);padding:10px 12px;font-size:13px`;
@@ -15290,18 +15294,18 @@ i18nAdd({"Adı:": "Name:", "eski afiş özel kullanıcılardan silindi": "alte P
       $('npCpGo').onclick = ()=>{ if(!src) return; pop.remove(); const np = JSON.parse(JSON.stringify(p)), old = {};
         MAP[k].forEach(f=>{ old[f] = p[f] ?? ''; np[f] = f==='fiyat' ? [0,1,2,3,4,5].map(i=>src.fiyat?.[i] ?? '') : src[f]; }); if(k==='hedef') np.hedefSrc = 'manuel';
         np.cpy = Object.assign({}, p.cpy || {}, {[k]:{from:src.id, ad:src.ad||'', stok:src.stok||'', at:new Date().toISOString(), old}});
-        if(commitProducts([{old:p, np}], true)){ try{ ssToastSafe('⧉ ' + (p.ad||'') + ': ' + tr(LAB[k]) + ' ← ' + (src.ad||'')); }catch(_){} try{ renderKar(); }catch(_){} } }; }
+        if(commitProducts([{old:p, np}], true)){ try{ ssToastSafe('⧉ ' + (p.ad||'') + ': ' + tr(LAB[k]) + ' ← ' + (src.ad||'')); }catch(_){} try{ renderKar(); }catch(_){} try{ if(document.querySelector('#toolBody [data-ue]')) TOOL.render(); }catch(_){} } }; }
     document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-ecp]'); if(b){ e.preventDefault(); e.stopPropagation(); pick(b); return; }
       const ok = e.target.closest && e.target.closest('[data-cpok],[data-cpun]'); if(!ok) return; e.preventDefault(); e.stopPropagation();
       const [pid, k] = (ok.dataset.cpok || ok.dataset.cpun).split(':'), p = products.find(x=>x.id===pid); if(!p || !p.cpy || !p.cpy[k]) return; const np = JSON.parse(JSON.stringify(p));
       if(ok.dataset.cpun){ if(!confirm((p.ad||'') + ': «' + tr(LAB[k]) + '» ' + tr('kopyalanmadan önceki haline dönsün mü?'))) return; Object.entries(p.cpy[k].old || {}).forEach(([f, v])=>{ np[f] = v; }); }
-      delete np.cpy[k]; if(!Object.keys(np.cpy).length) delete np.cpy; if(commitProducts([{old:p, np}], true)){ try{ renderKar(); }catch(_){} } }, true);
-    window.npCpyBox = () => { const L = []; products.forEach(p=>Object.entries(p.cpy || {}).forEach(([k, c])=>L.push({p, k, c}))); if(!L.length) return '';
+      delete np.cpy[k]; if(!Object.keys(np.cpy).length) delete np.cpy; if(commitProducts([{old:p, np}], true)){ try{ renderKar(); }catch(_){} try{ if(document.querySelector('#toolBody [data-ue], #toolBody [data-cpok]')) TOOL.render(); }catch(_){} } }, true);
+    window.npCpyBox = only => { const L = []; products.forEach(p=>Object.entries(p.cpy || {}).forEach(([k, c])=>{ if(!only || only.includes(k)) L.push({p, k, c}); })); if(!L.length) return '';
       return `<div style="border:2px solid #c62828;border-radius:12px;background:#fff5f5;padding:8px 12px;margin:8px 0 12px"><div style="font-weight:800;color:#c62828;margin-bottom:6px">⧉ ${esc(tr('Kopyalanan alanlar – kontrol edin'))} (${L.length})</div>
         <table style="width:100%;border-collapse:collapse;font-size:12.5px">${L.map(({p, k, c})=>`<tr style="border-top:1px solid #f3c9c9"><td style="padding:4px 6px"><b>${esc(p.ad||'')}</b> <span class="na">${esc(p.stok||'')}</span></td><td style="padding:4px 6px">${esc(tr(LAB[k]||k))}</td><td style="padding:4px 6px;color:#c62828;font-weight:800">${esc(show(k, p) || '—')}</td><td style="padding:4px 6px" class="na">← ${esc(c.ad||'')} ${esc(c.stok||'')}</td>
           <td style="padding:4px 6px;white-space:nowrap;text-align:right"><button type="button" data-cpok="${esc(p.id)}:${k}" style="color:#137333;font-weight:700">✓ ${esc(tr('Kontrol ettim'))}</button> <button type="button" data-cpun="${esc(p.id)}:${k}" style="color:#c62828">↩ ${esc(tr('Geri al'))}</button></td></tr>`).join('')}</table></div>`; };
     /* ürün kartında kopyalanan alanlar kırmızı */
-    const FLD = {fiyat:['fp1','fp2','fp3','fp4','fp5','fp6','f_son'], barkod:['f_barkod'], grup:['f_grup'], hedef:['f_hedef'], basmal:['f_basMal'], img:['imgPrev']};
+    const FLD = {fiyat:['fp1','fp2','fp3','fp4','fp5','fp6','f_son'], barkod:['f_barkod'], grup:['f_grup'], hedef:['f_hedef'], basmal:['f_basMal'], img:['imgPrev'], ual:['f_ual'], ums:['f_ums'], usat:['f_usat']};
     function mark(){ document.querySelectorAll('.npCpMark').forEach(x=>{ x.classList.remove('npCpMark'); x.title = ''; }); const p = typeof editId!=='undefined' && editId ? products.find(x=>x.id===editId) : null; if(!p || !p.cpy) return;
       Object.entries(p.cpy).forEach(([k, c])=>(FLD[k]||[]).forEach(id=>{ const el = $(id); if(el){ el.classList.add('npCpMark'); el.title = tr('Kopyalandı') + ': ' + (c.ad||'') + ' – ' + tr('Raporlar → Eksik ürünler\'den «Kontrol ettim» deyin'); } })); }
     { const _om = openModal; openModal = function(){ const r = _om.apply(this, arguments); try{ setTimeout(mark, 60); }catch(_){} return r; }; }
