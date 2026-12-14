@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-14 22:00",
+  "tr": "Ürünler → yeni «Ürün Özel Listeleme» (sadece admin): fiyat ve kâr marjı aralıkları, grup, alış/satış birimi, koli içi, durum ve eksik bilgiye göre süzme; sütunları seçme; listeyi adıyla kaydetme; PDF / Excel, katalog ve afiş. Tur: Ludwigshafen ve Birlik Köfte 18.12.2026'dan itibaren her 14 günde Perşembe yerine Cuma.",
+  "de": "Artikel → neu «Artikel-Sonderliste» (nur Admin): Filter nach Preis-/Margenbereich, Gruppe, Einheit, Karton-Inhalt, Status, fehlenden Angaben; Spaltenwahl; Listen speichern; PDF/Excel, Katalog, Plakat. Tour: Ludwigshafen und Birlik Köfte ab 18.12.2026 alle 14 Tage Freitag statt Donnerstag."
+ },
+ {
   "id": "2026-12-14 21:30",
   "tr": "Yeni ürünler: Mortella tavuk/hindi salamları (304028–304033, grup SALAM) etiketin tamamı resim olarak, barkod, Maliyetli alış, Vakıf, Market, Son satış ve yeni 4. fiyat seviyesi «Bayi fiyatı» ile eklendi. Birim Karton / Adet. Stok kodu zaten varsa dokunulmaz, uyarı çıkar.",
   "de": "Neue Artikel: Mortella Aufschnitt (304028–304033, Gruppe SALAM) mit ganzem Etikett als Bild, Barcode, EK inkl. Kosten, Preisen und neuer 4. Preisstufe «Händlerpreis». Einheit Karton / Stück."
