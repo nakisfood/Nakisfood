@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-14 21:00",
+  "tr": "Müşteriye teklif: İndirim % artık özel fiyattan değil, baz fiyattan (fiyat alternatifi, örn. Vakıf) hesaplanır. Maliyetli alış + %, Başlangıç alış + % ve İndirim % kutularının altında sonuç fiyatı görünür; teklif fiyatı son yazılan (yeşil) olandır. Uygun olanı dolu bırakın, diğerlerini silin – boş kalan hesaba girmez.",
+  "de": "Kundenangebot: Rabatt % wird jetzt vom Basispreis (Preisalternative) berechnet, nicht vom Sonderpreis. Unter jedem Feld erscheint der Ergebnispreis; Angebotspreis = zuletzt eingegebener (grün). Nicht gewünschte Felder leeren."
+ },
+ {
   "id": "2026-12-14 20:30",
   "tr": "Başlangıç değerleri: fiyatı olan bütün ürünlerde ilk verilen fiyattan dolduruldu (bir kez, admin girişinde özet gösterilir). Fiyatı hiç girilmemiş ürünler boş kalır; Raporlar → Eksik ürünler → «Başlangıç Nakış Maliyetli Alış eksik» / «Başlangıç Vakıf Satış eksik».",
   "de": "Startwerte: bei allen Artikeln mit Preis aus dem ersten Preis ausgefüllt (einmalig, Übersicht beim Admin-Login). Artikel ohne Preis bleiben leer; Berichte → Fehlende Artikel."

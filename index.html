@@ -6243,6 +6243,7 @@ const ofABase = p => num(p.maliyet);
 const ofALab = () => tr('Maliyetli Alış');
 const ofBasOk = () => typeof me!=='undefined' && me && uKey(me.u)==='admin';   /* başlangıç + %: sadece admin */
 const ofPick = (key, src, v, on) => v==null ? '–' : `<b data-ofsrc="${esc(key)}" data-src="${src}" title="${esc(tr('Teklif fiyatı olarak kullan'))}" style="cursor:pointer;padding:1px 5px;border-radius:5px;${on?'background:#16a34a;color:#fff':'color:#1d4ed8;text-decoration:underline'}">${esc(fmtE(v))}</b>`;
+const ofDCell = (key, L, it, w) => OF.kamp ? `<td class="num"><input class="skin" style="width:${w||50}px" data-dk="${key}" data-df="d" value="${esc(it.d??'')}" inputmode="decimal"></td>` : `<td class="num" style="white-space:nowrap" title="${esc(tr('İndirim baz fiyattan (fiyat alternatifi) hesaplanır'))}"><input class="skin" style="width:${w||50}px" data-dk="${key}" data-df="d" value="${esc(it.d??'')}" placeholder="%" inputmode="decimal"><div class="na" style="font-size:10px">${L.base!=null?esc(fmtE(L.base)):'–'} → ${ofPick(key, 'd', L.dRes, L.asrc==='d' && num(it.p)==null)}</div></td>`;
 const ofBCell = (key, L, it, w) => `<td class="num" style="background:#fff8e6;white-space:nowrap" title="${esc(tr('Başlangıç Nakış Maliyetli Alış üzerine yüzde'))}">${L.bB==null ? `<span style="color:#b45309;font-size:11px">${esc(tr('başlangıç yok'))}</span>` : `<input class="skin" style="width:${w||46}px" data-dk="${key}" data-df="ab" value="${esc(it.ab??'')}" placeholder="${num(OF.aDefB)!=null ? esc(OF.aDefB) : '%'}" inputmode="decimal"><div class="na" style="font-size:10px">${esc(fmtE(L.bB))} → ${ofPick(key, 'b', L.bP, L.asrc==='b' && num(it.p)==null)}</div>`}</td>`;
 const ofACell = (key, L, it, w) => `<td class="num" style="background:#fff8e6;white-space:nowrap" title="${esc(tr('Alış fiyatının üzerine yüzde: teklif fiyatı = alış × (1 + % / 100)'))}"><input class="skin" style="width:${w||46}px" data-dk="${key}" data-df="a" value="${esc(it.a??'')}" placeholder="${num(OF.aDefM)!=null ? esc(OF.aDefM) : '%'}" inputmode="decimal"><div class="na" style="font-size:10px">${L.aB!=null?esc(fmtE(L.aB)):'–'} → ${ofPick(key, 'm', L.aPm, L.asrc==='m' && num(it.p)==null)}</div></td>`;
 function ofLine(I){ const p = I.p, it = I.it || {}, pk = p ? (num(p.kdv) ?? 7) : 19, kdv = num(it.k) ?? pk;
@@ -6254,10 +6255,13 @@ function ofLine(I){ const p = I.p, it = I.it || {}, pk = p ? (num(p.kdv) ?? 7) :
   const S0 = OF.see || {}, dPm = !OF.kamp && S0.alisp ? num(OF.aDefM) : null, dPb = !OF.kamp && S0.basp && (typeof ofBasOk!=='function' || ofBasOk()) ? num(OF.aDefB) : null;
   const aB = p ? ofABase(p) : null, ap = num(it.a) ?? dPm, aPm = ap!=null && aB!=null ? Math.round(aB*(1+ap/100)*100)/100 : null;
   const bB = p && !OF.kamp ? num(p.basMal) : null, bp = num(it.ab) ?? dPb, bP = bp!=null && bB!=null ? Math.round(bB*(1+bp/100)*100)/100 : null;
-  const pref = it.as || (dPb!=null ? 'b' : 'm'), asrc = pref==='b' && bP!=null ? 'b' : aPm!=null ? 'm' : bP!=null ? 'b' : null, aP = asrc==='b' ? bP : asrc==='m' ? aPm : null;
-  const ozel = num(it.p), d = num(it.d) || 0, q0 = num(it.q), q = q0, qf = q0!=null ? q0*f : null, unit = ozel ?? aP ?? base, net = unit!=null ? unit*(1-d/100) : null;
+  /* 14.12. (Sedat): İndirim % hep baz fiyattan (fiyat alternatifi) hesaplanır; her seçeneğin sonucu altında görünür.
+     Teklif fiyatı = elle yazılan özel fiyat, yoksa dolu seçeneklerden son yazılan/tıklanan (boş bırakılanlar hesaba girmez). */
+  const d0 = num(it.d), dRes = !OF.kamp && d0 && base!=null ? Math.round(base*(1-d0/100)*100)/100 : null;
+  const cand = {m:aPm, b:bP, d:dRes}, pref = it.as || (dPb!=null ? 'b' : 'm'), asrc = OF.kamp ? (aPm!=null ? 'm' : null) : [pref,'m','b','d'].find(k=>cand[k]!=null) || null, aP = asrc==='b' ? bP : asrc==='m' ? aPm : null;
+  const ozel = num(it.p), d = OF.kamp ? (d0 || 0) : (ozel==null && asrc==='d' ? d0 : 0), q0 = num(it.q), q = q0, qf = q0!=null ? q0*f : null, unit = ozel ?? aP ?? base, net = unit!=null ? unit*(1-d/100) : null;
   const cost = p && num(p.maliyet)!=null ? num(p.maliyet) : null, son = p ? num(p.son) : null, sonNet = son!=null ? son/(1+pk/100) : null, mk = net!=null && cost!=null ? net-cost : null;
-  return {u, f, base, src, aB, ap, aP, aPm, bB, bp, bP, asrc, ozel, d, q, kdv, net, qf, tot: net!=null && qf!=null ? net*qf : null, cost, mk, mkp: mk!=null && cost ? mk/cost*100 : null,
+  return {u, f, base, src, aB, ap, aP, aPm, bB, bp, bP, asrc, dRes, ozel, d, q, kdv, net, qf, tot: net!=null && qf!=null ? net*qf : null, cost, mk, mkp: mk!=null && cost ? mk/cost*100 : null,
     cm: net && sonNet!=null ? (sonNet-net)/net*100 : null, mkT: mk!=null && qf!=null ? mk*qf : null, cuT: net!=null && sonNet!=null && qf!=null ? (sonNet-net)*qf : null, sonT: sonNet!=null && qf!=null ? sonNet*qf : null, costT: cost!=null && qf!=null ? cost*qf : null}; }
 const ofName = I => String(I.it?.n || '').trim() || (I.p ? tplDisp(OF.f && OF.f.tpl, I.p) : '');
 const ofShow = (v, kdv) => v==null ? null : (OF.vat==='brut' ? v*(1+kdv/100) : v);
@@ -6306,6 +6310,7 @@ function ofRefreshRow(row, I){ const L = ofLine(I);
   const pp = row.querySelector('[data-df="p"]'); if(pp && (L.aP??L.base)!=null) pp.placeholder = (L.aP??L.base).toFixed(2).replace('.',',');
   const ai = row.querySelector('[data-df="a"]'), key = (ai || row.querySelector('[data-df="ab"]') || {dataset:{}}).dataset.dk, op = I.it && num(I.it.p)==null;
   if(ai){ const sm = ai.parentElement.querySelector('.na'); if(sm) sm.innerHTML = (L.aB!=null?esc(fmtE(L.aB)):'–') + ' → ' + ofPick(key, 'm', L.aPm, L.asrc==='m' && op); }
+  const di = row.querySelector('[data-df="d"]'); if(di && !OF.kamp){ const sm = di.parentElement.querySelector('.na'); if(sm) sm.innerHTML = (L.base!=null?esc(fmtE(L.base)):'–') + ' → ' + ofPick(di.dataset.dk, 'd', L.dRes, L.asrc==='d' && op); }
   const bi = row.querySelector('[data-df="ab"]'); if(bi){ const sm = bi.parentElement.querySelector('.na'); if(sm) sm.innerHTML = esc(fmtE(L.bB)) + ' → ' + ofPick(key, 'b', L.bP, L.asrc==='b' && op); } }
 
 function openOffer(id, keep){
@@ -6355,7 +6360,7 @@ function openOffer(id, keep){
       if(t.dataset.of && t.type!=='checkbox' && t.tagName!=='SELECT'){ OF[t.dataset.of] = t.value; OF.dirty = true; return; }
       if(t.dataset.dk && t.dataset.df && t.dataset.df!=='n'){ const I = ofItem(t.dataset.dk); if(!I) return; ofSetVal(I, t.dataset.df, t.value);
         /* 03.12.: Alış + % yazılınca o satırdaki sabit fiyat (katalogdan / elle) silinir; teklif fiyatı = alış + % olur */
-        if((t.dataset.df==='a' || t.dataset.df==='ab') && String(t.value).trim()!==''){ I.it.as = t.dataset.df==='ab' ? 'b' : 'm'; delete I.it.p; const pi = t.closest('tr') && t.closest('tr').querySelector('[data-df="p"]'); if(pi) pi.value = ''; }
+        if((t.dataset.df==='a' || t.dataset.df==='ab' || (t.dataset.df==='d' && !OF.kamp)) && String(t.value).trim()!==''){ I.it.as = t.dataset.df==='ab' ? 'b' : t.dataset.df==='d' ? 'd' : 'm'; delete I.it.p; const pi = t.closest('tr') && t.closest('tr').querySelector('[data-df="p"]'); if(pi) pi.value = ''; }
         if(I.p && String(t.value).trim()!=='' && !OF.sel.has(I.p.id)){ OF.sel.add(I.p.id); const cb = $('toolBody').querySelector(`[data-ofp="${I.p.id}"]`); if(cb){ cb.checked = true; cb.closest('tr').style.opacity = ''; } }
         ofRefreshRow(t.closest('tr'), ofItem(t.dataset.dk) || I); OF.view==='taslak' ? ofDraftSums() : ofFoot(); return; }
       if(t.dataset.df==='n'){ const I = ofItem(t.dataset.dk); if(I && !ofFindP(t.value)) { I.it.n = t.value; OF.dirty = true; } }
@@ -6537,7 +6542,7 @@ function ofRenderSel(){ kampBaseFix();
           ${cc&&S.cost?`<td class="num" style="${IH}">${fmtE(L.cost)}</td>`:''}${(S.lvls?LVS.filter(l=>OF.lvs.includes(l)||l===OF.baseLv):[OF.baseLv]).map(lc).join('')}
           <td class="num" style="white-space:nowrap"><input class="skin" style="width:56px" data-dk="${p.id}" data-df="q" value="${esc(it.q??'')}" inputmode="decimal">${ofUBtn(p, L.u, p.id)}</td>
           ${cc&&S.alisp?ofACell(p.id, L, it):''}${cc&&S.basp&&ofBasOk()?ofBCell(p.id, L, it):''}<td class="num"><input class="skin" data-dk="${p.id}" data-df="p" value="${esc(it.p??'')}" placeholder="${(L.aP??L.base)!=null?esc((L.aP??L.base).toFixed(2).replace('.',',')):''}" inputmode="decimal"></td>
-          <td class="num"><input class="skin" style="width:50px" data-dk="${p.id}" data-df="d" value="${esc(it.d??'')}" inputmode="decimal"></td>
+          ${ofDCell(p.id, L, it, 50)}
           <td class="num" data-c="net"><b>${fmtE(L.net)}</b></td>
           ${cc&&S.mk?`<td class="num" data-c="mk" style="${IH}${L.mk<0?';color:#c62828':''}">${L.mk==null?'–':fmtE(L.mk)}</td><td class="num" data-c="mkT" style="${IH}${L.mkT<0?';color:#c62828':''}">${L.mkT==null?'–':fmtE(L.mkT)}</td><td class="num" data-c="mkp" style="${IH}${L.mkp<0?';color:#c62828':''}">${fmtP(L.mkp)}</td>`:''}
           ${S.cm?`<td class="num" data-c="cm" style="${IH}${L.cm<0?';color:#c62828':''}">${fmtP(L.cm)}</td><td class="num" data-c="cuT" style="${IH}${L.cuT<0?';color:#c62828':''}">${L.cuT==null?'–':fmtE(L.cuT)}</td>`:''}
@@ -6569,7 +6574,7 @@ function ofRenderDraft(){
         return `<td class="num" ${vn!=null?`data-setp="${I.key}" data-v="${esc(vn.toFixed(2).replace('.',','))}" style="cursor:pointer;color:#1d4ed8" title="${esc(tr('Özel fiyat olarak al'))}"`:''}>${fmtE(v)}</td>`; }).join('')}
       <td class="num" style="white-space:nowrap"><input class="skin" style="width:60px" data-dk="${I.key}" data-df="q" value="${esc(it.q??'')}" inputmode="decimal">${p?ofUBtn(p, L.u, I.key):''}</td>
       ${cc&&S.alisp?(p?ofACell(I.key, L, it):'<td style="background:#fff8e6"></td>'):''}${cc&&S.basp&&ofBasOk()?(p?ofBCell(I.key, L, it):'<td style="background:#fff8e6"></td>'):''}<td class="num"><input class="skin" style="width:66px" data-dk="${I.key}" data-df="p" value="${esc(it.p??'')}" placeholder="${(L.aP??L.base)!=null?esc((L.aP??L.base).toFixed(2).replace('.',',')):''}" inputmode="decimal"></td>
-      <td class="num"><input class="skin" style="width:48px" data-dk="${I.key}" data-df="d" value="${esc(it.d??'')}" inputmode="decimal"></td>
+      ${ofDCell(I.key, L, it, 48)}
       <td class="num"><input class="skin" style="width:42px" data-dk="${I.key}" data-df="k" value="${esc(it.k??'')}" placeholder="${esc(fmtN(L.kdv))}" inputmode="decimal"></td>
       <td class="num" data-c="net" ${br?'data-show="1"':''}>${fmtE(ofShow(L.net, L.kdv))}</td>
       <td class="num" data-c="tot" ${br?'data-show="1"':''}><b>${L.tot!=null?fmtE(ofShow(L.tot, L.kdv)):'–'}</b></td>
