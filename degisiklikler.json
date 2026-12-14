@@ -1,5 +1,20 @@
 [
  {
+  "id": "2026-12-14 20:30",
+  "tr": "Başlangıç değerleri: fiyatı olan bütün ürünlerde ilk verilen fiyattan dolduruldu (bir kez, admin girişinde özet gösterilir). Fiyatı hiç girilmemiş ürünler boş kalır; Raporlar → Eksik ürünler → «Başlangıç Nakış Maliyetli Alış eksik» / «Başlangıç Vakıf Satış eksik».",
+  "de": "Startwerte: bei allen Artikeln mit Preis aus dem ersten Preis ausgefüllt (einmalig, Übersicht beim Admin-Login). Artikel ohne Preis bleiben leer; Berichte → Fehlende Artikel."
+ },
+ {
+  "id": "2026-12-14 20:00",
+  "tr": "Müşteriye teklif, 3. adım: «Teklif fiyatı nereden başlasın?» – Fiyat alternatifi (örn. Vakıf), Maliyetli alış + % ya da Başlangıç alış + % (admin) ve varsayılan %. Bütün ürünler buradan başlar; ürünleri hazırlarken her satırda % yazarak ya da fiyata tıklayarak değiştirilebilir.",
+  "de": "Kundenangebot, Schritt 3: «Angebotspreis startet ab» – Preisalternative, EK inkl. Kosten + % oder Start-EK + % (Admin) mit Standard-%. Pro Artikel weiterhin änderbar."
+ },
+ {
+  "id": "2026-12-14 19:30",
+  "tr": "Müşteriye teklif: «Alış + % bazı» seçimi kaldırıldı, yerine Dahili anahtarlar geldi: Maliyetli alış · Maliyetli alış + % · Başlangıç alış + % (sadece admin). Açık olanların hepsi tabloda görünür; her üründe ayrı % yazılabilir, son yazılan ya da tıklanan (yeşil) fiyat teklif fiyatı olur. Teklifte fatura alış fiyatı artık hiç kullanılmaz.",
+  "de": "Kundenangebot: Auswahl «Einkauf + % Basis» ersetzt durch interne Schalter: EK inkl. Kosten · EK inkl. Kosten + % · Start-EK + % (nur Admin). Pro Artikel eigener %, zuletzt eingegebener oder angeklickter (grüner) Preis wird Angebotspreis. Rechnungs-EK wird im Angebot nicht mehr verwendet."
+ },
+ {
   "id": "2026-12-14 18:30",
   "tr": "Raporlar → «Ürün birimleri» iki ayrı çerçeve oldu: «alışa göre» ve «satışa göre». Her çerçevede o tarafın birim türleri (örn. KARTON / ADET, KG / KG, KARTON / KG) ve eksikler ayrı sayılır. Rapor ekranında üstten Alışa göre / Satışa göre seçilir; ürün grubu + birim birlikte gruplanır. Yeni ürünlerde birim otomatik verilmez.",
   "de": "Berichte → «Artikeleinheiten» jetzt in zwei Rahmen: nach Einkauf und nach Verkauf, jeweils mit Einheitentypen und fehlenden. Im Bericht oben Einkauf / Verkauf wählbar; gruppiert nach Warengruppe + Einheit. Neue Artikel erhalten keine automatische Einheit."
