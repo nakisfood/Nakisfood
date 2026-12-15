@@ -10207,7 +10207,7 @@ i18nAdd({
 });
 (function(){
   const V = {}; // durum
-  const SEC_C = {stk:'#2e9b57', prd:'#6b717c', arac:'#2e9b57', fiyr:'#13878a', uan:'#7b4fb3', urt:'#b5121b', mus:'#e0457b' /* 11.12. (Sedat): Müşteriler menüsü pembe */, ana:'#e2853d', veri:'#d5a50a', yon:'#7a5757', diger:'#3b82f6'};
+  const SEC_C = {stk:'#2e9b57', prd:'#2563eb' /* 15.12.: belirgin renkler (B) */, arac:'#2e9b57', fiyr:'#13878a', uan:'#7b4fb3', urt:'#b5121b', mus:'#e0457b' /* 11.12. (Sedat): Müşteriler menüsü pembe */, ana:'#ea7a1a', veri:'#16a34a', yon:'#7c3aed', diger:'#3b82f6'};
   const KEY_SN = 'nakis_yanmenu_v1';
   let snOpen; try{ snOpen = new Set(JSON.parse(localStorage.getItem(KEY_SN)||'["prd"]')); }catch(e){ snOpen = new Set(['prd']); }
   let snActive = 'home', snActs = [];
@@ -13865,6 +13865,8 @@ window.NP_TUR_SEED = [["2026-12-02","TUR YOK","Bendi GmbH, Nakset Duisburg, Roqq
     + '#sNav{background:#f6f8fc!important;color:#334155!important;border-right:1px solid #e3e8f0}'
     + '#sNav .sn-h{color:#1e293b!important;background:color-mix(in srgb,var(--c,#94a3b8) 13%,#fff)!important;margin-top:7px}'
     + '#sNav .sn-h:hover{background:color-mix(in srgb,var(--c,#94a3b8) 24%,#fff)!important;color:#0f172a!important}'
+    /* 15.12. (Sedat): bölümler daha belirgin – koyu zemin, solda renkli şerit, renkli ok */
+    + '#sNav .sn-h{background:color-mix(in srgb,var(--c,#94a3b8) 24%,#fff)!important;box-shadow:inset 6px 0 0 var(--c,#94a3b8)!important;font-weight:800!important;padding-left:14px!important}#sNav .sn-h:hover{background:color-mix(in srgb,var(--c,#94a3b8) 36%,#fff)!important}#sNav .sn-h .chev{color:var(--c,#64748b)!important}#sNav .sn-h .dot{display:none}'
     + '#sNav .sn-h .dot{opacity:.7}#sNav .sn-home{color:#0f172a!important;background:#fff!important;box-shadow:0 1px 3px rgba(15,23,42,.06)}'
     + '#sNav .sn-i{color:#475569!important}#sNav .sn-i:hover{background:#eaf0f7!important;color:#0f172a!important}'
     + '#sNav .sn-i.on{background:#fff!important;color:#0f172a!important;box-shadow:inset 3px 0 0 var(--c,#c4252d),0 1px 3px rgba(15,23,42,.08)!important}'
