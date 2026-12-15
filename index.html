@@ -168,7 +168,7 @@
   window.print = function(){};
 
   /* ---------------- 3) GEMEINSAME DATEN ---------------- */
-  const SH = /^nakis_(duyuru_v1|del_modul_1512|mort_fiyat_1512|ren_mortella_1512|bayi_fiyat_v1|delta_redo_v1|delta_map_v1|delta_undo_v1|del_yaprak_1412|ozel_liste_v1|seed_mortella_v2|seed_mortella_1412|mig_basfill_1412|mig_birim_1412|sube_mod_v1|urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|cariler_v1|liste_sablon_v1|cari_tanim_v1|cari_log_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_grafik_0812|mig_delta_0812|mig_delta2_0812|mig_delta3_0812|mig_delta4_0812|mig_gir_0812|mig_unlu_0812|mig_b07_0912|mig_b03_0912|mig_b06_0912|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
+  const SH = /^nakis_(oz_relabel_1512|duyuru_v1|del_modul_1512|mort_fiyat_1512|ren_mortella_1512|bayi_fiyat_v1|delta_redo_v1|delta_map_v1|delta_undo_v1|del_yaprak_1412|ozel_liste_v1|seed_mortella_v2|seed_mortella_1412|mig_basfill_1412|mig_birim_1412|sube_mod_v1|urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|cariler_v1|liste_sablon_v1|cari_tanim_v1|cari_log_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_grafik_0812|mig_delta_0812|mig_delta2_0812|mig_delta3_0812|mig_delta4_0812|mig_gir_0812|mig_unlu_0812|mig_b07_0912|mig_b03_0912|mig_b06_0912|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
   const isSh = k => SH.test(String(k)); window.npIsSh = isSh;
   const RAW_SET = Storage.prototype.setItem, RAW_REM = Storage.prototype.removeItem, RAW_GET = Storage.prototype.getItem;
   const LS = (()=>{ try{ const s = window.localStorage; RAW_SET.call(s,'np_t','1'); RAW_REM.call(s,'np_t'); return s; }catch(e){ return null; } })();
@@ -6157,7 +6157,7 @@ function lbHtml(forPrint){
   }
   const lvs = LB.lvs.length ? LB.lvs : ['1'];
   const Lo = LB.o.l;
-  const head = `<tr>${Lo.img?'<th></th>':''}${Lo.stk?`<th>${DL('Art.-Nr.','Stok kodu')}</th>`:''}<th>${DL('Artikel','Ürün')}</th>${Lo.bc?`<th>${DL('Barcode','Barkod')}</th>`:''}${Lo.grp?`<th>${DL('Gruppe','Grup')}</th>`:''}${Lo.koli?`<th class="n">${DL('VE','Koli içi')}</th>`:''}${lvs.map(l=>`<th class="n">${esc(l==='son'?DL('UVP (inkl. MwSt.)','Tavsiye satış fiyatı (KDV dahil)'):(lvs.length===1?DL('Preis netto','Fiyat (KDV hariç)'):lvName(+l)))}</th>`).join('')}</tr>`;
+  const head = `<tr>${Lo.img?'<th></th>':''}${Lo.stk?`<th>${DL('Art.-Nr.','Stok kodu')}</th>`:''}<th>${DL('Artikel','Ürün')}</th>${Lo.bc?`<th>${DL('Barcode','Barkod')}</th>`:''}${Lo.grp?`<th>${DL('Gruppe','Grup')}</th>`:''}${Lo.koli?`<th class="n">${DL('VE','Koli içi')}</th>`:''}${lvs.map(l=>`<th class="n">${esc(l==='son'?DL('UVP (inkl. MwSt.)','Tavsiye satış fiyatı (KDV dahil)'):(lvName(+l) + ' ' + DL('Einkaufspreis netto','alış fiyatı (KDV hariç)')))}</th>`).join('')}</tr>`;
   const row = p => `<tr>${Lo.img?`<td>${p.img?`<img src="${p.img}">`:''}</td>`:''}${Lo.stk?`<td>${esc(p.stok||'')}</td>`:''}<td><b>${esc(tplDisp(LB.f && LB.f.tpl, p))}</b></td>${Lo.bc?`<td>${esc(p.barkod||'')}</td>`:''}${Lo.grp?`<td>${esc(p.grup||'')}</td>`:''}${Lo.koli?`<td class="n">${esc(tplNK(LB.f && LB.f.tpl, p) ? '' : (p.koli||''))}</td>`:''}${lvs.map(l=>{ const v = l==='son' ? num(p.son) : num(p.fiyat?.[+l-1]); return `<td class="n"><b>${v!=null?v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €':'–'}</b>${v!=null?`<small style="color:#666"> / ${esc(puLab(puB(p),true))}</small>`:''}</td>`; }).join('')}</tr>`;
   let body = '';
   if(LB.o.srt==='grpH'){ const nc = (Lo.img?1:0)+(Lo.stk?1:0)+1+(Lo.bc?1:0)+(Lo.grp?1:0)+(Lo.koli?1:0)+lvs.length; let lastG = null; ps.forEach(p=>{ const g = p.grup || DL('Sonstiges','Diğer'); if(g!==lastG){ body += `<tr class="gh"><td colspan="${nc}">${esc(g)}</td></tr>`; lastG = g; } body += row(p); }); }
@@ -7596,7 +7596,7 @@ try{ const c = JSON.parse(localStorage.getItem(KEY_CAT)||'null'); if(c){ if(c.c)
 const catSave = () => { try{ localStorage.setItem(KEY_CAT, JSON.stringify({c:CAT.c, lvs:CAT.lvs, koliF:CAT.koliF, byGrp:CAT.byGrp, mode:CAT.mode})); }catch(e){} };
 const catTitle = () => String(CAT.title||'').trim() || DL('Produktliste','Ürün Listesi');
 const CAT_LVS = () => (can('alis')?['alis']:[]).concat(can('maliyet')?['maliyet']:[], NPLV().map(String).filter(l=>can('f'+l)), ['son']);
-const catLvLab = l => l==='son' ? DL('UVP (inkl. MwSt.)','Tavsiye satış (KDV dahil)') : l==='alis' ? DL('Einkaufspreis','Alış fiyatı') : l==='maliyet' ? DL('Einstandspreis','Maliyetli alış') : CAT.lvs.filter(x=>!['son','alis','maliyet'].includes(x)).length===1 ? DL('Preis','Fiyat') : l==='mof' ? DL('Sonderpreis','Özel fiyat') : lvName(+l);
+const catLvLab = l => l==='son' ? DL('UVP (inkl. MwSt.)','Tavsiye satış (KDV dahil)') : l==='alis' ? DL('Einkaufspreis','Alış fiyatı') : l==='maliyet' ? DL('Einstandspreis','Maliyetli alış') : l==='mof' ? DL('Sonderpreis','Özel fiyat') : lvName(+l) + ' ' + DL('Einkaufspreis','alış fiyatı') /* 15.12. (Sedat): hangi seviye seçildiyse adı yazsın – «Vakıf alış fiyatı (KDV hariç)» */;
 const catPs0 = () => { const L = CAT.mode==='sec' ? filtProds(CAT.f).filter(p=>CAT.sel.has(p.id)) : filtProds(CAT.f).filter(p=>!CAT.ex.has(p.id));
   if(CAT.f.tpl && tplGet(CAT.f.tpl)){ const r = tplRank(CAT.f.tpl), g1 = new Map(); L.forEach(p=>{ const g = p.grup||''; if(!g1.has(g) || r(p)<g1.get(g)) g1.set(g, r(p)); });
     return L.slice().sort((a,b)=>(CAT.byGrp ? g1.get(a.grup||'')-g1.get(b.grup||'') : 0) || npOrd(a,b) || r(a)-r(b)); }
@@ -11034,7 +11034,14 @@ i18nAdd({
       if(m==='del'){ const ns = await ozNs(); for(const x of L0){ try{ if(ns){ await ns.delete(x.aid); if(x.xaid) await ns.delete(x.xaid); if(x.prev && x.prev.xaid) await ns.delete(x.prev.xaid); } }catch(_){} } const ids = new Set(L0.map(x=>x.id)); ozSave(ozList().filter(x=>!ids.has(x.id))); return fin(); }
       res(false); }, true);
     document.body.appendChild(ov); }); }
-  window.npOzFDel = ozFDel; window.npOzAsk = (k, n) => ozAskFolder(k, n); window.npOzAdd = (...a) => ozAdd(...a);
+  window.npOzFDel = ozFDel;
+  /* 15.12. (Sedat): fiyat sütunu artık «Vakıf alış fiyatı (KDV hariç)» – özel kullanıcılara daha önce gönderilmiş fiyat listeleri bir kez yeni başlıklarla yeniden oluşturulur (aynı klasörde, eskisinin yerine) */
+  { const RK = 'nakis_oz_relabel_1512'; const t = setInterval(()=>{ try{ if(typeof me==='undefined' || !me || uKey(me.u)!=='admin' || document.body.classList.contains('locked')) return;
+      const ss = window.npSyncState && window.npSyncState(); if(window.NP_RAILWAY && ss && !ss.db) return; if(localStorage.getItem(RK)){ clearInterval(t); return; }
+      if($('toolOv').classList.contains('open') || document.querySelector('.overlay.open')) return; clearInterval(t);
+      const HL = (typeof hkJ==='function' && typeof KEY_HK!=='undefined') ? hkJ(KEY_HK) : [], ids = new Set(ozList().filter(x=>x.kind==='liste' && /^k:/.test(x.src||'')).map(x=>x.src.slice(2)).filter(id=>HL.some(k=>k.id===id)));
+      localStorage.setItem(RK, JSON.stringify({at:new Date().toISOString(), n:ids.size}));
+      if(!ids.size) return; OZB.k = new Set(ids); ozBulkSend('liste', null, true); }catch(e){ console.error('oz relabel', e); } }, 6000); } window.npOzAsk = (k, n) => ozAskFolder(k, n); window.npOzAdd = (...a) => ozAdd(...a);
   /* gönderirken klasör sor → Promise<klasör id | '' (Diğer) | null (vazgeç)> */
   function ozAskFolder(kind, name, okLbl){ return new Promise(res=>{ const F = ozFolders(kind), ov = document.createElement('div');
     ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center';
@@ -11054,26 +11061,26 @@ i18nAdd({
       done(v||''); }, true);
     document.body.appendChild(ov); setTimeout(()=>{ const i = ov.querySelector(F.length ? 'input[name="ozfd"]:checked' : '#ozfdNew'); if(i) i.focus(); }, 30); }); }
   /* 26.11.: toplu gönderme (Afişler + Hazır Kataloglar) */
-  const OZB = {af:new Set(), k:new Set()}; window.npOzBulkSend = (kind, fdMap) => ozBulkSend(kind, fdMap);
+  const OZB = {af:new Set(), k:new Set()}; window.npOzBulkSend = (kind, fdMap, force) => ozBulkSend(kind, fdMap, force);
   window.npOzB = OZB;
   const ozProg = t => { let d = document.getElementById('ozProg'); if(!t){ if(d) d.remove(); return; } if(!d){ d = document.createElement('div'); d.id = 'ozProg'; d.style.cssText = 'position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:2147483001;background:#1d2733;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3)'; document.body.appendChild(d); } d.textContent = t; };
   window.npOzBulkBar = (kind) => { const S = kind==='afis' ? OZB.af : OZB.k; return `<div class="tbar" style="gap:8px;position:sticky;top:0;z-index:3;background:#eef6ff;border:1px solid #9cc3f0;border-radius:10px;padding:8px 10px;margin:6px 0">
       <label style="display:inline-flex;gap:6px;align-items:center;font-weight:700;cursor:pointer"><input type="checkbox" data-ozball="${kind}"> ${esc(tr('Tümünü seç'))}</label><b>${S.size} ${esc(tr('seçili'))}</b>
       <button data-ozbsend="${kind}" class="primary" ${S.size?'':'disabled'} style="font-weight:700">📤 ${esc(tr('Özel kullanıcılara gönder'))} (${S.size})</button><span class="grow"></span><button data-ozboff="${kind}">✕ ${esc(tr('Toplu göndermeyi kapat'))}</button></div>`; };
-  async function ozBulkSend(kind, fdMap){ const S = kind==='afis' ? OZB.af : OZB.k; if(!S.size) return;
+  async function ozBulkSend(kind, fdMap, force){ const S = kind==='afis' ? OZB.af : OZB.k; if(!S.size) return;
     const items = kind==='afis' ? afList().filter(a=>S.has(a.id)) : hkJ(KEY_HK).filter(k=>S.has(k.id));
-    const plan = items.map(it=>{ const src = (kind==='afis' ? 'a:' : 'k:') + it.id, sig = kind==='afis' ? window.npOzAfSig(it) : window.npOzCatSig(it), prev = window.npOzSent(src); return {it, src, sig, prev, same: !!(prev && sig && prev.sig===sig)}; });
+    const plan = items.map(it=>{ const src = (kind==='afis' ? 'a:' : 'k:') + it.id, sig = kind==='afis' ? window.npOzAfSig(it) : window.npOzCatSig(it), prev = window.npOzSent(src); return {it, src, sig, prev, same: !force && !!(prev && sig && prev.sig===sig)}; });
     const todo = plan.filter(x=>!x.same), skip = plan.length - todo.length;
     if(fdMap){ const L = ozList(); let mv = 0; plan.filter(x=>x.same).forEach(x=>{ const y = L.find(z=>z.src===x.src), f = fdMap[x.it.id]; if(y && f!=null && (y.fd||'')!==f){ y.fd = f; mv++; } }); if(mv) ozSave(L); }
     if(!todo.length){ if(fdMap){ S.clear(); if(kind==='afis') AF.bulk = false; } alert('ℹ ' + skip + ' ' + tr('dosya zaten gönderilmişti, değişiklik yok.')); return; }
     let fdNew = null; if(!fdMap && todo.some(x=>!x.prev)){ fdNew = await ozAskFolder(kind==='afis' ? 'afis' : 'liste', todo.filter(x=>!x.prev).length + ' ' + tr('dosya')); if(fdNew==null) return; }
-    let ok = 0, err = 0; const why = [];
+    let ok = 0, err = 0; const why = []; OZ_FORCE = !!force;
     for(let i=0;i<todo.length;i++){ const x = todo[i]; ozProg('📤 ' + (i+1) + ' / ' + todo.length + ' ' + tr('gönderiliyor…') + ' ' + (x.it.ad||''));
       try{ const fd = fdMap ? (fdMap[x.it.id] ?? '') : x.prev ? (x.prev.fd||'') : fdNew;
         if(kind==='afis'){ const r = await fetch(afUrl(x.it)); if(!r.ok) throw new Error(tr('afiş dosyası sunucudan okunamadı') + ' (HTTP ' + r.status + ')'); const bl = await r.blob(); await ozAdd(new File([bl], x.it.ad, {type:x.it.type||bl.type}), x.it.ad, 'afis', x.src, x.sig, fd); }
         else { let blob = null, xb = null; await hkRun(x.it, async()=>{ blob = await window.npMakePdf(catHtml(false)); try{ CAT._cap = b=>{ xb = b; }; await catXlsx(); }catch(e){ console.error(e); } finally{ delete CAT._cap; } }); if(!blob) throw new Error('PDF'); await ozAdd(blob, x.it.ad || tr('Fiyat listesi'), 'liste', x.src, x.sig, fd, xb); }
         ok++; }catch(e){ err++; why.push((x.it.ad||'') + ': ' + ((e && e.message) || e)); console.error('toplu gönder', e); } }
-    ozProg(null); S.clear(); if(kind==='afis') AF.bulk = false; else HK.bulk = false;
+    OZ_FORCE = false; ozProg(null); S.clear(); if(kind==='afis') AF.bulk = false; else HK.bulk = false;
     alert('✔ ' + ok + ' ' + tr('gönderildi') + (skip ? ', ' + skip + ' ' + tr('zaten gönderilmişti') : '') + (err ? ', ' + err + ' ' + tr('hata') : '') + '.' + (why.length ? '\n\n' + tr('Hata sebebi') + ':\n' + why.slice(0,5).join('\n') : ''));
     if(TOOL.render) TOOL.render(); }
   const ozbSync = kind => { const B = $('toolBody'); if(!B) return; const a = B.querySelector(`input[data-ozball="${kind}"]`), cb = [...B.querySelectorAll(`input[data-ozbk="${kind}"]`)]; if(a) a.checked = cb.length>0 && cb.every(c=>c.checked); };
@@ -11103,7 +11110,7 @@ i18nAdd({
     catch(e){ console.error('afiş reset', e); } finally{ ozAfResetRun = false; } }
   setTimeout(()=>{ try{ ozAfReset(); }catch(_){} }, 8000); setInterval(()=>{ try{ if(!document.body.classList.contains('locked')) ozAfReset(); }catch(_){} }, 20000);
   setInterval(()=>{ try{ if(window.npOzAdm() && !document.body.classList.contains('locked') && !(typeof HK!=='undefined' && HK.busy)) ozBackfill(); }catch(e){} }, 20000);
-  function ozSigHas(src, sig){ if(!src || !sig) return null; return ozList().find(x=>x.src===src && x.sig===sig) || null; }
+  let OZ_FORCE = false; function ozSigHas(src, sig){ if(!src || !sig || OZ_FORCE) return null; return ozList().find(x=>x.src===src && x.sig===sig) || null; }
   function ozDupWarn(x){ alert('ℹ ' + tr('Bu dosya zaten gönderildi') + ' (' + deDate(String(x.at||'').slice(0,10)) + '). ' + tr('Değişiklik yok, tekrar gönderilmedi.')); }
   window.npOzSent = src => ozList().find(x=>x.src===src) || null;
   /* 03.12.: gönderilen katalogdan sonra ne değişti? — satış fiyatı (Fiyat 1–6, Son Satış) değişen ürünler; alış / maliyetli alış listeye girmez */
