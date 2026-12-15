@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-16 11:00",
+  "tr": "Bayi Fiyat Teklifi: ürünler önce sadece görünür. Satırdaki «✎ Değiştir» ile açılır, «✔ Kaydet» ya da «Vazgeç». «✕ Çıkar» ürünü sadece bu tekliften çıkarır, ürün programda kalır.",
+  "de": "Händlerangebot: Zeilen zuerst nur Anzeige; «Ändern» → «Speichern»/«Abbrechen»; «Entfernen» nimmt den Artikel nur aus diesem Angebot."
+ },
+ {
   "id": "2026-12-16 10:45",
   "tr": "Bayi Fiyat Teklifi: kâr aralığı seçince her grubun içinde ürünler kâra göre en düşükten en yükseğe sıralanır. Fiyat değiştirdiğiniz ürün yerinden kaymaz.",
   "de": "Händlerangebot: Bei gewähltem Margenbereich sind die Artikel je Gruppe nach Marge aufsteigend sortiert."
