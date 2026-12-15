@@ -6673,7 +6673,9 @@ function ofHtml(forPrint){
   /* 20.11.: teklifte hiçbir satırda fiyat değişmediyse (özel fiyat / indirim yok) "Eski fiyat" sütunu çıkmaz; fiyat = teklif fiyatı */
   const oldOf = I => { if(!I.p) return null; for(const l of oldOrd){ const v = ofLv(I.p,l); if(v!=null) return v; } return null; };
   const anyDiff = OF.kamp || items.some(I=>{ const o = oldOf(I), L = ofLine(I); return o!=null && L.net!=null && Math.abs(o - L.net) > 0.004; });
-  if(oldOrd.length && anyDiff) cols.push({h:(OF.kamp ? DL('Normalpreis','Normal fiyat') : DL('Bisheriger Preis','Eski fiyat')) + NB(br), n:1, o:OF.kamp?1:0, v:I=>{ if(!I.p) return ''; for(const l of oldOrd){ const v = ofLv(I.p,l); if(v!=null) return f2(ofShow(v, num(I.p.kdv)??7)); } return '–'; }});
+  /* 15.12. (Sedat): tek fiyat seviyesi seçiliyse başlıkta adı yazsın – «Eski fiyat – Vakıf alış fiyatı (KDV hariç)» (sadece başlık; fiyatlar aynı) */
+  const oldLab = oldOrd.length===1 && /^\d$/.test(String(oldOrd[0])) ? ' – ' + lvName(+oldOrd[0]) + ' ' + DL('Einkaufspreis','alış fiyatı') : '';
+  if(oldOrd.length && anyDiff) cols.push({h:(OF.kamp ? DL('Normalpreis','Normal fiyat') : DL('Bisheriger Preis','Eski fiyat')) + oldLab + NB(br), n:1, o:OF.kamp?1:0, v:I=>{ if(!I.p) return ''; for(const l of oldOrd){ const v = ofLv(I.p,l); if(v!=null) return f2(ofShow(v, num(I.p.kdv)??7)); } return '–'; }});
   if(C.qty && MQ) cols.push({h:DL('Menge','Miktar'), n:1, v:I=>{ const q = ofLine(I).q; return q!=null ? q.toLocaleString('de-DE') : ''; }});
   if(MQ) cols.push({h:DL('Bestelleinheit','Sipariş birimi'), v:I=>I.p ? esc(puLab(ofLine(I).u)) : ''});
   if(C.disc && MQ) cols.push({h:DL('Rabatt','İndirim'), n:1, v:I=>{ const d = ofLine(I).d; return d ? d.toLocaleString('de-DE')+' %' : ''; }});
