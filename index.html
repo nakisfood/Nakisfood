@@ -168,7 +168,7 @@
   window.print = function(){};
 
   /* ---------------- 3) GEMEINSAME DATEN ---------------- */
-  const SH = /^nakis_(del_modul_1512|mort_fiyat_1512|ren_mortella_1512|bayi_fiyat_v1|delta_redo_v1|delta_map_v1|delta_undo_v1|del_yaprak_1412|ozel_liste_v1|seed_mortella_v2|seed_mortella_1412|mig_basfill_1412|mig_birim_1412|sube_mod_v1|urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|cariler_v1|liste_sablon_v1|cari_tanim_v1|cari_log_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_grafik_0812|mig_delta_0812|mig_delta2_0812|mig_delta3_0812|mig_delta4_0812|mig_gir_0812|mig_unlu_0812|mig_b07_0912|mig_b03_0912|mig_b06_0912|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
+  const SH = /^nakis_(duyuru_v1|del_modul_1512|mort_fiyat_1512|ren_mortella_1512|bayi_fiyat_v1|delta_redo_v1|delta_map_v1|delta_undo_v1|del_yaprak_1412|ozel_liste_v1|seed_mortella_v2|seed_mortella_1412|mig_basfill_1412|mig_birim_1412|sube_mod_v1|urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|cariler_v1|liste_sablon_v1|cari_tanim_v1|cari_log_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_grafik_0812|mig_delta_0812|mig_delta2_0812|mig_delta3_0812|mig_delta4_0812|mig_gir_0812|mig_unlu_0812|mig_b07_0912|mig_b03_0912|mig_b06_0912|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
   const isSh = k => SH.test(String(k)); window.npIsSh = isSh;
   const RAW_SET = Storage.prototype.setItem, RAW_REM = Storage.prototype.removeItem, RAW_GET = Storage.prototype.getItem;
   const LS = (()=>{ try{ const s = window.localStorage; RAW_SET.call(s,'np_t','1'); RAW_REM.call(s,'np_t'); return s; }catch(e){ return null; } })();
@@ -9051,7 +9051,7 @@ function seed2Open(){
 (function(){
   const st = document.createElement('style'); st.textContent = '.lbside .chips{display:block!important}.lbside label.chip,.npswset label.npsw{border:0!important;padding:3px 0!important;background:none!important;border-radius:0!important;color:inherit!important;box-shadow:none!important}.lbside .na{display:block;font-size:11px;margin:2px 0 4px}.npswset .chips{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 16px}';
   document.head.appendChild(st);
-  const SKIP = new Set(['Müşteriye Teklif','Kampanya İlanı','Etiket & Fiyat Listesi','Ürün Şablonları','Afişler','Kilo Çeşitleri Oluştur','Reçeteler','Yeni Üretim Kaydı','Tedarikçiler']);
+  const SKIP = new Set(['Yeni Ürün Duyurusu','Müşteriye Teklif','Kampanya İlanı','Etiket & Fiyat Listesi','Ürün Şablonları','Afişler','Kilo Çeşitleri Oluştur','Reçeteler','Yeni Üretim Kaydı','Tedarikçiler']);
   window.npSwitchify = root => { root.querySelectorAll('.chips label').forEach(l=>{ const i = l.querySelector(':scope>input[type=checkbox]'); if(!i || l.classList.contains('npsw')) return; l.classList.add('npsw'); const t = document.createElement('span'); t.className = 'tg'; i.after(t); }); };
   function panelize(){ const tb = $('toolBody'); if(!tb || !tb.firstElementChild) return; if(typeof _toolTitle!=='undefined' && SKIP.has(_toolTitle)) return;
     if(tb.querySelector('.lbside') || tb.querySelector(':scope>.npPW')) return;
@@ -9114,7 +9114,7 @@ function seed2Open(){
 
 /* ---- Araç ekranlarında Önizle / PDF / Excel (tablo gösteren her ekran) ---- */
 (function(){
-  const OWN = ['Kampanya İlanı','Fiyat Karşılaştırma','Etiket & Fiyat Listesi','Ürün Kataloğu','Müşteriye Teklif','Hazır Kataloglar','Ürün Şablonları','Afişler','Kilo Çeşitleri Oluştur','Reçeteler','Yeni Üretim Kaydı','Toplu Fiyat Güncelleme','Koli içi ve satış birimi'];
+  const OWN = ['Yeni Ürün Duyurusu','Kampanya İlanı','Fiyat Karşılaştırma','Etiket & Fiyat Listesi','Ürün Kataloğu','Müşteriye Teklif','Hazır Kataloglar','Ürün Şablonları','Afişler','Kilo Çeşitleri Oluştur','Reçeteler','Yeni Üretim Kaydı','Toplu Fiyat Güncelleme','Koli içi ve satış birimi'];
   const own = t => OWN.some(x=>x===t || tr(x)===t);
   const vis = el => !!el && el.offsetParent!==null;
   function grab(){ const tb = $('toolBody'); if(!tb) return null; const tabs = [...tb.querySelectorAll('table')].filter(t=>vis(t) && !t.closest('.lbside') && t.querySelector('tbody tr')); if(!tabs.length) return null;
@@ -11034,7 +11034,7 @@ i18nAdd({
       if(m==='del'){ const ns = await ozNs(); for(const x of L0){ try{ if(ns){ await ns.delete(x.aid); if(x.xaid) await ns.delete(x.xaid); if(x.prev && x.prev.xaid) await ns.delete(x.prev.xaid); } }catch(_){} } const ids = new Set(L0.map(x=>x.id)); ozSave(ozList().filter(x=>!ids.has(x.id))); return fin(); }
       res(false); }, true);
     document.body.appendChild(ov); }); }
-  window.npOzFDel = ozFDel;
+  window.npOzFDel = ozFDel; window.npOzAsk = (k, n) => ozAskFolder(k, n); window.npOzAdd = (...a) => ozAdd(...a);
   /* gönderirken klasör sor → Promise<klasör id | '' (Diğer) | null (vazgeç)> */
   function ozAskFolder(kind, name, okLbl){ return new Promise(res=>{ const F = ozFolders(kind), ov = document.createElement('div');
     ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center';
@@ -15768,6 +15768,142 @@ i18nAdd({"Adı:": "Name:", "eski afiş özel kullanıcılardan silindi": "alte P
       let sig = ''; try{ sig = window.npOzCatSig(k); }catch(_){} if(!sig || sig===x.sig) return; e.preventDefault(); e.stopPropagation();
       showWhy(src, ()=>{ pass = true; w.click(); }); } }, true);
   try{ i18nAdd({"Listede değişenler":"Änderungen in der Liste","Liste içeriği aynı – değişiklik yok.":"Listeninhalt gleich – keine Änderung.","Başlık":"Titel","Sütun eklendi":"Spalte hinzugefügt","Sütun çıkarıldı":"Spalte entfernt","ürün eklendi":"Artikel hinzugefügt","ürün çıkarıldı":"Artikel entfernt","Sütun":"Spalte","Gönderilen":"Gesendet","Şimdi":"Jetzt","Ürün kartlarındaki değişiklikler":"Änderungen in den Artikelkarten","Bu dönemde ürün kartlarında kayıtlı değişiklik yok.":"In diesem Zeitraum keine gespeicherten Änderungen in den Artikelkarten.","Yeniden gönder":"Erneut senden","Karşılaştırılıyor…":"Wird verglichen…","şimdi":"jetzt","Bu gönderimin Excel dosyası yok; sadece ürün kartlarındaki değişiklikler gösteriliyor.":"Für diese Sendung gibt es keine Excel-Datei; nur Änderungen in den Artikelkarten werden gezeigt.","Gönderilen dosya okunamadı; sadece ürün kartlarındaki değişiklikler gösteriliyor.":"Gesendete Datei konnte nicht gelesen werden; nur Änderungen in den Artikelkarten werden gezeigt.","Önceki gönderim":"Vorherige Sendung","son gönderim":"letzte Sendung","önceki 30 gün":"vorherige 30 Tage","Önceki gönderimin dosyası saklanmamıştı (bu özellik bugünden itibaren çalışır). Aşağıda son gönderimden önceki 30 günde ürün kartlarında yapılan değişiklikler var.":"Die Datei der vorherigen Sendung wurde nicht gespeichert (diese Funktion gilt ab heute). Unten die Änderungen in den Artikelkarten in den 30 Tagen vor der letzten Sendung.","Son gönderimde ne değişmişti?":"Was hatte sich bei der letzten Sendung geändert?","Ne değişti?":"Was hat sich geändert?","sadece bu listede görünen fiyat ve bilgiler":"nur Preise und Angaben, die in dieser Liste stehen"}); }catch(_){}
+})();
+</script>
+<script type="text/x-np">
+/* 15.12. (Sedat): Ürünler → «Yeni Ürün Duyurusu». Ürün seç → bilgiler / fiyat seviyesi / son satış (KDV dahil|hariç) / başlık + slogan → Liste (PDF) veya Afiş (A kartlar · B tek ürün · C koyu şerit). Kaydedilir; özel kullanıcılara gönderilebilir. */
+(function(){
+  const KEY = 'nakis_duyuru_v1';
+  const dGet = () => { try{ const v = JSON.parse(localStorage.getItem(KEY)||'[]'); return Array.isArray(v) ? v : []; }catch(e){ return []; } };
+  const dSet = L => { try{ localStorage.setItem(KEY, JSON.stringify(L)); return true; }catch(e){ alert(tr('Kaydedilemedi.')); return false; } };
+  const F0 = [['img','Ürün resmi',1],['ad','Ürün adı',1],['stok','Stok no',1],['barkod','Barkod',1],['koli','Koli içi',0],['birim','Birim',0],['grup','Ürün grubu',0]];
+  const blank = () => ({id:'', ad:'', ids:[], f:Object.fromEntries(F0.map(x=>[x[0], !!x[2]])), lv:'2', son:true, sonK:'dahil', baslik:'YENİ ÜRÜN DUYURUSU', slogan:'', sloPos:'ust', gecerli:'', tip:'A'});
+  let D = blank(), V = 'edit', Q = '', dirty = false;
+  const P = id => products.find(p=>p.id===id);
+  const lvL = () => NPLV().map(String);
+  const priceOf = p => D.lv ? num(p.fiyat ? p.fiyat[+D.lv-1] : null) : null;
+  const sonOf = p => { const s = num(p.son); if(s==null) return null; if(D.sonK==='haric'){ const k = num(p.kdv); return k!=null ? Math.round(s/(1+k/100)*100)/100 : null; } return s; };
+  const birimOf = p => p.usat || String(p.birim||'').toUpperCase();
+  const logo = () => document.querySelector('.brandlogo')?.src || '';
+  const DT = t => { try{ return new Date(t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } };
+  const chip = (k, l, on, attr) => `<label class="chip"><input type="checkbox" ${attr}="${k}" ${on?'checked':''}> ${esc(tr(l))}</label>`;
+
+  function editBody(){ const q = norm(Q.trim()), sel = D.ids.map(P).filter(Boolean);
+    const res = q ? products.filter(p=>!p.pasif && !D.ids.includes(p.id) && norm([p.ad,p.stok,p.barkod].join(' ')).includes(q)).slice(0, 30) : [];
+    return `<div style="max-width:1300px;margin:0 auto">
+      <div class="tbar" style="gap:8px;margin-bottom:10px"><b style="font-size:16px">📣 ${esc(tr('Yeni Ürün Duyurusu'))}</b><span class="na">${D.id ? esc(tr('kayıtlı')) + ' · ' + esc(DT(D.upd)) : esc(tr('henüz kaydedilmedi'))}</span><span class="grow"></span><button type="button" data-dyl>📂 ${esc(tr('Kayıtlı duyurular'))} (${dGet().length})</button><button type="button" data-dynew>➕ ${esc(tr('Yeni'))}</button></div>
+      <div style="display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:14px;align-items:start">
+      <div style="background:#fff;border:1px solid #e3e7ee;border-radius:12px;padding:12px">
+        <b>1 · ${esc(tr('Ürünler'))}</b>
+        <input data-dyq value="${esc(Q)}" placeholder="🔎 ${esc(tr('ürün adı, stok no, barkod…'))}" style="width:100%;box-sizing:border-box;margin:8px 0">
+        ${res.length ? `<div style="max-height:240px;overflow:auto;border:1px solid #e3e7ee;border-radius:8px;margin-bottom:8px">${res.map(p=>`<div data-dyadd="${esc(p.id)}" style="display:flex;gap:8px;align-items:center;padding:5px 8px;border-bottom:1px solid #eef1f5;cursor:pointer;font-size:13px">${p.img?`<img src="${p.img}" style="width:28px;height:28px;object-fit:cover;border-radius:4px">`:'<span style="width:28px"></span>'}<span style="flex:1">${esc(p.ad||'')}<br><span class="na" style="font-size:11px">${esc(p.stok||'')}</span></span><b style="color:#137333">＋</b></div>`).join('')}</div>` : (q ? `<div class="na" style="margin-bottom:8px">${esc(tr('Eşleşen ürün yok.'))}</div>` : '')}
+        <div style="font-size:12.5px;font-weight:700;margin:4px 0">${esc(tr('Seçilen ürünler'))} (${sel.length})</div>
+        ${sel.map((p,i)=>`<div style="display:flex;gap:6px;align-items:center;padding:5px 4px;border-bottom:1px solid #eef1f5;font-size:13px"><b style="width:18px;color:#94a3b8">${i+1}</b>${p.img?`<img src="${p.img}" style="width:30px;height:30px;object-fit:cover;border-radius:4px">`:''}<span style="flex:1">${esc(p.ad||'')}<br><span class="na" style="font-size:11px">${esc(p.stok||'')}</span></span><button type="button" data-dymv="${i}" data-d="-1" ${i?'':'disabled'} style="padding:0 6px">↑</button><button type="button" data-dymv="${i}" data-d="1" ${i<sel.length-1?'':'disabled'} style="padding:0 6px">↓</button><button type="button" data-dydel="${esc(p.id)}" style="padding:0 6px;color:#c62828">✕</button></div>`).join('') || `<div class="na" style="padding:10px 0">${esc(tr('Yukarıdan arayıp ürün ekleyin.'))}</div>`}
+      </div>
+      <div style="background:#fff;border:1px solid #e3e7ee;border-radius:12px;padding:12px">
+        <b>2 · ${esc(tr('Seçenekler'))}</b>
+        <div style="font-size:12.5px;font-weight:700;margin:8px 0 2px">${esc(tr('Gösterilecek bilgiler'))}</div><div>${F0.map(([k,l])=>chip(k, l, D.f[k], 'data-dyf')).join('')}</div>
+        <div style="font-size:12.5px;font-weight:700;margin:10px 0 2px">${esc(tr('Fiyat'))}</div>
+        <div>${[['','Fiyat yok']].concat(lvL().map(l=>[l, lvName(+l)])).map(([v,l])=>`<label class="chip"><input type="radio" name="dylv" value="${v}" ${D.lv===v?'checked':''}> ${esc(tr(l))}</label>`).join('')}</div>
+        <div style="margin-top:6px">${chip('son', 'Son satış (tavsiye)', D.son, 'data-dyo')} <select data-dysk ${D.son?'':'disabled'}><option value="dahil" ${D.sonK==='dahil'?'selected':''}>${esc(tr('KDV dahil'))}</option><option value="haric" ${D.sonK==='haric'?'selected':''}>${esc(tr('KDV hariç'))}</option></select></div>
+        <div style="font-size:12.5px;font-weight:700;margin:10px 0 2px">${esc(tr('Başlık ve slogan'))}</div>
+        <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px"><input data-dyt="baslik" value="${esc(D.baslik)}" placeholder="${esc(tr('Başlık'))}" style="font-weight:800"><input data-dyt="slogan" value="${esc(D.slogan)}" placeholder="${esc(tr('Slogan (isteğe bağlı)'))}"></div>
+        <div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="chip"><input type="radio" name="dysp" value="ust" ${D.sloPos!=='alt'?'checked':''}> ${esc(tr('Slogan başlığın altında'))}</label><label class="chip"><input type="radio" name="dysp" value="alt" ${D.sloPos==='alt'?'checked':''}> ${esc(tr('Slogan en altta'))}</label>
+          <span>${esc(tr('Geçerlilik'))}: <input type="date" data-dyt="gecerli" value="${esc(D.gecerli)}"></span></div>
+        <div style="font-size:12.5px;font-weight:700;margin:12px 0 4px">3 · ${esc(tr('Çıktı'))}</div>
+        <div class="tbar" style="gap:8px;flex-wrap:wrap"><button type="button" data-dyout="L" style="background:#1d2733;color:#fff;font-weight:700">📋 ${esc(tr('Liste (PDF)'))}</button>
+          <span style="display:inline-flex;gap:4px;align-items:center;border:1px solid #b7dfc3;border-radius:10px;padding:3px 6px;background:#f3fbf6">🖼 ${esc(tr('Afiş'))}: ${[['A','A – kartlar'],['B','B – tek ürün büyük'],['C','C – koyu şerit']].map(([k,l])=>`<button type="button" data-dyout="${k}" style="${D.tip===k?'background:#1a7f3c;color:#fff;':''}font-weight:700">${esc(tr(l))}</button>`).join('')}</span></div>
+        <div class="na" style="font-size:12px;margin-top:6px">${esc(tr('Önizlemede PDF indirebilir, yazdırabilir ve özel kullanıcılara gönderebilirsiniz.'))}</div>
+      </div></div></div>`; }
+
+  function listBody(){ const L = dGet().slice().sort((a,b)=>String(b.upd||'').localeCompare(String(a.upd||'')));
+    return `<div style="max-width:1100px;margin:0 auto"><div class="tbar" style="margin-bottom:10px"><b style="font-size:16px">📂 ${esc(tr('Kayıtlı duyurular'))} (${L.length})</b><span class="grow"></span><button type="button" data-dynew class="primary">➕ ${esc(tr('Yeni duyuru'))}</button></div>
+      <div class="ttab"><table><thead><tr><th>${esc(tr('Başlık'))}</th><th>${esc(tr('Slogan'))}</th><th class="num">${esc(tr('Ürün'))}</th><th>${esc(tr('Fiyat'))}</th><th>${esc(tr('Son kayıt'))}</th><th></th></tr></thead><tbody>
+      ${L.map(o=>`<tr><td><b>${esc(o.baslik||'')}</b></td><td>${esc(o.slogan||'')}</td><td class="num">${(o.ids||[]).length}</td><td>${esc(o.lv ? lvName(+o.lv) : tr('Fiyat yok'))}</td><td>${esc(DT(o.upd))}</td>
+        <td style="text-align:right;white-space:nowrap"><button data-dyopen="${esc(o.id)}">✏ ${esc(tr('Aç / düzenle'))}</button> <button data-dycopy="${esc(o.id)}">⧉ ${esc(tr('Kopyala'))}</button> <button data-dyrm="${esc(o.id)}" style="color:#c62828">🗑 ${esc(tr('Sil'))}</button></td></tr>`).join('') || `<tr><td colspan="6" class="na" style="text-align:center;padding:24px">${esc(tr('Henüz kayıt yok.'))}</td></tr>`}</tbody></table></div></div>`; }
+
+  /* ---------- çıktı ---------- */
+  const CSS = `@page{size:A4;margin:0}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#1d2733;background:#fff}
+    .pg{width:794px;min-height:1123px;padding:34px 38px;position:relative;page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}
+    .hd{display:flex;align-items:center;justify-content:space-between;border-bottom:4px solid #b5121b;padding-bottom:10px}.hd img{height:64px}.hd h1{margin:0;color:#b5121b;font-size:32px;font-weight:900;letter-spacing:.5px;text-align:right}
+    .slo{text-align:center;font-size:21px;font-weight:800;color:#b5121b;margin:12px 0 4px;font-style:italic}.gec{text-align:center;color:#64748b;font-size:13px;margin-bottom:8px}
+    .ft{position:absolute;left:38px;right:38px;bottom:22px;font-size:10px;color:#64748b;border-top:1px solid #e3e7ee;padding-top:6px}`;
+  const head = () => `<div class="hd">${logo()?`<img src="${logo()}">`:'<b style="font-size:28px;color:#b5121b">NAKIS FOOD</b>'}<h1>${esc(D.baslik||'')}</h1></div>${D.slogan && D.sloPos!=='alt' ? `<div class="slo">${esc(D.slogan)}</div>` : ''}${D.gecerli ? `<div class="gec">${esc(tr('Geçerlilik'))}: ${esc(deDate(D.gecerli))}</div>` : ''}`;
+  const foot = () => `${D.slogan && D.sloPos==='alt' ? `<div class="slo" style="margin-top:18px">${esc(D.slogan)}</div>` : ''}`;
+  const note = () => [D.lv ? lvName(+D.lv) + ' ' + tr('fiyatları') + ' (' + tr('KDV hariç') + ')' : '', D.son ? tr('Son satış') + ' ' + tr(D.sonK==='haric' ? 'KDV hariç' : 'KDV dahil') : '', tr('Fiyatlar €')].filter(Boolean).join(' · ');
+  const info = p => [D.f.stok && p.stok ? tr('Stok') + ' ' + p.stok : '', D.f.barkod && p.barkod ? tr('Barkod') + ' ' + p.barkod : '', D.f.koli && num(p.koli) ? tr('Koli içi') + ' ' + p.koli : '', D.f.birim && birimOf(p) ? birimOf(p) : '', D.f.grup && p.grup ? p.grup : ''].filter(Boolean).join(' · ');
+  function htmlList(){ const L = D.ids.map(P).filter(Boolean), C = [];
+    if(D.f.img) C.push(['', p=>p.img?`<img src="${p.img}" style="width:46px;height:46px;object-fit:cover;border-radius:4px">`:'', 'c']);
+    if(D.f.ad) C.push([tr('Ürün'), p=>`<b>${esc(p.ad||'')}</b>`]);
+    if(D.f.stok) C.push([tr('Stok no'), p=>esc(p.stok||'')]); if(D.f.barkod) C.push([tr('Barkod'), p=>esc(p.barkod||'')]);
+    if(D.f.koli) C.push([tr('Koli içi'), p=>esc(p.koli||''), 'n']); if(D.f.birim) C.push([tr('Birim'), p=>esc(birimOf(p))]); if(D.f.grup) C.push([tr('Grup'), p=>esc(p.grup||'')]);
+    if(D.lv) C.push([lvName(+D.lv), p=>`<b style="color:#b5121b">${esc(fmtE(priceOf(p)))}</b>`, 'n']);
+    if(D.son) C.push([tr('Son satış') + ' (' + tr(D.sonK==='haric' ? 'KDV hariç' : 'KDV dahil') + ')', p=>esc(fmtE(sonOf(p))), 'n']);
+    return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(D.baslik||'')}</title><style>${CSS}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}th{background:#1d2733;color:#fff;padding:7px 8px;text-align:left;font-size:12px}td{padding:6px 8px;border-bottom:1px solid #e3e7ee;vertical-align:middle}.n{text-align:right;white-space:nowrap}.c{width:58px}tr:nth-child(even) td{background:#fafbfd}</style></head><body><div class="pg">${head()}
+      <table><thead><tr>${C.map(c=>`<th class="${c[2]||''}">${esc(c[0])}</th>`).join('')}</tr></thead><tbody>${L.map(p=>`<tr>${C.map(c=>`<td class="${c[2]||''}">${c[1](p)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+      ${foot()}<div class="ft">${esc(note())}</div></div></body></html>`; }
+  const price = (p, big) => { const a = D.lv ? priceOf(p) : null, s = D.son ? sonOf(p) : null; return (a!=null ? `<div class="pr${big?' big':''}">${esc(fmtE(a))}</div>` : '') + (s!=null ? `<div class="so">${esc(tr('Son satış'))} ${esc(fmtE(s))}</div>` : ''); };
+  function htmlAfis(t){ const L = D.ids.map(P).filter(Boolean);
+    const css = CSS + `.nw{position:absolute;top:8px;left:8px;background:#b5121b;color:#fff;font-weight:900;font-size:13px;border-radius:5px;padding:3px 8px}.pr{background:#b5121b;color:#fff;font-weight:900;font-size:24px;border-radius:8px;padding:4px 10px;display:inline-block}.pr.big{background:#ffd400;color:#1d2733;font-size:54px;border-radius:14px;padding:6px 26px}.so{font-size:13px;color:#475569;margin-top:4px}.in{font-size:12px;color:#64748b}`;
+    let body = '';
+    if(t==='A'){ const cols = L.length<=4 ? 2 : 3, per = cols===2 ? 4 : 9, pages = []; for(let i=0;i<L.length;i+=per) pages.push(L.slice(i, i+per)); if(!pages.length) pages.push([]);
+      const h = cols===2 ? 300 : 170;
+      body = pages.map((G,pi)=>`<div class="pg">${head()}<div style="display:grid;grid-template-columns:repeat(${cols},1fr);gap:14px;margin-top:14px">${G.map(p=>`<div style="border:1px solid #e3e7ee;border-radius:12px;padding:10px;text-align:center"><div style="position:relative">${D.f.img && p.img ? `<img src="${p.img}" style="width:100%;height:${h}px;object-fit:contain;border-radius:8px;background:#f7f8fa">` : `<div style="height:${Math.round(h/3)}px"></div>`}<span class="nw">${esc(tr('YENİ'))}</span></div>${D.f.ad ? `<div style="font-weight:800;font-size:${cols===2?17:14}px;margin:8px 0 4px">${esc(p.ad||'')}</div>` : ''}<div class="in">${esc(info(p))}</div><div style="margin-top:6px">${price(p)}</div></div>`).join('')}</div>${pi===pages.length-1 ? foot() : ''}<div class="ft">${esc(note())}</div></div>`).join(''); }
+    if(t==='B'){ body = (L.length ? L : [null]).map(p=>!p ? '<div class="pg"></div>' : `<div class="pg" style="padding:0"><div style="background:#b5121b;padding:18px 34px;display:flex;align-items:center;justify-content:space-between">${logo()?`<img src="${logo()}" style="height:70px;background:#fff;border-radius:10px;padding:4px">`:''}<b style="color:#fff;font-size:40px;font-weight:900">${esc(D.baslik||'')}</b></div>
+        ${D.slogan && D.sloPos!=='alt' ? `<div class="slo" style="font-size:26px">${esc(D.slogan)}</div>` : ''}<div style="text-align:center;padding:10px 34px">${D.f.img && p.img ? `<img src="${p.img}" style="max-width:100%;height:560px;object-fit:contain">` : ''}
+        ${D.f.ad ? `<div style="font-size:30px;font-weight:900;margin-top:10px">${esc(p.ad||'')}</div>` : ''}<div class="in" style="font-size:15px;margin:4px 0 12px">${esc(info(p))}</div>${price(p, true)}${D.gecerli ? `<div class="gec" style="margin-top:8px">${esc(tr('Geçerlilik'))}: ${esc(deDate(D.gecerli))}</div>` : ''}${D.slogan && D.sloPos==='alt' ? `<div class="slo" style="font-size:24px">${esc(D.slogan)}</div>` : ''}</div><div class="ft">${esc(note())}</div></div>`).join(''); }
+    if(t==='C'){ const per = 7, pages = []; for(let i=0;i<L.length;i+=per) pages.push(L.slice(i, i+per)); if(!pages.length) pages.push([]);
+      body = pages.map((G,pi)=>`<div class="pg" style="background:#1d2733;color:#fff"><div style="display:flex;align-items:center;justify-content:space-between">${logo()?`<img src="${logo()}" style="height:64px;background:#fff;border-radius:10px;padding:4px">`:''}<b style="color:#ffd400;font-size:34px;font-weight:900">${esc(D.baslik||'')}</b></div>
+        ${D.slogan && D.sloPos!=='alt' ? `<div class="slo" style="color:#fff">${esc(D.slogan)}</div>` : ''}${D.gecerli ? `<div class="gec" style="color:#cbd5e1">${esc(tr('Geçerlilik'))}: ${esc(deDate(D.gecerli))}</div>` : ''}
+        ${G.map(p=>`<div style="display:flex;gap:14px;align-items:center;background:#fff;color:#1d2733;border-radius:12px;padding:10px;margin:10px 0">${D.f.img && p.img ? `<img src="${p.img}" style="width:110px;height:110px;object-fit:contain;border-radius:8px;background:#f7f8fa">` : ''}<div style="flex:1">${D.f.ad ? `<div style="font-weight:800;font-size:18px">${esc(p.ad||'')}</div>` : ''}<div class="in">${esc(info(p))}</div></div><div style="text-align:right">${price(p)}</div></div>`).join('')}
+        ${pi===pages.length-1 && D.slogan && D.sloPos==='alt' ? `<div class="slo" style="color:#fff">${esc(D.slogan)}</div>` : ''}<div class="ft" style="color:#cbd5e1;border-color:#334155">${esc(note())}</div></div>`).join(''); }
+    return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(D.baslik||'')}</title><style>${css}</style></head><body>${body}</body></html>`; }
+  function out(t){ if(!D.ids.length) return alert(tr('Önce ürün seçin.')); if(t!=='L'){ D.tip = t; dirty = true; }
+    const html = t==='L' ? htmlList() : htmlAfis(t), name = (D.baslik || tr('Yeni ürün duyurusu')) + (t==='L' ? '' : ' – ' + tr('Afiş') + ' ' + t);
+    openPreview({title:name, info:D.ids.length + ' ' + tr('ürün'), html, backLabel:'Geri', back:()=>{},
+      pdf:()=>printHtml(html.replace('</body>', '<script>window.onload=function(){setTimeout(function(){print()},400)}<\/script></body>')),
+      xlsx: window.npOzAdd && window.npOzAdm && window.npOzAdm() ? async ()=>{ try{ const fd = await window.npOzAsk('afis', name); if(fd==null) return; ozProg2('📤 ' + tr('PDF hazırlanıyor…')); const blob = await window.npMakePdf(html); ozProg2(null);
+          await window.npOzAdd(blob, name, 'afis', 'dy:' + (D.id||'x') + ':' + t, '', fd); }catch(e){ ozProg2(null); alert(tr('Gönderilemedi') + ': ' + (e.message||e)); } } : null,
+      xlsxLabel:'Excel indir'}); try{ $('prevXlsx').textContent = '📤 ' + tr('Özel kullanıcılara gönder'); }catch(_){} }
+  const ozProg2 = t => { let d = document.getElementById('dyProg'); if(!t){ if(d) d.remove(); return; } if(!d){ d = document.createElement('div'); d.id = 'dyProg'; d.style.cssText = 'position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:2147483001;background:#1d2733;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700'; document.body.appendChild(d); } d.textContent = t; };
+
+  function save(){ if(!D.ids.length) return alert(tr('Önce ürün seçin.')) || false; const L = dGet(); if(!D.id) D.id = uid(); D.upd = new Date().toISOString(); D.u = me && me.u || '';
+    const i = L.findIndex(x=>x.id===D.id), o = JSON.parse(JSON.stringify(D)); if(i>=0) L[i] = o; else L.push(o); if(dSet(L)){ dirty = false; try{ ssToastSafe('💾 ' + tr('Kaydedildi')); }catch(_){} TOOL.render(); return true; } return false; }
+  const askSave = () => !dirty || !D.ids.length || !confirm(tr('Kaydedilmemiş değişiklikler var. Kaydedilsin mi?')) || save();
+
+  window.npDuyuruOpen = function(){ D = blank(); V = 'edit'; Q = ''; dirty = false;
+    openTool(tr('Yeni Ürün Duyurusu'), 1400, { render(){ const sc = $('toolBody').scrollTop; $('toolBody').innerHTML = V==='list' ? listBody() : editBody();
+        $('toolFoot').innerHTML = V==='list' ? `<span class="grow"></span><button data-ta="cancel">${esc(tr('Kapat'))}</button>` : `<button data-dyprev="L">👁 ${esc(tr('Önizle'))}</button><span class="grow"></span><button data-ta="cancel">${esc(tr('Kapat'))}</button><button class="primary" data-dysave style="font-weight:800">💾 ${esc(tr('Kaydet'))}</button>`;
+        $('toolBody').scrollTop = sc; },
+      onClick(e){ const t = e.target, g = s => t.closest(s);
+        if(g('[data-dysave]')){ save(); return true; }
+        const o = g('[data-dyout],[data-dyprev]'); if(o){ out(o.dataset.dyout || o.dataset.dyprev); return true; }
+        if(g('[data-dyl]')){ if(!askSave()) return true; V = 'list'; TOOL.render(); return true; }
+        if(g('[data-dynew]')){ if(V==='edit' && !askSave()) return true; D = blank(); V = 'edit'; Q = ''; dirty = false; TOOL.render(); return true; }
+        const a = g('[data-dyadd]'); if(a){ D.ids.push(a.dataset.dyadd); dirty = true; TOOL.render(); const i = $('toolBody').querySelector('[data-dyq]'); if(i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } return true; }
+        const r = g('[data-dydel]'); if(r){ D.ids = D.ids.filter(x=>x!==r.dataset.dydel); dirty = true; TOOL.render(); return true; }
+        const m = g('[data-dymv]'); if(m){ const i = +m.dataset.dymv, j = i + (+m.dataset.d); const S = D.ids.filter(id=>P(id)); if(j<0 || j>=S.length) return true; [S[i], S[j]] = [S[j], S[i]]; D.ids = S; dirty = true; TOOL.render(); return true; }
+        const op = g('[data-dyopen]'); if(op){ const x = dGet().find(y=>y.id===op.dataset.dyopen); if(x){ D = Object.assign(blank(), JSON.parse(JSON.stringify(x))); V = 'edit'; dirty = false; TOOL.render(); } return true; }
+        const cp = g('[data-dycopy]'); if(cp){ const x = dGet().find(y=>y.id===cp.dataset.dycopy); if(x){ D = Object.assign(blank(), JSON.parse(JSON.stringify(x)), {id:'', upd:''}); V = 'edit'; dirty = true; TOOL.render(); try{ ssToastSafe('⧉ ' + tr('Kopyalandı – düzenleyip kaydedin')); }catch(_){} } return true; }
+        const rm = g('[data-dyrm]'); if(rm){ const x = dGet().find(y=>y.id===rm.dataset.dyrm); if(x && confirm(tr('Bu duyuru silinsin mi?') + '\n' + (x.baslik||''))){ dSet(dGet().filter(y=>y.id!==x.id)); TOOL.render(); } return true; }
+        return false; } });
+    };
+  const ON = () => typeof _toolTitle!=='undefined' && _toolTitle===tr('Yeni Ürün Duyurusu') && $('toolOv').classList.contains('open');
+  { const tb = document;
+      tb.addEventListener('click', e=>{ if(!ON() || !e.target.closest || !e.target.closest('#toolOv')) return; if(TOOL.onClick && TOOL.onClick(e)) { e.preventDefault(); e.stopPropagation(); } }, true);
+      tb.addEventListener('input', e=>{ if(!ON()) return; const t = e.target;
+        if(t.dataset.dyq!=null){ Q = t.value; const pos = t.selectionStart; TOOL.render(); const i = $('toolBody').querySelector('[data-dyq]'); if(i){ i.focus(); i.setSelectionRange(pos, pos); } return; }
+        if(t.dataset.dyt){ D[t.dataset.dyt] = t.value; dirty = true; } });
+      tb.addEventListener('change', e=>{ if(!ON()) return; const t = e.target;
+        if(t.dataset.dyf){ D.f[t.dataset.dyf] = t.checked; dirty = true; return; }
+        if(t.name==='dylv'){ D.lv = t.value; dirty = true; return; }
+        if(t.name==='dysp'){ D.sloPos = t.value; dirty = true; return; }
+        if(t.dataset.dyo==='son'){ D.son = t.checked; dirty = true; TOOL.render(); return; }
+        if(t.dataset.dysk!=null){ D.sonK = t.value; dirty = true; return; }
+        if(t.dataset.dyt){ D[t.dataset.dyt] = t.value; dirty = true; } }); }
+  { const _hs = homeSections; homeSections = function(){ const r = _hs.apply(this, arguments); try{ const g = r.find(x=>x[0]==='prd'); if(g && !g[3].some(t=>t[1]==='Yeni Ürün Duyurusu')){ const i = g[3].findIndex(t=>t[1]==='Afişler'); g[3].splice(i>=0 ? i+1 : g[3].length, 0, ['grid','Yeni Ürün Duyurusu',null,()=>window.npDuyuruOpen()]); } }catch(e){} return r; }; }
+  try{ if(me && typeof v49Side==='function') v49Side(); }catch(_){}
+  i18nAdd({"Yeni Ürün Duyurusu":"Neuheiten-Ankündigung","YENİ ÜRÜN DUYURUSU":"NEUHEITEN","Kayıtlı duyurular":"Gespeicherte Ankündigungen","Yeni duyuru":"Neue Ankündigung","Gösterilecek bilgiler":"Angezeigte Angaben","Ürün resmi":"Artikelbild","Stok no":"Artikelnr.","Koli içi":"Karton-Inhalt","Ürün grubu":"Artikelgruppe","Fiyat yok":"Kein Preis","Son satış (tavsiye)":"UVP","KDV dahil":"inkl. MwSt.","KDV hariç":"zzgl. MwSt.","Başlık ve slogan":"Titel und Slogan","Slogan (isteğe bağlı)":"Slogan (optional)","Slogan başlığın altında":"Slogan unter dem Titel","Slogan en altta":"Slogan unten","Liste (PDF)":"Liste (PDF)","Afiş":"Plakat","A – kartlar":"A – Karten","B – tek ürün büyük":"B – ein Artikel groß","C – koyu şerit":"C – dunkle Streifen","Seçilen ürünler":"Ausgewählte Artikel","Yukarıdan arayıp ürün ekleyin.":"Oben suchen und Artikel hinzufügen.","Eşleşen ürün yok.":"Kein passender Artikel.","Önce ürün seçin.":"Bitte zuerst Artikel wählen.","Bu duyuru silinsin mi?":"Diese Ankündigung löschen?","YENİ":"NEU","fiyatları":"Preise","Fiyatlar €":"Preise in €","PDF hazırlanıyor…":"PDF wird erstellt…","Önizlemede PDF indirebilir, yazdırabilir ve özel kullanıcılara gönderebilirsiniz.":"In der Vorschau: PDF, Drucken und an Sonderbenutzer senden.","ürün adı, stok no, barkod…":"Artikelname, Nr., Barcode…","Kopyalandı – düzenleyip kaydedin":"Kopiert – bearbeiten und speichern"});
 })();
 </script>
 <script type="text/x-np">
