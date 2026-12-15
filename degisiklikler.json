@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-15 22:30",
+  "tr": "Özel kullanıcılara sadece Vakıf katalogları gönderilir (Market ve diğer klasörlerde gönder düğmesi yok). VAKIF kataloglarının MARKET kopyası artık kendiliğinden açılmaz; Vakıf kataloğunu kaydederken «MARKET kopyası da açılsın mı?» diye sorar. Mevcut Market katalogları duruyor.",
+  "de": "An Sonderbenutzer nur Vakıf-Kataloge. MARKET-Kopie wird nicht mehr automatisch angelegt – beim Speichern wird gefragt."
+ },
+ {
   "id": "2026-12-15 22:00",
   "tr": "Hazır katalogda fiyatı olmayan ürün varsa sarı kutuda uyarır: her ürün için «✎ Ürünü düzenle» ya da «✕ Katalogdan çıkar» – karar sizin. Kaydederken de sorar.",
   "de": "Katalog warnt bei Artikeln ohne Preis: «Artikel bearbeiten» oder «Aus Katalog entfernen». Beim Speichern wird nachgefragt."
