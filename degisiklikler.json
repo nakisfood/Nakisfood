@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-16 10:45",
+  "tr": "Bayi Fiyat Teklifi: kâr aralığı seçince her grubun içinde ürünler kâra göre en düşükten en yükseğe sıralanır. Fiyat değiştirdiğiniz ürün yerinden kaymaz.",
+  "de": "Händlerangebot: Bei gewähltem Margenbereich sind die Artikel je Gruppe nach Marge aufsteigend sortiert."
+ },
+ {
+  "id": "2026-12-16 10:30",
+  "tr": "Hazır Kataloglar: yeni Vakıf kataloğu kaydedince «MARKET kopyası da açılsın mı?» sorusunda artık «Evet, aç» ve «Hayır» düğmeleri var. «Yeni sürüm hazır» penceresinde «Sonra (10 dk)» kaldırıldı.",
+  "de": "Kataloge: Frage nach MARKET-Kopie hat jetzt «Ja» / «Nein». «Später (10 Min.)» im Update-Fenster entfernt."
+ },
+ {
   "id": "2026-12-16 10:10",
   "tr": "Yeni menü «⚙ Tanımlamalar»: Fiyat Seviyeleri, Ürün Grupları Tanımlama, Ürün Grupları İndirim Tanımlama, Vakıf İndirim Oranları. Vakıf İndirim Oranları önce grupları gösterir, gruba tıklayınca ürünler; «← Gruplar» ile en son baktığınız grup işaretli döner.",
   "de": "Neues Menü «Definitionen»; Vakıf-Rabattsätze zuerst nach Gruppen, Klick zeigt Artikel."

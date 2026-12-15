@@ -179,7 +179,7 @@
         return;
       }
       if (j.v !== cur && Date.now() > later) card('🔄 ' + (de() ? 'Neue Version ist bereit – jetzt neu laden?' : 'Yeni sürüm hazır – şimdi yenilensin mi?'), (nn => nn.length > 2 ? nn.slice(0, 2).concat([{ id: '', tr: '+ ' + (nn.length - 2) + ' değişiklik daha – yenileyince gösterilir', de: '+ ' + (nn.length - 2) + ' weitere Änderungen – nach dem Neuladen' }]) : nn)(newNotes(j.notes)),
-        [{ t: de() ? 'Später (10 Min.)' : 'Sonra (10 dk)', f: () => { later = Date.now() + 600000; } },
+        [/* 16.12. (Sedat): «Sonra (10 dk)» kaldırıldı – sadece Yenile */
          { t: de() ? 'Neu laden' : 'Yenile', main: true, f: async () => { markSeen(j); await waitSaved(); location.reload(); } }]);
     } catch (e) { }
   }
