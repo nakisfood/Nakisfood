@@ -1,5 +1,25 @@
 [
  {
+  "id": "2026-12-16 10:10",
+  "tr": "Yeni menü «⚙ Tanımlamalar»: Fiyat Seviyeleri, Ürün Grupları Tanımlama, Ürün Grupları İndirim Tanımlama, Vakıf İndirim Oranları. Vakıf İndirim Oranları önce grupları gösterir, gruba tıklayınca ürünler; «← Gruplar» ile en son baktığınız grup işaretli döner.",
+  "de": "Neues Menü «Definitionen»; Vakıf-Rabattsätze zuerst nach Gruppen, Klick zeigt Artikel."
+ },
+ {
+  "id": "2026-12-16 10:05",
+  "tr": "Raporlardan kaldırılanlar: Bugün bakılacaklar, Alış değişimleri, Satış/İade raporları, Ürün birimleri (3 rapor) ve DELTA. Eksik bilgiler tek kutuda: «Ürün bilgileri» ve «Müşteri bilgileri» (müşteri eksikleri, değişiklikler, tur – bulunamayanlar). Tıklayınca listeyi gösterir.",
+  "de": "Entfernte Berichte; neue Kacheln «Artikelinfos» und «Kundeninfos» bündeln fehlende Angaben."
+ },
+ {
+  "id": "2026-12-16 10:00",
+  "tr": "Raporlar sadeleştirildi: «Haftalık özet» artık «Anlık durum» – o anki duruma göre (zarar, güncellenecek fiyat, boş fiyat seviyesi, katalog, eksik bilgi, açık iade). «Fiyatı güncellenmesi gereken» listesinde seviye fiyatı olmayan ürünler de «… fiyatı yok» diye görünür.",
+  "de": "Berichte vereinfacht: «Aktueller Stand» statt Wochenübersicht; Artikel ohne Stufenpreis erscheinen mit «Preis fehlt»."
+ },
+ {
+  "id": "2026-12-15 23:00",
+  "tr": "Bayi Fiyat Teklifi: «🔎 Kâr aralığı» – 0'ın altı, 0–10 %, 10–20 % … düğmeleri (kaç ürün olduğu yazar). Seçince sadece o kâr aralığındaki ürünler (ya da grup ortalamasına göre gruplar) açık gelir; değiştirdiğiniz ürün ekranda kalır.",
+  "de": "Händlerangebot: Margenbereiche (unter 0, 0–10 %, 10–20 % …) – zeigt nur Artikel bzw. Gruppen in diesem Bereich."
+ },
+ {
   "id": "2026-12-15 22:30",
   "tr": "Özel kullanıcılara sadece Vakıf katalogları gönderilir (Market ve diğer klasörlerde gönder düğmesi yok). VAKIF kataloglarının MARKET kopyası artık kendiliğinden açılmaz; Vakıf kataloğunu kaydederken «MARKET kopyası da açılsın mı?» diye sorar. Mevcut Market katalogları duruyor.",
   "de": "An Sonderbenutzer nur Vakıf-Kataloge. MARKET-Kopie wird nicht mehr automatisch angelegt – beim Speichern wird gefragt."
