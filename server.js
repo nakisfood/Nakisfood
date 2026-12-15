@@ -147,7 +147,12 @@ const canWrite = (req, res) => { if (req.user.ro) { res.status(403).json({ code:
 const BOLGE = new Map();
 async function refreshBolge() { try { const L = await loadUsers(); BOLGE.clear(); L.forEach(x => { if (x && x.bolge && uKey(x.u) !== 'admin') BOLGE.set(uKey(x.u), String(x.bolge)); }); } catch (e) { } }
 refreshBolge(); setInterval(refreshBolge, 30000);
-require('./moduller/moduller')(app, { pool, express, cleanPath, uKey, findFile, bolgeOf: k => BOLGE.get(uKey(k)) || null });
+/* 15.12. (Sedat): OPOS / Bölge Hedef / Sevkiyat Planı modülleri kaldırıldı; verileri bir kez silinir */
+// require('./moduller/moduller')(app, { pool, express, cleanPath, uKey, findFile, bolgeOf: k => BOLGE.get(uKey(k)) || null });
+(function delMods(n) { pool.query("DELETE FROM docs WHERE path LIKE 'm/opos/%' OR path LIKE 'm/hedef/%' OR path LIKE 'm/sevk/%' OR parent LIKE 'm/opos%' OR parent LIKE 'm/hedef%' OR parent LIKE 'm/sevk%'")
+  .then(r => { if (r.rowCount) console.log('modül verileri silindi:', r.rowCount); })
+  .catch(e => { if (n < 10) setTimeout(() => delMods(n + 1), 5000); else console.error('delMods', e.message); }); })(0);
+app.get(['/m/opos', '/m/hedef', '/m/sevk', '/m/menu.js'], (req, res) => req.path.endsWith('.js') ? res.type('application/javascript').send('') : res.redirect('/'));
 
 // sürüm: index.html + shim.js içeriğinden; aynı kod yeniden başlarsa değişmez
 const APP_VER = (() => { try { const h = crypto.createHash('sha1'); ['index.html', 'shim.js', 'degisiklikler.json'].forEach(f => { try { h.update(fs.readFileSync(findFile('public', f))); } catch (e) { } }); return h.digest('hex').slice(0, 12); } catch (e) { return String(Date.now()); } })();
