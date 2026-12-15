@@ -209,10 +209,22 @@ async function saveAsset(req, res, aid) {
   const type = String(req.headers['content-type'] || '').split(';')[0].trim();
   if (!ASSET_TYPES.includes(type)) return res.status(415).json({ code: 'unsupported_type' });
   if (!Buffer.isBuffer(req.body) || !req.body.length) return res.status(400).json({ code: 'invalid_argument' });
-  const fp = path.join(ASSET_DIR, aid); fs.writeFileSync(fp + '.tmp', req.body); fs.renameSync(fp + '.tmp', fp);
-  await pool.query(`INSERT INTO assets(aid,type,size,created_by) VALUES($1,$2,$3,$4) ON CONFLICT(aid) DO UPDATE SET type=EXCLUDED.type, size=EXCLUDED.size`, [aid, type, req.body.length, req.user.u]);
-  res.json({ id: aid, contentType: type, sizeBytes: req.body.length });
+  /* 15.12.: hata olursa sunucu takılıp kalmasın – sebebi kullanıcıya dönsün (ör. disk dolu) */
+  const fp = path.join(ASSET_DIR, aid);
+  try {
+    fs.writeFileSync(fp + '.tmp', req.body); fs.renameSync(fp + '.tmp', fp);
+    await pool.query(`INSERT INTO assets(aid,type,size,created_by) VALUES($1,$2,$3,$4) ON CONFLICT(aid) DO UPDATE SET type=EXCLUDED.type, size=EXCLUDED.size`, [aid, type, req.body.length, req.user.u]);
+    res.json({ id: aid, contentType: type, sizeBytes: req.body.length });
+  } catch (e) {
+    console.error('saveAsset', e);
+    try { fs.unlinkSync(fp + '.tmp'); } catch (_) { }
+    let bos = ''; try { const st = fs.statfsSync(ASSET_DIR); bos = ' – boş yer: ' + Math.round(st.bavail * st.bsize / 1048576) + ' MB / toplam ' + Math.round(st.blocks * st.bsize / 1048576) + ' MB'; } catch (_) { }
+    const msg = e && e.code === 'ENOSPC' ? 'sunucu diski dolu' + bos : e && e.code === 'EROFS' ? 'sunucu diski salt okunur' + bos : 'kayıt hatası: ' + ((e && (e.code || e.message)) || e) + bos;
+    if (!res.headersSent) res.status(507).json({ code: 'unavailable', message: msg });
+  }
 }
+/* 15.12.: disk durumu (admin) – /api/disk */
+app.get('/api/disk', (req, res) => { try { const st = fs.statfsSync(ASSET_DIR); let n = 0, sz = 0; try { for (const f of fs.readdirSync(ASSET_DIR)) { try { sz += fs.statSync(path.join(ASSET_DIR, f)).size; n++; } catch (_) { } } } catch (_) { } res.json({ bosMB: Math.round(st.bavail * st.bsize / 1048576), toplamMB: Math.round(st.blocks * st.bsize / 1048576), dosya: n, dosyaMB: Math.round(sz / 1048576) }); } catch (e) { res.status(500).json({ code: 'unavailable', message: String(e && e.message || e) }); } });
 const rawBody = express.raw({ type: () => true, limit: MAX_ASSET });
 app.post('/api/assets', rawBody, (req, res) => saveAsset(req, res, crypto.randomUUID()));
 app.put('/api/assets/:aid', rawBody, (req, res) => { const a = String(req.params.aid); if (!SEG.test(a)) return res.status(400).json({ code: 'invalid_argument' }); saveAsset(req, res, a); });
