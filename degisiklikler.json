@@ -1,5 +1,55 @@
 [
  {
+  "id": "2026-12-15 22:00",
+  "tr": "Hazır katalogda fiyatı olmayan ürün varsa sarı kutuda uyarır: her ürün için «✎ Ürünü düzenle» ya da «✕ Katalogdan çıkar» – karar sizin. Kaydederken de sorar.",
+  "de": "Katalog warnt bei Artikeln ohne Preis: «Artikel bearbeiten» oder «Aus Katalog entfernen». Beim Speichern wird nachgefragt."
+ },
+ {
+  "id": "2026-12-15 21:30",
+  "tr": "Hazır Kataloglar artık fiyat seviyesine göre klasörlerde (📁 Vakıf, Market, Müşteriye özel, Bayi). İçeride «➕ Yeni Vakıf kataloğu»: seviye kilitli; sadece o seviyenin alış fiyatı (KDV hariç), isteğe bağlı tavsiye satış ve koli fiyatı. Alış / maliyetli alış hiç görünmez. Özel kullanıcılara gönderirken seviyenin klasörü seçili gelir.",
+  "de": "Fertige Kataloge jetzt in Ordnern je Preisstufe (Vakıf, Markt, Sonderpreis, Händler). Neuer Katalog mit fester Stufe; EK / Einstandspreis nie sichtbar. Beim Senden wird der Ordner der Stufe vorgeschlagen."
+ },
+ {
+  "id": "2026-12-15 21:00",
+  "tr": "Bütün programda: anahtar ya da seçim değişince liste başa dönmez, kaldığınız yerde kalır. En son dokunduğunuz satır sarı zemin ve turuncu şeritle işaretli kalır. Hazır katalog ürün listesi uzadı; üstteki «Ürün durumu» kaldırıldı (arama yanındaki yeterli).",
+  "de": "Überall: Liste springt beim Umschalten nicht mehr nach oben; zuletzt bearbeitete Zeile gelb markiert. Katalog-Artikelliste länger; doppelter «Status»-Filter entfernt."
+ },
+ {
+  "id": "2026-12-15 20:30",
+  "tr": "Fiyat başlıkları artık seçilen seviyeyi yazar: «Vakıf alış fiyatı (KDV hariç)» – hazır kataloglar, müşteriye fiyat listesi, yeni ürün duyurusu; teklif ve kampanyada «Eski / Normal fiyat – Vakıf alış fiyatı». Özel kullanıcılara gönderilmiş fiyat listeleri bir kez yeni başlıkla yenilenir.",
+  "de": "Preisspalten nennen jetzt die Stufe: «Vakıf Einkaufspreis (netto)» – Kataloge, Preislisten, Neuheiten, Angebot/Aktion. Bereits gesendete Preislisten werden einmal neu erstellt."
+ },
+ {
+  "id": "2026-12-15 20:00",
+  "tr": "Yeni: Ürünler → 📣 Yeni Ürün Duyurusu. Ürün seç, bilgileri ve fiyat seviyesini seç (son satış KDV dahil/hariç), başlık + slogan; Liste (PDF) ve Afiş A (kartlar) / B (tek ürün büyük) / C (koyu şerit). Liste ve afiş ayrı ayarlarla kaydedilir; özel kullanıcılara gönderilebilir.",
+  "de": "Neu: Artikel → Neuheiten-Ankündigung. Liste (PDF) und Plakat A/B/C, eigene Einstellungen je Ausgabe, speicherbar und an Sonderbenutzer sendbar."
+ },
+ {
+  "id": "2026-12-15 18:30",
+  "tr": "Kaldırıldı: Açık Bakiye (OPOS), Bölge Hedef, Sevkiyat Planı, Şikayet ve Öneriler, yöneticiye Notlar (bildirimler) ve Bölge Kullanıcıları menüsü – verileri silindi. İade formları ve diğer özel kullanıcı alanları aynen çalışır.",
+  "de": "Entfernt: OPOS, Regionsziel, Versandplan, Beschwerden/Vorschläge, Notizen und Regionsbenutzer – Daten gelöscht. Retouren usw. unverändert."
+ },
+ {
+  "id": "2026-12-15 18:00",
+  "tr": "Afişler: klasörün 📤 düğmesi sormadan aynı klasör adıyla ve içindekilerle gönderir; tek afiş gönderirken klasör sorulur. Özel kullanıcı klasörü silinebilir (boşsa sormadan; doluysa taşı ya da içindekilerle sil). Gönderme hatasında sebebi yazar; sunucu artık takılmaz.",
+  "de": "Plakate: Ordner-📤 sendet ohne Rückfrage mit gleichem Ordnernamen; Einzelplakat fragt nach Ordner. Sonderbenutzer-Ordner löschbar. Fehlerursache wird angezeigt."
+ },
+ {
+  "id": "2026-12-15 17:00",
+  "tr": "Mortella ürünleri (304028–304033): adlar ve fiyatlar güncellendi (fatura alış, maliyetli alış, Vakıf, Market, son satış).",
+  "de": "Mortella-Artikel: Namen und Preise aktualisiert."
+ },
+ {
+  "id": "2026-12-15 12:00",
+  "tr": "Bayi Fiyat Teklifi: kayıtlı listede «Ort. kâr» güncel maliyetli alışa göre, zarar sayısı ile; çalışmada «⚠ Sadece zarar edenler» düğmesi. Sol menüde Bayi Fiyat Teklifi ve Ürün Özel Listeleme artık hep görünür. Menü bölümleri daha belirgin renklerde; bütün anahtarlar yazısıyla çerçevede.",
+  "de": "Händlerangebot: Ø-Marge nach aktuellem EK, Filter «Nur Verlust». Menü farbiger; Schalter mit Rahmen."
+ },
+ {
+  "id": "2026-12-15 10:00",
+  "tr": "Bayi belgesi: Önizlemede arama, sütun süzme ve satır seçme; PDF düğmesi; Geri doğru yere döner; grup seçimi + arama; «sadece gruplar» çıktısı; zarar edenler ve grup başlıkları kırmızı; gruptan farklı indirimli satırlar koyu zeminli; İndirim €, Birim, Kâr €, Ürün sayısı ve Ortalama indirim seçmeli (kapalı gelir).",
+  "de": "Händlerdokument: Suche, Spaltenfilter, Zeilenauswahl, PDF, nur Gruppen, Verlust rot, abweichende Rabatte markiert, optionale Spalten."
+ },
+ {
   "id": "2026-12-15 01:00",
   "tr": "Bayi Fiyat Teklifi yeni düzen: girince doğrudan çalışma ekranı – bayi ve baz fiyat (müşteriye tanımlı seviye önce gelir), gruplar kapalı (Hepsini aç), gruba % indirim (baz fiyattan), zarar edeni elle düzelt; ekranda maliyetli alış ve kâr marjı (grupta ortalama). Her aşamada Kaydet / Önizle / 📂 Kayıtlılar (düzenle, sil, kopyala); durum: Devam ediyor / Tamamlandı / Kabul edildi. Belge alırken nüsha seçilir: Müşteri (eski fiyat + bayi fiyatı) ya da İç (alış ve kâr dahil). Ayrıca: eksik ürünlerde ürünün yanında tek «⧉ Kopyala» – sadece eksik alanlar gelir, kırmızı kalır.",
   "de": "Händler-Preisangebot neu: Basispreis, Gruppen mit %-Rabatt, Speichern/Vorschau/Gespeicherte, Status, Kunden- oder internes Exemplar."
