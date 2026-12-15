@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-16 11:40",
+  "tr": "Programın genelinde tablolar: işlem düğmeleri (Aç, Önizle, Kopyala, Sil, Değiştir …) artık sağda sabit, yana kaydırmadan hep görünür. Uzun ürün adları ve başlıklar alt satıra geçer, tablolar ekrana sığar. Kayıtlı bayi tekliflerinde düğme yazıları kısaldı.",
+  "de": "Tabellen im ganzen Programm: Aktionsknöpfe bleiben rechts sichtbar, lange Texte umbrechen – kein seitliches Scrollen mehr nötig."
+ },
+ {
   "id": "2026-12-16 11:20",
   "tr": "Bayi Fiyat Teklifi: «↑ maliyete çek» artık indirim % olarak verir (örn. «4,7 % indirim») – diğer programda aynı indirimi tanımlayabilirsiniz; fiyat asla maliyetin altına düşmez. Kaydetmeden geri gidince sorar: Kaydet ve çık / Kaydetmeden çık / Vazgeç.",
   "de": "Händlerangebot: «auf Einstand ziehen» setzt jetzt einen Rabatt-%; beim Verlassen ohne Speichern wird nachgefragt."
