@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-16 11:20",
+  "tr": "Bayi Fiyat Teklifi: «↑ maliyete çek» artık indirim % olarak verir (örn. «4,7 % indirim») – diğer programda aynı indirimi tanımlayabilirsiniz; fiyat asla maliyetin altına düşmez. Kaydetmeden geri gidince sorar: Kaydet ve çık / Kaydetmeden çık / Vazgeç.",
+  "de": "Händlerangebot: «auf Einstand ziehen» setzt jetzt einen Rabatt-%; beim Verlassen ohne Speichern wird nachgefragt."
+ },
+ {
   "id": "2026-12-16 11:00",
   "tr": "Bayi Fiyat Teklifi: ürünler önce sadece görünür. Satırdaki «✎ Değiştir» ile açılır, «✔ Kaydet» ya da «Vazgeç». «✕ Çıkar» ürünü sadece bu tekliften çıkarır, ürün programda kalır.",
   "de": "Händlerangebot: Zeilen zuerst nur Anzeige; «Ändern» → «Speichern»/«Abbrechen»; «Entfernen» nimmt den Artikel nur aus diesem Angebot."
