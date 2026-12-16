@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-16 12:00",
+  "tr": "KG döner (Drehspieß) ürünleri: bir kerelik onay ekranı – son satış = güncel Vakıf fiyatı × 2,25 (kuruşa yuvarlanır). İstemediğiniz ürünün işaretini kaldırıp «Seçilileri uygula» deyin.",
+  "de": "Döner (kg): einmaliger Bestätigungsdialog – VK = aktueller Vakıf-Preis × 2,25."
+ },
+ {
   "id": "2026-12-16 11:40",
   "tr": "Programın genelinde tablolar: işlem düğmeleri (Aç, Önizle, Kopyala, Sil, Değiştir …) artık sağda sabit, yana kaydırmadan hep görünür. Uzun ürün adları ve başlıklar alt satıra geçer, tablolar ekrana sığar. Kayıtlı bayi tekliflerinde düğme yazıları kısaldı.",
   "de": "Tabellen im ganzen Programm: Aktionsknöpfe bleiben rechts sichtbar, lange Texte umbrechen – kein seitliches Scrollen mehr nötig."
