@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-16 12:20",
+  "tr": "Şube Son Satış Kâr Marjı: brüt seçiliyken sadece KDV dahil sütunlar görünür (faturadaki KDV hariç alış sütunu kalktı); net seçiliyse sadece KDV hariç. «Tüm rapor» düğmesi kaldırıldı – Görüntüle ile aynıydı; PDF duruyor.",
+  "de": "Filiale Gewinnmarge: nur Brutto- bzw. Netto-Spalten; «Gesamtbericht» entfernt (identisch mit Anzeigen)."
+ },
+ {
   "id": "2026-12-16 12:00",
   "tr": "KG döner (Drehspieß) ürünleri: bir kerelik onay ekranı – son satış = güncel Vakıf fiyatı × 2,25 (kuruşa yuvarlanır). İstemediğiniz ürünün işaretini kaldırıp «Seçilileri uygula» deyin.",
   "de": "Döner (kg): einmaliger Bestätigungsdialog – VK = aktueller Vakıf-Preis × 2,25."
