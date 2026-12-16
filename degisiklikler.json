@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-16 13:30",
+  "tr": "Yeni Ürün Duyurusu: Hazır Kataloglar gibi fiyat seviyesi klasörleri (Vakıf, Market, Müşteriye özel, Bayi, Fiyatsız). Klasöre girip «＋ Yeni … duyurusu» deyin; fiyat klasöre göre kilitli gelir. Vakıf'ta kaydedince MARKET kopyası, Market'te kaydedince VAKIF kopyası sorulur. Özel kullanıcılara sadece Vakıf ve Fiyatsız gönderilir.",
+  "de": "Neuheiten-Ankündigung: Ordner je Preisstufe wie bei Katalogen; Kopie Vakıf↔Markt wird beim Speichern angeboten."
+ },
+ {
   "id": "2026-12-16 13:00",
   "tr": "Hazır Kataloglar: Market kataloğu kaydedince de «VAKIF kopyası da açılsın mı?» diye sorar (Vakıf'ta MARKET kopyası gibi). Market'te en son yaptığınız katalog için bir kez Vakıf kopyası sorulur.",
   "de": "Kataloge: beim Speichern eines Markt-Katalogs wird auch eine VAKIF-Kopie angeboten."
