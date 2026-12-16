@@ -1117,6 +1117,10 @@ body.home #home{padding:24px 24px 32px}
 #toolBody .ttab td select{max-width:200px}
 #toolBody .ttab th{white-space:normal}
 #toolBody .ttab td:not(.num):not(.n){white-space:normal}
+#toolBody .sbHead.sbStk{position:sticky;top:0;z-index:8;background:#fff;border:2px solid #1f6feb;border-radius:12px;padding:8px 12px 2px;margin:0 0 8px;box-shadow:0 0 0 10px #fff,0 10px 16px rgba(15,23,42,.10)}
+#toolBody .sbHead.sbStk .ctiles{margin-bottom:6px}
+#toolBody .sbHead.sbStk{left:0}#toolBody .sbHead.sbStk::after{content:'';position:absolute;top:-10px;bottom:-10px;left:calc(100% + 2px);width:3000px;background:#fff}
+#toolBody:has(.sbHead.sbStk) .ctab thead th,#toolBody:has(.sbHead.sbStk) .ctab thead{top:var(--sbH,0px)!important}
 </style>
 <style id="dlStyle">
 /* ===== Ana sayfa · düz kutucuk (Delta tarzı) ===== */
@@ -7293,10 +7297,12 @@ function cmpSubeBody(){ const V = cmpLvFind(/vak/i) || '1', M = cmpLvFind(/marke
   CMP.fbl = V; CMP.cl = M; CMP.step = 2;   /* 14.12.: Vakıf ↔ Market alış karşılaştırması kaldırıldı – sadece kâr marjı */
   const D = cmpCustData(), st = cmpStep(), fz = cmpFrozen();
   const tab = (n, lab) => `<button data-cstep="${n}" class="${st===n?'primary':''}" style="border-radius:999px;font-weight:600">${n}. ${esc(lab)}</button>`;
-  return css + `<div class="tbar" style="gap:10px">📄 <b>${esc(CMP.fat.no||CMP.fat.dosya||'')}</b><span class="na">${CMP.fat.tarih?esc(deDate(CMP.fat.tarih)):''}${CMP.fat.musteri?' · '+esc(CMP.fat.musteri):''}</span>
+  /* 16.12. (Sedat): uzun listede üst bilgi + kutucuklar renkli çerçevede yukarıda sabit kalır, tablo başlığı hemen altına yapışır */
+  const STK = D.rows.length > 10; if(STK) [0, 60, 200, 500].forEach(ms=>setTimeout(()=>{ try{ const tb = $('toolBody'), h = tb && tb.querySelector('.sbHead.sbStk'); if(h) tb.style.setProperty('--sbH', (h.offsetHeight + 10) + 'px'); }catch(_){} }, ms));
+  return css + `<div class="sbHead${STK ? ' sbStk' : ''}"><div class="tbar" style="gap:10px">📄 <b>${esc(CMP.fat.no||CMP.fat.dosya||'')}</b><span class="na">${CMP.fat.tarih?esc(deDate(CMP.fat.tarih)):''}${CMP.fat.musteri?' · '+esc(CMP.fat.musteri):''}</span>
       ${fz ? `<span style="background:#eef6ff;border:1px solid #cfe0f4;border-radius:8px;padding:3px 10px;font-size:12.5px">🔒 ${esc(tr('Kayıtlı karşılaştırma'))} · ${esc(subeDT(CMP.fat.inv.cmpAn.snap.at))}</span>` : ''}</div>
     <div class="tbar" style="gap:10px;align-items:center"><b>${esc(tr('Kâr hesabı'))}:</b> <span style="font-weight:700;color:${CMP.subeNet?'#475569':'#1a7f3c'}">${esc(tr(CMP.subeNet ? 'Net (KDV hariç)' : 'Brüt (KDV dahil)'))}</span>${subeForce()!=null ? '' : `<label style="display:inline-flex;align-items:center;gap:6px;margin-left:14px;font-size:14px;cursor:pointer;"><input type="checkbox" data-subenet ${CMP.subeNet?'checked':''} style="width:18px;height:18px"> ${esc(tr('Net hesapla (KDV hariç)'))}</label>`}</div>
-    ${cmpCustTiles(D, st)}${cmpCustTable(D, st, true)}${cmpVerdict(D, st)}${fz && window.npDenBox && window.npIsDen && window.npIsDen() ? window.npDenBox('sube', String(CMP.fat.inv.id||CMP.fat.inv.no), CMP.fat.inv.cmpAn.byU || '', CMP.fat.no||'') : ''}`; }
+    ${cmpCustTiles(D, st)}</div>${cmpCustTable(D, st, true)}${cmpVerdict(D, st)}${fz && window.npDenBox && window.npIsDen && window.npIsDen() ? window.npDenBox('sube', String(CMP.fat.inv.id||CMP.fat.inv.no), CMP.fat.inv.cmpAn.byU || '', CMP.fat.no||'') : ''}`; }
 function cmpSubeFoot(){ const F = $('toolFoot'); if(!F) return;
   if(!CMP.fat){ F.innerHTML = subeOnly() ? `<span class="grow"></span><button class="sphb" data-ta="sphome">← ${esc(tr('Geri'))}</button><button class="sphb" data-ta="sphome">⌂ ${esc(tr('Ana sayfa'))}</button><span class="grow"></span>` : `${window.__npSubeFromSpa ? `<button data-subespa style="font-weight:700">← ${esc(tr('Özel Kullanıcılar'))}</button>` : ''}<span class="grow"></span><button data-ta="cancel">${esc(tr('Kapat'))}</button>`; return; }
   const st = cmpStep(), fz = cmpFrozen(), nx = 0;

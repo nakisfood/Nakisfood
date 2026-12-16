@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-16 12:40",
+  "tr": "Şube Son Satış Kâr Marjı: liste uzunsa fatura bilgisi, kâr hesabı ve özet kutuları mavi çerçeve içinde üstte sabit kalır; tablo başlığı hemen altına yapışır.",
+  "de": "Filiale Gewinnmarge: bei langen Listen bleiben Kopfdaten und Kacheln oben fixiert (blauer Rahmen)."
+ },
+ {
   "id": "2026-12-16 12:20",
   "tr": "Şube Son Satış Kâr Marjı: brüt seçiliyken sadece KDV dahil sütunlar görünür (faturadaki KDV hariç alış sütunu kalktı); net seçiliyse sadece KDV hariç. «Tüm rapor» düğmesi kaldırıldı – Görüntüle ile aynıydı; PDF duruyor.",
   "de": "Filiale Gewinnmarge: nur Brutto- bzw. Netto-Spalten; «Gesamtbericht» entfernt (identisch mit Anzeigen)."
