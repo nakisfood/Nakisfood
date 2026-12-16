@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-16 13:45",
+  "tr": "Yeni Ürün Duyurusu: Market klasöründeki duyuru(lar) bir kez Vakıf klasörüne de kopyalandı (Vakıf fiyatıyla).",
+  "de": "Markt-Ankündigungen einmalig in den Vakıf-Ordner kopiert."
+ },
+ {
   "id": "2026-12-16 13:30",
   "tr": "Yeni Ürün Duyurusu: Hazır Kataloglar gibi fiyat seviyesi klasörleri (Vakıf, Market, Müşteriye özel, Bayi, Fiyatsız). Klasöre girip «＋ Yeni … duyurusu» deyin; fiyat klasöre göre kilitli gelir. Vakıf'ta kaydedince MARKET kopyası, Market'te kaydedince VAKIF kopyası sorulur. Özel kullanıcılara sadece Vakıf ve Fiyatsız gönderilir.",
   "de": "Neuheiten-Ankündigung: Ordner je Preisstufe wie bei Katalogen; Kopie Vakıf↔Markt wird beim Speichern angeboten."
