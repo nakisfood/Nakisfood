@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-18 00:40",
+  "tr": "Müşteriler → «Müşteri opsiyonları»: önce iki dosya – 💶 Fiyat opsiyonları (bugünkü) ve 🚚 Adres opsiyonları (teslimat). Adres opsiyonlarında da Dergah / Dış piyasa ayrı, aynı ekleme / toplu ekleme / arama / çıktı. Müşteri sayfasında fatura adresi (karttaki «Fatura Adresi», yoksa ana adres) ve birden fazla teslimat adresi (Firma/Alıcı, cadde, no, PLZ, şehir, ülke, irtibat, telefon, not); biri ⭐ Ana. Kaydet sorarak müşteri kartına yazar. Müşteri kartında «Teslimat Adresi = Evet» ise aynı liste görünür (ekle, sil, ⭐ Ana yap, ara); ⭐ Ana olan eski teslimat adresi alanına yazılır (diğer program için).",
+  "de": "Kundenoptionen: Preisoptionen und Lieferadressen (mehrere je Kunde, Hauptadresse ⭐) – auch in der Kundenkarte."
+ },
+ {
   "id": "2026-12-18 00:05",
   "tr": "Müşteri fiyat opsiyonları: «＋ Müşteri ekle»de kategori seçimi (Bütün kategoriler / tek kategori). «Toplu müşteri ekle»de kategorilerin başında «Hepsi» – izin verilen bütün kategorileri tek tıkla seçer (Dış piyasa'da Dergah M-01…M-07, Darlehen, Dienstleister, Inkasso, Kaution, Mahnstufe, Warenwirtschaft hiç görünmez).",
   "de": "Kategorieauswahl beim Hinzufügen; «Alle» bei Sammel-Hinzufügen."
