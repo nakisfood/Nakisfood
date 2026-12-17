@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-17 12:05",
+  "tr": "🚨 Polis ışığı: özel kullanıcılardan gelen işlenmemiş her şey (adres düzeltmesi, gönderilmiş iade formu, yeni şube analizi) sol altta kırmızı-mavi yanıp söner; tıklayınca listeden açarsınız. Girişte bir kez siren çalar (🔇 ile susturulur).",
+  "de": "Blaulicht-Hinweis für offene Meldungen der Sonderbenutzer; Sirene einmal beim Login."
+ },
+ {
+  "id": "2026-12-17 12:00",
+  "tr": "Yeni: Özel Kullanıcılar → «📍 Bölge adres bilgileri». Taslak açın, müşteri ekleyin, bir veya birden fazla özel kullanıcıya gönderin. Önce liste (filtreli, Hepsi PDF / Excel), satıra tıklayınca kart. Kullanıcı sadece şirket ismi, iletişim 1-2 ve adresi düzeltir; siz «Onayla» deyince «Carimde de güncelle / Kalsın» sorulur. Sil = sadece bu konu silinir, müşteri kartına dokunulmaz.",
+  "de": "Neu: «Regionale Adressdaten» für Sonderbenutzer – Entwürfe, Korrekturen mit Freigabe."
+ },
+ {
   "id": "2026-12-16 13:45",
   "tr": "Yeni Ürün Duyurusu: Market klasöründeki duyuru(lar) bir kez Vakıf klasörüne de kopyalandı (Vakıf fiyatıyla).",
   "de": "Markt-Ankündigungen einmalig in den Vakıf-Ordner kopiert."
