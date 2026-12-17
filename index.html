@@ -16648,11 +16648,14 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
     #toolBody .fohd .l{font-size:11px;color:#8a7a5a}#toolBody .fohd .v{font-weight:800}
     #toolBody .fob{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
   </style>`;
+  function homeBody(){ const D = fGet(); const crumb = `<div style="margin:-4px 0 10px;font-size:14px;font-weight:700;color:#b45309">📁 ${esc(tr('Ana'))}</div>`;
+    return `<div class="fo0"><div style="font-size:18px;font-weight:800;margin-bottom:6px">🏷️ ${esc(tr(TT))}</div>${crumb}<div style="display:flex;gap:12px;flex-wrap:wrap">${['dergah','dis'].map(k=>{ const [lab, ic, col] = CAT[k], n = (D[k]||[]).filter(id=>cOf(id)).length, no = (D[k]||[]).filter(id=>D.ops[id] && sumOf(D.ops[id], cOf(id))).length;
+      return `<div data-fohome="${k}" style="cursor:pointer;width:260px;background:#fff;border:2px solid #e9e2fb;border-left:7px solid ${col};border-radius:14px;padding:12px 14px"><div style="font-size:17px;font-weight:800;color:${col}">📁 ${esc(tr(lab))}</div><div class="na" style="font-size:12px">${n} ${esc(tr('müşteri'))} · ${no} ${esc(tr('opsiyonlu'))}</div></div>`; }).join('')}</div></div>`; }
   /* ---------- liste ---------- */
   function listBody(){ const D = fGet(), K = ST.k, [lab, ic, col] = CAT[K], q = norm(ST.q.trim());
     const L = (D[K]||[]).map(id=>({id, c:cOf(id)})).filter(x=>x.c).filter(x=>!q || norm([x.c.sirket, x.c.no, x.c.csb, x.c.yorum].join(' ')).includes(q)).sort((a,b)=>String(a.c.sirket||'').localeCompare(String(b.c.sirket||''),'tr'));
     const miss = K==='dis' && D.disMiss && D.disMiss.length ? `<div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:12.5px">⚠ ${esc(tr('Turda olup müşteri kartıyla eşleşmeyen isimler (elle ekleyin)'))}: <b>${D.disMiss.map(esc).join(', ')}</b></div>` : '';
-    return `<div class="fo0"><div class="tbar" style="gap:10px;margin-bottom:10px;flex-wrap:wrap"><b style="font-size:18px;color:${col}">${ic} ${esc(tr(lab))}</b><span class="na">${(D[K]||[]).length} ${esc(tr('müşteri'))}</span>
+    return `<div class="fo0"><div class="tbar" style="gap:10px;margin-bottom:10px;flex-wrap:wrap"><span data-fohome="" style="cursor:pointer;font-weight:700;color:#b45309">📁 ${esc(tr('Ana'))}</span><span class="na">›</span><b style="font-size:18px;color:${col}">${ic} ${esc(tr(lab))}</b><span class="na">${(D[K]||[]).length} ${esc(tr('müşteri'))}</span>
         <input data-foq value="${esc(ST.q)}" placeholder="🔍 ${esc(tr('cari adı, DATEV, CSB, yorum…'))}" style="width:280px;padding:6px 10px;border:2px solid #f2c06b;border-radius:10px">
         <button type="button" data-foadd style="background:${col};color:#fff;border-color:${col};font-weight:800">＋ ${esc(tr('Müşteri ekle'))}</button><span class="grow"></span><button type="button" data-foall>👁 ${esc(tr('Toplu ön izleme / çıktı'))}</button></div>${miss}
       <div class="ttab" style="max-height:70vh"><table class="fotab"><thead><tr><th>${esc(tr('Cari adı'))}</th><th>${esc(tr('Müşteri No (DATEV)'))}</th><th>${esc(tr('CSB'))}</th><th>${esc(tr('Yorum (arama ismi)'))}</th><th>${esc(tr('Fiyat seviyesi'))}</th><th>${esc(tr('Fiyat opsiyonları'))}</th><th></th></tr></thead><tbody>
@@ -16719,15 +16722,16 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
     ov.addEventListener('click', ev=>{ ev.stopPropagation(); const b = ev.target.closest('[data-r]'); if(!b && ev.target!==ov) return; if(b && b.dataset.r==='1' && sel.size){ const D2 = fGet(); D2[K] = [...new Set((D2[K]||[]).concat([...sel]))]; fSet(D2); try{ ssToastSafe('✔ ' + sel.size + ' ' + tr('müşteri eklendi')); }catch(_){} } ov.remove(); TOOL.render(); }, true);
     document.body.appendChild(ov); draw(); setTimeout(()=>{ try{ ov.querySelector('.pq').focus(); }catch(_){} }, 30); }
   /* ---------- aç / gezin ---------- */
-  function render(){ if(ST.v!=='cust') try{ $('toolBody').style.setProperty('--foH', '0px'); }catch(_){} $('toolBody').innerHTML = CSS + (ST.v==='cust' ? custBody() : listBody());
-    $('toolFoot').innerHTML = `<span class="grow"></span><button data-fob style="font-weight:700">← ${esc(tr(ST.v==='cust' ? CAT[ST.k][0] : 'Kapat'))}</button><span class="grow"></span>`; }
+  function render(){ if(ST.v!=='cust') try{ $('toolBody').style.setProperty('--foH', '0px'); }catch(_){} $('toolBody').innerHTML = CSS + (ST.v==='cust' ? custBody() : ST.v==='home' ? homeBody() : listBody());
+    $('toolFoot').innerHTML = `<span class="grow"></span><button data-fob style="font-weight:700">← ${esc(tr(ST.v==='cust' ? CAT[ST.k][0] : ST.v==='list' ? 'Geri' : 'Kapat'))}</button><span class="grow"></span>`; }
   const leaveOk = () => !ST.dirty || confirm(tr('Kaydedilmemiş değişiklikler var. Kaydetmeden çıkılsın mı?'));
-  const back = () => { if(ST.v==='cust'){ if(!leaveOk()) return; ST.v = 'list'; ST.cid = null; ST.w = null; ST.dirty = false; ST.q = ''; TOOL.render(); } else toolClose(true); };
-  window.npFopOpen = function(k){ if(!isA()) return alert(tr('Bu işlem için yetkiniz yok.')); ST.v = 'list'; ST.k = k==='dis' ? 'dis' : 'dergah'; ST.cid = null; ST.q = ''; ST.w = null; ST.dirty = false; ST.open = new Set();
+  const back = () => { if(ST.v==='cust'){ if(!leaveOk()) return; ST.v = 'list'; ST.cid = null; ST.w = null; ST.dirty = false; ST.q = ''; TOOL.render(); } else if(ST.v==='list'){ ST.v = 'home'; ST.q = ''; TOOL.render(); } else toolClose(true); };
+  window.npFopOpen = function(k){ if(!isA()) return alert(tr('Bu işlem için yetkiniz yok.')); ST.v = k ? 'list' : 'home'; ST.k = k==='dis' ? 'dis' : 'dergah'; ST.cid = null; ST.q = ''; ST.w = null; ST.dirty = false; ST.open = new Set();
     openTool(tr(TT), 1500, { render, dirty(){ return ST.v==='cust' && ST.dirty; }, discard(){ ST.dirty = false; } }); };
   const openCust = id => { const D = fGet(), o = JSON.parse(JSON.stringify(D.ops[id] || {})); o.g = o.g || {}; o.u = o.u || {}; ST.cid = id; ST.w = o; ST.dirty = false; ST.q = ''; ST.open = new Set(); ST.v = 'cust'; TOOL.render(); try{ $('toolBody').scrollTop = 0; }catch(_){} };
   document.addEventListener('click', e=>{ if(!ON() || !e.target.closest || !e.target.closest('#toolOv')) return; const g = q => e.target.closest(q), stop = () => { e.preventDefault(); e.stopPropagation(); };
-    if(e.target.closest('#toolOv .mhead .wback') && ST.v==='cust'){ stop(); back(); return; }
+    if(e.target.closest('#toolOv .mhead .wback') && ST.v!=='home'){ stop(); back(); return; }
+    { const h = g('[data-fohome]'); if(h){ stop(); const k = h.dataset.fohome; if(k){ ST.k = k; ST.v = 'list'; } else ST.v = 'home'; ST.q = ''; TOOL.render(); return; } }
     if(g('[data-fob]') || g('[data-foback]')){ stop(); back(); return; }
     const rm = g('[data-form]'); if(rm){ stop(); const c = cOf(rm.dataset.form); if(!confirm('«' + (c && c.sirket || '') + '» ' + tr('bu kategoriden çıkarılsın mı? (Müşteri kartı silinmez.)'))) return; const D = fGet(); D[ST.k] = (D[ST.k]||[]).filter(x=>x!==rm.dataset.form); fSet(D); TOOL.render(); return; }
     const cu = g('[data-focust]'); if(cu){ stop(); openCust(cu.dataset.focust); return; }
@@ -16746,7 +16750,7 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
     if(t.dataset.foue!=null){ const u = (o.u[t.dataset.foue] = o.u[t.dataset.foue] || {}); u.e = s(t.value); if(num(u.e)!=null) delete u.p; ST.dirty = true; TOOL.render(); return; } }, true);
   /* ---------- menü: Müşteriler'in hemen altında ayrı ana başlık ---------- */
   { const _hs = homeSections; homeSections = function(){ const r = _hs.apply(this, arguments); try{ if(!isA() || r.some(x=>x[0]==='fop')) return r; const i = r.findIndex(x=>x[0]==='mus');
-      r.splice(i>=0 ? i+1 : 0, 0, ['fop', TT, 'c-amber', [['grid','Dergah',null,()=>window.npFopOpen('dergah')], ['grid','Dış piyasa',null,()=>window.npFopOpen('dis')]]]); }catch(e){ console.error('fop menu', e); } return r; }; }
+      r.splice(i>=0 ? i+1 : 0, 0, ['fop', TT, 'c-amber', [['tag',TT,null,()=>window.npFopOpen()]]]); }catch(e){ console.error('fop menu', e); } return r; }; }
   try{ if(me && typeof v49Side==='function') v49Side(); }catch(_){}
   /* ---------- Dış piyasa: turlardaki dış piyasa müşterileri bir kez yüklenir ---------- */
   { const KM = 'nakis_fop_dis_1712'; const tm = setInterval(()=>{ try{ if(localStorage.getItem(KM)){ clearInterval(tm); return; } if(!isA() || !window.npTurDisCari) return; if(typeof npSyncState==='function' && !(npSyncState()||{}).db) return; if(!CAll().length) return;
