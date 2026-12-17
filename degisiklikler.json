@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-18 01:15",
+  "tr": "Müşteri opsiyonları (Fiyat ve Adres) › Dış piyasa: «🚚 Turlardan çek» – bütün turlardaki dış piyasa müşterilerine göre: turda olup listede olmayan (müşteri kartı olan) müşteriler sorulur ve eklenir; turdan çıkmış olanlar sorulur, işaretlerseniz listeden çıkar; müşteri kartı olmayan tur isimleri sadece not olarak yazılır. Onaylamadan hiçbir şey değişmez.",
+  "de": "«Aus Touren holen»: neue Tour-Kunden hinzufügen, nicht mehr in Tour entfernen – jeweils mit Bestätigung."
+ },
+ {
   "id": "2026-12-18 00:55",
   "tr": "Adres opsiyonları › Dış piyasa: fiyat opsiyonlarındaki gibi turlardaki dış piyasa müşterileri bir kez otomatik yüklenir (Dış piyasa'ya uymayan kategoriler hariç); eşleşmeyen tur isimleri üstte yazılır.",
   "de": "Lieferadressen › Externer Markt: Kunden aus Touren werden einmalig übernommen."
