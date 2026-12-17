@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-17 12:30",
+  "tr": "Bölge adres bilgileri: taslak içinde «💾 Kaydet» ve «＋ Yeni taslak»; taslaklar listesinde her taslakta «📤 Gönder», üstte «📤 Hepsini toplu gönder».",
+  "de": "Adressdaten: Speichern, Neuer Entwurf, Senden je Entwurf und gesammelt senden."
+ },
+ {
   "id": "2026-12-17 12:05",
   "tr": "🚨 Polis ışığı: özel kullanıcılardan gelen işlenmemiş her şey (adres düzeltmesi, gönderilmiş iade formu, yeni şube analizi) sol altta kırmızı-mavi yanıp söner; tıklayınca listeden açarsınız. Girişte bir kez siren çalar (🔇 ile susturulur).",
   "de": "Blaulicht-Hinweis für offene Meldungen der Sonderbenutzer; Sirene einmal beim Login."
