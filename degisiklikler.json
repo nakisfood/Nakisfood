@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-17 13:20",
+  "tr": "Bölge adres bilgileri – taslaklar listesinde toplu çıktı: taslakları kutucukla seçin (ya da «Hepsini seç») → «⬇ Toplu PDF» / «⬇ Toplu Excel». Hiç seçmezseniz hepsi çıkar.",
+  "de": "Adressdaten: Sammelausgabe PDF / Excel für gewählte oder alle Entwürfe."
+ },
+ {
   "id": "2026-12-17 13:00",
   "tr": "Bölge adres bilgileri – taslağın içinde: yeşil «＋ Müşteri ekle» (ara, bölgeye göre süz, çoklu seç), her satırda ✎ Düzelt ve 🗑 Taslaktan çıkar. Sizin düzeltmenizden sonra da «cari kartına işlensin mi?» sorulur.",
   "de": "Adressdaten: Kunden hinzufügen (Mehrfachauswahl), je Zeile korrigieren / entfernen."
