@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-17 22:10",
+  "tr": "Müşteri fiyat opsiyonları: «＋＋ Toplu müşteri ekle» – müşteri kategorisine (ör. M-01), fiyat seviyesine (VKF1 / VKF2), turlardaki dış piyasa ya da turlardaki dergahlara göre; seçilenler eklenir. Listede zaten olanlar gösterilmez, «zaten listede vardı» uyarısı çıkar. Tek tek eklerken de aranan cari listede varsa «Bu cari zaten listede var» uyarısı çıkar.",
+  "de": "Kunden gesammelt hinzufügen (Kategorie, Preisstufe, Touren); Hinweis bei schon vorhandenen Kunden."
+ },
+ {
   "id": "2026-12-17 21:50",
   "tr": "Müşteri fiyat opsiyonları: müşteride hiç opsiyon kalmadıysa (kaydedince ya da müşteriden geri dönünce) sorar: «listeden çıkarılsın mı / kalsın». Sadece bu listeden çıkar, müşteri kartı silinmez. (Soru artık kendi penceresinde çıkar.)",
   "de": "Kunde ohne Optionen: Abfrage, ob aus der Liste entfernt werden soll."
