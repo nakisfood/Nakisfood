@@ -16163,18 +16163,21 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
   const CAll = () => { const now = Date.now(); if(!_ca || now - _caT > 1500){ _ca = window.npCariAll ? window.npCariAll() : []; _caM = new Map(_ca.map(c=>[c.id, c])); _caT = now; } return _ca; };
   const cariOf = id => { CAll(); return _caM.get(id) || null; };
   const snapOf = c => Object.fromEntries(ALL.map(([k])=>[k, s(c[k])]));
+  const visRows = t => (t.rows||[]).filter(r=>!(CF.send && isU() && t.sentInit && !r.sent));
   const curOf = r => Object.assign({}, r.s||{}, r.o||{});
   const val = (r, k) => (CF.send && isU() && r.sent) ? s(r.sent[k]) : r.o && Object.prototype.hasOwnProperty.call(r.o, k) ? s(r.o[k]) : s((r.s||{})[k]);
   /* 17.12. (Sedat): ana panelde müşteri değişince kullanıcıdaki gönderilmiş kopya kendiliğinden değişmez – admin «Yeni gönder» der */
-  const chgRows = t => (t.users||[]).length ? (t.rows||[]).filter(r=>r.sent && JSON.stringify(Object.fromEntries(ALL.map(([k])=>[k, s(curOf(r)[k])])))!==JSON.stringify(Object.fromEntries(ALL.map(([k])=>[k, s(r.sent[k])])))) : [];
-  const markSent = t => { (t.rows||[]).forEach(r=>{ r.sent = Object.fromEntries(ALL.map(([k])=>[k, s(curOf(r)[k])])); }); t.sentAt = new Date().toISOString(); };
+  const chgRows = t => (t.users||[]).length ? (t.rows||[]).filter(r=>!r.sent || JSON.stringify(Object.fromEntries(ALL.map(([k])=>[k, s(curOf(r)[k])])))!==JSON.stringify(Object.fromEntries(ALL.map(([k])=>[k, s(r.sent[k])])))) : [];
+  const markSent = t => { (t.rows||[]).forEach(r=>{ r.sent = Object.fromEntries(ALL.map(([k])=>[k, s(curOf(r)[k])])); }); t.sentAt = new Date().toISOString(); t.sentInit = true; };
   const pendU = r => Object.keys(r.p||{});
   const mine = t => (t.users||[]).map(uKey).includes(me_());
   /* admin açınca kartlar güncel cariden yenilenir (kullanıcılar cariyi değil bu kopyayı görür) */
   function refresh(){ if(!isA()) return; const L = aGet(); let ch = false;
     L.forEach(t=>(t.rows||[]).forEach(r=>{ const c = cariOf(r.cid); if(!c) return; const n = snapOf(c); if(JSON.stringify(n)!==JSON.stringify(r.s||{})){ r.s = n; ch = true; }
       if(r.o) Object.keys(r.o).forEach(k=>{ if(s(r.o[k])===s(n[k])){ delete r.o[k]; ch = true; } }); }));
-    if(CF.send) L.forEach(t=>{ if((t.users||[]).length) (t.rows||[]).forEach(r=>{ if(!r.sent){ r.sent = Object.fromEntries(ALL.map(([k])=>[k, s(curOf(r)[k])])); ch = true; } }); });
+    if(CF.send) L.forEach(t=>{ if((t.users||[]).length && !t.sentInit){ (t.rows||[]).forEach(r=>{ if(!r.sent) r.sent = Object.fromEntries(ALL.map(([k])=>[k, s(curOf(r)[k])])); }); t.sentInit = true; ch = true; } });
+    /* 17.12. (Sedat): ana panelde bölgeye yeni müşteri eklenince bölge taslağına kendiliğinden girer – kullanıcı «Yeni gönder»e kadar görmez */
+    if(CF.send) L.forEach(t=>{ const M = regList(t); if(!M.length) return; t.rows = t.rows || []; M.forEach(c=>{ t.rows.push({cid:c.id, s:snapOf(c), o:{}, p:{}}); }); t.upd = new Date().toISOString(); ch = true; });
     if(ch) aSet(L); if(CF.fd) liveSync(); }
   if(CF.send) window.npAdrChanged = () => { try{ refresh(); }catch(_){} return aGet().filter(t=>chgRows(t).length); };
   if(CF.send) window.npAdrResend = () => { const L = aGet(); let n = 0; L.forEach(t=>{ if(chgRows(t).length){ markSent(t); n++; } }); if(n) aSet(L); return n; };
@@ -16238,10 +16241,10 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
   function pdf(t, rows){ const html = pdfHtml(t, rows); openPreview({title:tr(TT) + ' – ' + (t.ad||''), info:rows.length + ' ' + tr('müşteri'), html, pdf:()=>printHtml(html.replace('</body>', '<script>window.onload=function(){setTimeout(function(){print()},400)}<\/script></body>')), xlsx:()=>xls(t, rows), xlsxLabel:'Excel indir'}); }
 
   /* 17.12. (Sedat): birden fazla taslak tek çıktıda – PDF'te her taslak ayrı başlıkla, Excel'de «Taslak» sütunu */
-  function xlsMulti(S, nm){ const rows = []; S.forEach(t=>outRows(t, t.rows||[]).forEach(r=>rows.push([t.ad||''].concat(r)))); npXlsx(tr(TT) + ' – ' + nm, [tr('Taslak')].concat(OH.map(h=>tr(h))), rows, 'Bolge_adres_toplu'); }
-  function pdfMulti(S, nm){ const parts = S.map(t=>{ const h = pdfHtml(t, t.rows||[]); return h.slice(h.indexOf('<body>') + 6, h.lastIndexOf('</body>')); }), h0 = pdfHtml(S[0], []);
+  function xlsMulti(S, nm){ const rows = []; S.forEach(t=>outRows(t, visRows(t)).forEach(r=>rows.push([t.ad||''].concat(r)))); npXlsx(tr(TT) + ' – ' + nm, [tr('Taslak')].concat(OH.map(h=>tr(h))), rows, 'Bolge_adres_toplu'); }
+  function pdfMulti(S, nm){ const parts = S.map(t=>{ const h = pdfHtml(t, visRows(t)); return h.slice(h.indexOf('<body>') + 6, h.lastIndexOf('</body>')); }), h0 = pdfHtml(S[0], []);
     const html = h0.slice(0, h0.indexOf('<body>') + 6) + parts.map((p, i)=>`<div style="${i ? 'page-break-before:always;break-before:page' : ''}">${p}</div>`).join('') + '</body></html>';
-    const n = S.reduce((a,t)=>a+(t.rows||[]).length, 0);
+    const n = S.reduce((a,t)=>a+visRows(t).length, 0);
     openPreview({title:tr(TT) + ' – ' + nm, info:S.length + ' ' + tr('taslak') + ' · ' + n + ' ' + tr('müşteri'), html, pdf:()=>printHtml(html.replace('</body>', '<script>window.onload=function(){setTimeout(function(){print()},400)}<\/script></body>')), xlsx:()=>xlsMulti(S, nm), xlsxLabel:'Excel indir'}); }
   /* ---------- ekranlar ---------- */
   /* 17.12. (Sedat): taslaklar M-01 → M-07 sıralı; admin fareyle sürükleyip sırayı değiştirebilir (t.ord) */
@@ -16260,7 +16263,7 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
         return `<div class="adt" data-adopen="${esc(t.id)}" ${isA() ? `draggable="true" data-addrag="${esc(t.id)}" title="${esc(tr('Sırayı değiştirmek için fareyle sürükleyin'))}"` : ''} style="${ST.sel.has(t.id)?'background:#f3eefc;border-color:#7c5cd6':''}"><label style="float:right" title="${esc(tr('Toplu çıktı için seç'))}"><input type="checkbox" data-adsel="${esc(t.id)}" ${ST.sel.has(t.id)?'checked':''} style="width:18px;height:18px"></label><b style="font-size:15px;color:#3b2f63">${esc(t.ad||'')}</b><div class="na" style="font-size:12px;margin-top:2px">${(t.rows||[]).length} ${esc(tr(t.ctur==='T' ? 'tedarikçi' : t.ctur==='A' ? 'kayıt' : 'müşteri'))}${isA() && CF.send ? ' · ' + ((t.users||[]).length ? esc((t.users||[]).join(', ')) + ' ' + esc(tr('kullanıcısına gönderildi')) : esc(tr('gönderilmedi'))) : ''}</div>${isA() && CF.send ? `<div style="margin-top:8px;display:flex;gap:6px"><button type="button" data-adsendt="${esc(t.id)}" style="background:#7c5cd6;color:#fff;border-color:#7c5cd6;font-weight:700;padding:4px 10px">📤 ${esc(tr(chgRows(t).length ? 'Yeni gönder' : 'Gönder'))}${(t.users||[]).length ? ' (' + (t.users||[]).length + ')' : ''}</button></div>${chgRows(t).length ? `<div style="margin-top:6px"><span class="adb" style="background:#fff1e6;color:#c2410c">⚠ ${chgRows(t).length} ${esc(tr('müşteride değişiklik – yeni gönder'))}</span></div>` : ''}` : ''}${pn ? `<div style="margin-top:6px"><span class="adb ${isA()?'adpb':'adw'}">${isA() ? '🔔 ' + pn + ' ' + esc(tr('düzeltme onay bekliyor')) : '⏳ ' + pn + ' ' + esc(tr('onay bekliyor'))}</span></div>` : ''}</div>`; }).join('')}</div>`
         : (FS.length ? '' : `<div class="na" style="text-align:center;margin:50px">${esc(tr(isA() ? 'Henüz taslak yok. «＋ Yeni taslak» ile başlayın.' : 'Size gönderilmiş adres listesi yok.'))}</div>`)}</div>`; }
   function tasBody(){ const t = curT(); if(!t){ ST.v = 'home'; return homeBody(); } const F = ST.F;
-    const rows = (t.rows||[]).filter(r=>COLS.every(([k])=>{ const f = s(F[k]); if(!f) return true; if(k==='_d') return stOf(r)===f; return norm(cellTxt(r, k, kk=>val(r, kk))).includes(norm(f)); }));
+    const rows = (t.rows||[]).filter(r=>!(CF.send && isU() && t.sentInit && !r.sent)).filter(r=>COLS.every(([k])=>{ const f = s(F[k]); if(!f) return true; if(k==='_d') return stOf(r)===f; return norm(cellTxt(r, k, kk=>val(r, kk))).includes(norm(f)); }));
     const q = norm(s(ST.q)), res = isA() && q ? CAll().filter(c=>c.tur!=='T' && !(t.rows||[]).some(r=>r.cid===c.id) && norm([c.no, c.sirket, c.yorum, c.sehir, c.bolgeKod].join(' ')).includes(q)).slice(0, 25) : [];
     return `<div class="adw0"><div class="tbar" style="gap:8px;margin-bottom:10px;flex-wrap:wrap"><button type="button" data-adhome>← ${esc(tr('Taslaklar'))}</button><b style="font-size:17px;color:#3b2f63">📍 ${esc(t.ad||'')}</b><span class="na">${(t.rows||[]).length} ${esc(tr('müşteri'))}</span>
         ${isA() ? `<button type="button" data-adren title="${esc(tr('Adını değiştir'))}">✎</button><button type="button" data-adnew style="background:#efeafc;color:#5b3fb8;border-color:#d9d2ee;font-weight:700">＋ ${esc(tr('Yeni taslak'))}</button><button type="button" data-adsave0 style="font-weight:800;color:#1f7a45;border-color:#9fd8b5">💾 ${esc(tr('Kaydet'))}</button><span class="na" style="font-size:12px">✓ ${esc(tr('kaydedildi'))} ${esc(DT(t.upd))}</span><button type="button" data-adsend style="background:#7c5cd6;color:#fff;border-color:#7c5cd6;font-weight:700">📤 ${esc(tr(chgRows(t).length ? 'Yeni gönder' : 'Gönder'))}${(t.users||[]).length ? ' (' + (t.users||[]).length + ')' : ''}</button>${chgRows(t).length ? `<span class="adb" style="background:#fff1e6;color:#c2410c">⚠ ${chgRows(t).length} ${esc(tr('müşteride değişiklik – yeni gönder'))}</span>` : ''}` : ''}
@@ -16399,8 +16402,8 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
     const rw = g('[data-adrow]'); if(rw){ stop(); ST.cid = rw.dataset.adrow; ST.v = 'card'; TOOL.render(); const tb = $('toolBody'); if(tb) tb.scrollTop = 0; return; }
     if(g('[data-adnew]') && isA()){ stop(); const ad = s(prompt(tr('Taslağın adı (ör. Bremen dergahları):'), '')); if(!ad) return; const L = aGet(), t = {id:uid(), ad, rows:[], users:[], at:new Date().toISOString(), upd:new Date().toISOString(), by:me.u, fd:(CF.fd && ST.fd) || undefined}; L.push(t); if(aSet(L)){ ST.tid = t.id; ST.v = 'tas'; TOOL.render(); } return; }
     const t = curT(); if(!t) return;
-    if(g('[data-adpdf]')){ stop(); pdf(t, t.rows||[]); return; }
-    if(g('[data-adxls]')){ stop(); xls(t, t.rows||[]); return; }
+    if(g('[data-adpdf]')){ stop(); pdf(t, visRows(t)); return; }
+    if(g('[data-adxls]')){ stop(); xls(t, visRows(t)); return; }
     const r1 = (t.rows||[]).find(x=>x.cid===ST.cid);
     if(g('[data-adpdf1]') && r1){ stop(); pdf(t, [r1]); return; }
     if(g('[data-adxls1]') && r1){ stop(); xls(t, [r1]); return; }
