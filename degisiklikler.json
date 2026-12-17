@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-18 01:55",
+  "tr": "Turlar: Vestina GmbH, WEI Handel hangi gün gidiyorsa o güne eklendi (bugünden itibaren; elle çıkarılırsa geri gelmez). Müşteri opsiyonları › Dış piyasa: turda yeni müşteri (kartı olan) varsa listenin üstünde kendiliğinden sorar – «＋ Ekle» ya da «✕ Hayır» (Hayır ve listeden çıkarılanlar bir daha sorulmaz).",
+  "de": "Vestina GmbH an WEI-Handel-Tagen in Tour; neue Tour-Kunden werden in der Liste abgefragt."
+ },
+ {
   "id": "2026-12-18 01:35",
   "tr": "Müşteri opsiyonları listelerinde seçme: satır başında kutucuk, «☑ Görünenleri seç» (filtreye göre) ve «🗑 Seçilenleri listeden çıkar» (sorar, müşteri kartı silinmez). Teslimat adreslerinde «🔗 Kayıtlı müşteriden ekle»: bir müşteriyi arayıp seçince adresi teslimat adresi olarak eklenir (🔗 işaretli); o müşteriye dokunulmaz, sadece kendi kartında «Bu müşteri şu müşterilerin teslimat adresi olarak da kayıtlı» bilgisi görünür.",
   "de": "Mehrfachauswahl zum Entfernen; Lieferadresse von gespeichertem Kunden übernehmen."
