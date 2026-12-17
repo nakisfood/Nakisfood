@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-17 23:15",
+  "tr": "Müşteri fiyat opsiyonları – Dış piyasa: kategorisi uymayan müşteri için her biri ayrı karar: «✔ Kalsın» (bir daha uyarmaz) ya da «🗑 Listeden çıkar».",
+  "de": "Je Kunde entscheiden: Behalten (keine Warnung mehr) oder entfernen."
+ },
+ {
   "id": "2026-12-17 23:00",
   "tr": "Ürün Grupları İndirim Tanımlama: oran değişikliği hemen kaydedilmez – «💾 Kaydet» düğmesi, kaydetmeden çıkarken sorar. Kaydedince oranı değişen gruplar için «Ürünleri göster / Kalsın»; Market güncellemesinden sonra etkilenen yerler (Bayi teklifleri, Müşteri fiyat opsiyonları, Müşteriye Teklif, Kampanya) listelenir, «Aç» ile gidilir – hiçbir şey kendiliğinden değişmez. «Son güncelleme listesi (Excel)» düğmesi ve otomatik Excel inmesi kaldırıldı. Müşteri fiyat opsiyonları toplu ekleme: fiyat seviyesi kaldırıldı; Dergah'ta sadece kategori + turlardaki dergahlar, Dış piyasa'da sadece kategori + turlardaki dış piyasa; Dış piyasa'da Kaution, Mahnstufe, Warenwirtschaft da olmaz.",
   "de": "Gruppenrabatte: Speichern-Knopf, Abfrage beim Verlassen, betroffene Stellen; Sammel-Hinzufügen ohne Preisstufe."
