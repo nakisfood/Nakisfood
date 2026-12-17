@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-17 18:40",
+  "tr": "Menü: sırasını değiştirdiğiniz menüde yeni bölümler artık en alta değil, olması gereken yere gelir (Müşteri fiyat opsiyonları → Müşteriler'in hemen altı).",
+  "de": "Neue Menübereiche erscheinen an der richtigen Stelle."
+ },
+ {
+  "id": "2026-12-17 18:30",
+  "tr": "Yeni: sol menüde Müşteriler'in altında «💶 Müşteri fiyat opsiyonları» → 🕌 Dergah (müşterileri siz seçersiniz) · 🛒 Dış piyasa (turlardaki dış piyasa müşterileri yüklendi). Önce toplu liste (cari adı, DATEV, CSB, Yorum, fiyat seviyesi, opsiyon özeti), müşteriye tıklayınca tek tablo: grup → baz fiyat + indirim %, altında ürüne özel % ya da € . Zarar eden ürün varsa «⚠ Zarardasınız» – Kaydet / Vazgeç. Çıktılar ön izlemeli (PDF / Excel).",
+  "de": "Neu: Kundenpreisoptionen (Dergah / Externer Markt) mit Gruppen- und Artikelrabatten, Verlustwarnung und Vorschau."
+ },
+ {
   "id": "2026-12-17 18:30",
   "tr": "Yeni: sol menüde Müşteriler'in altında «💶 Müşteri fiyat opsiyonları» → 🕌 Dergah (müşterileri siz seçersiniz) · 🛒 Dış piyasa (turlardaki dış piyasa müşterileri yüklendi). Önce toplu liste (cari adı, DATEV, CSB, yorum, fiyat seviyesi, opsiyon özeti), müşteriye tıklayınca tek tablo: grup başına baz fiyat + indirim %, altında ürünlere özel % ya da € fiyat. Kaydederken zarar eden ürün varsa «⚠ Zarardasınız» penceresi (Kaydet / Vazgeç). Çıktılar ön izlemeli.",
   "de": "Neu: Kundenpreisoptionen (Dergah / Externer Markt) mit Gruppen- und Artikelrabatten, Verlustwarnung beim Speichern."
