@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-18 03:10",
+  "tr": "Müşteri opsiyonları ↔ müşteri kartı: Adres opsiyonlarında Kaydet sormadan karta yazar (silinen teslimat adresi kartta da silinir). Müşteri Adres listesinden çıkarılırsa kartındaki teslimat adresleri silinir, «Teslimat Adresi» Hayır olur. Kartta teslimat adresi olan müşteri Adres listesine kendiliğinden girer (M-01…M-07 Dergah, diğerleri Dış piyasa). Fiyat listesinden çıkarılan müşterinin fiyat opsiyonları silinir (VKF1/2 değişmez). Çıkarırken tek uyarı.",
+  "de": "Kundenoptionen und Kundenkarte synchron (Lieferadressen / Preisoptionen beim Entfernen gelöscht)."
+ },
+ {
   "id": "2026-12-18 02:55",
   "tr": "Renk: Müşteri opsiyonları (fiyat ve adres), teslimat adresleri ve adres listeleri tablolarının başlıkları artık programın seçtiğiniz rengiyle (🎨).",
   "de": "Tabellenköpfe folgen der gewählten Programmfarbe."
