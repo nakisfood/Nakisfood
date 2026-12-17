@@ -14910,6 +14910,8 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Müşteri şablo
     VAL.set(t.__npk, [...fr.cells].map(c=>c.querySelector('input')?.value||'')); }
   function setup(t){ if(t.__npdone) return; const tb = t.tBodies[0]; if(!t.tHead || !tb) return; const rows = tb.rows; if(rows.length < 20) return;
     if(t.classList.contains('cuT') || t.closest('#npPick') || t.querySelector('tbody input, tbody select, tbody textarea') || t.closest('.tablewrap')) return;
+    /* 17.12. (Sedat): tablonun kendi filtre satırı varsa (başlıkta arama kutusu) ikinci bir filtre satırı eklenmez – programın genelinde */
+    if(t.tHead.querySelector('input, select')) return;
     const hr = [...t.tHead.rows].pop(); if(!hr || [...hr.cells].some(c=>c.colSpan>1)) return; const n = hr.cells.length; if(!n || !rows[0] || rows[0].cells.length!==n) return;
     t.__npdone = true; t.__npk = keyOf(t);
     /* başlık sabit: yatay kaydırma kutusu varsa dikey de kaydırsın */
