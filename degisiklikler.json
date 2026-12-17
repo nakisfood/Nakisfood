@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-17 21:20",
+  "tr": "Müşteri fiyat opsiyonları: opsiyonlu gruplar en üstte «⭐ Opsiyonlu gruplar» başlığı altında, yeşil işaretli; grup kapalıyken de «✔ grup %10 / 3,00 €» ve «✎ 2 ürüne özel» rozetleri görünür. «⭐ Sadece opsiyonlular» düğmesi: sadece opsiyon girilen gruplar ve ürünler (açık) gösterilir.",
+  "de": "Gruppen mit Optionen oben und markiert; Knopf «Nur mit Optionen»."
+ },
+ {
+  "id": "2026-12-17 21:05",
+  "tr": "Müşteri fiyat opsiyonları: tablo başlığının altına filtre satırı – Grup/ürün ara, İndirim % ve Özel fiyat € için «Hepsi / Girilmiş / Boş». Genel: başlık altı sütun filtresi artık 10+ satırlı tablolarda ve düzenleme kutulu tablolarda da var (kutudaki değer de aranır).",
+  "de": "Spaltenfilter jetzt auch in Tabellen mit Eingabefeldern und ab 10 Zeilen."
+ },
+ {
   "id": "2026-12-17 20:45",
   "tr": "Genel: ön izleme penceresinde alttaki düğmeler (Geri / Excel / PDF) ortada. «Toplu ön izleme / çıktı», «Toplu PDF», «Toplu Excel» düğmeleri büyük ve çerçeveli. Müşteri fiyat opsiyonları çıktısında başlık artık kesilmiyor.",
   "de": "Vorschau-Buttons zentriert; Sammel-Ausgabe-Buttons größer."
