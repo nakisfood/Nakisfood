@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-17 23:45",
+  "tr": "Tanımlamalar: «Vakıf İndirim Oranları» menüden kaldırıldı – aynı bilgi artık «Ürün Grupları İndirim Tanımlama»da: «Sadece grup oranından farklı olanlar» filtresi ve ürünlerde «⚠ Vakıf pahalı / = İndirimsiz» etiketi.",
+  "de": "Vakıf-Rabattsätze entfernt; Filter «nur abweichende» in Gruppenrabatten."
+ },
+ {
   "id": "2026-12-17 23:30",
   "tr": "Müşteri fiyat opsiyonları – Toplu müşteri ekle (Dergah ve Dış piyasa): müşteriler artık işaretsiz gelir; listenin üstünde arama kutusu (cari adı, yorum, DATEV, CSB) – bulup işaretlersiniz, arama değişse de seçtikleriniz kalır. Başlık satırı kaydırırken sabit.",
   "de": "Sammel-Hinzufügen: alle Kunden zunächst abgewählt, mit Suchfeld."
