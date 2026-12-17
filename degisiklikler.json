@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-17 17:00",
+  "tr": "Müşteri adres listeleri artık sadece şablon: hiçbir şey değiştirilemez; ana müşteri kartlarında ne yaparsanız burada kendiliğinden görünür (yeni kategori → yeni taslak). Bölge adres bilgileri: ana panelde bir müşteri değişince özel kullanıcıdaki gönderilmiş kopya kendiliğinden değişmez – taslakta «⚠ değişiklik – yeni gönder» çıkar, Özel Kullanıcılar panelini açınca «📤 Yeni gönder» diye sorulur.",
+  "de": "Kundenadresslisten nur Vorlage; Adressdaten: geänderte Kunden müssen neu gesendet werden."
+ },
+ {
   "id": "2026-12-17 16:30",
   "tr": "Programın genelinde: kendi arama/filtre satırı olan tablolara ikinci (gereksiz) filtre satırı artık eklenmiyor.",
   "de": "Keine doppelte Filterzeile mehr in Tabellen mit eigener Filterzeile."
