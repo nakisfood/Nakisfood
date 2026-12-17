@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-18 03:25",
+  "tr": "Müşteri aramaları her alanda: «🔗 Kayıtlı müşteriden ekle», Müşteri opsiyonları listeleri, «＋ Müşteri ekle» ve toplu ekleme – isim, yorum, DATEV, CSB, şehir, PLZ, cadde, ülke, irtibat, telefon, e-posta, kategori, temsilci, fatura ve teslimat adresleri; kelimeler herhangi sırada.",
+  "de": "Kundensuche über alle Felder."
+ },
+ {
   "id": "2026-12-18 03:10",
   "tr": "Müşteri opsiyonları ↔ müşteri kartı: Adres opsiyonlarında Kaydet sormadan karta yazar (silinen teslimat adresi kartta da silinir). Müşteri Adres listesinden çıkarılırsa kartındaki teslimat adresleri silinir, «Teslimat Adresi» Hayır olur. Kartta teslimat adresi olan müşteri Adres listesine kendiliğinden girer (M-01…M-07 Dergah, diğerleri Dış piyasa). Fiyat listesinden çıkarılan müşterinin fiyat opsiyonları silinir (VKF1/2 değişmez). Çıkarırken tek uyarı.",
   "de": "Kundenoptionen und Kundenkarte synchron (Lieferadressen / Preisoptionen beim Entfernen gelöscht)."
