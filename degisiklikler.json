@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-17 16:20",
+  "tr": "Müşteri adres listeleri: GM Birim ve Mitarbeiter «Hizmet ve Kunde olmayanlar»dan Dış piyasa › Kunde'ye taşındı.",
+  "de": "GM Birim und Mitarbeiter zu Kunde verschoben."
+ },
+ {
   "id": "2026-12-17 16:10",
   "tr": "Müşteri adres listeleri: bir kategori artık tek yerde – aynı adlı taslaklar (ör. GM Birim, Mitarbeiter) birleştirildi; Kunde'deki kalır.",
   "de": "Doppelte Kategorie-Entwürfe zusammengeführt."
