@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-18 03:45",
+  "tr": "Müşteri opsiyonları (Fiyat ve Adres): pasif müşteriler de aranır, eklenir (tek tek, toplu, turlardan) ve opsiyonları / teslimat adresleri belirlenebilir; listede «pasif» etiketiyle görünür.",
+  "de": "Kundenoptionen: auch inaktive Kunden suchbar und bearbeitbar."
+ },
+ {
+  "id": "2026-12-18 03:35",
+  "tr": "«🔗 Kayıtlı müşteriden ekle» aramasında aktif ve pasif bütün müşteriler (ve tedarikçiler) çıkar; pasif olanlar «pasif» etiketiyle.",
+  "de": "Suche «Von gespeichertem Kunden»: alle Kunden inkl. inaktive."
+ },
+ {
   "id": "2026-12-18 03:25",
   "tr": "Müşteri aramaları her alanda: «🔗 Kayıtlı müşteriden ekle», Müşteri opsiyonları listeleri, «＋ Müşteri ekle» ve toplu ekleme – isim, yorum, DATEV, CSB, şehir, PLZ, cadde, ülke, irtibat, telefon, e-posta, kategori, temsilci, fatura ve teslimat adresleri; kelimeler herhangi sırada.",
   "de": "Kundensuche über alle Felder."
