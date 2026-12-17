@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-17 15:20",
+  "tr": "Müşteri adres listeleri: «Aç» ve «Dosyaya taşı» kaldırıldı – kutuya tıklayınca açılır. Müşteri olmayan kategoriler (Darlehen, GM Birim, hizmet, banka, sigorta, nakliye …) otomatik «Hizmet ve Kunde olmayanlar»a taşındı. «← Geri» artık bir üst dosyaya / listeye döner, ana sayfaya atmaz.",
+  "de": "Kundenadresslisten: Klick öffnet, automatische Einordnung, Zurück geht eine Ebene hoch."
+ },
+ {
   "id": "2026-12-17 15:00",
   "tr": "Müşteri adres listeleri (sadece sizde, hiçbir şey gönderilmez): dosyalar – 📁 Bölgeler (M-01…M-07), 📁 Dış piyasa › Kunde / Lieferant, 📁 Hizmet ve Kunde olmayanlar. Her «Bölge (Müşteri kategorisi)» bir taslak olarak hazırlandı, içi dolu. Taslağı «📁 Dosyaya taşı» ile ya da sürükleyerek başka dosyaya atın; «📁＋ Yeni dosya» ile dosya açın.",
   "de": "Kundenadresslisten: Ordner und je Kategorie ein Entwurf (nur intern)."
