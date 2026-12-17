@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-17 15:40",
+  "tr": "Müşteri adres listeleri: tedarikçi taslakları aynı kategorideki müşteri taslağıyla birleşti (tek Warenwirtschaft, tek Supermärkte …), hepsi Dış piyasa › Kunde'de. Ayrı «Lieferant» dosyası kalktı.",
+  "de": "Lieferanten-Entwürfe mit den Kunden-Entwürfen derselben Kategorie zusammengeführt."
+ },
+ {
   "id": "2026-12-17 15:20",
   "tr": "Müşteri adres listeleri: «Aç» ve «Dosyaya taşı» kaldırıldı – kutuya tıklayınca açılır. Müşteri olmayan kategoriler (Darlehen, GM Birim, hizmet, banka, sigorta, nakliye …) otomatik «Hizmet ve Kunde olmayanlar»a taşındı. «← Geri» artık bir üst dosyaya / listeye döner, ana sayfaya atmaz.",
   "de": "Kundenadresslisten: Klick öffnet, automatische Einordnung, Zurück geht eine Ebene hoch."
