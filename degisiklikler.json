@@ -1,5 +1,20 @@
 [
  {
+  "id": "2026-12-17 20:20",
+  "tr": "Müşteri fiyat opsiyonları: ana sayfaya «👁 Toplu ön izleme / çıktı» eklendi – Dergah ve Dış piyasa birlikte; her müşterinin opsiyonları alt alta (grup, altında ürüne özel fiyatlar). PDF ve Excel (Excel'de her opsiyon ayrı satır).",
+  "de": "Gesamtliste der Kundenpreisoptionen mit Vorschau, PDF und Excel."
+ },
+ {
+  "id": "2026-12-17 20:00",
+  "tr": "Müşteri fiyat opsiyonları: grup satırına «Özel fiyat €» eklendi – gruptaki bütün ürünlere aynı fiyat (ör. döner). Ürüne özel % / € yazılan ürün gruptan ayrılır. Grup % ile grup € birlikte olmaz, biri yazılınca diğeri silinir.",
+  "de": "Gruppen-Sonderpreis € für alle Artikel einer Gruppe."
+ },
+ {
+  "id": "2026-12-17 19:50",
+  "tr": "Genel: uzun gruplu tablolarda (Müşteri fiyat opsiyonları, Bayi fiyat teklifi, Grup indirim oranları) AÇIK grup satırı (ör. BAKLIYAT) kaydırırken başlıkla birlikte üstte sabit kalır; grubun ürünleri bitince kaybolur. Kapalı gruplar sabitlenmez.",
+  "de": "Gruppenzeilen bleiben beim Scrollen unter der Kopfzeile sichtbar."
+ },
+ {
   "id": "2026-12-17 19:30",
   "tr": "Müşteri fiyat opsiyonları: «Baz fiyat» sütunu kaldırıldı – indirim % ve özel € her zaman müşterinin kendi fiyat seviyesine göre. Menüde ayrı bölüm yok; Müşteriler bölümünde «Müşteri adres listeleri»nin altında.",
   "de": "Kundenpreisoptionen: Spalte Basispreis entfernt; Menüpunkt jetzt unter Kunden."
