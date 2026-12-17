@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-17 18:30",
+  "tr": "Yeni: sol menüde Müşteriler'in altında «💶 Müşteri fiyat opsiyonları» → 🕌 Dergah (müşterileri siz seçersiniz) · 🛒 Dış piyasa (turlardaki dış piyasa müşterileri yüklendi). Önce toplu liste (cari adı, DATEV, CSB, yorum, fiyat seviyesi, opsiyon özeti), müşteriye tıklayınca tek tablo: grup başına baz fiyat + indirim %, altında ürünlere özel % ya da € fiyat. Kaydederken zarar eden ürün varsa «⚠ Zarardasınız» penceresi (Kaydet / Vazgeç). Çıktılar ön izlemeli.",
+  "de": "Neu: Kundenpreisoptionen (Dergah / Externer Markt) mit Gruppen- und Artikelrabatten, Verlustwarnung beim Speichern."
+ },
+ {
   "id": "2026-12-17 18:00",
   "tr": "Bölge adres bilgileri: ana panelde bir bölgeye yeni müşteri eklenince o bölgenin taslağına kendiliğinden girer; özel kullanıcı «📤 Yeni gönder» diyene kadar görmez.",
   "de": "Neue Kunden einer Region kommen automatisch in den Entwurf; Benutzer sehen sie erst nach «Neu senden»."
