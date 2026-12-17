@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-17 23:30",
+  "tr": "Müşteri fiyat opsiyonları – Toplu müşteri ekle (Dergah ve Dış piyasa): müşteriler artık işaretsiz gelir; listenin üstünde arama kutusu (cari adı, yorum, DATEV, CSB) – bulup işaretlersiniz, arama değişse de seçtikleriniz kalır. Başlık satırı kaydırırken sabit.",
+  "de": "Sammel-Hinzufügen: alle Kunden zunächst abgewählt, mit Suchfeld."
+ },
+ {
   "id": "2026-12-17 23:15",
   "tr": "Müşteri fiyat opsiyonları – Dış piyasa: kategorisi uymayan müşteri için her biri ayrı karar: «✔ Kalsın» (bir daha uyarmaz) ya da «🗑 Listeden çıkar».",
   "de": "Je Kunde entscheiden: Behalten (keine Warnung mehr) oder entfernen."
