@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-17 20:45",
+  "tr": "Genel: ön izleme penceresinde alttaki düğmeler (Geri / Excel / PDF) ortada. «Toplu ön izleme / çıktı», «Toplu PDF», «Toplu Excel» düğmeleri büyük ve çerçeveli. Müşteri fiyat opsiyonları çıktısında başlık artık kesilmiyor.",
+  "de": "Vorschau-Buttons zentriert; Sammel-Ausgabe-Buttons größer."
+ },
+ {
   "id": "2026-12-17 20:20",
   "tr": "Müşteri fiyat opsiyonları: ana sayfaya «👁 Toplu ön izleme / çıktı» eklendi – Dergah ve Dış piyasa birlikte; her müşterinin opsiyonları alt alta (grup, altında ürüne özel fiyatlar). PDF ve Excel (Excel'de her opsiyon ayrı satır).",
   "de": "Gesamtliste der Kundenpreisoptionen mit Vorschau, PDF und Excel."
