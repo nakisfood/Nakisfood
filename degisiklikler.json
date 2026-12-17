@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-18 02:20",
+  "tr": "Tura müşteri eklerken artık soru çıkmaz – sadece tura kaydedilir. Müşteri opsiyonları listeleri «🚚 Turlardan çek» ile o anki turlara göre güncellenir.",
+  "de": "Keine Abfrage mehr beim Hinzufügen zur Tour; Abgleich über «Aus Touren holen»."
+ },
+ {
+  "id": "2026-12-18 02:10",
+  "tr": "Tur ve Sipariş Takibi: tura (dış piyasa) kayıtlı bir müşteri eklenince orada sorar – «Müşteri opsiyonlarına eklensin mi?» (☑ Fiyat opsiyonları, ☑ Adres opsiyonları). Müşteri opsiyonları listesindeki yeşil «turda yeni müşteri» kutusu ve Dış piyasa toplu eklemedeki «Turlardaki dış piyasa» seçeneği kaldırıldı (turdan güncelleme «🚚 Turlardan çek» ile).",
+  "de": "Beim Hinzufügen zur Tour wird gefragt, ob der Kunde zu den Kundenoptionen soll."
+ },
+ {
   "id": "2026-12-18 01:55",
   "tr": "Turlar: Vestina GmbH, WEI Handel hangi gün gidiyorsa o güne eklendi (bugünden itibaren; elle çıkarılırsa geri gelmez). Müşteri opsiyonları › Dış piyasa: turda yeni müşteri (kartı olan) varsa listenin üstünde kendiliğinden sorar – «＋ Ekle» ya da «✕ Hayır» (Hayır ve listeden çıkarılanlar bir daha sorulmaz).",
   "de": "Vestina GmbH an WEI-Handel-Tagen in Tour; neue Tour-Kunden werden in der Liste abgefragt."
