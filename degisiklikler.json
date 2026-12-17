@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-17 14:40",
+  "tr": "Yeni: Müşteriler → «📍 Müşteri adres listeleri» – Bölge adres bilgileriyle aynı mantık (taslak, müşteri ekle, liste → kart, ✎ düzelt + cari kartına işle, 🗑 çıkar, toplu PDF / Excel, sürükleyerek sıralama) ama sadece sizin için; gönderme yok.",
+  "de": "Neu: Kunden → «Kundenadresslisten» – wie Adressdaten, nur intern, ohne Senden."
+ },
+ {
+  "id": "2026-12-17 14:20",
+  "tr": "Bölge adres bilgileri: taslaklar M-01 → M-07 sırasıyla gelir; fareyle sürükleyip sırayı değiştirebilirsiniz.",
+  "de": "Adressdaten: Entwürfe sortiert, Reihenfolge per Maus änderbar."
+ },
+ {
   "id": "2026-12-17 14:00",
   "tr": "Bölge adres bilgileri: M-01 … M-07 taslakları kendi bölgelerinin aktif müşterileriyle dolduruldu. Taslaklar sayfasında «📍 Bölgelere göre doldur» ile sonradan eklenen müşteriler de tek tıkla eklenir.",
   "de": "Adressdaten: alle Regions-Entwürfe mit den Kunden der Region gefüllt."
