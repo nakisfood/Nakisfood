@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-17 15:00",
+  "tr": "Müşteri adres listeleri (sadece sizde, hiçbir şey gönderilmez): dosyalar – 📁 Bölgeler (M-01…M-07), 📁 Dış piyasa › Kunde / Lieferant, 📁 Hizmet ve Kunde olmayanlar. Her «Bölge (Müşteri kategorisi)» bir taslak olarak hazırlandı, içi dolu. Taslağı «📁 Dosyaya taşı» ile ya da sürükleyerek başka dosyaya atın; «📁＋ Yeni dosya» ile dosya açın.",
+  "de": "Kundenadresslisten: Ordner und je Kategorie ein Entwurf (nur intern)."
+ },
+ {
   "id": "2026-12-17 14:40",
   "tr": "Yeni: Müşteriler → «📍 Müşteri adres listeleri» – Bölge adres bilgileriyle aynı mantık (taslak, müşteri ekle, liste → kart, ✎ düzelt + cari kartına işle, 🗑 çıkar, toplu PDF / Excel, sürükleyerek sıralama) ama sadece sizin için; gönderme yok.",
   "de": "Neu: Kunden → «Kundenadresslisten» – wie Adressdaten, nur intern, ohne Senden."
