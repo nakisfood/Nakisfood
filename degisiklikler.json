@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-18 00:05",
+  "tr": "Müşteri fiyat opsiyonları: «＋ Müşteri ekle»de kategori seçimi (Bütün kategoriler / tek kategori). «Toplu müşteri ekle»de kategorilerin başında «Hepsi» – izin verilen bütün kategorileri tek tıkla seçer (Dış piyasa'da Dergah M-01…M-07, Darlehen, Dienstleister, Inkasso, Kaution, Mahnstufe, Warenwirtschaft hiç görünmez).",
+  "de": "Kategorieauswahl beim Hinzufügen; «Alle» bei Sammel-Hinzufügen."
+ },
+ {
+  "id": "2026-12-17 23:55",
+  "tr": "Müşteri fiyat opsiyonları: müşteri aramada kelimeler herhangi sırada bulunur («sedat ergin» = «Ergin, Sedat»), irtibat kişileri ve kategori de aranır. «＋ Müşteri ekle»de bulunup eklenemeyen müşteriler sebebiyle yazılır (zaten listede / pasif / Tedarikçi / kategorisi uymuyor).",
+  "de": "Kundensuche: Wörter in beliebiger Reihenfolge; Grund wird angezeigt, wenn ein Kunde nicht hinzugefügt werden kann."
+ },
+ {
   "id": "2026-12-17 23:45",
   "tr": "Tanımlamalar: «Vakıf İndirim Oranları» menüden kaldırıldı – aynı bilgi artık «Ürün Grupları İndirim Tanımlama»da: «Sadece grup oranından farklı olanlar» filtresi ve ürünlerde «⚠ Vakıf pahalı / = İndirimsiz» etiketi.",
   "de": "Vakıf-Rabattsätze entfernt; Filter «nur abweichende» in Gruppenrabatten."
