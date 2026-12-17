@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-18 02:30",
+  "tr": "Müşteri opsiyonları listeleri (Fiyat ve Adres): «☑ Hepsini seç» ve «☐ Seçimi kaldır» düğmeleri; seçim sadece «🗑 Seçilenleri listeden çıkar» için.",
+  "de": "Alle wählen / Auswahl aufheben; Auswahl nur zum Entfernen."
+ },
+ {
   "id": "2026-12-18 02:20",
   "tr": "Tura müşteri eklerken artık soru çıkmaz – sadece tura kaydedilir. Müşteri opsiyonları listeleri «🚚 Turlardan çek» ile o anki turlara göre güncellenir.",
   "de": "Keine Abfrage mehr beim Hinzufügen zur Tour; Abgleich über «Aus Touren holen»."
