@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-17 21:35",
+  "tr": "Müşteri fiyat opsiyonları: kutuya yazıp hemen «Kaydet»e basınca artık ilk tıkta kaydediyor (önce boş yere tıklamak gerekmiyor); geri dönerken gereksiz «kaydedilmedi» sorusu çıkmıyor.",
+  "de": "Speichern funktioniert jetzt beim ersten Klick."
+ },
+ {
   "id": "2026-12-17 21:20",
   "tr": "Müşteri fiyat opsiyonları: opsiyonlu gruplar en üstte «⭐ Opsiyonlu gruplar» başlığı altında, yeşil işaretli; grup kapalıyken de «✔ grup %10 / 3,00 €» ve «✎ 2 ürüne özel» rozetleri görünür. «⭐ Sadece opsiyonlular» düğmesi: sadece opsiyon girilen gruplar ve ürünler (açık) gösterilir.",
   "de": "Gruppen mit Optionen oben und markiert; Knopf «Nur mit Optionen»."

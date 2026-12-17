@@ -16758,7 +16758,12 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
   window.npFopOpen = function(k){ if(!isA()) return alert(tr('Bu işlem için yetkiniz yok.')); ST.v = k ? 'list' : 'home'; ST.k = k==='dis' ? 'dis' : 'dergah'; ST.cid = null; ST.q = ''; ST.w = null; ST.dirty = false; ST.open = new Set();
     openTool(tr(TT), 1500, { render, dirty(){ return ST.v==='cust' && ST.dirty; }, discard(){ ST.dirty = false; } }); };
   const openCust = id => { const D = fGet(), o = JSON.parse(JSON.stringify(D.ops[id] || {})); o.g = o.g || {}; o.u = o.u || {}; Object.values(o.g).forEach(x=>{ if(x) delete x.lv; }); ST.cid = id; ST.w = o; ST.dirty = false; ST.q = ''; ST.fp = ''; ST.fe = ''; ST.only = false; ST.open = new Set(); ST.v = 'cust'; TOOL.render(); try{ $('toolBody').scrollTop = 0; }catch(_){} };
+  /* 17.12. (Sedat): kutuya yazıp hemen «Kaydet»e basınca tek tıkla kaydetsin (önce kutudaki değer alınır, sonra kaydedilir) */
+  const FB = '#toolOv [data-fosave], #toolOv [data-foprev], #toolOv [data-fob], #toolOv [data-foback], #toolOv .mhead .wback, #toolOv [data-foonly], #toolOv [data-foopen]';
+  const flush = () => { const a = document.activeElement; if(a && a.matches && a.matches('#toolBody [data-fogp], #toolBody [data-foge], #toolBody [data-foup], #toolBody [data-foue]') && a.value !== a.defaultValue) a.dispatchEvent(new Event('change', {bubbles:true})); };
+  document.addEventListener('mousedown', e=>{ if(!ON() || !e.target.closest) return; if(e.target.closest(FB)) e.preventDefault(); }, true);
   document.addEventListener('click', e=>{ if(!ON() || !e.target.closest || !e.target.closest('#toolOv')) return; const g = q => e.target.closest(q), stop = () => { e.preventDefault(); e.stopPropagation(); };
+    if(e.target.closest(FB)) flush();
     if(e.target.closest('#toolOv .mhead .wback') && ST.v!=='home'){ stop(); back(); return; }
     { const h = g('[data-fohome]'); if(h){ stop(); const k = h.dataset.fohome; if(k){ ST.k = k; ST.v = 'list'; } else ST.v = 'home'; ST.q = ''; TOOL.render(); return; } }
     if(g('[data-fob]') || g('[data-foback]')){ stop(); back(); return; }
