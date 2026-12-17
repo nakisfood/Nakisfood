@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-17 19:30",
+  "tr": "Müşteri fiyat opsiyonları: «Baz fiyat» sütunu kaldırıldı – indirim % ve özel € her zaman müşterinin kendi fiyat seviyesine göre. Menüde ayrı bölüm yok; Müşteriler bölümünde «Müşteri adres listeleri»nin altında.",
+  "de": "Kundenpreisoptionen: Spalte Basispreis entfernt; Menüpunkt jetzt unter Kunden."
+ },
+ {
   "id": "2026-12-17 19:10",
   "tr": "Müşteri fiyat opsiyonları: menüden açınca önce dosya sayfası gelir (📁 Dergah / 📁 Dış piyasa); dosyaya tıklayınca liste açılır, ← Geri ile dosya sayfasına dönülür.",
   "de": "Kundenpreisoptionen: Startseite mit Ordnern Dergah / Dış piyasa."
