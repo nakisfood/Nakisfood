@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-17 23:00",
+  "tr": "Ürün Grupları İndirim Tanımlama: oran değişikliği hemen kaydedilmez – «💾 Kaydet» düğmesi, kaydetmeden çıkarken sorar. Kaydedince oranı değişen gruplar için «Ürünleri göster / Kalsın»; Market güncellemesinden sonra etkilenen yerler (Bayi teklifleri, Müşteri fiyat opsiyonları, Müşteriye Teklif, Kampanya) listelenir, «Aç» ile gidilir – hiçbir şey kendiliğinden değişmez. «Son güncelleme listesi (Excel)» düğmesi ve otomatik Excel inmesi kaldırıldı. Müşteri fiyat opsiyonları toplu ekleme: fiyat seviyesi kaldırıldı; Dergah'ta sadece kategori + turlardaki dergahlar, Dış piyasa'da sadece kategori + turlardaki dış piyasa; Dış piyasa'da Kaution, Mahnstufe, Warenwirtschaft da olmaz.",
+  "de": "Gruppenrabatte: Speichern-Knopf, Abfrage beim Verlassen, betroffene Stellen; Sammel-Hinzufügen ohne Preisstufe."
+ },
+ {
   "id": "2026-12-17 22:40",
   "tr": "Müşteri fiyat opsiyonları: Dergah toplu eklemede sadece M-01…M-07 kategorileri, birden fazla işaretlenebilir. Dış piyasa'da Dergah, Darlehen, Dienstleister ve Inkasso müşterileri gösterilmez / eklenmez; listede olanlar için uyarı ve «Bunları listeden çıkar» (müşteri kartı silinmez). Toplu eklemede Yorum sütunu. Genel: Yorum (arama ismi) Müşteriye Teklif (arama kutusu + yorum), Kampanya ilanı, Bayi fiyat teklifi, Müşteri hazır katalog seçimlerinde ve Müşteri değişiklikleri raporunda görünür / aranır.",
   "de": "Dergah-Kategorien M-01…M-07; Externer Markt ohne Dergah/Darlehen/Dienstleister/Inkasso; Kommentar (Suchname) überall sichtbar und suchbar."
