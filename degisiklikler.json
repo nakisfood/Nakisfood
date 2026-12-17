@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-17 16:10",
+  "tr": "Müşteri adres listeleri: bir kategori artık tek yerde – aynı adlı taslaklar (ör. GM Birim, Mitarbeiter) birleştirildi; Kunde'deki kalır.",
+  "de": "Doppelte Kategorie-Entwürfe zusammengeführt."
+ },
+ {
+  "id": "2026-12-17 16:00",
+  "tr": "Hız: Müşteri adres listeleri / Bölge adres bilgileri ekranları çok daha hızlı (müşteri kartları her satırda yeniden okunmuyordu). Bildirim ışığı arka planda daha az iş yapıyor.",
+  "de": "Geschwindigkeit: Adresslisten deutlich schneller."
+ },
+ {
   "id": "2026-12-17 15:40",
   "tr": "Müşteri adres listeleri: tedarikçi taslakları aynı kategorideki müşteri taslağıyla birleşti (tek Warenwirtschaft, tek Supermärkte …), hepsi Dış piyasa › Kunde'de. Ayrı «Lieferant» dosyası kalktı.",
   "de": "Lieferanten-Entwürfe mit den Kunden-Entwürfen derselben Kategorie zusammengeführt."
