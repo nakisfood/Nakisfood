@@ -16259,7 +16259,7 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
   const cellTxt = (r, k, g) => k==='_a' ? adrTxt(g) : k==='_i1' ? ilTxt(g,'ilet','iletTel') : k==='_i2' ? ilTxt(g,'ilet2','ilet2Tel') : g(k);
   const ownP = r => isA() ? null : (r.p && r.p[me_()]) || null;
   const stOf = r => isA() ? (pendU(r).length ? 'p' : 'g') : (ownP(r) ? 'p' : 'g');
-  const durH = r => stOf(r)==='p' ? `<span class="adb adw">⏳ ${esc(tr('Onay bekliyor'))}${isA() ? ' · ' + esc(pendU(r).join(', ')) : ''}</span>` : `<span class="adb adg">✓ ${esc(tr('Güncel'))}</span>`;
+  const durH = r => stOf(r)==='p' ? `<span class="adb adw">⏳ ${esc(tr('Onay bekliyor'))}${isA() ? ' · ' + esc(pendU(r).join(', ')) : ''}</span>` : (!isA() && r.rj && r.rj[me_()]) ? `<span class="adb" style="background:#fdecec;color:#c62828;border:1px solid #f5c2c7">❌ ${esc(tr('Reddedildi'))}</span>` : `<span class="adb adg">✓ ${esc(tr('Güncel'))}</span>`;
   /* hücre: değişen kısım eski (kırmızı çizili) + yeni (yeşil) */
   function cellH(r, k){ const g = kk => val(r, kk), P = isA() ? null : ownP(r); const o = cellTxt(r, k, g);
     const PP = isA() ? pendU(r).map(u=>r.p[u]) : (P ? [P] : []);
@@ -16346,6 +16346,7 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><div style="width:48px;height:48px;border-radius:14px;background:#ffd9e5;display:flex;align-items:center;justify-content:center;font-size:24px">🕌</div>
         <div style="flex:1;min-width:0">${fld(r, 'sirket', P).replace('class="adv"', 'class="adv" style="font-size:19px;font-weight:800;color:#3b2f63"')}</div>
         ${P ? `<span class="adb ${isA()?'adpb':'adw'}">${isA() ? '🔔 ' + esc(u) + ' ' + esc(tr('düzeltti')) : '⏳ ' + esc(tr('Onay bekliyor'))} · ${esc(DT(P.at))}</span>` : `<span class="adb adg">✓ ${esc(tr('Güncel'))}</span>`}</div>
+      ${(!isA() && r.rj && r.rj[me_()]) ? (()=>{ const J = r.rj[me_()]; return `<div style="background:#fdecec;border:2px solid #f5c2c7;border-radius:12px;padding:10px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1"><b style="color:#c62828">❌ ${esc(tr('Düzeltmeniz reddedildi'))}</b> <span class="na">· ${esc(DT(J.at))}</span>${J.not ? `<div style="margin-top:4px"><b>${esc(tr('Not'))}:</b> ${esc(J.not)}</div>` : ''}<div class="na" style="font-size:12px;margin-top:2px">${esc(tr('Önceki bilgiler geçerli kaldı.'))}</div></div><button type="button" data-adrjok style="font-weight:800">✔ ${esc(tr('Tamam'))}</button></div>`; })() : ''}
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
         <div class="adbox adbx1"><div style="font-weight:800;color:#2b5fa8;margin-bottom:6px">👤 ${esc(tr('İletişim 1'))}</div>${fld(r,'ilet',P)}${fld(r,'iletTel',P)}</div>
         <div class="adbox adbx1"><div style="font-weight:800;color:#2b5fa8;margin-bottom:6px">👤 ${esc(tr('İletişim 2'))}</div>${fld(r,'ilet2',P)}${fld(r,'ilet2Tel',P)}</div>
@@ -16353,7 +16354,7 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
       <div class="adbox adbx3" style="margin-top:12px"><div style="font-weight:800;color:#6b4fb3;margin-bottom:8px">🔒 ${esc(tr('Sadece görünür (değiştirilemez)'))}</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px">${LK.map(([k])=>`<div>${fld(r,k,null)}</div>`).join('')}</div></div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap">
-        ${isA() && P ? `<button type="button" data-adok="${esc(u)}" style="background:#1f9d55;color:#fff;border-color:#1f9d55;font-weight:800">✔ ${esc(tr('Onayla'))}</button>` : ''}
+        ${isA() && P ? `<button type="button" data-adrej="${esc(u)}" style="color:#c62828;border-color:#f5c2c7;font-weight:800">✖ ${esc(tr('Reddet'))}</button><button type="button" data-adok="${esc(u)}" style="background:#1f9d55;color:#fff;border-color:#1f9d55;font-weight:800">✔ ${esc(tr('Onayla'))}</button>` : ''}
         ${!isA() && P ? `<button type="button" data-adundo style="color:#c62828;border-color:#f5c2c7">↩ ${esc(tr('Geri al'))}</button>` : ''}
         ${!isA() || !P ? `<button type="button" data-adedit style="color:#2b5fa8;border-color:#b9d8f5;font-weight:700">✎ ${esc(tr('Düzelt'))}</button>` : ''}</div></div>`;
     return `<div class="adw0" style="max-width:1000px"><div class="tbar" style="gap:8px;margin-bottom:10px"><button type="button" data-adback>← ${esc(tr('Liste'))}</button><b style="color:#3b2f63">${esc(t.ad||'')}</b><span class="grow"></span>
@@ -16487,15 +16488,21 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
         if(!Object.keys(f).length){ ST.v = 'card'; TOOL.render(); try{ ssToastSafe(tr('Değişiklik yok')); }catch(_){} return; }
         const L = aGet(), x = L.find(y=>y.id===t.id), r = x && (x.rows||[]).find(y=>y.cid===r1.cid); if(!r) return; r.o = Object.assign(r.o||{}, f); (r.h = r.h || []).push({u:'admin', at:new Date().toISOString(), f}); x.upd = new Date().toISOString();
         if(aSet(L)){ try{ ssToastSafe('💾 ' + tr('Kaydedildi')); }catch(_){} ST.v = 'card'; TOOL.render(); setTimeout(()=>cariAsk(r1.cid, f, 'admin'), 120); } return; }
+      /* 21.12. (Sedat): düzeltmeyi reddet – kullanıcının yazdığı silinir, eski bilgi kalır; isteğe bağlı not kullanıcıya gösterilir */
+      const rj = g('[data-adrej]'); if(rj && r1){ stop(); const u = rj.dataset.adrej; const not = prompt(tr('Düzeltme reddedilsin mi? İsterseniz kullanıcıya bir not yazın (boş bırakabilirsiniz).'), ''); if(not==null) return;
+        const L = aGet(), x = L.find(y=>y.id===t.id), r = x && (x.rows||[]).find(y=>y.cid===r1.cid); if(!r || !r.p || !r.p[u]) return; const now = new Date().toISOString();
+        (r.rj = r.rj || {})[u] = {at:now, not:String(not||'').trim(), f:r.p[u].f || {}}; (r.h = r.h || []).push({u, at:now, f:r.p[u].f || {}, red:now, not:String(not||'').trim()}); delete r.p[u]; x.upd = now; aSet(L);
+        try{ ssToastSafe('✖ ' + tr('Reddedildi')); }catch(_){} TOOL.render(); return; }
       const ok = g('[data-adok]'); if(ok && r1){ stop(); const u = ok.dataset.adok, L = aGet(), x = L.find(y=>y.id===t.id), r = x && (x.rows||[]).find(y=>y.cid===r1.cid); if(!r || !r.p || !r.p[u]) return;
         const patch = Object.assign({}, r.p[u].f||{}); r.o = Object.assign(r.o||{}, patch); if(r.sent) Object.assign(r.sent, patch); delete r.p[u]; (r.h = r.h || []).push({u, at:new Date().toISOString(), f:patch, ok:new Date().toISOString()}); x.upd = new Date().toISOString(); aSet(L);
         try{ ssToastSafe('✔ ' + tr('Onaylandı')); }catch(_){} TOOL.render(); setTimeout(()=>cariAsk(r1.cid, patch, u), 120); return; }
     } else {
       if(g('[data-adedit]') && r1){ stop(); ST.v = 'edit'; TOOL.render(); return; }
+      if(g('[data-adrjok]') && r1){ stop(); const L = aGet(), x = L.find(y=>y.id===t.id), r = x && (x.rows||[]).find(y=>y.cid===r1.cid); if(r && r.rj){ delete r.rj[me_()]; aSet(L); } TOOL.render(); return; }
       if(g('[data-adundo]') && r1){ stop(); if(!confirm(tr('Düzeltmeniz geri alınsın mı? (Eski bilgiler kalır.)'))) return; const L = aGet(), x = L.find(y=>y.id===t.id), r = x && (x.rows||[]).find(y=>y.cid===r1.cid); if(r && r.p) delete r.p[me_()]; aSet(L); TOOL.render(); return; }
       if(g('[data-adsave]') && r1){ stop(); const f = {}; $('toolBody').querySelectorAll('[data-ade]').forEach(i=>{ const k = i.dataset.ade; if(!EDK.includes(k)) return; if(s(i.value)!==s(i.dataset.cur)) f[k] = s(i.value); });
         const L = aGet(), x = L.find(y=>y.id===t.id), r = x && (x.rows||[]).find(y=>y.cid===r1.cid); if(!r) return; r.p = r.p || {};
-        if(Object.keys(f).length) r.p[me_()] = {f, at:new Date().toISOString()}; else delete r.p[me_()]; x.upd = new Date().toISOString();
+        if(Object.keys(f).length) r.p[me_()] = {f, at:new Date().toISOString()}; else delete r.p[me_()]; if(r.rj) delete r.rj[me_()]; x.upd = new Date().toISOString();
         if(aSet(L)){ try{ ssToastSafe(Object.keys(f).length ? '💾 ' + tr('Kaydedildi – onay bekliyor') : tr('Değişiklik yok')); }catch(_){} ST.v = 'card'; TOOL.render(); } return; }
     } }, true);
   document.addEventListener('input', e=>{ if(!ON()) return; const t = e.target;
@@ -16613,7 +16620,7 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
   /* 17.12. (Sedat): Müşteriler menüsü → «📍 Müşteri adres listeleri» (sadece admin) */
   { const _hs = homeSections; homeSections = function(){ const r = _hs.apply(this, arguments); try{ if(isA()){ const g = r.find(x=>x[0]==='mus'); if(g && !g[3].some(t=>t[1]==='Müşteri adres listeleri')) g[3].push(['grid','Müşteri adres listeleri',null,()=>window.npMadrOpen()]); } }catch(e){} return r; }; }
   try{ if(me && typeof v49Side==='function') v49Side(); }catch(_){}
-  i18nAdd({"Müşteri adres listeleri":"Kundenadresslisten"});
+  i18nAdd({"Müşteri adres listeleri":"Kundenadresslisten"}); i18nAdd({"Reddet":"Ablehnen","Reddedildi":"Abgelehnt","Düzeltmeniz reddedildi":"Ihre Korrektur wurde abgelehnt","Önceki bilgiler geçerli kaldı.":"Die bisherigen Angaben bleiben gültig.","Düzeltme reddedilsin mi? İsterseniz kullanıcıya bir not yazın (boş bırakabilirsiniz).":"Korrektur ablehnen? Optional Notiz an den Benutzer."});
 
   /* ======================================================================
      17.12. (Sedat): 🚨 POLİS IŞIĞI – özel kullanıcılardan gelen ve işleme alınmamış her şey için
