@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-21 19:05",
+  "tr": "İade formları: «📎 PDF ekle» düğmesi çalışmıyordu (dosya seçme penceresi açılmıyordu) – düzeltildi.",
+  "de": "Retouren: «PDF anhängen» funktioniert wieder."
+ },
+ {
+  "id": "2026-12-21 18:55",
+  "tr": "İade formları – düzeltme: kullanıcı adı büyük/küçük harf farklı kaydedilen formlar (ör. «M-05») kullanıcının kendi ekranında görünmüyordu; artık görünüyor (bildirim ve düzenleme de).",
+  "de": "Retouren: Formulare mit abweichender Groß-/Kleinschreibung des Benutzers werden wieder angezeigt."
+ },
+ {
   "id": "2026-12-21 18:40",
   "tr": "İade formları: «📎 PDF yükle» – iade faturasının PDF'inden fatura no ve son brüt tutar (Rechnungsendbetrag) kendiliğinden okunur ve fatura eklenir. PDF olmadan fatura eklenemez; PDF'i olmayan fatura varken «İade yapıldı» denemez.",
   "de": "Retouren: Nr. und Betrag aus PDF; ohne PDF kein Abschluss."
