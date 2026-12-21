@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-21 18:40",
+  "tr": "İade formları: «📎 PDF yükle» – iade faturasının PDF'inden fatura no ve son brüt tutar (Rechnungsendbetrag) kendiliğinden okunur ve fatura eklenir. PDF olmadan fatura eklenemez; PDF'i olmayan fatura varken «İade yapıldı» denemez.",
+  "de": "Retouren: Nr. und Betrag aus PDF; ohne PDF kein Abschluss."
+ },
+ {
   "id": "2026-12-21 10:30",
   "tr": "İade formları: PDF seçmeden iade faturası eklerken uyarır. Dosyası olmayan iade faturasında «⚠ PDF yok · 📎 PDF ekle» – iade yapıldıktan sonra da PDF eklenebilir; eklenince kullanıcıya yeni bildirim gider.",
   "de": "Retouren: Warnung ohne PDF; PDF nachträglich anhängen."
