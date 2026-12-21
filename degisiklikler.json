@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-21 10:30",
+  "tr": "İade formları: PDF seçmeden iade faturası eklerken uyarır. Dosyası olmayan iade faturasında «⚠ PDF yok · 📎 PDF ekle» – iade yapıldıktan sonra da PDF eklenebilir; eklenince kullanıcıya yeni bildirim gider.",
+  "de": "Retouren: Warnung ohne PDF; PDF nachträglich anhängen."
+ },
+ {
   "id": "2026-12-18 03:45",
   "tr": "Müşteri opsiyonları (Fiyat ve Adres): pasif müşteriler de aranır, eklenir (tek tek, toplu, turlardan) ve opsiyonları / teslimat adresleri belirlenebilir; listede «pasif» etiketiyle görünür.",
   "de": "Kundenoptionen: auch inaktive Kunden suchbar und bearbeitbar."
