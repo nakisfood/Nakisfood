@@ -169,7 +169,7 @@
   window.print = function(){};
 
   /* ---------------- 3) GEMEINSAME DATEN ---------------- */
-  const SH = /^nakis_(adr_uren_2212|fop_adis_1812|adres_ops_v1|fiyat_ops_v1|fop_dis_1712|cari_gien_1712|adr_ozel_kundesil_1712|adr_ozel_gmgeri_1712|adr_ozel_birles_1712|adr_ozel_sinif_1712|adres_ozel_fd_v1|adr_ozel_kur_1712|adres_ozel_v1|adr_all_1712|adr_m01_1712|adres_v1|sube_seen_v1|dy_vk_1612|vk_copy_1612|dsp_son_1612|oz_relabel_1512|duyuru_v1|del_modul_1512|mort_fiyat_1512|ren_mortella_1512|bayi_fiyat_v1|delta_redo_v1|delta_map_v1|delta_undo_v1|del_yaprak_1412|ozel_liste_v1|seed_mortella_v2|seed_mortella_1412|mig_basfill_1412|mig_birim_1412|sube_mod_v1|urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|cariler_v1|liste_sablon_v1|cari_tanim_v1|cari_log_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_grafik_0812|mig_delta_0812|mig_delta2_0812|mig_delta3_0812|mig_delta4_0812|mig_gir_0812|mig_unlu_0812|mig_b07_0912|mig_b03_0912|mig_b06_0912|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
+  const SH = /^nakis_(lvren_2212|adr_uren_2212|fop_adis_1812|adres_ops_v1|fiyat_ops_v1|fop_dis_1712|cari_gien_1712|adr_ozel_kundesil_1712|adr_ozel_gmgeri_1712|adr_ozel_birles_1712|adr_ozel_sinif_1712|adres_ozel_fd_v1|adr_ozel_kur_1712|adres_ozel_v1|adr_all_1712|adr_m01_1712|adres_v1|sube_seen_v1|dy_vk_1612|vk_copy_1612|dsp_son_1612|oz_relabel_1512|duyuru_v1|del_modul_1512|mort_fiyat_1512|ren_mortella_1512|bayi_fiyat_v1|delta_redo_v1|delta_map_v1|delta_undo_v1|del_yaprak_1412|ozel_liste_v1|seed_mortella_v2|seed_mortella_1412|mig_basfill_1412|mig_birim_1412|sube_mod_v1|urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|cariler_v1|liste_sablon_v1|cari_tanim_v1|cari_log_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_grafik_0812|mig_delta_0812|mig_delta2_0812|mig_delta3_0812|mig_delta4_0812|mig_gir_0812|mig_unlu_0812|mig_b07_0912|mig_b03_0912|mig_b06_0912|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
   const isSh = k => SH.test(String(k)); window.npIsSh = isSh;
   const RAW_SET = Storage.prototype.setItem, RAW_REM = Storage.prototype.removeItem, RAW_GET = Storage.prototype.getItem;
   const LS = (()=>{ try{ const s = window.localStorage; RAW_SET.call(s,'np_t','1'); RAW_REM.call(s,'np_t'); return s; }catch(e){ return null; } })();
@@ -1340,11 +1340,16 @@ body.subeonly #toolOv{left:0!important}
       <button class="icon" id="btnClose" title="Kapat">✕</button>
     </div>
     <div class="mbody">
+      <!-- 22.12. (Sedat): alış fiyatları ayrı, çerçeveli, üstte -->
+      <div id="npAlisBox"><div class="section" style="margin-top:0">Alış Fiyatları</div><div class="grid g7">
+        <label>Fatura (Alış) Fiyatı (€)<input id="f_alis" inputmode="decimal"></label>
+        <label>Maliyetli Alış (€)<input id="f_maliyet" inputmode="decimal"></label>
+      </div></div>
       <div class="secrow"><div class="section">Ürün Bilgileri</div>
         <label class="aktchk" title="İşaret kaldırılırsa ürün pasif olur, hiçbir raporda yer almaz"><input type="checkbox" id="f_aktif" checked> Aktif <small>(işaretsiz = pasif, raporlarda yer almaz)</small></label></div>
       <div class="grid g7">
         <label>Barkod<input id="f_barkod"></label>
-        <label>Stok Kodu<input id="f_stok"></label>
+        <label>Stok Kodu<input id="f_stok" style="font-weight:900;color:#1d4ed8;border:2px solid #1d4ed8;background:#eef4ff"></label>
         <label class="span3">Ürün Adı<input id="f_ad"></label>
         <label>Ürün Grubu<select id="f_grup"></select></label>
         <label class="imgcell">Resim
@@ -1361,14 +1366,10 @@ body.subeonly #toolOv{left:0!important}
         <label>KDV
           <select id="f_kdv"><option value="7">%7</option><option value="19">%19</option></select>
         </label>
-        <label>Fatura (Alış) Fiyatı (€)<input id="f_alis" inputmode="decimal"></label>
-        <label>Maliyetli Alış (€)<input id="f_maliyet" inputmode="decimal"></label>
         <label title="Hedef fiyat belirlenirken geçerli olan maliyetli alış. Boş bırakılırsa ürünün ilk kayıtlı maliyetli alışı kullanılır.">Başlangıç Nakış Maliyetli Alış (€)<input id="f_basMal" inputmode="decimal"></label>
         <label>Başlangıç Vakıf Satış (€)<input id="f_hedef" inputmode="decimal" placeholder="boşsa = ilk Vakıf fiyatı" title="Boşsa ürünün ilk kayıtlı Vakıf fiyatı yazılır; elle değiştirebilirsiniz."></label>
         <label hidden title="Hedef fiyat hangi satış fiyatı için? Analizde bu seviyedeki güncel fiyat hedefle karşılaştırılır.">Hedef Fiyat Seviyesi<select id="f_hedefL"></select></label>
         <label hidden title="(Hedef fiyat − güncel maliyetli alış) ÷ güncel maliyetli alış">Hedef Marj<input id="f_hedefM" disabled style="background:#f1f3f5;font-weight:600"></label>
-        <label>Son Satış KDV dahil (€)<input id="f_son" inputmode="decimal"></label>
-        <label>Son Satış KDV hariç<input id="f_sonNet" disabled style="background:#f1f3f5;font-weight:600"></label>
       </div>
       <datalist id="groupList"></datalist>
       <div class="section">Birim</div>
@@ -1398,6 +1399,7 @@ body.subeonly #toolOv{left:0!important}
             <tr></tr>
           </thead>
           <tbody id="calcBody"></tbody>
+          <tfoot><tr id="npSonRow"><td><b>Son Satış (KDV dahil)</b></td><td class="num"><div style="display:flex;gap:8px;justify-content:flex-end;align-items:center"><input id="f_son" inputmode="decimal" placeholder="0,00" style="max-width:110px;font-weight:700"><span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap" title="KDV dahil fiyattan hesaplanır">🔒<input id="f_sonNet" disabled style="background:#f1f3f5;font-weight:600;max-width:100px"></span></div><div class="na" style="font-size:10.5px;text-align:right">KDV hariç kilitli</div></td><td colspan="3"></td></tr></tfoot>
         </table>
       </div>
       <p class="hint">Ondalık için virgül veya nokta kullanabilirsiniz (örn. 1,25). Boş bırakılan fiyat seviyeleri hesaplanmaz.</p>
@@ -1617,6 +1619,8 @@ let grpDraft = [];   // [{orig, name}]
 const KEY_NAMES = 'nakis_urun_kar_fiyat_adlari_v1';
 let levelNames = ['','','','','',''];
 const lvName = i => (levelNames[i-1]||'').trim() || ('Fiyat ' + i);
+/* 22.12. (Sedat): ekranda seviye sırası: Vakıf, Market, Bayi, Toptan, Özel Müşteri – numaralar (Fiyat 1–6) değişmez */
+const npLvOrder = L => { const k = i => { const n = String(levelNames[i-1]||'').toLocaleLowerCase('tr'); return /vak[ıi]f/.test(n) ? 0 : /market/.test(n) ? 1 : /bayi/.test(n) ? 2 : /toptan/.test(n) ? 3 : /özel|ozel/.test(n) ? 4 : 9; }; return L.slice().sort((a,b)=>k(a)-k(b) || a-b); };
 const NPLV = () => { const L = [1,2,3,4,5,6].filter(i=>(levelNames[i-1]||'').trim()); return L.length ? L : [1]; };
 // Türkçe ekler: Vakıf'tan / Market'ten, Vakıf'a / Market'e
 function _lastV(w){ const m = String(w).toLocaleLowerCase('tr').match(/[aeıioöuü](?=[^aeıioöuü]*$)/); return m ? m[0] : 'e'; }
@@ -2123,8 +2127,8 @@ function readForm(){
   return o;
 }
 function buildCalcRows(){
-  $('calcBody').innerHTML = [1,2,3,4,5,6].map(i=>`
-    <tr ${(levelNames[i-1]||'').trim()?'':'style="display:none"'}><td><b id="lvl${i}">${esc(lvName(i))}</b></td>
+  $('calcBody').innerHTML = npLvOrder([1,2,3,4,5,6]).map(i=>`
+    <tr ${(levelNames[i-1]||'').trim()?'':'style="display:none"'}><td><b id="lvl${i}">${esc(lvName(i))}</b> <span class="na" style="font-size:11px">(Fiyat ${i})</span></td>
       <td class="num"><input id="fp${i}" inputmode="decimal" placeholder="0,00"></td>
       <td class="num" id="cd${i}"></td>
       <td class="num" id="mm${i}"></td>
@@ -17186,6 +17190,20 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
   document.addEventListener('input', e=>{ const t = e.target; if(!t.dataset || t.dataset.haq==null || !HA.id) return; HA.q = t.value; HA._f = true; clearTimeout(HA._t); HA._t = setTimeout(render, 200); }, true);
   window.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.getElementById('hkAddOv')){ const t = e.target; if(t.dataset && t.dataset.haq!=null && t.value){ t.value = ''; HA.q = ''; render(); } e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   i18nAdd({"Ürün ekle":"Produkt hinzufügen","Bölgeler":"Regionen","Dış piyasa":"Externer Markt","Bayiler":"Händler","{lv} fiyatı ile":"mit {lv}-Preis","Bu katalogda grubu":"Gruppe in diesem Katalog","Ürün grubu":"Produktgruppe","yeni grup":"neue Gruppe","Bu kataloğa sonradan eklenenler":"Nachträglich hinzugefügt","Katalogdan çıkar":"Aus Katalog entfernen","Geri al":"Rückgängig","ürün kataloğa eklendi":"Produkte zum Katalog hinzugefügt","Katalog kaydedildi":"Katalog gespeichert","Yok say":"Ignorieren","Gönder":"Senden","Bu katalog özel kullanıcılara gönderilmiş. Yeni haliyle aynı yere tekrar gönderilsin mi?":"Dieser Katalog wurde an spezielle Benutzer gesendet. Mit neuem Stand erneut an denselben Ort senden?","Ürün bulunamadı.":"Kein Produkt gefunden.","ilk {n} gösteriliyor – aramayı daraltın":"erste {n} angezeigt – Suche eingrenzen","Ara: barkod, stok kodu, ürün adı, grup, tedarikçi…":"Suche: Barcode, Artikelnr., Name, Gruppe, Lieferant…","Ürün no, barkod, resim ve fiyatlar ürün kartından gelir. Grup, katalogdaki benzer ürünlere göre kendiliğinden seçilir; isterseniz değiştirin (sadece bu katalogda geçerli, ürün kartı değişmez).":"Artikelnr., Barcode, Bild und Preise kommen aus der Produktkarte. Die Gruppe wird anhand ähnlicher Produkte im Katalog gewählt; änderbar (nur in diesem Katalog).","Kaydedilmemiş değişiklikler var. Kaydetmeden çıkılsın mı?":"Ungespeicherte Änderungen. Ohne Speichern schließen?"});
+})();
+</script>
+<script type="text/x-np">
+/* 22.12. (Sedat): ürün kartı – alış kutusu stili; fiyat seviyesi adları: 3 = Özel Müşteri Fiyatı, 4 = Bayi, 5 = Toptan (numaralar ve fiyatlar değişmez) */
+(function(){
+  const st = document.createElement('style'); st.textContent = '#npAlisBox{border:2px solid #a86200;background:#fffaf0;border-radius:10px;padding:8px 12px 10px;margin:4px 0 12px}#npAlisBox .section{color:#a86200}#npAlisBox:not(:has(label:not([style*="display: none"]))){display:none}#npSonRow td{background:#f0fdf4;border-top:3px solid var(--npc,#0f9a95)}#overlay #f_stok{font-weight:900!important;font-size:15px!important;color:#1d4ed8!important;border:2px solid #1d4ed8!important;background:#eef4ff!important}'; document.head.appendChild(st);
+  const KM = 'nakis_lvren_2212'; const tm = setInterval(()=>{ try{ if(localStorage.getItem(KM)){ clearInterval(tm); return; } if(typeof me==='undefined' || !me || uKey(me.u)!=='admin' || document.body.classList.contains('locked')) return; const ss = window.npSyncState && window.npSyncState(); if(window.NP_RAILWAY && ss && !ss.db) return;
+      const N = levelNames.slice(), was = JSON.stringify(N), lc = v => String(v||'').toLocaleLowerCase('tr');
+      if(/özel|ozel/.test(lc(N[2]))) N[2] = 'Özel Müşteri Fiyatı';
+      if(/bayi/.test(lc(N[3]))) N[3] = 'Bayi';
+      if(!String(N[4]||'').trim()) N[4] = 'Toptan';
+      localStorage.setItem(KM, JSON.stringify({at:new Date().toISOString(), was:JSON.parse(was), now:N})); clearInterval(tm);
+      if(JSON.stringify(N)===was) return; levelNames = N; persistNames(); try{ applyNames(); }catch(_){} try{ if(!$('overlay').classList.contains('open')) buildCalcRows(); }catch(_){} try{ render(); }catch(_){}
+      try{ ssToastSafe('✔ ' + tr('Fiyat seviyeleri') + ': ' + NPLV().map(i=>lvName(i) + ' (Fiyat ' + i + ')').join(' · ')); }catch(_){} }catch(e){ console.error('lvren', e); } }, 4000);
 })();
 </script>
 </body>
