@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-22 17:40",
+  "tr": "Müşteriler menüsü: «Bayi Fiyat Teklifi» adı «Bayi Fiyat Teklifi (gruplara ve ürünlere göre)» oldu (içi aynı). Altına yeni «Bayi Fiyat Teklifi (alışa göre)» eklendi – içi daha sonra tanımlanacak.",
+  "de": "Händler-Preisangebot umbenannt (nach Gruppen und Produkten); neuer Menüpunkt «nach Einkauf» (folgt)."
+ },
+ {
   "id": "2026-12-22 12:30",
   "tr": "Hazır Kataloglar: her katalog satırında «➕ Ürün ekle». Ürünü ara ve seç; ürün no, barkod, resim ve fiyatlar (katalogun seviyesi, ör. Vakıf + Son Satış) ürün kartından gelir. Grup, katalogdaki benzer ürünlere göre kendiliğinden seçilir (ör. Mortella Tavuk Salam Dilim → SALAM), istenirse değiştirilir; sadece o katalogda geçerli, şablon ve ürün kartı değişmez. Sonradan eklenenler aynı pencerede görülür, çıkarılabilir. Kaydettikten sonra katalog özel kullanıcılara gönderilmişse sorar: Gönder (aynı klasöre, klasör sormadan) / Yok say. Katalog klasörleri: Bölgeler (Vakıf fiyatı ile) · Dış piyasa (Market fiyatı ile) · Bayiler (Bayi fiyatı ile); diğer seviyeler kendi adıyla.",
   "de": "Fertige Kataloge: «Produkt hinzufügen» je Katalog (Gruppe automatisch, Preise aus Produktkarte), danach Frage: erneut senden / ignorieren. Ordner: Regionen (Vakıf) · Externer Markt (Market) · Händler (Bayi)."
