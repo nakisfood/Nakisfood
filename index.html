@@ -6886,7 +6886,7 @@ function openKgVar(){
   if(!can('ekle')) return alert(tr('Bu işlem için yetkiniz yok.'));
   if(!KG.sel) KG.sel = new Set(products.filter(p=>!p.pasif && kgIsDoner(p)).map(p=>p.id));
   openTool('Kilo Çeşitleri Oluştur', 1000, {
-    render(){ const list = filtProds(KG.f).sort((a,b)=>(KG.sel.has(b.id)?1:0)-(KG.sel.has(a.id)?1:0)), plan = kgPlan(), nNew = plan.filter(x=>!x.skip).length, nSkip = plan.length - nNew;
+    render(){ const list = filtProds(KG.f), /* 22.12. (Sedat): seçilen başa gitmesin – yerinde kalsın */ plan = kgPlan(), nNew = plan.filter(x=>!x.skip).length, nSkip = plan.length - nNew;
       $('toolBody').innerHTML = `
         <div class="dnote" style="margin-bottom:8px">${esc(tr('Seçtiğiniz her ürün için aşağıdaki kilolarda ayrı ürün oluşturulur. Resim, grup, KDV, fiyatlar ve diğer tüm bilgiler kopyalanır; ada kilo eklenir (örn. NAKSET TAVUK DREHSPIEß 10 KG). Aynı adla zaten olan ürünler atlanır.'))}</div>
         <div class="tbar"><label><b>${esc(tr('Kilolar'))}</b> <input data-kg="kgs" value="${esc(KG.kgs)}" style="width:240px"></label>
@@ -17146,7 +17146,7 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
   function close(){ const o = document.getElementById('hkAddOv'); if(o) o.remove(); HA.id = null; }
   function rows(k){ const base = hkProds(Object.assign({}, k, {akt:'hepsi'})), inK = new Set(base.map(p=>p.id)), q = norm(HA.q.trim());
     let L = products.filter(p=>!p.pasif && !inK.has(p.id)); if(q) L = L.filter(p=>norm([p.barkod,p.stok,p.ad,p.grup,p.ted,p.tedKod].join(' ')).includes(q));
-    L.sort((a,b)=>(HA.sel.has(tplKey(b))?1:0)-(HA.sel.has(tplKey(a))?1:0) || npOrd(a,b) || String(a.ad||'').localeCompare(String(b.ad||''),'tr',{numeric:true})); return {base, L}; }
+    L.sort((a,b)=>npOrd(a,b) || String(a.ad||'').localeCompare(String(b.ad||''),'tr',{numeric:true})); return {base, L}; }
   function render(){ const k = cur(); if(!k) return close(); const o = ov(), {base, L} = rows(k), LV = (k.lvs||[]).filter(l=>l!=='alis' && l!=='maliyet');
     const GS = [...new Set(base.map(p=>effG(k,p)).filter(Boolean))], MAX = 150, show = L.slice(0, MAX), EX = extras(k);
     const gSel = (key, g, attr) => { const opts = [...new Set(GS.concat(g ? [g] : []))]; return `<select ${attr}="${esc(key)}" style="font-size:12px;max-width:190px">${opts.map(x=>`<option value="${esc(x)}" ${x===g?'selected':''}>${esc(x)}${GS.includes(x)?'':' ('+esc(tr('yeni grup'))+')'}</option>`).join('')}</select>`; };
@@ -17291,7 +17291,7 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
     draw(); }
   function pickProds(){ const c = BA.c, inW = new Set(prods(c).map(tplKey)), S = new Set(); let q = ''; const o = ov('baPOv');
     const draw = () => { const n = norm(q.trim()); let L = products.filter(p=>!p.pasif && !inW.has(tplKey(p))); if(n) L = L.filter(p=>norm([p.barkod,p.stok,p.ad,p.grup,p.ted,p.tedKod].join(' ')).includes(n));
-      L.sort((a,b)=>(S.has(tplKey(b))?1:0)-(S.has(tplKey(a))?1:0) || npOrd(a,b) || String(a.ad||'').localeCompare(String(b.ad||''),'tr',{numeric:true})); const show = L.slice(0,150);
+      L.sort((a,b)=>npOrd(a,b) || String(a.ad||'').localeCompare(String(b.ad||''),'tr',{numeric:true})); const show = L.slice(0,150);
       o.innerHTML = card(1000, `<div style="padding:14px 18px;border-bottom:1px solid #e3e7ee;display:flex;gap:8px;align-items:center"><b style="font-size:16px">🔎 ${esc(tr('Ürün ara ve ekle'))}</b><button data-x style="margin-left:auto">✕</button></div>
         <div style="padding:10px 18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="search" data-q value="${esc(q)}" placeholder="🔎 ${esc(tr('Ara: barkod, stok kodu, ürün adı, grup, tedarikçi…'))}" style="min-width:340px"><button data-all>☑ ${esc(tr('Hepsini seç'))}</button><button data-none>☐ ${esc(tr('Seçimi kaldır'))}</button><span class="na">${L.length} ${esc(tr('ürün'))}${L.length>150?' · '+esc(tr('ilk {n} gösteriliyor – aramayı daraltın').replace('{n}',150)):''}</span></div>
         <div style="padding:0 18px;overflow:auto;flex:1"><div class="ttab"><table><thead><tr><th></th><th>${esc(tr('Stok kodu'))}</th><th>${esc(tr('Ürün'))}</th><th>${esc(tr('Grup'))}</th><th class="num">${esc(tr('Maliyetli alış'))}</th></tr></thead><tbody>${show.map(p=>{ const k = tplKey(p); return `<tr style="${S.has(k)?'background:#eefaf2':''}"><td><input type="checkbox" data-k="${esc(k)}" ${S.has(k)?'checked':''}></td><td>${esc(p.stok||'')}</td><td><b>${esc(p.ad||'')}</b></td><td class="na">${esc(p.grup||'')}</td><td class="num">${num(p.maliyet)==null?'<span style="color:#c62828">–</span>':esc(f2(num(p.maliyet)))}</td></tr>`; }).join('') || `<tr><td class="empty" colspan="5">${esc(tr('Ürün bulunamadı.'))}</td></tr>`}</tbody></table></div></div>
@@ -17371,6 +17371,21 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
     if(d.baoc){ o[d.baoc] = t.checked; mark(); render(); return; } if(d.baocol){ o.c[d.baocol] = t.checked; mark(); render(); return; } if(d.bao==='sort'){ o.sort = t.value; mark(); return; } }, true);
   const st = document.createElement('style'); st.textContent = '#baRoot input.baown{border:2px solid #f59e0b!important;background:#fffbeb!important;font-weight:800}#baRoot tr.bagr td{background:#e6f4f3}#baRoot input[data-bapp]::placeholder{color:#94a3b8}#baRoot .baopt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}#baRoot .baopt>b{font-size:12.5px;min-width:80px}#baRoot .bachip{display:inline-flex;align-items:center;gap:6px;border:1px solid #cbd5e1;border-radius:999px;padding:5px 12px;cursor:pointer;background:#fff;font-weight:600}#baRoot .bachip.on{background:#e8f0fe;border-color:#1f6fd1;color:#1f4e9c}'; document.head.appendChild(st);
   i18nAdd({"maliyetli alış yok":"kein Einstandspreis","yüzde yazın":"% eingeben","Bayi (isteğe bağlı)":"Händler (optional)","seçilmedi":"nicht gewählt","Bayi seç":"Händler wählen","Çalışma adı":"Name","Grup ekle":"Gruppe hinzufügen","Ürün ara ve ekle":"Produkt suchen und hinzufügen","Hepsini aç":"Alle öffnen","Hepsini kapat":"Alle schließen","Bayi fiyatı":"Händlerpreis","Bayinin kâr marjı":"Marge des Händlers","Market fiyatına göre":"bezogen auf Marktpreis","sadece seçilen ürünler":"nur gewählte Produkte","Grupsuz":"Ohne Gruppe","«Grup ekle» ya da «Ürün ara ve ekle» ile başlayın.":"Mit «Gruppe hinzufügen» oder «Produkt suchen» beginnen.","Kayıtlı bayi fiyat çalışmaları":"Gespeicherte Händlerpreis-Arbeiten","Yeni çalışma":"Neu","Çıktı al":"Ausgabe","Çıktı ayarları":"Ausgabe-Einstellungen","Bayi Fiyat Listesi":"Händlerpreisliste","ürün çıktıda":"Produkte in der Ausgabe","ürün çıktıda yok (maliyetli alış ya da yüzde eksik)":"Produkte fehlen (Einstandspreis oder % fehlt)","Maliyetli alış, + % ve kâr marjı çıktıda görünmez.":"Einstandspreis, + % und Marge erscheinen nicht in der Ausgabe.","Bayi fiyatlarını ürün kartlarına da yazayım mı?":"Händlerpreise auch in die Produktkarten schreiben?","Hayır, sadece burada kalsın":"Nein, nur hier","Evet, listeyi göster":"Ja, Liste zeigen","Ürün kartlarına yazılacak Bayi fiyatları":"In Produktkarten zu schreibende Händlerpreise","Eski Bayi fiyatı":"Alter Händlerpreis","Yeni Bayi fiyatı":"Neuer Händlerpreis","İşaretlileri ürün kartlarına yaz":"Markierte schreiben","üründe Bayi fiyatı güncellendi":"Händlerpreise aktualisiert","Bayi fiyat çalışması":"Händlerpreis-Arbeit","Grup ara…":"Gruppe suchen…","listede":"in Liste","Ekle":"Hinzufügen"});
+})();
+</script>
+<script type="text/x-np">
+/* 22.12. (Sedat): BÜTÜN PROGRAM – listede aşağıdan bir şey işaretleyince liste başa atlamasın (kaydırma yeri korunur), işaretli satır renkli olur */
+(function(){
+  const scrollables = root => [...root.querySelectorAll('*')].filter(el=>el.scrollTop>0 && el.scrollHeight>el.clientHeight+4);
+  const path = el => { const a = []; let e = el; for(let i=0; e && e!==document.body && i<12; i++, e = e.parentElement){ const p = e.parentElement; const idx = p ? [...p.children].filter(x=>x.tagName===e.tagName).indexOf(e) : 0; a.push(e.tagName + (e.id ? '#' + e.id : '') + ':' + idx); } return a.join('<'); };
+  const roots = () => [...document.querySelectorAll('.overlay.open, #toolOv.open, [id$="Ov"], #toolBody')].filter(x=>x.offsetParent!==null || getComputedStyle(x).position==='fixed');
+  let snap = null;
+  const take = e => { const t = e.target; if(!t || !t.matches || !t.matches('input[type=checkbox], input[type=radio], label, label *, button, button *, tr, tr *')) return;
+    const R = roots(); if(!R.length) return; const L = []; R.forEach(r=>scrollables(r).forEach(el=>L.push({el, p:path(el), top:el.scrollTop})));
+    if(!L.length) return; snap = L; const S = L; const fix = () => { if(snap!==S) return; S.forEach(x=>{ let el = x.el; if(!el.isConnected){ el = null; for(const r of roots()) for(const c of r.querySelectorAll('*')) if(c.scrollHeight>c.clientHeight+4 && path(c)===x.p){ el = c; break; } } if(el && el.scrollTop < x.top - 2 && el.scrollTop < 5) el.scrollTop = x.top; }); };
+    requestAnimationFrame(()=>{ fix(); requestAnimationFrame(fix); }); setTimeout(fix, 60); setTimeout(fix, 250); };
+  window.addEventListener('change', take, true); window.addEventListener('click', e=>{ const t = e.target; if(t && t.closest && t.closest('label, input[type=checkbox], input[type=radio], tr')) take(e); }, true);
+  const st = document.createElement('style'); st.textContent = 'tbody tr:has(> td:first-child input[type=checkbox]:checked:not(:disabled)) > td{background:#e3f4e8!important}tbody tr:has(> td:first-child input[type=checkbox]:checked:not(:disabled)) > td:first-child{box-shadow:inset 4px 0 0 #16a34a}'; document.head.appendChild(st);
 })();
 </script>
 </body>

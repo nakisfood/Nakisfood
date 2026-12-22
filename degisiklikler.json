@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-22 22:50",
+  "tr": "Bütün program: listede aşağıdan bir şey işaretleyince liste artık başa atlamaz, kaydırma yeri korunur. İşaretlenen satır yeşil renkli olur (sol kenarda yeşil çizgi). Seçilenlerin listede en üste taşınması kaldırıldı (Ürün ekle, Ürün ara ve ekle, Kilo Çeşitleri Oluştur): ürün yerinde kalır.",
+  "de": "Programmweit: Liste springt beim Anhaken nicht mehr nach oben; markierte Zeilen farbig."
+ },
+ {
   "id": "2026-12-22 22:20",
   "tr": "Bayi Fiyat Teklifi (alışa göre): «Grup ekle» ile eklenen grupların ürünleri hemen açık gelir; kayıtlı çalışma açılınca da bütün gruplar açık.",
   "de": "Hinzugefügte Gruppen sind sofort aufgeklappt."
