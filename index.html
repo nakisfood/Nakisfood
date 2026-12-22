@@ -1363,6 +1363,7 @@ body.subeonly #toolOv{left:0!important}
           <input type="file" id="f_img" accept="image/*" hidden>
         </label>
         <label>Koli İçi Adet<input id="f_koli" inputmode="numeric"></label>
+        <label title="Bir palette kaç koli var">Palet İçi Koli<input id="f_palet" inputmode="numeric"></label>
         <label>KDV
           <select id="f_kdv"><option value="7">%7</option><option value="19">%19</option></select>
         </label>
@@ -2116,7 +2117,7 @@ function render(){
 }
 
 /* ---------- modal ---------- */
-const FIELDS = ['barkod','stok','ad','grup','koli','kdv','alis','maliyet','basMal','hedef','hedefL','son','birim','pkKg','stokMik'];
+const FIELDS = ['barkod','stok','ad','grup','koli','palet','kdv','alis','maliyet','basMal','hedef','hedefL','son','birim','pkKg','stokMik'];
 function readForm(){
   const o = {};
   FIELDS.forEach(f=>{ o[f] = $('f_'+(f==='stok'?'stok':f)).value.trim(); });
@@ -2222,7 +2223,7 @@ function save(){
     ['barkod','stok','ad','grup','koli','kdv','img','alis','maliyet','hedef','son'].forEach(f=>{ if(!can(f)) o[f] = old[f] ?? ''; });
     ['ted','tedKod','tedGun'].forEach(f=>{ if(!can('tedarik')) o[f] = old[f] ?? ''; });
     ['stokMik','minStok','maxStok'].forEach(f=>{ if(!can('stokduz')) o[f] = old[f] ?? ''; });
-    ['birim','pkKg','ab1','ab2','sb1','sb2','ual','ums','usat'].forEach(f=>{ if(!can('koli')) o[f] = old[f] ?? ''; });
+    ['birim','pkKg','ab1','ab2','sb1','sb2','ual','ums','usat','palet'].forEach(f=>{ if(!can('koli')) o[f] = old[f] ?? ''; });
     ['intr','iland','ibl','inot'].forEach(f=>{ if(!(typeof me!=='undefined' && me && uKey(me.u)==='admin')) o[f] = old[f] ?? ''; });
     if(!can('maliyet')) o.basMal = old.basMal ?? '';
     if(!(typeof me!=='undefined' && me && uKey(me.u)==='admin')){ o.basMal = old.basMal ?? ''; o.hedef = old.hedef ?? ''; }   /* 03.12.: başlangıç değerlerini sadece admin değiştirir */
@@ -3531,7 +3532,7 @@ function npCardHide(){ try{ const all = !me || uKey(me.u)==='admin' || window.NP
 function lockModal(isEdit){ setTimeout(npCardHide, 0);
   const isNew = !isEdit, ok = f => isNew ? can('ekle') : can(f);
   ['barkod','stok','ad','grup','koli','kdv','alis','maliyet','hedef','son'].forEach(f=>{ $('f_'+f).disabled = !ok(f); });
-  $('f_basMal').disabled = !ok('maliyet'); $('f_hedefL').disabled = !ok('hedef');
+  $('f_basMal').disabled = !ok('maliyet'); $('f_hedefL').disabled = !ok('hedef'); if($('f_palet')) $('f_palet').disabled = !ok('koli');
   $('f_aktif').disabled = isNew ? !can('ekle') : !can('aktif');
   $('btnImg').disabled = !ok('img'); $('btnImgDel').disabled = !ok('img');
   for(let i=1;i<=6;i++) $('fp'+i).disabled = !ok('f'+i);
@@ -7638,6 +7639,7 @@ function catCols(){ const C = CAT.c, a = [];
   if(C.barkod) a.push({k:'barkod', h:DL('EAN','Barkod'), v:p=>p.barkod||'', w:16});
   if(C.grup) a.push({k:'grup', h:DL('Warengruppe','Grup'), v:p=>p.grup||'', w:18});
   if(C.koli) a.push({k:'koli', h:DL('VE (Karton)','Koli içi'), v:p=>tplNK(CAT.f && CAT.f.tpl, p) ? null : num(p.koli), t:'n', w:10});
+  if(C.palet) a.push({k:'palet', h:DL('Kartons/Palette','Palet içi koli'), v:p=>num(p.palet), t:'n', w:11});
   if(C.birim) a.push({k:'birim', h:DL('Einheit','Birim'), v:p=>puLab(puB(p)), w:9});
   if(C.kdv) a.push({k:'kdv', h:DL('MwSt.','KDV'), v:p=>(num(p.kdv)??7)/100, t:'p', w:8});
   CAT.lvs.filter(l=>CAT_LVS().includes(l)).forEach(l=>{ const f = p => l==='son' ? num(p.son) : l==='mof' ? num(p.mof) : l==='alis' ? num(p.alis) : l==='maliyet' ? num(p.maliyet) : num(p.fiyat?.[+l-1]);
@@ -12306,7 +12308,7 @@ const KEY_HK = 'nakis_hazir_katalog_v1', KEY_HKP = 'nakis_katalog_pdf_v1', HK_OL
 const hkJ = k => { try{ const v = JSON.parse(localStorage.getItem(k)||'[]'); return Array.isArray(v) ? v : []; }catch(e){ return []; } };
 const hkPut = (k, L) => { try{ localStorage.setItem(k, JSON.stringify(L)); return true; }catch(e){ alert(tr('Kaydedilemedi.')); return false; } };
 const HK = {ed:null, busy:'', f:{akt:'aktif'}, only:false};
-const HK_COLS = [['img','Resim'],['stok','Stok kodu'],['barkod','Barkod'],['grup','Grup'],['koli','Koli içi'],['birim','Satış birimi'],['kdv','KDV %']];
+const HK_COLS = [['img','Resim'],['stok','Stok kodu'],['barkod','Barkod'],['grup','Grup'],['koli','Koli içi'],['palet','Palet içi koli'],['birim','Satış birimi'],['kdv','KDV %']];
 const hkNew = () => ({id:'', ad:'', tpl:'', keys:[], ex:[], akt:'aktif', title:'', cust:'', lvs:[], c:{logo:false, img:false, stok:false, barkod:false, grup:false, koli:false, birim:false, kdv:false}, koliF:false, byGrp:false});
 /* 15.12. (Sedat): hazır kataloglar fiyat seviyesine göre klasörlerde; bir katalog tek seviyeli olur (alış / maliyetli alış yok) */
 const hkLvOf = k => { const L = (k.lvs||[]).map(String), N = L.filter(l=>/^[1-6]$/.test(l)); return (L.includes('alis') || L.includes('maliyet') || N.length!==1) ? 'x' : N[0]; };
@@ -17216,7 +17218,7 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
   const BL = () => lvBy(/bayi/i) || 4, ML = () => lvBy(/market/i) || 2;
   const J = () => { try{ const v = JSON.parse(localStorage.getItem(KB)||'[]'); return Array.isArray(v) ? v : []; }catch(e){ return []; } };
   const P = L => { try{ localStorage.setItem(KB, JSON.stringify(L)); return true; }catch(e){ alert(tr('Kaydedilemedi.')); return false; } };
-  const blank = () => ({id:'', ad:'', cid:'', cad:'', grps:[], keys:[], ex:[], gp:{}, pp:{}, o:{title:'', c:{img:true, stok:true, barkod:true, grup:false, koli:true, birim:false, kdv:false}, m:false, son:false, koliF:false, byGrp:true, sort:''}});
+  const blank = () => ({id:'', ad:'', cid:'', cad:'', grps:[], keys:[], ex:[], gp:{}, pp:{}, pal:{}, o:{title:'', c:{img:true, stok:true, barkod:true, grup:false, koli:true, birim:false, kdv:false}, m:false, son:false, koliF:false, byGrp:true, sort:''}});
   const BA = {view:'edit', c:blank(), open:new Set(), dirty:false, q:''};
   const r2 = v => Math.round(v*100)/100, f2 = v => v==null ? '–' : v.toLocaleString('de-DE',{minimumFractionDigits:2, maximumFractionDigits:2}) + ' €', fp = v => v==null ? '–' : v.toLocaleString('de-DE',{minimumFractionDigits:1, maximumFractionDigits:1}) + ' %';
   const isEmpty = v => v==null || String(v).trim()==='';
@@ -17227,9 +17229,10 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
   const pct = (c, p) => { const k = tplKey(p); if(!isEmpty(c.pp[k])) return num(c.pp[k]); const g = c.gp[p.grup||'']; return isEmpty(g) ? null : num(g); };
   const bp = (c, p) => { const m = num(p.maliyet), q = pct(c, p); return m==null || q==null ? null : r2(m*(1+q/100)); };
   const mk = (p, b) => { const v = num(p.fiyat?.[ML()-1]); return v==null || !b ? null : (v-b)/b*100; };
+  const palOf = (c, p) => { const k = tplKey(p); return !isEmpty(c.pal && c.pal[k]) ? c.pal[k] : (isEmpty(p.palet) ? null : p.palet); };
   const groups = (c, ps) => { const o = []; ps.forEach(p=>{ const g = p.grup||''; if(!o.includes(g)) o.push(g); }); (c.grps||[]).forEach(g=>{ if(!o.includes(g)) o.push(g); }); return o; };
   const okU = () => typeof me!=='undefined' && me && (uKey(me.u)==='admin' || (can('teklif') && can('maliyet')));
-  const mark = () => { BA.dirty = true; };
+  const mark = () => { BA.dirty = true; document.querySelectorAll('#baRoot [data-basave]').forEach(b=>{ if(!/•$/.test(b.textContent)) b.textContent = b.textContent + ' •'; }); };
   function rowCells(c, p){ const b = bp(c, p), m = mk(p, b), own = !isEmpty(c.pp[tplKey(p)]), g = c.gp[p.grup||''], mal = num(p.maliyet);
     return {b: mal==null ? `<span style="color:#c62828;font-weight:700">${esc(tr('maliyetli alış yok'))}</span>` : b==null ? `<span class="na">${esc(tr('yüzde yazın'))}</span>` : `<b style="color:#137333;font-size:14px">${esc(f2(b))}</b>`,
       m: m==null ? '<span class="na">–</span>' : `<b style="color:${m<0?'#c62828':'#137333'}">${esc(fp(m))}</b>`, ph: isEmpty(g) ? '' : String(g), own}; }
@@ -17237,28 +17240,30 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
     tr0.querySelector('[data-bab]').innerHTML = R.b; tr0.querySelector('[data-bam]').innerHTML = R.m; const i = tr0.querySelector('[data-bapp]'); if(i){ i.placeholder = R.ph; i.classList.toggle('baown', R.own); } }
   function editBody(){ const c = BA.c, ps = prods(c), G = groups(c, ps), B = BL(), cnt = ps.length;
     const rows = G.map(g=>{ const L = ps.filter(p=>(p.grup||'')===g), on = BA.open.has(g), inG = (c.grps||[]).includes(g);
-      return `<tr class="g bagr${on?' on':''}" data-bagt="${esc(g)}"><td style="cursor:pointer"><b>${on?'▼':'▶'} ${esc(g||tr('Grupsuz'))}</b> <span class="na">(${L.length} ${esc(tr('ürün'))})</span>${inG?'':` <span class="na" style="font-size:11px">· ${esc(tr('sadece seçilen ürünler'))}</span>`}</td><td></td>
+      return `<tr class="g bagr${on?' on':''}" data-bagt="${esc(g)}"><td style="cursor:pointer"><b>${on?'▼':'▶'} ${esc(g||tr('Grupsuz'))}</b> <span class="na">(${L.length} ${esc(tr('ürün'))})</span>${inG?'':` <span class="na" style="font-size:11px">· ${esc(tr('sadece seçilen ürünler'))}</span>`}</td><td></td><td></td>
         <td class="num">${inG ? `<input data-bagp="${esc(g)}" value="${esc(c.gp[g]??'')}" inputmode="decimal" placeholder="%" style="width:70px;text-align:right;font-weight:800">` : ''}</td><td></td><td></td><td class="num"><button class="icon del" data-bagx="${esc(g)}" title="${esc(tr('Listeden çıkar'))}">🗑</button></td></tr>`
         + (on ? L.map(p=>{ const k = tplKey(p), R = rowCells(c, p), mal = num(p.maliyet);
           return `<tr data-bar="${esc(k)}"><td style="white-space:normal"><span class="na" style="font-size:11px">${esc(p.stok||'')}</span> ${esc(p.ad||'')}</td><td class="num">${mal==null?'<span class="na">–</span>':esc(f2(mal))}</td>
+            <td class="num"><input data-bapal="${esc(k)}" value="${esc(palOf(c,p)??'')}" inputmode="numeric" placeholder="–" style="width:64px;text-align:right" class="${!isEmpty(c.pal&&c.pal[k]) && !npSame(num(c.pal[k]), num(p.palet)) ? 'baown' : ''}"></td>
             <td class="num"><input data-bapp="${esc(k)}" class="${R.own?'baown':''}" value="${esc(c.pp[k]??'')}" placeholder="${esc(R.ph)}" inputmode="decimal" style="width:70px;text-align:right"></td><td class="num" data-bab>${R.b}</td><td class="num" data-bam>${R.m}</td><td class="num"><button class="icon del" data-bapx="${esc(k)}" title="${esc(tr('Listeden çıkar'))}">✕</button></td></tr>`; }).join('') : ''); }).join('');
-    return `<div id="baRoot"><div class="tbar" style="flex-wrap:wrap;gap:8px"><span>👤 ${esc(tr('Bayi (isteğe bağlı)'))}:</span><b>${c.cad ? esc(c.cad) : `<span class="na">— ${esc(tr('seçilmedi'))} —</span>`}</b><button data-bacust>${esc(tr('Bayi seç'))}</button>${c.cid||c.cad?`<button class="icon" data-bacx title="${esc(tr('Kaldır'))}">✕</button>`:''}
+    return `<div id="baRoot"><div class="tbar" style="gap:10px"><button class="primary" data-baaddg style="font-size:15px;font-weight:800;padding:9px 18px">➕ ${esc(tr('Grup ekle'))}</button><button class="primary" data-baaddp style="font-size:15px;font-weight:800;padding:9px 18px">🔎 ${esc(tr('Ürün ara ve ekle'))}</button><span style="width:24px"></span><button data-basave style="font-size:15px;font-weight:800;padding:9px 18px;background:#1f6fd1;border-color:#1f6fd1;color:#fff">💾 ${esc(tr('Kaydet'))}${BA.dirty?' •':''}</button><button data-baview="out" style="font-size:15px;font-weight:800;padding:9px 18px;background:#137333;border-color:#137333;color:#fff">📄 ${esc(tr('Çıktı al'))} →</button><button data-baview="list" style="font-size:14px;padding:9px 14px">📂 ${esc(tr('Kayıtlılar'))} (${J().length})</button></div>
+      <div class="tbar" style="flex-wrap:wrap;gap:8px"><span>👤 ${esc(tr('Bayi (isteğe bağlı)'))}:</span><b>${c.cad ? esc(c.cad) : `<span class="na">— ${esc(tr('seçilmedi'))} —</span>`}</b><button data-bacust>${esc(tr('Bayi seç'))}</button>${c.cid||c.cad?`<button class="icon" data-bacx title="${esc(tr('Kaldır'))}">✕</button>`:''}
       <label style="margin-left:12px">${esc(tr('Çalışma adı'))} <input data-baname value="${esc(c.ad)}" style="width:240px"></label>
-      <span style="margin-left:auto"></span><button class="primary" data-baaddg>➕ ${esc(tr('Grup ekle'))}</button><button class="primary" data-baaddp>🔎 ${esc(tr('Ürün ara ve ekle'))}</button></div>
+</div>
       <div class="tbar" style="gap:8px"><button data-baall="1">▼ ${esc(tr('Hepsini aç'))}</button><button data-baall="0">▶ ${esc(tr('Hepsini kapat'))}</button><span class="na">${G.length} ${esc(tr('grup'))} · ${cnt} ${esc(tr('ürün'))} · ${esc(tr('Bayi fiyatı'))} = ${esc(tr('maliyetli alış'))} + % (${esc(lvName(B))} · Fiyat ${B})</span></div>
-      ${G.length ? `<div class="ttab"><table><thead><tr><th style="width:44%">${esc(tr('Ürün'))}</th><th class="num">${esc(tr('Maliyetli alış'))}</th><th class="num">+ %</th><th class="num">${esc(tr('Bayi fiyatı'))}</th><th class="num">${esc(tr('Bayinin kâr marjı'))}<div style="font-size:10px;font-weight:400">(${esc(tr('Market fiyatına göre'))})</div></th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
-        : `<div class="dnote" style="font-size:14px;padding:16px">${esc(tr('«Grup ekle» ya da «Ürün ara ve ekle» ile başlayın.'))}</div>`}</div>`; }
+      ${G.length ? `<div class="ttab"><table><thead><tr><th style="width:44%">${esc(tr('Ürün'))}</th><th class="num">${esc(tr('Maliyetli alış'))}</th><th class="num">${esc(tr('Palet içi koli'))}</th><th class="num">+ %</th><th class="num">${esc(tr('Bayi fiyatı'))}</th><th class="num">${esc(tr('Bayinin kâr marjı'))}<div style="font-size:10px;font-weight:400">(${esc(tr('Market fiyatına göre'))})</div></th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
+        : `<div style="text-align:center;padding:40px 16px;border:2px dashed #cbd5e1;border-radius:14px;margin-top:8px"><div style="font-size:16px;margin-bottom:16px">${esc(tr('Başlamak için grup ya da ürün ekleyin:'))}</div><button class="primary" data-baaddg style="font-size:17px;font-weight:800;padding:12px 26px;margin:0 6px">➕ ${esc(tr('Grup ekle'))}</button><button class="primary" data-baaddp style="font-size:17px;font-weight:800;padding:12px 26px;margin:0 6px">🔎 ${esc(tr('Ürün ara ve ekle'))}</button></div>`}</div>`; }
   function listBody(){ const q = norm(BA.q||''), L = J().filter(x=>!q || norm([x.ad, x.cad].join(' ')).includes(q));
     return `<div id="baRoot"><div class="tbar"><b style="font-size:15px">📂 ${esc(tr('Kayıtlı bayi fiyat çalışmaları'))}</b><input type="search" data-baq value="${esc(BA.q||'')}" placeholder="🔎 ${esc(tr('Ara: ad, bayi…'))}" style="min-width:260px;margin-left:12px"></div>
       <div class="ttab"><table><thead><tr><th>${esc(tr('Çalışma adı'))}</th><th>${esc(tr('Bayi'))}</th><th class="num">${esc(tr('ürün'))}</th><th>${esc(tr('Son kayıt'))}</th><th></th></tr></thead><tbody>${L.map(x=>`<tr><td><b>${esc(x.ad||'?')}</b></td><td>${x.cad?esc(x.cad):'<span class="na">–</span>'}</td><td class="num">${prods(x).length}</td><td>${esc(x.at?deDate(x.at.slice(0,10)):'')} <span class="na">${esc(x.u||'')}</span></td>
         <td style="white-space:nowrap;text-align:right"><button class="primary" data-baopen="${x.id}">✎ ${esc(tr('Aç'))}</button> <button data-bacopy="${x.id}">⧉ ${esc(tr('Kopyala'))}</button> <button class="icon del" data-badel="${x.id}">🗑</button></td></tr>`).join('') || `<tr><td class="empty" colspan="5">${esc(tr('Henüz kayıt yok.'))}</td></tr>`}</tbody></table></div></div>`; }
   function outBody(){ const c = BA.c, o = c.o, ps = prods(c), ok = ps.filter(p=>bp(c,p)!=null).length, miss = ps.length - ok, B = BL(), M = ML();
-    const chip = (attr, on, lab) => `<label class="chip${on?' on':''}"><input type="checkbox" ${attr} ${on?'checked':''}> ${esc(tr(lab))}</label>`;
-    return `<div id="baRoot"><div class="tsec">📄 ${esc(tr('Çıktı ayarları'))}</div>
+    const chip = (attr, on, lab) => `<label class="bachip${on?' on':''}"><input type="checkbox" ${attr} ${on?'checked':''}> ${esc(tr(lab))}</label>`;
+    return `<div id="baRoot"><div class="baorow" style="display:flex;gap:10px;align-items:center;margin-bottom:12px"><button data-baview="edit" style="font-size:14px;padding:9px 16px">← ${esc(tr('Çalışmaya dön'))}</button><button data-baprev style="font-size:15px;font-weight:800;padding:9px 18px">👁 ${esc(tr('Önizle'))}</button><button class="primary" data-bapdf style="font-size:15px;font-weight:800;padding:9px 18px;background:#c62828;border-color:#c62828">📄 PDF</button><button data-baxls style="font-size:15px;font-weight:800;padding:9px 18px">⬇ Excel</button><span style="width:24px"></span><button data-basave style="font-size:15px;font-weight:800;padding:9px 18px;background:#1f6fd1;border-color:#1f6fd1;color:#fff">💾 ${esc(tr('Kaydet'))}</button></div><div class="tsec">📄 ${esc(tr('Çıktı ayarları'))}</div>
       <div class="tbar"><label><b>${esc(tr('Başlık'))}</b> <input data-bao="title" value="${esc(o.title||'')}" placeholder="${esc(tr('Bayi Fiyat Listesi'))}" style="width:300px"></label><span>👤 ${esc(tr('Müşteri'))}: <b>${c.cad?esc(c.cad):'<span class="na">–</span>'}</b></span></div>
-      <div class="tbar" style="flex-wrap:wrap"><b style="font-size:12px">${esc(tr('Fiyatlar'))}:</b><span style="background:#ecfdf3;border:2px solid #137333;color:#137333;border-radius:8px;padding:4px 10px;font-weight:900">🔒 ${esc(tr('Bayi fiyatı'))} (${esc(tr('KDV hariç'))})</span><div class="chips">${chip('data-baoc="m"', o.m, lvName(M) + ' ' + tr('fiyatı') + ' (' + tr('KDV hariç') + ')')}${chip('data-baoc="son"', o.son, 'Son Satış (KDV dahil)')}${chip('data-baoc="koliF"', o.koliF, 'Koli fiyatı')}</div></div>
-      <div class="tbar"><b style="font-size:12px">${esc(tr('Sütunlar'))}:</b><div class="chips">${HK_COLS.map(([k,h])=>chip(`data-baocol="${k}"`, !!o.c[k], h)).join('')}</div></div>
-      <div class="tbar"><b style="font-size:12px">${esc(tr('Sıralama'))}:</b><div class="chips">${chip('data-baoc="byGrp"', o.byGrp, 'Gruplara göre (grup başlıklı)')}</div><select data-bao="sort" style="margin-left:8px">${npSortOpts(o.sort||'')}</select></div>
+      <div class="baopt"><b>${esc(tr('Fiyatlar'))}:</b><span style="background:#ecfdf3;border:2px solid #137333;color:#137333;border-radius:8px;padding:4px 10px;font-weight:900">🔒 ${esc(tr('Bayi fiyatı'))} (${esc(tr('KDV hariç'))})</span>${chip('data-baoc="m"', o.m, lvName(M) + ' ' + tr('fiyatı') + ' (' + tr('KDV hariç') + ')')}${chip('data-baoc="son"', o.son, 'Son Satış (KDV dahil)')}${chip('data-baoc="koliF"', o.koliF, 'Koli fiyatı')}</div>
+      <div class="baopt"><b>${esc(tr('Sütunlar'))}:</b>${HK_COLS.map(([k,h])=>chip(`data-baocol="${k}"`, !!o.c[k], h)).join('')}</div>
+      <div class="baopt"><b>${esc(tr('Sıralama'))}:</b>${chip('data-baoc="byGrp"', o.byGrp, 'Gruplara göre (grup başlıklı)')}<select data-bao="sort" style="margin-left:8px">${npSortOpts(o.sort||'')}</select></div>
       <div class="dnote">${ok} ${esc(tr('ürün çıktıda'))}${miss ? ` · <b style="color:#c62828">${miss} ${esc(tr('ürün çıktıda yok (maliyetli alış ya da yüzde eksik)'))}</b>` : ''}. ${esc(tr('Maliyetli alış, + % ve kâr marjı çıktıda görünmez.'))}</div></div>`; }
   function render(){ const t0 = document.querySelector('#toolBody .ttab'), sc = t0 ? t0.scrollTop : 0;
     $('toolBody').innerHTML = BA.view==='list' ? listBody() : BA.view==='out' ? outBody() : editBody();
@@ -17305,22 +17310,22 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
     const i = L.findIndex(x=>x.id===c.id), rec = JSON.parse(JSON.stringify(c)); if(i>=0) L[i] = rec; else L.unshift(rec); if(!P(L)) return; BA.dirty = false; render();
     try{ ssToastSafe('✔ ' + tr('Kaydedildi') + ': ' + c.ad); }catch(_){} askWrite(); }
   function askWrite(){ const c = BA.c, B = BL(); if(!(uKey(me.u)==='admin' || can('f'+B))) return;
-    const D = prods(c).map(p=>({p, k:tplKey(p), o:num(p.fiyat?.[B-1]), n:bp(c,p)})).filter(x=>x.n!=null && !npSame(x.o, x.n)); const o = ov('baWOv');
+    const D = prods(c).map(p=>{ const k = tplKey(p), pn = (c.pal && !isEmpty(c.pal[k])) ? num(c.pal[k]) : null, po = num(p.palet), n = bp(c,p), o = num(p.fiyat?.[B-1]); return {p, k, o, n, po, pn, fc:n!=null && !npSame(o, n), pc:pn!=null && !npSame(po, pn)}; }).filter(x=>x.fc || x.pc); const o = ov('baWOv');
     if(!D.length){ o.innerHTML = card(520, `<div style="padding:18px 20px;font-size:14px">✔ ${esc(tr('Ürün kartlarındaki Bayi fiyatları zaten aynı – yazılacak değişiklik yok.'))}<div style="text-align:right;margin-top:12px"><button class="primary" data-x>${esc(tr('Tamam'))}</button></div></div>`); o.onclick = e=>{ if(e.target===o || e.target.closest('[data-x]')) o.remove(); }; return; }
-    o.innerHTML = card(560, `<div style="padding:18px 20px;font-size:14px"><div style="font-weight:800;font-size:16px;margin-bottom:6px">💾 ${esc(tr('Kaydedildi'))}</div><div>${esc(tr('Bayi fiyatlarını ürün kartlarına da yazayım mı?'))} (${esc(lvName(B))} · Fiyat ${B})</div><div class="na" style="font-size:12.5px;margin:4px 0 14px">${esc(tr('Yazılırsa müşteriler ve kataloglar yeni Bayi fiyatıyla çalışır.'))} ${D.length} ${esc(tr('üründe değişiklik var.'))}</div>
+    o.innerHTML = card(560, `<div style="padding:18px 20px;font-size:14px"><div style="font-weight:800;font-size:16px;margin-bottom:6px">💾 ${esc(tr('Kaydedildi'))}</div><div>${esc(tr('Bayi fiyatlarını (ve palet içi koliyi) ürün kartlarına da yazayım mı?'))} (${esc(lvName(B))} · Fiyat ${B})</div><div class="na" style="font-size:12.5px;margin:4px 0 14px">${esc(tr('Yazılırsa müşteriler ve kataloglar yeni Bayi fiyatıyla çalışır.'))} ${D.length} ${esc(tr('üründe değişiklik var.'))}</div>
       <div style="display:flex;gap:8px;justify-content:flex-end"><button data-x>${esc(tr('Hayır, sadece burada kalsın'))}</button><button class="primary" data-go>${esc(tr('Evet, listeyi göster'))} →</button></div></div>`);
     o.onclick = e=>{ if(e.target===o || e.target.closest('[data-x]')) return o.remove(); if(e.target.closest('[data-go]')) diff(D); }; }
   function diff(D){ const B = BL(), S = new Set(D.map(x=>x.k)), o = ov('baWOv');
     const draw = () => { o.innerHTML = card(980, `<div style="padding:14px 18px;border-bottom:1px solid #e3e7ee;display:flex;align-items:center"><b style="font-size:16px">${esc(tr('Ürün kartlarına yazılacak Bayi fiyatları'))}</b><button data-x style="margin-left:auto">✕</button></div>
       <div style="padding:10px 18px;display:flex;gap:8px;align-items:center"><button data-all>☑ ${esc(tr('Hepsini seç'))}</button><button data-none>☐ ${esc(tr('Seçimi kaldır'))}</button><span class="na">${D.length} ${esc(tr('ürün değişiyor'))} · ${S.size} ${esc(tr('seçili'))}</span></div>
-      <div style="padding:0 18px;overflow:auto;flex:1"><div class="ttab"><table><thead><tr><th></th><th>${esc(tr('Ürün'))}</th><th class="num">${esc(tr('Eski Bayi fiyatı'))}</th><th class="num">${esc(tr('Yeni Bayi fiyatı'))}</th><th class="num">${esc(tr('Fark'))}</th></tr></thead><tbody>${D.map(x=>{ const d = x.o ? (x.n-x.o)/x.o*100 : null;
-        return `<tr style="${S.has(x.k)?'':'opacity:.5'}"><td><input type="checkbox" data-k="${esc(x.k)}" ${S.has(x.k)?'checked':''}></td><td><span class="na" style="font-size:11px">${esc(x.p.stok||'')}</span> ${esc(x.p.ad||'')}</td><td class="num">${esc(f2(x.o))}</td><td class="num"><b>${esc(f2(x.n))}</b></td><td class="num" style="font-weight:700;color:${d==null?'#1d4ed8':d>0?'#137333':'#c62828'}">${d==null?esc(tr('yeni')):(d>0?'↑ ':'↓ ')+esc(fp(Math.abs(d)))}</td></tr>`; }).join('')}</tbody></table></div></div>
+      <div style="padding:0 18px;overflow:auto;flex:1"><div class="ttab"><table><thead><tr><th></th><th>${esc(tr('Ürün'))}</th><th class="num">${esc(tr('Eski Bayi fiyatı'))}</th><th class="num">${esc(tr('Yeni Bayi fiyatı'))}</th><th class="num">${esc(tr('Fark'))}</th><th class="num">${esc(tr('Palet içi koli'))}</th></tr></thead><tbody>${D.map(x=>{ const d = x.fc && x.o ? (x.n-x.o)/x.o*100 : null;
+        return `<tr style="${S.has(x.k)?'':'opacity:.5'}"><td><input type="checkbox" data-k="${esc(x.k)}" ${S.has(x.k)?'checked':''}></td><td><span class="na" style="font-size:11px">${esc(x.p.stok||'')}</span> ${esc(x.p.ad||'')}</td><td class="num">${x.fc ? esc(f2(x.o)) : '<span class="na">aynı</span>'}</td><td class="num">${x.fc ? `<b>${esc(f2(x.n))}</b>` : ''}</td><td class="num" style="font-weight:700;color:${d==null?'#1d4ed8':d>0?'#137333':'#c62828'}">${!x.fc ? '' : d==null?esc(tr('yeni')):(d>0?'↑ ':'↓ ')+esc(fp(Math.abs(d)))}</td><td class="num">${x.pc ? `${x.po==null?'–':x.po} → <b>${x.pn}</b>` : '<span class="na">–</span>'}</td></tr>`; }).join('')}</tbody></table></div></div>
       <div style="padding:12px 18px;border-top:1px solid #e3e7ee;display:flex;gap:8px;justify-content:flex-end"><button data-x>${esc(tr('Vazgeç'))}</button><button class="primary" data-w ${S.size?'':'disabled'}>✓ ${esc(tr('İşaretlileri ürün kartlarına yaz'))} (${S.size})</button></div>`); };
     o.onchange = e=>{ const k = e.target.dataset.k; if(k==null) return; e.target.checked ? S.add(k) : S.delete(k); draw(); };
     o.onclick = e=>{ const t = e.target; if(t===o || t.closest('[data-x]')) return o.remove();
       if(t.closest('[data-all]') || t.closest('[data-none]')){ const on = !!t.closest('[data-all]'); D.forEach(x=>on ? S.add(x.k) : S.delete(x.k)); draw(); return; }
-      if(t.closest('[data-w]')){ const ch = D.filter(x=>S.has(x.k)).map(x=>{ const old = products.find(p=>p.id===x.p.id); if(!old) return null; const np = Object.assign({}, old, {fiyat:[0,1,2,3,4,5].map(i=>old.fiyat?.[i] ?? '')}); np.fiyat[B-1] = x.n; return {old, np}; }).filter(Boolean);
-        if(ch.length && commitProducts(ch, true)){ try{ ssToastSafe('✔ ' + ch.length + ' ' + tr('üründe Bayi fiyatı güncellendi')); }catch(_){} } o.remove(); render(); } };
+      if(t.closest('[data-w]')){ const ch = D.filter(x=>S.has(x.k)).map(x=>{ const old = products.find(p=>p.id===x.p.id); if(!old) return null; const np = Object.assign({}, old, {fiyat:[0,1,2,3,4,5].map(i=>old.fiyat?.[i] ?? '')}); if(x.fc) np.fiyat[B-1] = x.n; if(x.pc) np.palet = String(x.pn); return {old, np}; }).filter(Boolean);
+        if(ch.length && commitProducts(ch, true)){ try{ ssToastSafe('✔ ' + ch.length + ' ' + tr('ürün kartı güncellendi')); }catch(_){} } o.remove(); render(); } };
     draw(); }
   /* ---- çıktı: Hazır Kataloglar altyapısı ---- */
   function kOf(){ const c = BA.c, o = c.o, B = String(BL()), M = String(ML()), ps = prods(c).filter(p=>bp(c,p)!=null), snap = {};
@@ -17328,7 +17333,8 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
     return {id:'', ad:(o.title||c.ad||tr('Bayi Fiyat Listesi')), tpl:'', keys:ps.map(tplKey), akt:'hepsi', title:o.title||tr('Bayi Fiyat Listesi'), cust:c.cad||'', lvs:[B].concat(o.m && M!==B ? [M] : [], o.son ? ['son'] : []), c:Object.assign({logo:true}, o.c), koliF:!!o.koliF, byGrp:!!o.byGrp, sort:o.sort||'', snap}; }
   async function run(fn){ const B = String(BL()), M = String(ML()); window.__catLab = {[B]:DL('Händlerpreis','Bayi fiyatı'), [M]:DL('Marktpreis','Market fiyatı'), son:DL('VK (inkl. MwSt.)','Son Satış (KDV dahil)')}; const k = kOf();
     if(!k.keys.length){ window.__catLab = null; return alert(tr('Çıktıda ürün yok: maliyetli alışı ve yüzdesi olan ürün ekleyin.')); }
-    try{ await hkRun(k, fn); } finally{ window.__catLab = null; } return k; }
+    const real = products, pal = BA.c.pal || {}; if(Object.keys(pal).some(x=>!isEmpty(pal[x]))) products = real.map(p=>{ const v = pal[tplKey(p)]; return isEmpty(v) ? p : Object.assign({}, p, {palet:v}); });
+    try{ await hkRun(k, fn); } finally{ products = real; window.__catLab = null; } return k; }
   const hl = html => { const i = catCols().findIndex(x=>x.k==='p'+BL()) + 1; if(!i) return html; const css = `<style>table th:nth-child(${i}){background:#137333!important;color:#fff!important;border-left:3px solid #137333!important;border-right:3px solid #137333!important}table tr:not(.gh) td:nth-child(${i}){border-left:3px solid #137333!important;border-right:3px solid #137333!important;font-weight:900!important;font-size:1.12em!important;background:#f0fdf4!important;color:#0b3d1d!important}table tr:last-child td:nth-child(${i}){border-bottom:3px solid #137333!important}</style>`; return html.includes('</head>') ? html.replace('</head>', css + '</head>') : css + html; };
   const fname = () => String(BA.c.o.title || BA.c.ad || 'Bayi_Fiyat_Listesi').replace(/[\\/:*?"<>|]+/g,'_').slice(0,80) + '_' + today();
   async function pdf(){ try{ await run(async()=>{ const blob = await window.npMakePdf(hl(catHtml(false))); await window.npSaveFile(fname() + '.pdf', blob); }); }catch(e){ alert(tr('PDF oluşturulamadı') + ': ' + ((e && e.message) || e)); } }
@@ -17357,12 +17363,13 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
   document.addEventListener('input', e=>{ const t = e.target; if(!t.dataset || !inMe(t)) return; const c = BA.c, d = t.dataset;
     if(d.bagp!=null){ c.gp[d.bagp] = t.value; mark(); products.forEach(p=>{ if((p.grup||'')===d.bagp) updRow(tplKey(p)); }); return; }
     if(d.bapp!=null){ if(isEmpty(t.value)) delete c.pp[d.bapp]; else c.pp[d.bapp] = t.value; mark(); updRow(d.bapp); return; }
+    if(d.bapal!=null){ c.pal = c.pal || {}; if(isEmpty(t.value)) delete c.pal[d.bapal]; else c.pal[d.bapal] = t.value; const p = products.find(x=>tplKey(x)===d.bapal); t.classList.toggle('baown', !isEmpty(t.value) && !!p && !npSame(num(t.value), num(p.palet))); mark(); return; }
     if(d.baname!=null){ c.ad = t.value; mark(); return; }
     if(d.baq!=null){ BA.q = t.value; const pos = t.selectionStart; render(); const i = document.querySelector('[data-baq]'); if(i){ i.focus(); i.setSelectionRange(pos,pos); } return; }
     if(d.bao==='title'){ c.o.title = t.value; mark(); return; } }, true);
   document.addEventListener('change', e=>{ const t = e.target; if(!t.dataset || !inMe(t)) return; const o = BA.c.o, d = t.dataset;
     if(d.baoc){ o[d.baoc] = t.checked; mark(); render(); return; } if(d.baocol){ o.c[d.baocol] = t.checked; mark(); render(); return; } if(d.bao==='sort'){ o.sort = t.value; mark(); return; } }, true);
-  const st = document.createElement('style'); st.textContent = '#baRoot input.baown{border:2px solid #f59e0b!important;background:#fffbeb!important;font-weight:800}#baRoot tr.bagr td{background:#e6f4f3}#baRoot input[data-bapp]::placeholder{color:#94a3b8}'; document.head.appendChild(st);
+  const st = document.createElement('style'); st.textContent = '#baRoot input.baown{border:2px solid #f59e0b!important;background:#fffbeb!important;font-weight:800}#baRoot tr.bagr td{background:#e6f4f3}#baRoot input[data-bapp]::placeholder{color:#94a3b8}#baRoot .baopt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}#baRoot .baopt>b{font-size:12.5px;min-width:80px}#baRoot .bachip{display:inline-flex;align-items:center;gap:6px;border:1px solid #cbd5e1;border-radius:999px;padding:5px 12px;cursor:pointer;background:#fff;font-weight:600}#baRoot .bachip.on{background:#e8f0fe;border-color:#1f6fd1;color:#1f4e9c}'; document.head.appendChild(st);
   i18nAdd({"maliyetli alış yok":"kein Einstandspreis","yüzde yazın":"% eingeben","Bayi (isteğe bağlı)":"Händler (optional)","seçilmedi":"nicht gewählt","Bayi seç":"Händler wählen","Çalışma adı":"Name","Grup ekle":"Gruppe hinzufügen","Ürün ara ve ekle":"Produkt suchen und hinzufügen","Hepsini aç":"Alle öffnen","Hepsini kapat":"Alle schließen","Bayi fiyatı":"Händlerpreis","Bayinin kâr marjı":"Marge des Händlers","Market fiyatına göre":"bezogen auf Marktpreis","sadece seçilen ürünler":"nur gewählte Produkte","Grupsuz":"Ohne Gruppe","«Grup ekle» ya da «Ürün ara ve ekle» ile başlayın.":"Mit «Gruppe hinzufügen» oder «Produkt suchen» beginnen.","Kayıtlı bayi fiyat çalışmaları":"Gespeicherte Händlerpreis-Arbeiten","Yeni çalışma":"Neu","Çıktı al":"Ausgabe","Çıktı ayarları":"Ausgabe-Einstellungen","Bayi Fiyat Listesi":"Händlerpreisliste","ürün çıktıda":"Produkte in der Ausgabe","ürün çıktıda yok (maliyetli alış ya da yüzde eksik)":"Produkte fehlen (Einstandspreis oder % fehlt)","Maliyetli alış, + % ve kâr marjı çıktıda görünmez.":"Einstandspreis, + % und Marge erscheinen nicht in der Ausgabe.","Bayi fiyatlarını ürün kartlarına da yazayım mı?":"Händlerpreise auch in die Produktkarten schreiben?","Hayır, sadece burada kalsın":"Nein, nur hier","Evet, listeyi göster":"Ja, Liste zeigen","Ürün kartlarına yazılacak Bayi fiyatları":"In Produktkarten zu schreibende Händlerpreise","Eski Bayi fiyatı":"Alter Händlerpreis","Yeni Bayi fiyatı":"Neuer Händlerpreis","İşaretlileri ürün kartlarına yaz":"Markierte schreiben","üründe Bayi fiyatı güncellendi":"Händlerpreise aktualisiert","Bayi fiyat çalışması":"Händlerpreis-Arbeit","Grup ara…":"Gruppe suchen…","listede":"in Liste","Ekle":"Hinzufügen"});
 })();
 </script>

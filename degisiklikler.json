@@ -1,5 +1,20 @@
 [
  {
+  "id": "2026-12-22 22:00",
+  "tr": "Palet: ürün kartında «Koli İçi Adet» yanında yeni «Palet İçi Koli» alanı. Bayi Fiyat Teklifi (alışa göre) çalışma ekranında her üründe «Palet içi koli» kutusu (karttaki değer hazır gelir, değiştirilen turuncu). Kaydet → ürün kartlarına yazma listesinde palet değişiklikleri de var, onaylanınca karta yazılır. Çıktıda ve Hazır Kataloglar'da sütun seçeneği «Palet içi koli».",
+  "de": "Neu: Kartons je Palette (Produktkarte, Händlerpreis-Arbeit, Ausgabe-Spalte)."
+ },
+ {
+  "id": "2026-12-22 21:30",
+  "tr": "Bayi Fiyat Teklifi (alışa göre) – Çıktı ekranı: Önizle / PDF / Excel ve «Çalışmaya dön» en üstte solda, büyük; fiyat / sütun / sıralama seçenekleri sağ kenarda değil, solda satır satır. Çalışma ekranında ve çıktı ekranında en üstte mavi «💾 Kaydet» düğmesi (kaydedilmemiş değişiklik varsa •), yanında «Çıktı al →» ve «Kayıtlılar».",
+  "de": "Ausgabe-Ansicht: Buttons und Optionen links oben."
+ },
+ {
+  "id": "2026-12-22 21:10",
+  "tr": "Bayi Fiyat Teklifi (alışa göre): «Grup ekle» ve «Ürün ara ve ekle» düğmeleri en üstte solda, büyük; boş ekranda ortada da büyük düğmeler.",
+  "de": "Händler-Preisangebot nach Einkauf: Hinzufügen-Buttons oben links."
+ },
+ {
   "id": "2026-12-22 20:40",
   "tr": "Yeni: Bayi Fiyat Teklifi (alışa göre). Grup ekle / ürün ara ve ekle (farklı gruplardan). Her satırda maliyetli alış (fatura alış hiç kullanılmaz), + %, bayi fiyatı ve bayinin kâr marjı (Market fiyatına göre). Gruba yazılan % gruptaki bütün ürünlere geçer; ürüne yazılan % (turuncu) önce gelir; grup boşsa ürünlere tek tek. Bayi seçimi isteğe bağlı. Kaydet → «ürün kartlarına yazayım mı?» → eski/yeni Bayi fiyatı listesi, işaretliler Fiyat 4'e (Bayi) yazılır, fiyat geçmişine girer. Çıktı al: Hazır Kataloglar gibi sütunlar, Market fiyatı ve Son Satış (KDV dahil) seçmeli, bayi fiyatı sütunu çerçeveli; Önizle / PDF / Excel. Maliyetli alış ve % çıktıda görünmez.",
   "de": "Neu: Händler-Preisangebot nach Einkauf (Einstandspreis + %), optional in Produktkarten schreiben; Ausgabe wie Fertige Kataloge."
