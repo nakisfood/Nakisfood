@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-22 12:30",
+  "tr": "Hazır Kataloglar: her katalog satırında «➕ Ürün ekle». Ürünü ara ve seç; ürün no, barkod, resim ve fiyatlar (katalogun seviyesi, ör. Vakıf + Son Satış) ürün kartından gelir. Grup, katalogdaki benzer ürünlere göre kendiliğinden seçilir (ör. Mortella Tavuk Salam Dilim → SALAM), istenirse değiştirilir; sadece o katalogda geçerli, şablon ve ürün kartı değişmez. Sonradan eklenenler aynı pencerede görülür, çıkarılabilir. Kaydettikten sonra katalog özel kullanıcılara gönderilmişse sorar: Gönder (aynı klasöre, klasör sormadan) / Yok say. Katalog klasörleri: Bölgeler (Vakıf fiyatı ile) · Dış piyasa (Market fiyatı ile) · Bayiler (Bayi fiyatı ile); diğer seviyeler kendi adıyla.",
+  "de": "Fertige Kataloge: «Produkt hinzufügen» je Katalog (Gruppe automatisch, Preise aus Produktkarte), danach Frage: erneut senden / ignorieren. Ordner: Regionen (Vakıf) · Externer Markt (Market) · Händler (Bayi)."
+ },
+ {
+  "id": "2026-12-22 10:45",
+  "tr": "Bölge adres bilgileri: kullanıcı adı değişince (ör. b1 → M-01) taslaklar, bekleyen düzeltmeler ve red notları yeni ada geçer. Daha önce adı değişmiş bölge kullanıcıları için bir kez düzeltme: eski adla (b1…b7) gönderilmiş taslaklar aynı bölgedeki yeni kullanıcıya (M-01…M-07) aktarılır.",
+  "de": "Regionale Adressdaten folgen umbenannten Benutzern (b1 → M-01)."
+ },
+ {
   "id": "2026-12-21 19:20",
   "tr": "Bölge adres bilgileri: kullanıcı düzeltmesinde «✔ Onayla»nın yanında «✖ Reddet» – isteğe bağlı not; kullanıcının yazdığı silinir, eski bilgi kalır, 🚨 söner. Kullanıcı «❌ Düzeltmeniz reddedildi» ve notu görür.",
   "de": "Adressen: Korrektur ablehnen mit optionaler Notiz."
