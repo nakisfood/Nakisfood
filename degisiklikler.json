@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-22 23:40",
+  "tr": "Bayi Fiyat Teklifi birleşti: menüde tek «Bayi Fiyat Teklifi». İçinde yöntem seçilir: 🔻 İndirimle (baz fiyat − %) ya da 🔺 Alışa göre (maliyetli alış + %); altında iki yöntemin bütün kayıtları tek listede. İki yöntemde de: bayi fiyatı Vakıf / Market / Toptan ile karşılaştırılır (⚠ kırmızı = geçti, ≈ turuncu = %5'ten az ucuz, ✓ yeşil = ucuz), üstte uyarı sayısı; Kaydet'ten sonra «ürün kartlarına yazayım mı?» (eski / yeni Bayi fiyatı listesi). Alışa göre: «📚 Hazır katalogdan ekle», «Sadece uyarılı ürünler», bayi seçiliyse Durum (Devam / Tamamlandı / 🤝 Kabul edildi → bu bayiye özel fiyat, Müşteriye Teklif'te gelir). İndirimle ekranındaki zarar / taban uyarıları aynen kaldı. Eski kayıtların hepsi duruyor.",
+  "de": "Händler-Preisangebot vereint (Rabatt / nach Einkauf), Vergleich mit Vakıf/Markt/Großhandel, Schreiben in Produktkarten."
+ },
+ {
   "id": "2026-12-22 22:50",
   "tr": "Bütün program: listede aşağıdan bir şey işaretleyince liste artık başa atlamaz, kaydırma yeri korunur. İşaretlenen satır yeşil renkli olur (sol kenarda yeşil çizgi). Seçilenlerin listede en üste taşınması kaldırıldı (Ürün ekle, Ürün ara ve ekle, Kilo Çeşitleri Oluştur): ürün yerinde kalır.",
   "de": "Programmweit: Liste springt beim Anhaken nicht mehr nach oben; markierte Zeilen farbig."
