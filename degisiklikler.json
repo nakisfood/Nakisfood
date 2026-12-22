@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-22 22:20",
+  "tr": "Bayi Fiyat Teklifi (alışa göre): «Grup ekle» ile eklenen grupların ürünleri hemen açık gelir; kayıtlı çalışma açılınca da bütün gruplar açık.",
+  "de": "Hinzugefügte Gruppen sind sofort aufgeklappt."
+ },
+ {
   "id": "2026-12-22 22:00",
   "tr": "Palet: ürün kartında «Koli İçi Adet» yanında yeni «Palet İçi Koli» alanı. Bayi Fiyat Teklifi (alışa göre) çalışma ekranında her üründe «Palet içi koli» kutusu (karttaki değer hazır gelir, değiştirilen turuncu). Kaydet → ürün kartlarına yazma listesinde palet değişiklikleri de var, onaylanınca karta yazılır. Çıktıda ve Hazır Kataloglar'da sütun seçeneği «Palet içi koli».",
   "de": "Neu: Kartons je Palette (Produktkarte, Händlerpreis-Arbeit, Ausgabe-Spalte)."

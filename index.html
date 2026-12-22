@@ -17287,7 +17287,7 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
     o.addEventListener('change', e=>{ const g = e.target.dataset.g; if(g==null) return; e.target.checked ? S.add(g) : S.delete(g); draw(); });
     o.addEventListener('click', e=>{ const t = e.target; if(t===o || t.closest('[data-x]')) return o.remove();
       if(t.closest('[data-all]') || t.closest('[data-none]')){ const on = !!t.closest('[data-all]'); all.filter(g=>!have.has(g) && (!q || norm(g).includes(norm(q)))).forEach(g=>on ? S.add(g) : S.delete(g)); draw(); return; }
-      if(t.closest('[data-ok]')){ c.grps = (c.grps||[]).concat([...S]); mark(); o.remove(); render(); } });
+      if(t.closest('[data-ok]')){ c.grps = (c.grps||[]).concat([...S]); S.forEach(g=>BA.open.add(g)); /* 22.12. (Sedat): eklenen grubun ürünleri hemen görünsün */ mark(); o.remove(); render(); } });
     draw(); }
   function pickProds(){ const c = BA.c, inW = new Set(prods(c).map(tplKey)), S = new Set(); let q = ''; const o = ov('baPOv');
     const draw = () => { const n = norm(q.trim()); let L = products.filter(p=>!p.pasif && !inW.has(tplKey(p))); if(n) L = L.filter(p=>norm([p.barkod,p.stok,p.ad,p.grup,p.ted,p.tedKod].join(' ')).includes(n));
@@ -17357,7 +17357,7 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
     if(d.baview){ BA.view = d.baview; render(); return; }
     if(d.banew!=null){ if(BA.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Devam edilsin mi?'))) return; BA.c = blank(); BA.open = new Set(); BA.dirty = false; BA.view = 'edit'; render(); return; }
     if(d.basave!=null) return save();
-    if(d.baopen || d.bacopy){ if(BA.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Devam edilsin mi?'))) return; const x = J().find(y=>y.id===(d.baopen||d.bacopy)); if(!x) return; BA.c = Object.assign(blank(), JSON.parse(JSON.stringify(x))); BA.c.o = Object.assign(blank().o, BA.c.o||{}); if(d.bacopy){ BA.c.id = ''; BA.c.ad = (x.ad||'') + ' – ' + tr('kopya'); } BA.dirty = !!d.bacopy; BA.open = new Set(); BA.view = 'edit'; render(); return; }
+    if(d.baopen || d.bacopy){ if(BA.dirty && !confirm(tr('Kaydedilmemiş değişiklikler kaybolacak. Devam edilsin mi?'))) return; const x = J().find(y=>y.id===(d.baopen||d.bacopy)); if(!x) return; BA.c = Object.assign(blank(), JSON.parse(JSON.stringify(x))); BA.c.o = Object.assign(blank().o, BA.c.o||{}); if(d.bacopy){ BA.c.id = ''; BA.c.ad = (x.ad||'') + ' – ' + tr('kopya'); } BA.dirty = !!d.bacopy; BA.open = new Set(groups(BA.c, prods(BA.c))); BA.view = 'edit'; render(); return; }
     if(d.badel){ const x = J().find(y=>y.id===d.badel); if(!x || !confirm(tr('«{n}» silinsin mi?').replace('{n}', x.ad||''))) return; P(J().filter(y=>y.id!==d.badel)); render(); return; }
     if(d.baprev!=null) return prev(); if(d.bapdf!=null) return pdf(); if(d.baxls!=null) return xls(); }, true);
   document.addEventListener('input', e=>{ const t = e.target; if(!t.dataset || !inMe(t)) return; const c = BA.c, d = t.dataset;
