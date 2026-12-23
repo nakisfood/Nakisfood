@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-23 15:10",
+  "tr": "Bayi Fiyat Teklifi – tek katalog: Alışa göre = «BAYİ FİYATI SABİT», İndirimle = «BAYİ FİYATI İNDİRİMLİ». Kutuya basınca doğrudan kendi kataloğu açılır; Bayi seç / Çalışma adı / Durum kalktı, ortadaki tekrar düğmeler kalktı. Alışa göre katalog ilk açılışta son kayıtlı çalışmayla başlar (eski kayıtlar silinmedi). Kaydet → katalog Hazır Kataloglar → Bayiler'de güncellenir (orada sadece görünür, «Bayi Fiyat Teklifi'nden düzenlenir»). Çıktı al: «Çıktıya girecekler» – hepsi / hiçbiri, grup ya da ürün seçerek; İndirimle'de de «Çıktı al →». Başlangıç ekranında eski İndirimle teklifleri «eski teklif» olarak duruyor, 🗑 ile silinebilir (sorar).",
+  "de": "Händlerpreis: je Methode ein Katalog (fest / Rabatt), in Fertige Kataloge → Händler sichtbar; Ausgabe mit Auswahl."
+ },
+ {
   "id": "2026-12-22 23:40",
   "tr": "Bayi Fiyat Teklifi birleşti: menüde tek «Bayi Fiyat Teklifi». İçinde yöntem seçilir: 🔻 İndirimle (baz fiyat − %) ya da 🔺 Alışa göre (maliyetli alış + %); altında iki yöntemin bütün kayıtları tek listede. İki yöntemde de: bayi fiyatı Vakıf / Market / Toptan ile karşılaştırılır (⚠ kırmızı = geçti, ≈ turuncu = %5'ten az ucuz, ✓ yeşil = ucuz), üstte uyarı sayısı; Kaydet'ten sonra «ürün kartlarına yazayım mı?» (eski / yeni Bayi fiyatı listesi). Alışa göre: «📚 Hazır katalogdan ekle», «Sadece uyarılı ürünler», bayi seçiliyse Durum (Devam / Tamamlandı / 🤝 Kabul edildi → bu bayiye özel fiyat, Müşteriye Teklif'te gelir). İndirimle ekranındaki zarar / taban uyarıları aynen kaldı. Eski kayıtların hepsi duruyor.",
   "de": "Händler-Preisangebot vereint (Rabatt / nach Einkauf), Vergleich mit Vakıf/Markt/Großhandel, Schreiben in Produktkarten."
