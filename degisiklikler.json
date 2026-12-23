@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-23 18:10",
+  "tr": "Düzeltme: Müşteri fiyat opsiyonlarında sadece üst grup % yazılmış müşteri için «bu müşteride fiyat opsiyonu yok – listeden çıkarılsın mı?» diye yanlış soruluyordu. Üst grup % da opsiyon sayılıyor; müşteri listede kalır.",
+  "de": "Fix: Obergruppen-% zählt als Option."
+ },
+ {
   "id": "2026-12-23 17:50",
   "tr": "Müşteri fiyat opsiyonları: üç seviye – 📂 üst grup (ör. NAKSET) → alt grup (SUCUK / SOSIS / SALAM) → ürün. Üst grup başlığına yazılan % altındaki bütün gruplara ve ürünlere geçer; alt gruba ya da ürüne yazılan önce gelir (ürün > alt grup > üst grup). Boş kutularda gelen değer gri «5 (üst)» olarak görünür. Üst grup ▼/▶ ile kapanır. Özet, ön izleme ve zarar kontrolü üst grup yüzdesini de hesaba katar.",
   "de": "Kunden-Preisoptionen: Obergruppe → Gruppe → Produkt."

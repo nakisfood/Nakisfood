@@ -17027,7 +17027,7 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
     $('toolFoot').innerHTML = `<span class="grow"></span><button data-fob style="font-weight:700">← ${esc(tr(ST.v==='cust' ? CAT[ST.k][0] : ST.v==='top' ? 'Kapat' : 'Geri'))}</button><span class="grow"></span>`; }
   const leaveOk = () => !ST.dirty || confirm(tr('Kaydedilmemiş değişiklikler var. Kaydetmeden çıkılsın mı?'));
   /* 17.12. (Sedat): müşteride opsiyon kalmadıysa (kaydedince ya da geri dönünce) sor: bu listeden çıkarılsın mı – müşteri kartı silinmez */
-  const anyOptF = o => !!o && (Object.values(o.g||{}).some(x=>x && (num(x.p)!=null || num(x.e)!=null)) || Object.values(o.u||{}).some(x=>x && (num(x.p)!=null || num(x.e)!=null)));
+  const anyOptF = o => !!o && (Object.values(o.g||{}).some(x=>x && (num(x.p)!=null || num(x.e)!=null)) || Object.values(o.u||{}).some(x=>x && (num(x.p)!=null || num(x.e)!=null)) || Object.values(o.t||{}).some(x=>x && num(x.p)!=null)); /* 23.12.: üst grup % da opsiyondur */
   const anyOpt = (o, cid) => ST.m==='a' ? npTesL(cOf(cid)).length > 0 : anyOptF(o);
   function askRm(cid){ const D = fGet(); if(!cid || anyOpt(D.ops[cid], cid) || !(D[ST.k]||[]).includes(cid) || ST.askd===cid) return; ST.askd = cid; const c = cOf(cid), K = ST.k;
     const doRm = () => { const D2 = fGet(); D2[K] = (D2[K]||[]).filter(x=>x!==cid); delete D2.ops[cid]; fSet(D2); try{ ssToastSafe('🗑 ' + (c && c.sirket || '') + ' – ' + tr('listeden çıkarıldı')); }catch(_){} if(ST.v==='cust' && ST.cid===cid){ ST.v = 'list'; ST.cid = null; ST.w = null; ST.dirty = false; } TOOL.render(); };
