@@ -16912,7 +16912,13 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
     openPreview({title:tr(TF) + ' – ' + (c.sirket||''), info:(c.no||'') + ' · ' + rows.length + ' ' + tr('satır'), html, pdf:()=>printHtml(html.replace('</body>', '<script>window.onload=function(){setTimeout(function(){print()},400)}<\/script></body>')),
       xlsx:()=>npXlsx(tr(TF) + ' – ' + (c.sirket||''), [tr('Grup / ürün'), tr('İndirim %'), tr('Özel fiyat €')], rows.map(r=>r.slice(0,3)), 'Fiyat_opsiyonlari_' + (c.no||'')), xlsxLabel:'Excel indir'}); }
   /* toplu liste: opsiyonlar alt alta (grup, altında ürüne özel) */
-  function optLines(o, c){ const out = []; if(c && lvSpec(c)) out.push({k:'s', g:specTxt(c)}); if(!o) return out; const G = groups(), PS = prods(), E = v => num(v).toFixed(2).replace('.',',') + ' €';
+  function optLines(o, c){ const out = []; if(c && lvSpec(c)){ out.push({k:'s', g:specTxt(c)});
+      /* 23.12. (Sedat): Bayi / Toptan müşteride bütün ürünler kendi fiyatıyla (varsa indirim düşülmüş) – JR Heusden / Bendi gibi alt alta */
+      const oo = o || {}, PS0 = prods().slice().sort((a,b)=>String(grpOf(a)).localeCompare(String(grpOf(b)),'tr') || String(a.ad||'').localeCompare(String(b.ad||''),'tr',{numeric:true})); let lg = null;
+      PS0.forEach(p=>{ const r = priceOf(p, oo, c); if(r.v==null) return; const g = grpOf(p); if(g!==lg){ const x = (oo.g||{})[g] || {}, tt = (oo.t||{})[UO(g)] || {}; out.push({k:'g', g, v: num(x.e)!=null ? num(x.e).toFixed(2).replace('.',',') + ' €' : num(x.p)!=null ? '%' + P(x.p) : num(tt.p)!=null ? '%' + P(tt.p) + ' (📂 ' + UO(g) + ')' : lvName(+lvSpec(c)) + ' ' + tr('fiyatı')}); lg = g; }
+        out.push({k:'u', g, p, v: num(r.v).toFixed(2).replace('.',',') + ' €' + (r.how && r.base!=null && Math.abs(r.v - r.base) > 0.004 ? ' (' + lvName(+lvSpec(c)) + ' ' + num(r.base).toFixed(2).replace('.',',') + ' €)' : '')}); });
+      return out; }
+    if(!o) return out; const G = groups(), PS = prods(), E = v => num(v).toFixed(2).replace('.',',') + ' €';
     Object.entries(o.t||{}).forEach(([u, x])=>{ if(num(x.p)!=null) out.push({k:'g', g:'📂 ' + u + ' (' + tr('üst grubun hepsi') + ')', v:'%' + P(x.p)}); }); /* 23.12.: üst grup % */
     G.forEach(g=>{ const x = (o.g||{})[g] || {}, U = PS.filter(p=>grpOf(p)===g && (o.u||{})[p.id] && (num(o.u[p.id].p)!=null || num(o.u[p.id].e)!=null));
       const gv = num(x.e)!=null ? E(x.e) : num(x.p)!=null ? '%' + P(x.p) : ''; if(!gv && !U.length) return;

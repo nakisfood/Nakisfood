@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-23 19:50",
+  "tr": "Müşteri fiyat opsiyonları toplu liste / Excel: Bayi / Toptan seviyeli müşteride sadece «⭐ Bayi fiyatı» değil, bütün ürünler grup grup kendi fiyatıyla alt alta (JR Heusden / Bendi gibi). İndirim verilmiş ürünlerde son fiyat ve yanında Bayi fiyatı.",
+  "de": "Gesamtliste: Händler-/Großhandelskunden mit allen Artikelpreisen."
+ },
+ {
   "id": "2026-12-23 19:30",
   "tr": "Müşteri fiyat opsiyonları – müşteri sayfası: her ürün satırının sağında müşterinin seviye fiyatı gri olarak (ör. «Bayi: 10,34 €»); indirim / özel fiyat varsa yanında yeşil son fiyat («→ 9,82 €»). Sadece bilgi, kutulara bir şey yazılmaz.",
   "de": "Kundenseite: Stufenpreis je Artikel als Info."
