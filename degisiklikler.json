@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-24 01:35",
+  "tr": "Dergah B-2: ENSCHEDE listeden çıkarıldı (bizde müşteri değil). Adreslere dokunulmadı (karttakiler doğru). Yenilenen irtibatlar Bölge adres listelerine kendiliğinden geçer; admin girişinde bir kez sorar: «Özel kullanıcılara yeni hali gönderilsin mi?» (📤 Yeni gönder / Sonra). Bütün satırlar yazıldığı için yeşil düğme kaybolur.",
+  "de": "Dergah B-2: Enschede entfernt; Frage zum erneuten Senden der Bezirksadresslisten."
+ },
+ {
   "id": "2026-12-24 01:20",
   "tr": "Dergah B-2: eşleştirme kalıcı – bir kez eşleşen (otomatik ya da elle seçilen) kuruluş «🔒 kayıtlı eşleşme» olur, sonraki açılışlarda ve başka bilgisayarda tekrar eşleştirmeye gerek kalmaz (Değiştir / ✕ ile değiştirilebilir). Yazılan satırlar «✔» kalır; düğme bütün satırlar yazılınca kaybolur.",
   "de": "Dergah B-2: Zuordnung wird gespeichert."
