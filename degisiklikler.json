@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-23 23:45",
+  "tr": "Fiyat 5 = «Tezgah Satış Fiyatı» (VKF5): Son Satış'ın KDV hariç hali (16,99 → 15,88), kilitli; program numarasından tanır. Artık her yerde seçeneklerde var (kendiliğinden işaretli gelmez); Teklif/Kampanya'da «Son satış KDV hariç» zaten olduğu için orada çift çıkmaz; toplu değiştirme / Excel'den içe aktarmada yazılamaz. Bu seviyede müşteri kâr marjı gösterilmez (Nakset kâr marjı gösterilir). Fiyat seviyeleri her yerde ve bütün çıktılarda kodlu: VKF1 · Vakıf, VKF2 · Market, VKF3 · Bayi, VKF4 · Toptan, VKF5 · Tezgah Satış Fiyatı. Son Satış değişince sağ altta uyarı: hangi üründe Tezgah fiyatı ne oldu + bu fiyatı alan VKF5 müşterileri – «Diğer programda da değiştir».",
+  "de": "Preis 5 = Thekenpreis (VKF5, gesperrt, aus VK brutto). Überall wählbar; Stufen überall mit Code (VKF1…VKF5). Hinweis bei VK-Änderung mit VKF5-Kunden."
+ },
+ {
+  "id": "2026-12-23 23:50",
+  "tr": "Müşteri fiyat opsiyonları: müşteri sayfasında artık sadece opsiyon tanımlı satırlar görünür (boş gruplar gizli; «👁 Tüm grupları göster» ile hepsi). Yeni «➕ Opsiyon ekle»: üst grup, alt grup ya da ürün aranıp seçilir – sadece seçilen gelir (grubun/üst grubun hepsi gelmez). Her opsiyonun yanında 🗑 Sil (sorar; Kaydet ile kalıcı). Ön izleme / Excel / PDF ve toplu listede sıra hep üst grup → alt grup → ürün.",
+  "de": "Kundenpreisoptionen: nur definierte Zeilen, «Option hinzufügen» (Obergruppe/Gruppe/Artikel), Löschen je Zeile, Ausgabe nach Obergruppe → Gruppe → Artikel."
+ },
+ {
   "id": "2026-12-23 23:10",
   "tr": "Fiyat seviyeleri yer değiştirdi (veri verilen programla aynı): VKF1 Vakıf · VKF2 Market · VKF3 Bayi · VKF4 Toptan · VKF5 Son Satış (net). Rakamlar değişmedi, sadece yerleri: eski Fiyat 4 (Bayi) → Fiyat 3, eski Fiyat 5 (Toptan) → Fiyat 4, Son Satış (net) → Fiyat 5. Admin girişinde bir kez otomatik taşınır (önce programın içinde yedek alınır, sayfa kendiliğinden yenilenir). Birlikte taşınanlar: ürün fiyatları, fiyat geçmişi, kullanıcı yetkileri, müşteri kartlarındaki VKF kodları, hazır kataloglar (Bayi/Toptan klasörleri dahil), teklifler ve kampanyalar (sadece seviye numarası – rakam ve indirimlere dokunulmadı), duyurular, bayi kayıtları, kayıtlı listeler ve her bilgisayarın kendi seçimleri.",
   "de": "Preisstufen neu geordnet: VKF1 Stiftung · VKF2 Markt · VKF3 Händler · VKF4 Großhandel · VKF5 VK netto. Zahlen unverändert, einmalige automatische Umstellung mit Sicherung."
