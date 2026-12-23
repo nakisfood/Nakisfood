@@ -1,5 +1,25 @@
 [
  {
+  "id": "2026-12-24 01:20",
+  "tr": "Dergah B-2: eşleştirme kalıcı – bir kez eşleşen (otomatik ya da elle seçilen) kuruluş «🔒 kayıtlı eşleşme» olur, sonraki açılışlarda ve başka bilgisayarda tekrar eşleştirmeye gerek kalmaz (Değiştir / ✕ ile değiştirilebilir). Yazılan satırlar «✔» kalır; düğme bütün satırlar yazılınca kaybolur.",
+  "de": "Dergah B-2: Zuordnung wird gespeichert."
+ },
+ {
+  "id": "2026-12-24 01:10",
+  "tr": "Dergah B-2 irtibat güncelleme (NAKIS_Dergah_B2.xlsx): admin ekranının üstünde yeşil «🕌 Dergah B-2 irtibat güncelleme» düğmesi. 28 kuruluş (MAASMECHELEN yok) müşteri kartlarıyla adından ve şehrinden eşleştirilir; eşleşmeyen ya da yanlış eşleşen «Müşteri seç / Değiştir» ile seçilir. Önizlemede eski → yeni: İletişim Personeli 1, Telefon 1 = Telefon (aynı numara), İletişim Personeli 2 / Telefon 2 (Excel'de varsa). Adresler sadece karşılaştırılır (🟠 farklı, Excel'e indirilebilir), değiştirilmez. Satırlar işaretsiz; seçilenler Kaydet ile yazılır, müşteri geçmişine düşer.",
+  "de": "Dergah B-2 Kontaktaktualisierung mit Vorschau; Adressen nur verglichen."
+ },
+ {
+  "id": "2026-12-24 00:55",
+  "tr": "Taşıma kontrolü penceresi admin girişinde artık kendiliğinden açılmaz (Sedat: gerek yok). Fiyatlar kaymamıştı; Bayi'si boş görünen ürünlerde Bayi hiç girilmemişti.",
+  "de": "Kontrollfenster öffnet sich nicht mehr automatisch."
+ },
+ {
+  "id": "2026-12-24 00:45",
+  "tr": "Taşıma kontrolü: admin girişinde bir pencere açılır – Bayi (VKF3) ve Toptan (VKF4) fiyatları, taşımadan hemen önce alınan yedekle karşılaştırılır. Fark yoksa «✔ Hepsi yedekle aynı». Fark varsa ürün ürün listelenir (yedekte / şimdi / sebep: sonradan kim değiştirdi ya da kayıtta değişiklik yok); istenen satırlar seçilip «Seçilenleri yedekten geri yaz» ile düzeltilir (hepsi işaretsiz gelir).",
+  "de": "Kontrolle nach Umstellung: Händler-/Großhandelspreise gegen Sicherung, Rückschreiben möglich."
+ },
+ {
   "id": "2026-12-24 00:30",
   "tr": "Onarım: bazı ürünlerde Son Satış dolu olduğu halde VKF5 · Tezgah Satış Fiyatı boş kalmıştı (çıktıda boş sütun). Admin girişinde program bütün ürünleri kontrol eder, Tezgah fiyatını Son Satış'ın KDV hariç halinden doldurur ve kaç üründe doldurduğunu yazar.",
   "de": "Reparatur: fehlender Thekenpreis (VKF5) wird aus VK brutto ergänzt."
