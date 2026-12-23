@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-24 00:15",
+  "tr": "«➕ Opsiyon ekle» penceresi: aranan üst grup, alt grup ve ürünlerin hepsi zaten ekliyse yeşil yazı çıkar: «✔ Bunların hepsi zaten seçili». «Hepsini seç»e basınca eklenecek bir şey yoksa da aynı yazı çıkar. Zaten ekli olan iki kere eklenmez.",
+  "de": "Option hinzufügen: Hinweis «alles schon ausgewählt»."
+ },
+ {
   "id": "2026-12-24 00:05",
   "tr": "Müşteri fiyat opsiyonları: «➕ Opsiyon ekle» ile eklenen ya da opsiyonu olan alt grubun ürünleri artık görünür (▶/▼ ile açılır). Üst grup başlığına (📂) basınca o üst grubun bütün alt grupları açılır, tekrar basınca kapanır.",
   "de": "Kundenpreisoptionen: Artikel der hinzugefügten Gruppe sichtbar; Obergruppe aufklappbar."
