@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-23 19:30",
+  "tr": "Müşteri fiyat opsiyonları – müşteri sayfası: her ürün satırının sağında müşterinin seviye fiyatı gri olarak (ör. «Bayi: 10,34 €»); indirim / özel fiyat varsa yanında yeşil son fiyat («→ 9,82 €»). Sadece bilgi, kutulara bir şey yazılmaz.",
+  "de": "Kundenseite: Stufenpreis je Artikel als Info."
+ },
+ {
   "id": "2026-12-23 19:00",
   "tr": "Müşteri kartı Fiyat Seviyesi: VKF1 Vakıf, VKF2 Market, yeni VKF4 Bayi, VKF5 Toptan (Özel Müşteri Fiyatı yok). Cariler filtresi ve Excel aktarma da VKF4/VKF5'i tanıyor. Bayi / Toptan seviyeli müşteri Müşteri fiyat opsiyonlarına kendiliğinden gelir (M-0x → Dergah, diğerleri → Dış piyasa), yanında «⭐ Bayi fiyatı (VKF4)» yazar ve opsiyonlu sayılır. Yeni «💶 Ürün fiyatlarıyla» (müşteri sayfasında, listede ve toplu): her ürünün seviye fiyatı, opsiyonu ve müşterinin son fiyatı – ön izleme / PDF / Excel (başka programa aktarmak için).",
   "de": "Kundenpreisstufen VKF4 Händler / VKF5 Großhandel; automatische Übernahme; Export mit Produktpreisen."
