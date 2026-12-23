@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-23 17:20",
+  "tr": "Üst gruplar: Ürünler → yeni «Ürün Grupları» ekranı – her ürün grubunun üst grubu (ör. SUCUK / SOSIS / SALAM → NAKSET). İlk admin girişinde Ürün_Grupları1.csv'den doldurulur; eşleşmeyenler «Üst grubu tanımlı olmayanlar» altında, elle yazılır. Grup kaldırma (🗑): içinde ürün varsa önce hangi gruba taşınacağını sorar. «SÜT DANA YAPRAK DÖNER» grubu içinde ürün yoksa kaldırılır, varsa listede kırmızı «önce ürünleri taşı» yazar. Ürün kartında grup seçiminin altında «▸ Üst grup: NAKSET». Ürün listesi grup filtresinde üst gruplar da seçilebilir. Bayi/Toptan «Grup ekle»de gruplar üst gruplara göre, üst grubu işaretleyince hepsi seçilir. Çıktılarda (Hazır Kataloglar, Bayi/Toptan) seçmeli «Üst gruplara göre».",
+  "de": "Obergruppen für Produktgruppen (Produkte → Produktgruppen), Filter, Gruppenauswahl, Ausgabe-Option."
+ },
+ {
   "id": "2026-12-23 16:40",
   "tr": "Bayi Fiyat Teklifi: iki ayrı fiyat. 🔺 «Bayi – alışa göre» (maliyetli alış + %) → ürün kartında Bayi (Fiyat 4), katalog «BAYİ FİYATLARI» (Hazır Kataloglar → Bayiler). 🔻 «Toptan – indirimle» (Market − %, baz fiyat hep Market) → ürün kartında Toptan (Fiyat 5), katalog «TOPTAN FİYATLARI» (Hazır Kataloglar → Toptan). Birbirlerine dokunmaz. Karşılaştırma: Bayi → Vakıf / Market / Toptan; Toptan → Vakıf / Market. «Ürün kartlarına yaz» sorusu ve listesi hangi fiyatsa onu yazar.",
   "de": "Händler (EK + %) → Preis 4; Großhandel (Markt − %) → Preis 5; getrennte Kataloge."
