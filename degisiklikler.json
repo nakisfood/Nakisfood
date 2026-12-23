@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-24 00:05",
+  "tr": "Müşteri fiyat opsiyonları: «➕ Opsiyon ekle» ile eklenen ya da opsiyonu olan alt grubun ürünleri artık görünür (▶/▼ ile açılır). Üst grup başlığına (📂) basınca o üst grubun bütün alt grupları açılır, tekrar basınca kapanır.",
+  "de": "Kundenpreisoptionen: Artikel der hinzugefügten Gruppe sichtbar; Obergruppe aufklappbar."
+ },
+ {
   "id": "2026-12-23 23:45",
   "tr": "Fiyat 5 = «Tezgah Satış Fiyatı» (VKF5): Son Satış'ın KDV hariç hali (16,99 → 15,88), kilitli; program numarasından tanır. Artık her yerde seçeneklerde var (kendiliğinden işaretli gelmez); Teklif/Kampanya'da «Son satış KDV hariç» zaten olduğu için orada çift çıkmaz; toplu değiştirme / Excel'den içe aktarmada yazılamaz. Bu seviyede müşteri kâr marjı gösterilmez (Nakset kâr marjı gösterilir). Fiyat seviyeleri her yerde ve bütün çıktılarda kodlu: VKF1 · Vakıf, VKF2 · Market, VKF3 · Bayi, VKF4 · Toptan, VKF5 · Tezgah Satış Fiyatı. Son Satış değişince sağ altta uyarı: hangi üründe Tezgah fiyatı ne oldu + bu fiyatı alan VKF5 müşterileri – «Diğer programda da değiştir».",
   "de": "Preis 5 = Thekenpreis (VKF5, gesperrt, aus VK brutto). Überall wählbar; Stufen überall mit Code (VKF1…VKF5). Hinweis bei VK-Änderung mit VKF5-Kunden."
