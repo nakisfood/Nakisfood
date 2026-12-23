@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-23 16:00",
+  "tr": "Bayi Fiyat Teklifi başlangıç ekranı: BAYİ FİYATI SABİT henüz kaydedilmediyse «0 ürün» yazmıyor – açılınca gelecek ürün sayısı ve «henüz kaydedilmedi – açıp Kaydet'e bas» yazıyor.",
+  "de": "Startseite zeigt richtige Produktzahl vor dem ersten Speichern."
+ },
+ {
   "id": "2026-12-23 15:40",
   "tr": "Telefonda bekleyen bildirim (🚨 şube / özel kullanıcılardan) artık yazının üstüne geniş bir çubuk olarak gelmiyor: sağ altta küçük yuvarlak «🚨 3», alt çubuğun üstünde. Basınca liste eskisi gibi açılır. Bilgisayarda değişiklik yok.",
   "de": "Handy: Benachrichtigung als kleiner Kreis rechts unten."
