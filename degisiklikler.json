@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-24 00:30",
+  "tr": "Onarım: bazı ürünlerde Son Satış dolu olduğu halde VKF5 · Tezgah Satış Fiyatı boş kalmıştı (çıktıda boş sütun). Admin girişinde program bütün ürünleri kontrol eder, Tezgah fiyatını Son Satış'ın KDV hariç halinden doldurur ve kaç üründe doldurduğunu yazar.",
+  "de": "Reparatur: fehlender Thekenpreis (VKF5) wird aus VK brutto ergänzt."
+ },
+ {
   "id": "2026-12-24 00:15",
   "tr": "«➕ Opsiyon ekle» penceresi: aranan üst grup, alt grup ve ürünlerin hepsi zaten ekliyse yeşil yazı çıkar: «✔ Bunların hepsi zaten seçili». «Hepsini seç»e basınca eklenecek bir şey yoksa da aynı yazı çıkar. Zaten ekli olan iki kere eklenmez.",
   "de": "Option hinzufügen: Hinweis «alles schon ausgewählt»."

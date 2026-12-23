@@ -17665,8 +17665,14 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
   const NI = () => npNetLv() - 1; /* 23.12.: Fiyat 5 (Tezgah Satış Fiyatı) – numarasından */
   const isNet = () => NI()>=0;
   const netOf = p => { const s = num(p.son); if(s==null) return ''; const k = num(p.kdv) ?? 7; return Math.round(s/(1+k/100)*100)/100; };
-  const syncAll = () => { if(!isNet() || !localStorage.getItem(KM)) return 0; let n = 0; products.forEach(p=>{ const X = NI(), v = netOf(p), cur = p.fiyat ? p.fiyat[X] : ''; if(v==='' ? (cur!=='' && cur!=null) : !npSame(num(cur), v)){ p.fiyat = [0,1,2,3,4,5].map(i=>(p.fiyat||[])[i] ?? ''); p.fiyat[X] = v; n++; } }); return n; };
+  const syncAll = () => { if(!isNet() || !(localStorage.getItem(KM) || localStorage.getItem('nakis_lvswap_2312'))) return 0; let n = 0; products.forEach(p=>{ const X = NI(), v = netOf(p), cur = p.fiyat ? p.fiyat[X] : ''; if(v==='' ? (cur!=='' && cur!=null) : !npSame(num(cur), v)){ p.fiyat = [0,1,2,3,4,5].map(i=>(p.fiyat||[])[i] ?? ''); p.fiyat[X] = v; n++; } }); return n; };
   { const _p = persist; persist = function(){ try{ syncAll(); }catch(e){ console.error('f3 sync', e); } return _p.apply(this, arguments); }; }
+  /* 24.12. (Sedat): onarım – Son Satış'ı olan her üründe Fiyat 5 (Tezgah) dolu olmalı; admin girişinde bir kez kontrol, eksik/yanlış olanlar doldurulur (geçmişe «değişti» yazılmaz) */
+  const tr5 = setInterval(()=>{ try{ if(typeof me==='undefined' || !me || uKey(me.u)!=='admin' || window.NP_RO || document.body.classList.contains('locked')) return; if(!localStorage.getItem('nakis_lvswap_2312') || !products.length) return;
+      const ss = window.npSyncState && window.npSyncState(); if(window.NP_RAILWAY && ss && (!ss.db || (ss.dirty && ss.dirty.length) || ss.pushing)) return; try{ if(window.npPendingRemote && window.npPendingRemote().length) return; }catch(_){}
+      if($('overlay') && $('overlay').classList.contains('open')) return; clearInterval(tr5);
+      const n = syncAll(); if(!n) return; localStorage.setItem(KEY, JSON.stringify(window.__hkReal || products)); try{ chSnap(); }catch(_){} try{ render(); }catch(_){}
+      try{ ssToastSafe('✔ ' + n + ' ' + tr('üründe') + ' ' + lvName(npNetLv()) + ' ' + tr('Son Satış\'tan dolduruldu')); }catch(_){} }catch(e){ console.error('tezgah onarım', e); } }, 4000);
   /* bir kez (admin): yedek → ad → hesapla */
   const tm = setInterval(()=>{ try{ if(localStorage.getItem(KM) || localStorage.getItem('nakis_lvswap_2312')){ clearInterval(tm); return; } if(typeof me==='undefined' || !me || uKey(me.u)!=='admin' || document.body.classList.contains('locked')) return; const ss = window.npSyncState && window.npSyncState(); if(window.NP_RAILWAY && ss && !ss.db) return; if(!products.length) return;
       const rows = products.filter(p=>p.fiyat && String(p.fiyat[2]??'').trim()!=='').map(p=>({id:p.id, stok:p.stok||'', ad:p.ad||'', grup:p.grup||'', f3:p.fiyat[2]}));
