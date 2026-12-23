@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-23 21:10",
+  "tr": "Müşteri fiyat opsiyonları: aynı üst grup (ör. DÖNER) iki kere görünüyordu – opsiyonlu alt grubu üstte, diğerleri «Diğer gruplar»da. Artık bir üst grubun alt gruplarından birinde opsiyon varsa o üst grubun bütün alt grupları birlikte üstte, tek başlık altında.",
+  "de": "Obergruppe wird nicht mehr geteilt."
+ },
+ {
   "id": "2026-12-23 20:40",
   "tr": "Ürün grupları: listedeki (Ürün_Grupları1.csv) bütün kategoriler programda yoksa grup olarak eklenir ve üst grubuna bağlanır (admin girişinde bir kez; köşede hangilerinin eklendiği yazar). Ürünlere ve fiyatlara dokunulmaz, hiçbir grup silinmez; «SÜT DANA YAPRAK DÖNER» eklenmez.",
   "de": "Fehlende Produktgruppen aus der Liste ergänzt (mit Obergruppe)."

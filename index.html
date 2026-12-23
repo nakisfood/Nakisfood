@@ -16842,7 +16842,7 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
     const hasU = u => !!u && (num(u.p)!=null || num(u.e)!=null), hasG = x => !!x && (num(x.p)!=null || num(x.e)!=null);
     const SV = fGet().ops[ST.cid] || {}, svOpt = g => hasG((SV.g||{})[g]) || num(((SV.t||{})[UO(g)]||{}).p)!=null || (byG.get(g)||[]).some(p=>hasU((SV.u||{})[p.id]));
     const tOf = g => (o.t[UO(g)] || {}), wOpt = g => hasG(o.g[g]) || num(tOf(g).p)!=null || (byG.get(g)||[]).some(p=>hasU(o.u[p.id]));
-    const srt = L => L.slice().sort((a,b)=>(UO(a)||'￿').localeCompare(UO(b)||'￿','tr') || 0), GO = srt(G.filter(svOpt)), GR0 = srt(G.filter(g=>!svOpt(g))), nOpt = G.filter(wOpt).length;
+    const srt = L => L.slice().sort((a,b)=>(UO(a)||'￿').localeCompare(UO(b)||'￿','tr') || 0), uK = g => UO(g) || ('#' + g), uOpt = new Set(G.filter(svOpt).map(uK)) /* 23.12.: üst grup bölünmesin – opsiyonlu bir alt grubu olan üst grubun hepsi birlikte üstte */, GO = srt(G.filter(g=>uOpt.has(uK(g)))), GR0 = srt(G.filter(g=>!uOpt.has(uK(g)))), nOpt = G.filter(wOpt).length;
     const sep = (t, n) => `<tr class="fosep"><td colspan="3">${t} <span style="font-weight:400">(${n})</span></td></tr>`;
     const row1 = g=>{ const A = byG.get(g)||[], gm = !q || norm(g).includes(q); let PA = q ? A.filter(p=>gm || norm([p.ad, p.stok].join(' ')).includes(q)) : A; if(!gm && !PA.length) return '';
       const x = o.g[g] || {}; let gf = true; if(fA){ gf = fOk(x); PA = PA.filter(p=>fOk(o.u[p.id] || {})); if(!gf && !PA.length) return ''; }
