@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-23 16:40",
+  "tr": "Bayi Fiyat Teklifi: iki ayrı fiyat. 🔺 «Bayi – alışa göre» (maliyetli alış + %) → ürün kartında Bayi (Fiyat 4), katalog «BAYİ FİYATLARI» (Hazır Kataloglar → Bayiler). 🔻 «Toptan – indirimle» (Market − %, baz fiyat hep Market) → ürün kartında Toptan (Fiyat 5), katalog «TOPTAN FİYATLARI» (Hazır Kataloglar → Toptan). Birbirlerine dokunmaz. Karşılaştırma: Bayi → Vakıf / Market / Toptan; Toptan → Vakıf / Market. «Ürün kartlarına yaz» sorusu ve listesi hangi fiyatsa onu yazar.",
+  "de": "Händler (EK + %) → Preis 4; Großhandel (Markt − %) → Preis 5; getrennte Kataloge."
+ },
+ {
   "id": "2026-12-23 16:00",
   "tr": "Bayi Fiyat Teklifi başlangıç ekranı: BAYİ FİYATI SABİT henüz kaydedilmediyse «0 ürün» yazmıyor – açılınca gelecek ürün sayısı ve «henüz kaydedilmedi – açıp Kaydet'e bas» yazıyor.",
   "de": "Startseite zeigt richtige Produktzahl vor dem ersten Speichern."
