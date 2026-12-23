@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-23 20:40",
+  "tr": "Ürün grupları: listedeki (Ürün_Grupları1.csv) bütün kategoriler programda yoksa grup olarak eklenir ve üst grubuna bağlanır (admin girişinde bir kez; köşede hangilerinin eklendiği yazar). Ürünlere ve fiyatlara dokunulmaz, hiçbir grup silinmez; «SÜT DANA YAPRAK DÖNER» eklenmez.",
+  "de": "Fehlende Produktgruppen aus der Liste ergänzt (mit Obergruppe)."
+ },
+ {
+  "id": "2026-12-23 20:20",
+  "tr": "Üst gruplar: adı listedeki bir üst grubun adıyla aynı olan grup (ör. programdaki düz «SNACKS») artık o üst gruba bağlanıyor. Daha önce boş kalanlar admin girişinde bir kez düzeltilir (köşede hangilerinin bağlandığı yazar).",
+  "de": "Gruppen mit Obergruppen-Namen werden zugeordnet (z. B. SNACKS)."
+ },
+ {
   "id": "2026-12-23 19:50",
   "tr": "Müşteri fiyat opsiyonları toplu liste / Excel: Bayi / Toptan seviyeli müşteride sadece «⭐ Bayi fiyatı» değil, bütün ürünler grup grup kendi fiyatıyla alt alta (JR Heusden / Bendi gibi). İndirim verilmiş ürünlerde son fiyat ve yanında Bayi fiyatı.",
   "de": "Gesamtliste: Händler-/Großhandelskunden mit allen Artikelpreisen."
