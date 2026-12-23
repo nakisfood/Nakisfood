@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-23 23:10",
+  "tr": "Fiyat seviyeleri yer değiştirdi (veri verilen programla aynı): VKF1 Vakıf · VKF2 Market · VKF3 Bayi · VKF4 Toptan · VKF5 Son Satış (net). Rakamlar değişmedi, sadece yerleri: eski Fiyat 4 (Bayi) → Fiyat 3, eski Fiyat 5 (Toptan) → Fiyat 4, Son Satış (net) → Fiyat 5. Admin girişinde bir kez otomatik taşınır (önce programın içinde yedek alınır, sayfa kendiliğinden yenilenir). Birlikte taşınanlar: ürün fiyatları, fiyat geçmişi, kullanıcı yetkileri, müşteri kartlarındaki VKF kodları, hazır kataloglar (Bayi/Toptan klasörleri dahil), teklifler ve kampanyalar (sadece seviye numarası – rakam ve indirimlere dokunulmadı), duyurular, bayi kayıtları, kayıtlı listeler ve her bilgisayarın kendi seçimleri.",
+  "de": "Preisstufen neu geordnet: VKF1 Stiftung · VKF2 Markt · VKF3 Händler · VKF4 Großhandel · VKF5 VK netto. Zahlen unverändert, einmalige automatische Umstellung mit Sicherung."
+ },
+ {
   "id": "2026-12-23 22:20",
   "tr": "Fiyat 3 = «Son Satış (net)»: her üründe Son Satış'ın KDV hariç hali (ör. 16,99 → 15,88 €; ürünün kendi KDV'sine göre). Ürün kartında kilitli, Son Satış değişince kendisi değişir; Son Satış boşsa boş. Eski Fiyat 3 (Özel Müşteri Fiyatı) rakamları admin girişinde bir kez programın içinde yedeklenir. Hazır Kataloglar, Teklifler ve diğer seviye seçimlerinde Fiyat 3 çıkmaz. Müşteri kartında VKF3 · Son Satış (net) seçilebilir; bu müşteri Müşteri fiyat opsiyonlarına kendiliğinden gelir ve ürün ürün bu fiyatla çıkar.",
   "de": "Preis 3 = VK netto (gesperrt, aus VK brutto); nicht in Katalogen/Angeboten; Kunden VKF3 in Preisoptionen."
