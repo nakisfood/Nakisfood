@@ -169,7 +169,7 @@
   window.print = function(){};
 
   /* ---------------- 3) GEMEINSAME DATEN ---------------- */
-  const SH = /^nakis_(ust_add_2312|ust_fix_2312|ust_grup_v1|bayi_alis_v1|lvren_2212|adr_uren_2212|fop_adis_1812|adres_ops_v1|fiyat_ops_v1|fop_dis_1712|cari_gien_1712|adr_ozel_kundesil_1712|adr_ozel_gmgeri_1712|adr_ozel_birles_1712|adr_ozel_sinif_1712|adres_ozel_fd_v1|adr_ozel_kur_1712|adres_ozel_v1|adr_all_1712|adr_m01_1712|adres_v1|sube_seen_v1|dy_vk_1612|vk_copy_1612|dsp_son_1612|oz_relabel_1512|duyuru_v1|del_modul_1512|mort_fiyat_1512|ren_mortella_1512|bayi_fiyat_v1|delta_redo_v1|delta_map_v1|delta_undo_v1|del_yaprak_1412|ozel_liste_v1|seed_mortella_v2|seed_mortella_1412|mig_basfill_1412|mig_birim_1412|sube_mod_v1|urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|cariler_v1|liste_sablon_v1|cari_tanim_v1|cari_log_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_grafik_0812|mig_delta_0812|mig_delta2_0812|mig_delta3_0812|mig_delta4_0812|mig_gir_0812|mig_unlu_0812|mig_b07_0912|mig_b03_0912|mig_b06_0912|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
+  const SH = /^nakis_(f3_net_2312|f3_yedek_v1|ust_add_2312|ust_fix_2312|ust_grup_v1|bayi_alis_v1|lvren_2212|adr_uren_2212|fop_adis_1812|adres_ops_v1|fiyat_ops_v1|fop_dis_1712|cari_gien_1712|adr_ozel_kundesil_1712|adr_ozel_gmgeri_1712|adr_ozel_birles_1712|adr_ozel_sinif_1712|adres_ozel_fd_v1|adr_ozel_kur_1712|adres_ozel_v1|adr_all_1712|adr_m01_1712|adres_v1|sube_seen_v1|dy_vk_1612|vk_copy_1612|dsp_son_1612|oz_relabel_1512|duyuru_v1|del_modul_1512|mort_fiyat_1512|ren_mortella_1512|bayi_fiyat_v1|delta_redo_v1|delta_map_v1|delta_undo_v1|del_yaprak_1412|ozel_liste_v1|seed_mortella_v2|seed_mortella_1412|mig_basfill_1412|mig_birim_1412|sube_mod_v1|urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|cariler_v1|liste_sablon_v1|cari_tanim_v1|cari_log_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_grafik_0812|mig_delta_0812|mig_delta2_0812|mig_delta3_0812|mig_delta4_0812|mig_gir_0812|mig_unlu_0812|mig_b07_0912|mig_b03_0912|mig_b06_0912|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
   const isSh = k => SH.test(String(k)); window.npIsSh = isSh;
   const RAW_SET = Storage.prototype.setItem, RAW_REM = Storage.prototype.removeItem, RAW_GET = Storage.prototype.getItem;
   const LS = (()=>{ try{ const s = window.localStorage; RAW_SET.call(s,'np_t','1'); RAW_REM.call(s,'np_t'); return s; }catch(e){ return null; } })();
@@ -1622,7 +1622,7 @@ let levelNames = ['','','','','',''];
 const lvName = i => (levelNames[i-1]||'').trim() || ('Fiyat ' + i);
 /* 22.12. (Sedat): ekranda seviye sırası: Vakıf, Market, Bayi, Toptan, Özel Müşteri – numaralar (Fiyat 1–6) değişmez */
 const npLvOrder = L => { const k = i => { const n = String(levelNames[i-1]||'').toLocaleLowerCase('tr'); return /vak[ıi]f/.test(n) ? 0 : /market/.test(n) ? 1 : /bayi/.test(n) ? 2 : /toptan/.test(n) ? 3 : /özel|ozel/.test(n) ? 4 : 9; }; return L.slice().sort((a,b)=>k(a)-k(b) || a-b); };
-const NPLV = () => { const L = [1,2,3,4,5,6].filter(i=>(levelNames[i-1]||'').trim()); return L.length ? L : [1]; };
+const NPLV = () => { const L = [1,2,3,4,5,6].filter(i=>(levelNames[i-1]||'').trim() && !(i===3 && /son\s*sat/i.test(levelNames[2]||''))); /* 23.12.: Fiyat 3 = Son Satış (net) – seçimlerde / kataloglarda / tekliflerde çıkmaz */ return L.length ? L : [1]; };
 // Türkçe ekler: Vakıf'tan / Market'ten, Vakıf'a / Market'e
 function _lastV(w){ const m = String(w).toLocaleLowerCase('tr').match(/[aeıioöuü](?=[^aeıioöuü]*$)/); return m ? m[0] : 'e'; }
 const _back = w => 'aıou'.includes(_lastV(w));
@@ -14270,7 +14270,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Müşteri şablo
   const ULKE = {D:'Almanya',NL:'Hollanda',PL:'Polonya',FR:'Fransa',BE:'Belçika',TR:'Türkiye',DK:'Danimarka',H:'Macaristan',IRL:'İrlanda',S:'İsveç',AT:'Avusturya',USA:'ABD',RO:'Romanya',CH:'İsviçre',AUS:'Avustralya',GR:'Yunanistan',GB:'Birleşik Krallık',IL:'İsrail',IT:'İtalya',ES:'İspanya',N:'Norveç',FIN:'Finlandiya',L:'Lüksemburg',CZ:'Çekya',BG:'Bulgaristan'};
   const UFIX = {B:'BE', F:'FR', A:'AT'};
   const ulkeTxt = c => c ? c + (ULKE[c] ? ' · ' + ULKE[c] : '') : '';
-  const FIY = () => [['',  '—'], ['VKF1', 'VKF1 · ' + lvName(1)], ['VKF2', 'VKF2 · ' + lvName(2)]].concat([4,5].filter(i=>String(levelNames[i-1]||'').trim()).map(i=>['VKF'+i, 'VKF' + i + ' · ' + lvName(i)])); /* 23.12. (Sedat): Bayi (4) ve Toptan (5) de – Özel Müşteri Fiyatı (3) yok */
+  const FIY = () => [['',  '—'], ['VKF1', 'VKF1 · ' + lvName(1)], ['VKF2', 'VKF2 · ' + lvName(2)]].concat([3,4,5].filter(i=>String(levelNames[i-1]||'').trim() && (i!==3 || /son\s*sat/i.test(levelNames[2]||''))).map(i=>['VKF'+i, 'VKF' + i + ' · ' + lvName(i)])); /* 23.12. (Sedat): Bayi (4) ve Toptan (5) de – Özel Müşteri Fiyatı (3) yok */
   const fiyTxt = v => (FIY().find(x=>x[0]===v)||['', v||''])[1];
   const PARA = ['EUR','CHF','TRY','USD'];
   const blank = tur => ({id:null, tur:tur||'M', no:'', csb:'', pid:'', temsilci:'', alacakli:'', kuresel:'', sube:'Nakis Food', sirket:'', isim:'', soyisim:'', ilet:'', iletTel:'', ilet2:'', ilet2Tel:'', firmaTuru:'', kategori:'', buyukluk:'', icOrg:false, dahili:false, yorum:'',
@@ -14321,7 +14321,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Müşteri şablo
     const opts = (k, L) => `<th><select data-ccf="${k}" data-multi><option value="">${esc(T('Hepsi'))}</option>${L.map(([v,l])=>`<option value="${esc2(v)}" ${CU.cf[k]===v?'selected':''}>${esc2(l)}</option>`).join('')}${msTail(CU.cf[k])}</select></th>`;
     const uniq = f => [...new Set(CL.map(f).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'tr'));
     const any = Object.values(CU.cf).some(Boolean);
-    return `<tr class="cuCF"><th>${any?`<button type="button" data-ccfx title="${esc(T('Filtreleri temizle'))}">✕</button>`:''}</th>${opts('durum',[['A',T('Aktif')],['P',T('Pasif')]])}${txt('no')}${txt('csb')}${txt('sirket')}${txt('yorum')}${opts('tur',[['M',T('Müşteri')],['T',T('Tedarikçi')]])}${opts('bolge', uniq(c=>c.bolge).map(v=>[v,v]).concat([['_bos',T('Boş')]]))}${txt('sehir')}${opts('ulke', uniq(c=>c.ulke).map(v=>[v,v]).concat([['_bos',T('Boş')]]))}${txt('tel')}${txt('ilet')}${opts('fiyat',[['VKF1','VKF1'],['VKF2','VKF2'],['VKF4','VKF4'],['VKF5','VKF5'],['_bos',T('Boş')]])}${opts('eks', Object.keys(EK).map(k=>[k, T(EK[k][0])]))}</tr>`; }
+    return `<tr class="cuCF"><th>${any?`<button type="button" data-ccfx title="${esc(T('Filtreleri temizle'))}">✕</button>`:''}</th>${opts('durum',[['A',T('Aktif')],['P',T('Pasif')]])}${txt('no')}${txt('csb')}${txt('sirket')}${txt('yorum')}${opts('tur',[['M',T('Müşteri')],['T',T('Tedarikçi')]])}${opts('bolge', uniq(c=>c.bolge).map(v=>[v,v]).concat([['_bos',T('Boş')]]))}${txt('sehir')}${opts('ulke', uniq(c=>c.ulke).map(v=>[v,v]).concat([['_bos',T('Boş')]]))}${txt('tel')}${txt('ilet')}${opts('fiyat',[['VKF1','VKF1'],['VKF2','VKF2'],['VKF3','VKF3'],['VKF4','VKF4'],['VKF5','VKF5'],['_bos',T('Boş')]])}${opts('eks', Object.keys(EK).map(k=>[k, T(EK[k][0])]))}</tr>`; }
   function scrollLast(){ if(!CU.last) return; setTimeout(()=>{ try{ const tr = $('toolBody').querySelector(`tr[data-cc="${CU.last}"]`); if(tr) tr.scrollIntoView({block:'center'}); }catch(_){} }, 30); }
   function renderList(){
     const L = listRows(), V = L.slice(0, 2500), nM = CL.filter(c=>c.tur==='M').length, nT = CL.length - nM, bol = [...new Set(CL.map(c=>c.bolge).filter(Boolean).concat(DF.bolge))].sort((a,b)=>a.localeCompare(b,'tr'));
@@ -14604,7 +14604,7 @@ i18nAdd({"Müşteri listesi oluştur":"Partnerliste erstellen","Müşteri şablo
       const tur = /tedar|liefer|kredit/i.test(g(r,'tur')) ? 'T' : 'M', c = blank(tur);
       ['csb','no','sirket','isim','soyisim','ilet','iletTel','ilet2','ilet2Tel','tel','fax','mobil','yorum','eposta','cadde','kapi','sehir','bolge','bolgeKod','plz','buyukluk','vergiNo','odeme','marketHesap','ustId','temsilci'].forEach(k=>{ c[k] = g(r,k).replace(/\.0$/,''); });
       ['csb','no','plz','kapi'].forEach(k=>{ c[k] = c[k].replace(/\.0$/,''); });
-      const f = g(r,'fiyat').toUpperCase(); c.fiyat = /^VKF[1245]$/.test(f) ? f : '';
+      const f = g(r,'fiyat').toUpperCase(); c.fiyat = /^VKF[12345]$/.test(f) ? f : '';
       let u = g(r,'ulke').toUpperCase(); u = UFIX[u] || u; c.ulke = u;
       c.yd = u ? (u!=='D') : false; if(g(r,'yd') && /x|evet|ja|1/i.test(g(r,'yd')) !== c.yd){ c.yd = /x|evet|ja|1/i.test(g(r,'yd')); c.ydMan = true; }
       const p = g(r,'para'); c.para = !p || p==='€' ? 'EUR' : p.toUpperCase();
@@ -16777,7 +16777,7 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
   const lvOfC = c => { const m = /(\d)/.exec(s(c && c.fiyat)); return m ? m[1] : String(typeof vakifL==='function' ? vakifL() : 1); };
   const lvTxt = lv => 'VKF' + lv + ' · ' + lvName(+lv);
   /* 23.12. (Sedat): kartta Bayi (VKF4) / Toptan (VKF5) seçilen müşteri = opsiyon; listeye kendiliğinden gelir */
-  const lvSpec = c => { const m = /VKF\s*([45])/i.exec(String(c && c.fiyat || '')); return m ? m[1] : ''; };
+  const lvSpec = c => { const m = /VKF\s*([345])/i.exec(String(c && c.fiyat || '')); return m ? m[1] : ''; };
   const specTxt = c => { const l = lvSpec(c); return l ? '⭐ ' + lvName(+l) + ' ' + tr('fiyatı') + ' (VKF' + l + ')' : ''; };
   const LVL = () => (typeof NPLV==='function' ? NPLV() : [1,2]).map(String);
   const prods = () => products.filter(p=>!p.pasif && !(typeof hz==='function' && hz(p)));
@@ -17575,6 +17575,33 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
   { const _hs = homeSections; homeSections = function(){ const r = _hs.apply(this, arguments); try{ const g = r.find(x=>x[0]==='prd'); if(g && !g[3].some(t=>t[1]==='Ürün Grupları')) g[3].push(['report','Ürün Grupları',null,()=>window.npUstOpen()]); }catch(e){} return r; }; }
   try{ if(me && typeof v49Side==='function') v49Side(); }catch(_){} setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_){} }, 500);
   i18nAdd({"Ürün Grupları":"Produktgruppen","Üst grup":"Obergruppe","Üst gruplar":"Obergruppen","Üst gruplara göre":"Nach Obergruppen","Üst grup tanımlı değil":"Keine Obergruppe","Üst grubu tanımlı olmayanlar":"Ohne Obergruppe","Üst gruplar kaydedildi":"Obergruppen gespeichert","Grubu kaldır":"Gruppe entfernen","Grup kaldırıldı":"Gruppe entfernt"});
+})();
+</script>
+<script type="text/x-np">
+/* 23.12. (Sedat): Fiyat 3 = «Son Satış (net)» – her üründe Son Satış KDV hariç (kilitli, Son Satış'tan hesaplanır).
+   Eski Fiyat 3 (Özel Müşteri Fiyatı) rakamları önce yedeklenir. Hazır Kataloglar / Teklif / seçimlerde çıkmaz (NPLV); ürün kartı, müşteri kartı (VKF3) ve Müşteri fiyat opsiyonlarında var. */
+(function(){
+  const KM = 'nakis_f3_net_2312', KY = 'nakis_f3_yedek_v1';
+  const isNet = () => /son\s*sat/i.test(String(levelNames[2]||''));
+  const netOf = p => { const s = num(p.son); if(s==null) return ''; const k = num(p.kdv) ?? 7; return Math.round(s/(1+k/100)*100)/100; };
+  const syncAll = () => { if(!isNet() || !localStorage.getItem(KM)) return 0; let n = 0; products.forEach(p=>{ const v = netOf(p), cur = p.fiyat ? p.fiyat[2] : ''; if(v==='' ? (cur!=='' && cur!=null) : !npSame(num(cur), v)){ p.fiyat = [0,1,2,3,4,5].map(i=>(p.fiyat||[])[i] ?? ''); p.fiyat[2] = v; n++; } }); return n; };
+  { const _p = persist; persist = function(){ try{ syncAll(); }catch(e){ console.error('f3 sync', e); } return _p.apply(this, arguments); }; }
+  /* bir kez (admin): yedek → ad → hesapla */
+  const tm = setInterval(()=>{ try{ if(localStorage.getItem(KM)){ clearInterval(tm); return; } if(typeof me==='undefined' || !me || uKey(me.u)!=='admin' || document.body.classList.contains('locked')) return; const ss = window.npSyncState && window.npSyncState(); if(window.NP_RAILWAY && ss && !ss.db) return; if(!products.length) return;
+      const rows = products.filter(p=>p.fiyat && String(p.fiyat[2]??'').trim()!=='').map(p=>({id:p.id, stok:p.stok||'', ad:p.ad||'', grup:p.grup||'', f3:p.fiyat[2]}));
+      if(!localStorage.getItem(KY)) localStorage.setItem(KY, JSON.stringify({at:new Date().toISOString(), ad:levelNames[2]||'', rows}));
+      const kat = (()=>{ try{ return hkJ(KEY_HK).filter(k=>(k.lvs||[]).map(String).includes('3')).map(k=>k.ad); }catch(_){ return []; } })();
+      levelNames[2] = 'Son Satış (net)'; persistNames(); try{ applyNames(); }catch(_){} localStorage.setItem(KM, JSON.stringify({at:new Date().toISOString(), yedek:rows.length, kat}));
+      persist(); try{ render(); }catch(_){} try{ if(!$('overlay').classList.contains('open')) buildCalcRows(); }catch(_){} clearInterval(tm);
+      try{ ssToastSafe('✔ ' + tr('Fiyat 3 = Son Satış (net)') + ' · ' + rows.length + ' ' + tr('eski değer yedeklendi') + (kat.length ? ' · ' + tr('Fiyat 3 kullanan katalog') + ': ' + kat.join(', ') : '')); }catch(_){} }catch(e){ console.error('f3 mig', e); } }, 5000);
+  /* ürün kartı: Fiyat 3 kilitli, Son Satış'tan */
+  const card = () => { if(!isNet()) return; const i = $('fp3'); if(!i) return; i.disabled = true; i.style.background = '#f1f3f5'; i.title = tr('Son Satış\'tan (KDV hariç) hesaplanır – kilitli'); const s = num($('f_son').value), k = num($('f_kdv').value) ?? 7; i.value = s==null ? '' : String(Math.round(s/(1+k/100)*100)/100).replace('.', ','); };
+  { const _om = openModal; openModal = function(){ const r = _om.apply(this, arguments); try{ card(); }catch(_){} return r; }; }
+  document.addEventListener('input', e=>{ if(e.target && (e.target.id==='f_son')) setTimeout(card, 0); }); document.addEventListener('change', e=>{ if(e.target && (e.target.id==='f_kdv' || e.target.id==='f_son')) setTimeout(card, 0); });
+  /* Fiyat seviyeleri penceresi: eski Fiyat 3 yedeği (Excel) */
+  window.npF3Yedek = () => { let Y = null; try{ Y = JSON.parse(localStorage.getItem(KY)||'null'); }catch(_){} if(!Y || !Y.rows) return alert(tr('Yedek yok.')); npXlsx(tr('Eski Fiyat 3 yedeği') + ' (' + (Y.ad||'') + ')', [tr('Stok kodu'), tr('Ürün'), tr('Grup'), (Y.ad||'Fiyat 3') + ' (' + tr('eski') + ')'], Y.rows.map(r=>[r.stok, r.ad, r.grup, num(r.f3)]), 'Fiyat3_yedek'); };
+  /* 23.12. (Sedat): yedek Excel düğmesi istenmedi – yedek sadece programda (nakis_f3_yedek_v1) durur */
+  i18nAdd({"Son Satış (net)":"VK netto","eski değer yedeklendi":"alte Werte gesichert","Eski Fiyat 3 yedeği":"Sicherung alter Preis 3"});
 })();
 </script>
 </body>

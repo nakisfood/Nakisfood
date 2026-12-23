@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-23 22:20",
+  "tr": "Fiyat 3 = «Son Satış (net)»: her üründe Son Satış'ın KDV hariç hali (ör. 16,99 → 15,88 €; ürünün kendi KDV'sine göre). Ürün kartında kilitli, Son Satış değişince kendisi değişir; Son Satış boşsa boş. Eski Fiyat 3 (Özel Müşteri Fiyatı) rakamları admin girişinde bir kez programın içinde yedeklenir. Hazır Kataloglar, Teklifler ve diğer seviye seçimlerinde Fiyat 3 çıkmaz. Müşteri kartında VKF3 · Son Satış (net) seçilebilir; bu müşteri Müşteri fiyat opsiyonlarına kendiliğinden gelir ve ürün ürün bu fiyatla çıkar.",
+  "de": "Preis 3 = VK netto (gesperrt, aus VK brutto); nicht in Katalogen/Angeboten; Kunden VKF3 in Preisoptionen."
+ },
+ {
   "id": "2026-12-23 21:10",
   "tr": "Müşteri fiyat opsiyonları: aynı üst grup (ör. DÖNER) iki kere görünüyordu – opsiyonlu alt grubu üstte, diğerleri «Diğer gruplar»da. Artık bir üst grubun alt gruplarından birinde opsiyon varsa o üst grubun bütün alt grupları birlikte üstte, tek başlık altında.",
   "de": "Obergruppe wird nicht mehr geteilt."
