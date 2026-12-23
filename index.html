@@ -16910,6 +16910,7 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
       xlsx:()=>npXlsx(tr(TF) + ' – ' + (c.sirket||''), [tr('Grup / ürün'), tr('İndirim %'), tr('Özel fiyat €')], rows.map(r=>r.slice(0,3)), 'Fiyat_opsiyonlari_' + (c.no||'')), xlsxLabel:'Excel indir'}); }
   /* toplu liste: opsiyonlar alt alta (grup, altında ürüne özel) */
   function optLines(o){ const out = []; if(!o) return out; const G = groups(), PS = prods(), E = v => num(v).toFixed(2).replace('.',',') + ' €';
+    Object.entries(o.t||{}).forEach(([u, x])=>{ if(num(x.p)!=null) out.push({k:'g', g:'📂 ' + u + ' (' + tr('üst grubun hepsi') + ')', v:'%' + P(x.p)}); }); /* 23.12.: üst grup % */
     G.forEach(g=>{ const x = (o.g||{})[g] || {}, U = PS.filter(p=>grpOf(p)===g && (o.u||{})[p.id] && (num(o.u[p.id].p)!=null || num(o.u[p.id].e)!=null));
       const gv = num(x.e)!=null ? E(x.e) : num(x.p)!=null ? '%' + P(x.p) : ''; if(!gv && !U.length) return;
       out.push({k:'g', g, v:gv});

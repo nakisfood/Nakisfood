@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-23 18:25",
+  "tr": "Düzeltme: Müşteri fiyat opsiyonları toplu liste / ön izleme / Excel üst grup yüzdesini göstermiyordu («opsiyon yok» yazıyordu). Artık «📂 TATLI (üst grubun hepsi) – %5» gibi görünüyor.",
+  "de": "Fix: Gesamtliste zeigt Obergruppen-%."
+ },
+ {
   "id": "2026-12-23 18:10",
   "tr": "Düzeltme: Müşteri fiyat opsiyonlarında sadece üst grup % yazılmış müşteri için «bu müşteride fiyat opsiyonu yok – listeden çıkarılsın mı?» diye yanlış soruluyordu. Üst grup % da opsiyon sayılıyor; müşteri listede kalır.",
   "de": "Fix: Obergruppen-% zählt als Option."
