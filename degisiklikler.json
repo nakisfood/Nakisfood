@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-24 19:15",
+  "tr": "Fiyat opsiyonları – «Toplu ön izleme / çıktı»: önce «Nasıl listelensin?» sorar. 📋 Hepsi (şimdiki gibi, hiçbir şey seçmeden) · 👤 Müşteri bazlı (aranıp seçilen müşteriler; hepsi işaretsiz gelir) · 📂 Opsiyon bazlı (üst grup → alt grup → ürün; her satırda opsiyon, müşteri, fiyat seviyesi; Üst gruplar / Alt gruplar / Ürünler ve «Grup seç» filtreleri). Hepsi ön izleme, PDF ve Excel.",
+  "de": "Sammelausgabe: Alle / nach Kunden / nach Optionen."
+ },
+ {
   "id": "2026-12-24 18:55",
   "tr": "Müşteri kartında yeni «💶 Fiyat opsiyonları» kutusu (teslimat adreslerinin altında, admin): opsiyonları renkli etiketlerle gösterir – 📂 üst grup, alt grup, ✎ ürüne özel; Bayi/Toptan/Tezgah müşterisinde ⭐ seviye. «Aç ▸» müşterinin fiyat opsiyonları sayfasını açar. Opsiyonu yoksa «➕ Opsiyon tanımla»: müşteri kategorisine göre Dergah ya da Dış piyasa listesine eklenir ve sayfa açılır. Kartta sadece görünür, değişiklik opsiyon sayfasında yapılır.",
   "de": "Kundenkarte: Box Preisoptionen mit Öffnen / Option anlegen."
