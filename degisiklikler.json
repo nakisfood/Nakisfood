@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-24 18:20",
+  "tr": "Liefer (teslimat) adresleri: ana kartlar CSB ile bulunur – 12894 Dogantürk (3), 12508 (1, Golden Feinkost Dortmund), 12181 Selha (10), 12906 Servet (4), 12902 Sütsan (3), 13259 (3, MERT-CAN). Yeni müşteri kartı açılmaz; adresler sadece ana kartın teslimat listesine yazılır ve müşteri Adres opsiyonları (teslimat) → Dış piyasa listesine eklenir. Zaten ekli adres atlanır, fatura adresine dokunulmaz, bulunamayan CSB söylenir. Admin girişinde Ceyon sorusundan sonra bir kez sorar («Ekle»).",
+  "de": "Lieferadressen für 6 Kunden (per CSB), keine neuen Kundenkarten."
+ },
+ {
   "id": "2026-12-24 18:00",
   "tr": "Ceyon düzeltme: 12899 / 12900 / 12901 depoların CSB numarası; teslimat adresleri artık ana Ceyon GmbH kartına (Müşteri No 10541 · CSB 12898 · Wuppertal) eklenir. Admin girişinde yeniden sorar («Ekle»). Fatura adresi Schwesterstr. 58, Wuppertal aynen kalır.",
   "de": "Ceyon: Lieferadressen zur Hauptkarte 10541 / CSB 12898."
