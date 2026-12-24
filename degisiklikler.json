@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-24 18:55",
+  "tr": "Müşteri kartında yeni «💶 Fiyat opsiyonları» kutusu (teslimat adreslerinin altında, admin): opsiyonları renkli etiketlerle gösterir – 📂 üst grup, alt grup, ✎ ürüne özel; Bayi/Toptan/Tezgah müşterisinde ⭐ seviye. «Aç ▸» müşterinin fiyat opsiyonları sayfasını açar. Opsiyonu yoksa «➕ Opsiyon tanımla»: müşteri kategorisine göre Dergah ya da Dış piyasa listesine eklenir ve sayfa açılır. Kartta sadece görünür, değişiklik opsiyon sayfasında yapılır.",
+  "de": "Kundenkarte: Box Preisoptionen mit Öffnen / Option anlegen."
+ },
+ {
   "id": "2026-12-24 18:35",
   "tr": "Adres opsiyonları (teslimat): Kaydet'e basınca önce sorar – «Müşteri kartına işlensin mi?» (kaç teslimat adresi, ana adres); Dergah ve Dış piyasa ikisinde de. Ayrıca bir kez: listedeki bütün müşterilerin teslimat adresleri karta tam işlenir (Teslimat Adresi Hayır kalmışsa Evet, eski tek adres kaydı listeye çevrilir); adreslere dokunulmaz.",
   "de": "Adressoptionen: Rückfrage vor dem Speichern in die Kundenkarte; einmalige Synchronisierung."
