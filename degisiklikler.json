@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-24 18:00",
+  "tr": "Ceyon düzeltme: 12899 / 12900 / 12901 depoların CSB numarası; teslimat adresleri artık ana Ceyon GmbH kartına (Müşteri No 10541 · CSB 12898 · Wuppertal) eklenir. Admin girişinde yeniden sorar («Ekle»). Fatura adresi Schwesterstr. 58, Wuppertal aynen kalır.",
+  "de": "Ceyon: Lieferadressen zur Hauptkarte 10541 / CSB 12898."
+ },
+ {
   "id": "2026-12-24 17:50",
   "tr": "Ceyon GmbH (12899): admin girişinde bir kez sorar, «Ekle» denince kartına 3 teslimat adresi eklenir – ⭐ 12899 Mönchengladbach (DEPO-MÖNCHENGLADBACH), 12900 Aachen (DEPO-AACHEN), 12901 Oberhausen (DEPO-OBERHAUSEN). Kartı olan adres bağlı (🔗) eklenir, zaten ekli olan atlanır, fatura adresine dokunulmaz. Müşteri, Müşteri opsiyonları → Adres opsiyonları (teslimat) → Dış piyasa listesine de eklenir.",
   "de": "Ceyon GmbH: 3 Lieferadressen + Adressoptionen (Außenmarkt)."

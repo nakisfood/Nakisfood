@@ -17885,16 +17885,17 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
 /* 24.12. (Sedat): Ceyon GmbH – 12899 müşteri kartına teslimat (Liefer) adresleri: 12899 Mönchengladbach, 12900 Aachen, 12901 Oberhausen.
    Önce bakılır: kartı olan bağlı (ilgi) olarak eklenir (npTesFrom – ref), olmayan elle; zaten ekli olan atlanır. Admin girişinde bir kez sorulur. */
 (function(){
-  const KF = 'nakis_ceyon_2412', T = x => typeof tr==='function' ? tr(x) : x, s = v => String(v==null ? '' : v).trim();
+  const KF = 'nakis_ceyon2_2412', T = x => typeof tr==='function' ? tr(x) : x, s = v => String(v==null ? '' : v).trim();
   const R = [['12899','Ceyon GmbH','Sittardstraße','44 - 50','41061','Mönchengladbach','004921613093200','DEPO-MÖNCHENGLADBACH'],['12900','Ceyon GmbH','Danziger Str.','4','52078','Aachen','004924195718980','DEPO-AACHEN'],['12901','Ceyon GmbH','Vestische Str.','109','46117','Oberhausen','00492027476476','DEPO-OBERHAUSEN']];
-  const nb = v => s(v).replace(/^0+/, ''), key = x => norm(s(x.cadde) + s(x.kapi) + s(x.plz)).replace(/[^a-z0-9]/g, '');
-  function plan(){ const ALL = window.npCariAll ? npCariAll() : [], byNo = no => ALL.find(c=>nb(c.no)===nb(no)), M = byNo('12899'); if(!M) return null;
+  const P_M = M => M.id, nb = v => s(v).replace(/^0+/, ''), key = x => norm(s(x.cadde) + s(x.kapi) + s(x.plz)).replace(/[^a-z0-9]/g, '');
+  /* 24.12. (Sedat): 12899 / 12900 / 12901 = depoların CSB (ya da Müşteri) numarası; adresler ana Ceyon kartına (CSB 12898 · DATEV 10541) eklenir */
+  function plan(){ const ALL = window.npCariAll ? npCariAll() : [], byNo = no => ALL.find(c=>nb(c.csb)===nb(no)) || ALL.find(c=>nb(c.no)===nb(no)), M = ALL.find(c=>nb(c.csb)==='12898') || ALL.find(c=>nb(c.no)==='10541') || byNo('12899'); if(!M) return null;
     const L = JSON.parse(JSON.stringify(npTesL(M))), have = new Set(L.map(x=>x.ref).filter(Boolean)), hk = new Set(L.map(key)), add = [];
-    R.forEach(r=>{ const c = byNo(r[0]); const e = c ? Object.assign(npTesFrom(c), {not: s(r[7])}) : Object.assign(npTesNew(), {ad:r[1], cadde:r[2], kapi:r[3], plz:r[4], sehir:r[5], ulke:'D', tel:r[6], not:r[7]});
+    R.forEach(r=>{ let c = byNo(r[0]); if(c && c.id===P_M(M)) c = null; const e = c ? Object.assign(npTesFrom(c), {not: s(r[7])}) : Object.assign(npTesNew(), {ad:r[1], cadde:r[2], kapi:r[3], plz:r[4], sehir:r[5], ulke:'D', tel:r[6], not:r[7]});
       const skip = (c && have.has(c.id)) || hk.has(key(e)); add.push({r, c, e, skip}); });
     return {M, L, add}; }
   function run(P){ const L = P.L.slice(); P.add.filter(x=>!x.skip).forEach(x=>L.push(x.e)); const tmp = npTesFix({tAL:L, tAMain:P.M.tAMain || (L[0] && L[0].id) || ''});
-    const ok = window.npCariApply(P.M.id, {tAL:tmp.tAL, tAMain:tmp.tAMain, tA:tmp.tA, tAyri:true}, T('Ceyon teslimat adresleri (12899 / 12900 / 12901)'));
+    const ok = window.npCariApply(P.M.id, {tAL:tmp.tAL, tAMain:tmp.tAMain, tA:tmp.tA, tAyri:true}, T('Ceyon teslimat adresleri (depolar 12899 / 12900 / 12901)'));
     /* 24.12. (Sedat): Müşteri opsiyonları → Adres opsiyonları (teslimat) → Dış piyasa listesine de eklenir (arayıp bulunur) */
     if(ok){ try{ const KA = 'nakis_adres_ops_v1'; let D = {}; try{ D = JSON.parse(localStorage.getItem(KA)||'{}') || {}; }catch(_){} D.dergah = D.dergah || []; D.dis = D.dis || []; D.ops = D.ops || {};
         if(!D.dis.includes(P.M.id) && !D.dergah.includes(P.M.id)){ D.dis.push(P.M.id); localStorage.setItem(KA, JSON.stringify(D)); } }catch(e){ console.error('ceyon adres ops', e); } }
@@ -17902,10 +17903,10 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
   window.npCeyonPlan = plan;
   const tm = setInterval(()=>{ try{ if(localStorage.getItem(KF)){ clearInterval(tm); return; } if(typeof me==='undefined' || !me || uKey(me.u)!=='admin' || window.NP_RO || document.body.classList.contains('locked') || !window.npDlg || !window.npCariAll) return;
       const ss = window.npSyncState && window.npSyncState(); if(window.NP_RAILWAY && ss && (!ss.db || (ss.dirty && ss.dirty.length) || ss.pushing)) return; if(document.getElementById('npDlg')) return;
-      const P = plan(); clearInterval(tm); if(!P){ localStorage.setItem(KF, JSON.stringify({at:new Date().toISOString(), yok:'12899'})); try{ ssToastSafe('⚠ ' + T('12899 numaralı müşteri bulunamadı – Ceyon teslimat adresleri eklenmedi')); }catch(_){} return; }
+      const P = plan(); clearInterval(tm); if(!P){ localStorage.setItem(KF, JSON.stringify({at:new Date().toISOString(), yok:'12899'})); try{ ssToastSafe('⚠ ' + T('Ceyon ana kartı (CSB 12898) bulunamadı – teslimat adresleri eklenmedi')); }catch(_){} return; }
       const todo = P.add.filter(x=>!x.skip);
       if(!todo.length){ localStorage.setItem(KF, JSON.stringify({at:new Date().toISOString(), zaten:true})); try{ ssToastSafe('✔ ' + T('Ceyon teslimat adresleri zaten ekli')); }catch(_){} return; }
-      const msg = '🚚 ' + (P.M.sirket||'') + ' (' + s(P.M.no) + ') – ' + T('teslimat adresleri eklensin mi?') + '\n\n' + P.add.map(x=>(x.skip ? '✔ ' + T('zaten var') + ': ' : x.c ? '🔗 ' + T('kartı var, bağlı eklenir') + ': ' : '➕ ' + T('kartı yok, elle eklenir') + ': ') + x.r[0] + ' · ' + npTesTxt(x.e) + ' · ' + x.r[7]).join('\n') + '\n\n' + T('Ana teslimat adresi değişmez (yoksa ilk adres olur).') + '\n' + T('Müşteri opsiyonları → Adres opsiyonları (teslimat) → Dış piyasa listesine de eklenir.');
+      const msg = '🚚 ' + (P.M.sirket||'') + ' (' + T('Müşteri No') + ' ' + s(P.M.no) + ' · CSB ' + s(P.M.csb) + ') – ' + T('teslimat adresleri eklensin mi?') + '\n\n' + P.add.map(x=>(x.skip ? '✔ ' + T('zaten var') + ': ' : x.c ? '🔗 ' + T('kartı var, bağlı eklenir') + ': ' : '➕ ' + T('kartı yok, elle eklenir') + ': ') + x.r[0] + ' · ' + npTesTxt(x.e) + ' · ' + x.r[7]).join('\n') + '\n\n' + T('Ana teslimat adresi değişmez (yoksa ilk adres olur).') + '\n' + T('Müşteri opsiyonları → Adres opsiyonları (teslimat) → Dış piyasa listesine de eklenir.');
       window.npDlg({kind:'confirm', msg, yes:'✔ ' + T('Ekle'), no:T('Şimdi değil'), cb:ok=>{ if(!ok) return; if(run(P)){ localStorage.setItem(KF, JSON.stringify({at:new Date().toISOString(), n:todo.length})); try{ ssToastSafe('✔ ' + todo.length + ' ' + T('teslimat adresi eklendi') + ' – ' + (P.M.sirket||'')); }catch(_){} } }}); }catch(e){ console.error('ceyon', e); } }, 5000);
 })();
 </script>
