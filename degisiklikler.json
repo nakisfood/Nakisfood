@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-28 14:00",
+  "tr": "Bayi Kullanıcıları sayfası artık Özel Kullanıcılar sayfasının aynısı: aynı büyük kartlar (Kullanıcılar · Fiyat Listeleri · Afişler · İade Formları), Fiyat Listeleri / Afişler'de klasörler, arama, Tümü / Yayında / Yayında değil, toplu yayınla / taşı / sil, dosya yükle – hepsi sadece bayilere gönderilenlerle. Özel kullanıcıların sayfası değişmedi.",
+  "de": "Händler-Seite im gleichen Aufbau wie Spezielle Benutzer."
+ },
+ {
   "id": "2026-12-28 13:00",
   "tr": "Düzeltme: Bayi Kullanıcıları sayfası bazen özel kullanıcıların listelerini/afişlerini gösteriyordu (12 / 115 – onlar özel kullanıcılarındı). Artık her zaman sadece bayilere gönderilenleri gösterir. Sayfa Özel Kullanıcılar gibi büyük kartlarla: Kullanıcılar · Fiyat Listeleri (yayında · toplam) · Afişler · İade Formları.",
   "de": "Fix: Händler-Seite zeigt Listen/Plakate sofort."
