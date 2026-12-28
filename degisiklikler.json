@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-28 12:20",
+  "tr": "Bayi Kullanıcıları: ekleme satırı artık başlıklı – Bayi: [🔍 Müşteri seç] · Kullanıcı adı: [girişte yazacağı ad] · Şifre: [görünür]. Kullanıcı adı kendiliğinden dolmaz, sen yazarsın. Listede sütunlar: Bayi · Kullanıcı adı · Şifre.",
+  "de": "Händler-Benutzer: beschriftete Felder Händler / Benutzername / Passwort."
+ },
+ {
   "id": "2026-12-28 12:00",
   "tr": "Yeni: Yönetim → 🤝 Bayi Kullanıcıları (ayrı sayfa). Kullanıcılar: «🔍 Müşteri seç» ile bütün müşterilerden bayi seçilir, kullanıcı adı + şifre (şifre göster, değiştir, müşteriyi değiştir, sil). Fiyat Listeleri / Afişler: bayilere gönderilenler (yayınla / önizle / sil). İade Formları: sadece bayilerden gelenler (Özel Kullanıcılar'da bayi formları görünmez). Hazır Kataloglar ve Afişler'de «Gönder» artık sorar: ☐ Özel kullanıcılara (sadece Vakıf katalogları) · ☐ Bayilere (her katalog / afiş, bütün bayiler görür). Bayi girince sadece: İade Formu · Ürün Fiyat Listeleri · Afişler; iade formunda «Bölge adı» bayinin firma adıyla dolar. Özel kullanıcılara dokunulmadı.",
   "de": "Neu: Händler-Benutzer (Verwaltung) mit Preislisten, Plakaten, Retouren; Senden fragt Spezielle Benutzer / Händler."
