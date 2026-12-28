@@ -1,5 +1,10 @@
 [
  {
+  "id": "2026-12-28 14:15",
+  "tr": "Düzeltme: Bayi Kullanıcıları'nda Fiyat Listeleri açılınca Özel Kullanıcılar'da en son açık kalan klasör (ör. VAKIF NAKSET ÜRÜNLER LISTESI) seçili geliyordu, bayi listeleri o klasörde olmadığı için «Filtreye uyan dosya yok» görünüyordu. Artık iki sayfa arasında geçince klasör ve filtre seçimi sıfırlanır, klasörler listesiyle açılır.",
+  "de": "Fix: Ordner-/Filterauswahl wird beim Wechsel Spezielle Benutzer ↔ Händler zurückgesetzt."
+ },
+ {
   "id": "2026-12-28 14:00",
   "tr": "Bayi Kullanıcıları sayfası artık Özel Kullanıcılar sayfasının aynısı: aynı büyük kartlar (Kullanıcılar · Fiyat Listeleri · Afişler · İade Formları), Fiyat Listeleri / Afişler'de klasörler, arama, Tümü / Yayında / Yayında değil, toplu yayınla / taşı / sil, dosya yükle – hepsi sadece bayilere gönderilenlerle. Özel kullanıcıların sayfası değişmedi.",
   "de": "Händler-Seite im gleichen Aufbau wie Spezielle Benutzer."
