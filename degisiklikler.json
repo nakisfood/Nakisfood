@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-28 13:00",
+  "tr": "Düzeltme: Bayi Kullanıcıları sayfası bazen özel kullanıcıların listelerini/afişlerini gösteriyordu (12 / 115 – onlar özel kullanıcılarındı). Artık her zaman sadece bayilere gönderilenleri gösterir. Sayfa Özel Kullanıcılar gibi büyük kartlarla: Kullanıcılar · Fiyat Listeleri (yayında · toplam) · Afişler · İade Formları.",
+  "de": "Fix: Händler-Seite zeigt Listen/Plakate sofort."
+ },
+ {
+  "id": "2026-12-28 12:45",
+  "tr": "Bayilere gönder her yerde görünür: Hazır Kataloglar'da her katalogda mor «🤝 Bayilere gönder» (Vakıf olmayanlarda da; gönderildiyse «🤝 ✔ Bayilere · tarih», değiştiyse «Bayilere yeniden gönder»). Toplu gönderme çubuğunda «🤝 Bayilere gönder (N)». Afişler'de her afişte ve klasör kartında 🤝 düğmesi (klasördeki afişleri bayilere gönderir). Katalog klasörlerinde «· 🤝 N bayilerde» sayısı.",
+  "de": "An Händler senden: Buttons in Katalogen, Sammelversand und Plakaten."
+ },
+ {
   "id": "2026-12-28 12:20",
   "tr": "Bayi Kullanıcıları: ekleme satırı artık başlıklı – Bayi: [🔍 Müşteri seç] · Kullanıcı adı: [girişte yazacağı ad] · Şifre: [görünür]. Kullanıcı adı kendiliğinden dolmaz, sen yazarsın. Listede sütunlar: Bayi · Kullanıcı adı · Şifre.",
   "de": "Händler-Benutzer: beschriftete Felder Händler / Benutzername / Passwort."
