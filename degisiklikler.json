@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-29 12:20",
+  "tr": "Stok kodu boş iki ürüne kod verildi (admin girişinde bir kez, kod başka üründe yoksa): NAKSET KUŞBAŞI DREHSPIEß 40 KG → 904007 · NAKSET STEAK DÖNER DREHSPIEß 50 KG → 903023. Değişiklik geçmişine yazılır; sayaç kendiliğinden güncellenir.",
+  "de": "Zwei fehlende Artikelnummern ergänzt (904007, 903023)."
+ },
+ {
+  "id": "2026-12-29 12:00",
+  "tr": "Stok kodu sayacı: Yeni Ürün (ve kopya) kartında Ürün Grubu seçilince Stok Kodu kendiliğinden gelir ve değiştirilemez – grubun aralığındaki (gruptaki kodların çoğunun ilk 3 hanesi, ör. SUCUK 302···) son kod + 1; bütün ürünlerde (pasif dahil) dolu ise bir sonraki boş numara. Altında «SUCUK: son kod 302049 → 302050» yazar. KIYMA DÖNER ve SNACKS DÖNER 902'yi paylaşır, aynı numara iki kez verilmez. Grup seçilmeden ya da kodu verilemeyen grupta Kaydet uyarır. Yeni menü: Ürünler → Stok Kodu Sayacı (her grubun aralığı, ürün sayısı, son kod, sıradaki; hiç ürünü olmayan gruba başlangıç numarası verilir). Mevcut ürünlerin kodlarına dokunulmadı.",
+  "de": "Artikelnummern-Zähler: neue Artikel erhalten automatisch die nächste Nummer der Gruppe (gesperrt)."
+ },
+ {
   "id": "2026-12-28 14:15",
   "tr": "Düzeltme: Bayi Kullanıcıları'nda Fiyat Listeleri açılınca Özel Kullanıcılar'da en son açık kalan klasör (ör. VAKIF NAKSET ÜRÜNLER LISTESI) seçili geliyordu, bayi listeleri o klasörde olmadığı için «Filtreye uyan dosya yok» görünüyordu. Artık iki sayfa arasında geçince klasör ve filtre seçimi sıfırlanır, klasörler listesiyle açılır.",
   "de": "Fix: Ordner-/Filterauswahl wird beim Wechsel Spezielle Benutzer ↔ Händler zurückgesetzt."

@@ -169,7 +169,7 @@
   window.print = function(){};
 
   /* ---------------- 3) GEMEINSAME DATEN ---------------- */
-  const SH = /^nakis_(tesfix_2412|lief_2412|ceyon2_2412|ceyon_2412|dgb2_send_2412|dg_eslesme_v1|dgb2_2412|lv5ad_2312|lvswap_2312|lvswap_yedek_v1|f3_net_2312|f3_yedek_v1|ust_add_2312|ust_fix_2312|ust_grup_v1|bayi_alis_v1|lvren_2212|adr_uren_2212|fop_adis_1812|adres_ops_v1|fiyat_ops_v1|fop_dis_1712|cari_gien_1712|adr_ozel_kundesil_1712|adr_ozel_gmgeri_1712|adr_ozel_birles_1712|adr_ozel_sinif_1712|adres_ozel_fd_v1|adr_ozel_kur_1712|adres_ozel_v1|adr_all_1712|adr_m01_1712|adres_v1|sube_seen_v1|dy_vk_1612|vk_copy_1612|dsp_son_1612|oz_relabel_1512|duyuru_v1|del_modul_1512|mort_fiyat_1512|ren_mortella_1512|bayi_fiyat_v1|delta_redo_v1|delta_map_v1|delta_undo_v1|del_yaprak_1412|ozel_liste_v1|seed_mortella_v2|seed_mortella_1412|mig_basfill_1412|mig_birim_1412|sube_mod_v1|urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|cariler_v1|liste_sablon_v1|cari_tanim_v1|cari_log_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_grafik_0812|mig_delta_0812|mig_delta2_0812|mig_delta3_0812|mig_delta4_0812|mig_gir_0812|mig_unlu_0812|mig_b07_0912|mig_b03_0912|mig_b06_0912|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
+  const SH = /^nakis_(stokfix_2912|stok_bas_v1|tesfix_2412|lief_2412|ceyon2_2412|ceyon_2412|dgb2_send_2412|dg_eslesme_v1|dgb2_2412|lv5ad_2312|lvswap_2312|lvswap_yedek_v1|f3_net_2312|f3_yedek_v1|ust_add_2312|ust_fix_2312|ust_grup_v1|bayi_alis_v1|lvren_2212|adr_uren_2212|fop_adis_1812|adres_ops_v1|fiyat_ops_v1|fop_dis_1712|cari_gien_1712|adr_ozel_kundesil_1712|adr_ozel_gmgeri_1712|adr_ozel_birles_1712|adr_ozel_sinif_1712|adres_ozel_fd_v1|adr_ozel_kur_1712|adres_ozel_v1|adr_all_1712|adr_m01_1712|adres_v1|sube_seen_v1|dy_vk_1612|vk_copy_1612|dsp_son_1612|oz_relabel_1512|duyuru_v1|del_modul_1512|mort_fiyat_1512|ren_mortella_1512|bayi_fiyat_v1|delta_redo_v1|delta_map_v1|delta_undo_v1|del_yaprak_1412|ozel_liste_v1|seed_mortella_v2|seed_mortella_1412|mig_basfill_1412|mig_birim_1412|sube_mod_v1|urun_kar_v1|urun_kar_fiyat_adlari_v1|urun_kar_gruplar_v1|urun_kar_indirim_baz_v1|faturalar_v1|fatura_eslesme_v1|fatura_yeniden_v2|teklifler_v1|teklif_ayar_v1|musteriler_v1|cariler_v1|liste_sablon_v1|cari_tanim_v1|cari_log_v1|musteri_gruplari_v1|musteri_fiyat_v1|fatura_fiyat_v1|ozel_dosya_v1|ozel_klasor_v1|iade_v1|iade_sebep_v1|kar_hedef_v1|mig_ted_v1|tur_v1|denetci_not_v1|mig_den_v1|mig_satgeri_1203|grup_indirim_v1|market_guncel_v1|mig_mgfix_1203|mig_cmpm_1203|mig_wipe_1203|sube_miss_ign_v1|mig_satgeri_hk_1203|mig_bolge_0812|mig_bolgegeri_0812|mig_grafik_0812|mig_delta_0812|mig_delta2_0812|mig_delta3_0812|mig_delta4_0812|mig_gir_0812|mig_unlu_0812|mig_b07_0912|mig_b03_0912|mig_b06_0912|mig_lv2_v1|mig_lv3_v1|mig_lv_v1|sablonlar_v1|receteler_v1|uretimler_v1|kullanicilar_v1|degisiklik_log_v1|hedef_marj_v1|alis_reset_1|gecmis_reset_3|hepsi_aktif_1|ornek_kolonya_1|vakif_market_kopya_v1|koli_birim_2026_11_11|afisler_v1|afis_klasor_v1|hazir_katalog_v1|katalog_pdf_v1|kampanyalar_v1|yukleme_[A-Za-z0-9_]+)$/;
   const isSh = k => SH.test(String(k)); window.npIsSh = isSh;
   const RAW_SET = Storage.prototype.setItem, RAW_REM = Storage.prototype.removeItem, RAW_GET = Storage.prototype.getItem;
   const LS = (()=>{ try{ const s = window.localStorage; RAW_SET.call(s,'np_t','1'); RAW_REM.call(s,'np_t'); return s; }catch(e){ return null; } })();
@@ -18094,6 +18094,60 @@ setTimeout(()=>{ try{ if(me && typeof v49Side==='function') v49Side(); }catch(_)
   /* iade formlarından geri: Bayi Kullanıcıları */
   new MutationObserver(()=>{ try{ if(window.__iaAud!=='bayi') return; const f = $('toolFoot'); if(!f || f.querySelector('[data-babk]') || !/İade|Retour/.test($('toolTtl').textContent)) return; const bb = document.createElement('button'); bb.dataset.babk = '1'; bb.textContent = '← ' + T(TT); bb.style.fontWeight = '700'; bb.onclick = ev=>{ ev.preventDefault(); BA.tab = 'u'; window.openBayiAdmin(); }; f.prepend(bb); }catch(_){} }).observe(document.body, {childList:true, subtree:true});
   i18nAdd({"Bayi Kullanıcıları":"Händler-Benutzer","Yeni bayi kullanıcısı":"Neuer Händler-Benutzer","Bayilere":"An Händler","Bayilere gönderildi":"An Händler gesendet","Kime gönderilsin?":"An wen senden?","Özel kullanıcılara":"An spezielle Benutzer","Bütün bayi kullanıcıları görür":"Alle Händler-Benutzer sehen es","Müşteri (bayi)":"Kunde (Händler)","Bayiler":"Händler"});
+})();
+</script>
+<script type="text/x-np">
+/* 29.12. (Sedat): Stok kodu sayacı – yeni üründe stok kodu grubun aralığından kendiliğinden gelir, değiştirilemez.
+   Aralık: gruptaki 6 haneli kodların çoğunun ilk 3 hanesi (ör. SUCUK 302···). Sıradaki = aralıktaki son kod + 1; bütün ürünlerde (pasif dahil) dolu ise bir sonraki.
+   Hiç ürünü olmayan grup: Ürünler → Stok Kodu Sayacı'nda başlangıç numarası verilir (bir kez). */
+(function(){
+  const KB = 'nakis_stok_bas_v1', T = x => typeof tr==='function' ? tr(x) : x, s = v => String(v==null ? '' : v).trim();
+  const bGet = () => { try{ const v = JSON.parse(localStorage.getItem(KB)||'{}'); return v && typeof v==='object' ? v : {}; }catch(_){ return {}; } };
+  const bSet = o => { try{ localStorage.setItem(KB, JSON.stringify(o)); return true; }catch(_){ return false; } };
+  const allCodes = () => new Set((products||[]).map(p=>s(p.stok)).filter(Boolean));
+  function info(g){ g = s(g); const L = (products||[]).filter(p=>s(p.grup)===g), six = L.map(p=>s(p.stok)).filter(c=>/^\d{6}$/.test(c));
+    const cnt = {}; six.forEach(c=>{ cnt[c.slice(0,3)] = (cnt[c.slice(0,3)]||0) + 1; }); const pre = Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a] || a.localeCompare(b))[0] || '';
+    const U = allCodes(); let start = null, last = null;
+    if(pre){ const inR = six.filter(c=>c.startsWith(pre)).map(Number); last = Math.max(...inR); start = last + 1; }
+    else { const b = s(bGet()[g]); if(/^\d{6}$/.test(b)) start = +b; }
+    if(start==null) return {g, n:L.length, pre:'', last:null, next:null};
+    const top = pre ? +(pre + '999') : +(String(start).slice(0,3) + '999'); let n = start; while(n <= top && U.has(String(n))) n++;
+    return {g, n:L.length, pre: pre || String(start).slice(0,3), last, next: n <= top ? String(n) : null, man: !pre}; }
+  window.npStokInfo = info;
+  /* ürün kartı (yeni ürün / kopya) */
+  function apply(){ try{ if(editId) return; const i = $('f_stok'), g = s(($('f_grup')||{}).value); if(!i) return; const r = g ? info(g) : null;
+      i.value = r && r.next ? r.next : ''; i.readOnly = true; i.style.background = '#eef2f7'; i.title = T('Stok kodu kendiliğinden verilir – değiştirilemez');
+      let n = $('npStokNote'); if(!n){ n = document.createElement('div'); n.id = 'npStokNote'; n.style.cssText = 'font-size:11.5px;margin-top:3px;font-weight:700'; i.parentNode.appendChild(n); }
+      n.style.color = r && r.next ? '#137333' : '#c62828';
+      n.textContent = !g ? '🔢 ' + T('Önce ürün grubunu seçin – stok kodu kendiliğinden gelir') : r && r.next ? '🔢 ' + g + ': ' + (r.last ? T('son kod') + ' ' + r.last + ' → ' : T('başlangıç') + ' → ') + r.next : '⚠ ' + g + ': ' + T('stok kodu aralığı yok – Ürünler → Stok Kodu Sayacı\'ndan başlangıç verin'); }catch(e){ console.error('stok sayaç', e); } }
+  function clearRo(){ try{ const i = $('f_stok'); if(i && editId){ i.readOnly = false; i.style.background = ''; i.title = ''; } const n = $('npStokNote'); if(n && editId) n.remove(); }catch(_){} }
+  { const _om = openModal; openModal = function(){ const r = _om.apply(this, arguments); setTimeout(()=>{ if(editId) clearRo(); else apply(); }, 0); return r; }; }
+  { const _cp = copyProduct; copyProduct = function(){ const r = _cp.apply(this, arguments); setTimeout(apply, 0); return r; }; }
+  document.addEventListener('change', e=>{ if(e.target && e.target.id==='f_grup' && !editId) apply(); }, true);
+  window.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('#btnSave'); if(!b || editId) return; apply(); if(!s(($('f_stok')||{}).value)){ e.preventDefault(); e.stopImmediatePropagation(); alert(T('Stok kodu verilemedi.') + '\n' + T('Ürün grubunu seçin. Grubun hiç ürünü yoksa Ürünler → Stok Kodu Sayacı\'ndan başlangıç numarası verin.')); } }, true);
+  /* sayaç ekranı */
+  function body(){ const G = [...new Set((typeof groups!=='undefined' ? groups : []).concat((products||[]).map(p=>s(p.grup))).filter(Boolean))].sort((a,b)=>{ const x = info(a), y = info(b); return (x.pre||'999').localeCompare(y.pre||'999') || a.localeCompare(b,'tr'); });
+    return `<div style="font-size:13px;color:#475569;margin-bottom:8px">🔢 ${esc(T('Yeni ürün açınca stok kodu grubun aralığından kendiliğinden verilir (değiştirilemez). Aralık = gruptaki kodların çoğunun ilk 3 hanesi.'))}</div><div class="ttab"><table><thead><tr><th>${esc(T('Ürün grubu'))}</th><th>${esc(T('Aralık'))}</th><th class="num">${esc(T('Ürün'))}</th><th>${esc(T('Son kod'))}</th><th>${esc(T('Sıradaki'))}</th></tr></thead><tbody>${G.map(g=>{ const r = info(g); return `<tr><td><b>${esc(g)}</b></td><td>${r.pre ? `<b>${esc(r.pre)}</b>···` : '<span class="na">–</span>'}</td><td class="num">${r.n}</td><td>${r.last ? esc(String(r.last)) : '<span class="na">–</span>'}</td><td>${r.next ? `<b style="color:#137333">${esc(r.next)}</b>` + (r.man ? ` <span class="na" style="font-size:11px">(${esc(T('başlangıç verildi'))})</span>` : '') : r.n && !r.pre ? `<span style="color:#c62828">${esc(T('6 haneli kod yok'))}</span>` : ''}${!r.pre || r.man ? ` <input data-stb="${esc(g)}" value="${esc(s(bGet()[g]))}" placeholder="${esc(T('başlangıç, ör. 408001'))}" style="width:130px;margin-left:6px"> <button type="button" data-stbs="${esc(g)}">${esc(T('Kaydet'))}</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`; }
+  window.npStokSayac = () => openTool(T('Stok Kodu Sayacı'), 1000, { render(){ $('toolBody').innerHTML = body(); } });
+  document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-stbs]'); if(!b) return; e.preventDefault(); const g = b.dataset.stbs, i = [...document.querySelectorAll('[data-stb]')].find(x=>x.dataset.stb===g), v = s(i && i.value);
+    if(v && !/^\d{6}$/.test(v)) return alert(T('6 haneli bir numara yazın, ör. 408001.')); if(v && allCodes().has(v)) return alert(T('Bu stok kodu başka bir üründe var.'));
+    const o = bGet(); if(v) o[g] = v; else delete o[g]; bSet(o); try{ ssToastSafe('✔ ' + g + ': ' + (v || T('silindi'))); }catch(_){} if(TOOL.render) TOOL.render(); }, true);
+  { const _hs = homeSections; homeSections = function(){ const r = _hs.apply(this, arguments); try{ const g = r.find(x=>x[0]==='prd'); if(g && !g[3].some(t=>t[1]==='Stok Kodu Sayacı')) g[3].push(['report','Stok Kodu Sayacı',null,()=>window.npStokSayac()]); }catch(e){} return r; }; }
+  try{ if(me && typeof v49Side==='function') setTimeout(()=>{ try{ v49Side(); }catch(_){} }, 600); }catch(_){}
+  i18nAdd({"Stok Kodu Sayacı":"Artikelnummern-Zähler","Sıradaki":"Nächste","Son kod":"Letzte Nr.","Aralık":"Bereich"});
+})();
+</script>
+<script type="text/x-np">
+/* 29.12. (Sedat): stok kodu boş iki ürüne kod (bir kez, admin): Kuşbaşı Drehspieß 40 KG → 904007 · Steak Döner Drehspieß 50 KG → 903023 (Sedat; kod başka üründe yoksa) */
+(function(){
+  const KF = 'nakis_stokfix_2912', s = v => String(v==null ? '' : v).trim(), nz = v => norm(s(v)).replace(/[^a-z0-9]/g, '');
+  const FIX = [['KUSBASI DÖNER', 'NAKSET KUSBASI DREHSPIEß 40 KG', '904007'], ['YAPRAK DÖNER', 'NAKSET STEAK DÖNER DREHSPIEß 50 KG', '903023']];
+  const tm = setInterval(()=>{ try{ if(localStorage.getItem(KF)){ clearInterval(tm); return; } if(typeof me==='undefined' || !me || uKey(me.u)!=='admin' || window.NP_RO || document.body.classList.contains('locked') || !products.length) return;
+      const ss = window.npSyncState && window.npSyncState(); if(window.NP_RAILWAY && ss && (!ss.db || (ss.dirty && ss.dirty.length) || ss.pushing)) return; clearInterval(tm);
+      const used = new Set(products.map(p=>s(p.stok)).filter(Boolean)), ch = [], res = [];
+      FIX.forEach(([g, ad, code])=>{ const p = products.find(x=>nz(x.ad)===nz(ad)); if(!p){ res.push('⚠ ' + ad + ': ' + tr('ürün bulunamadı')); return; } if(s(p.stok)){ res.push('✔ ' + ad + ': ' + tr('zaten var') + ' ' + p.stok); return; } if(used.has(code)){ res.push('⚠ ' + code + ' ' + tr('başka üründe var')); return; } ch.push({old:p, np:Object.assign({}, p, {stok:code})}); used.add(code); res.push('✔ ' + ad + ' → ' + code); });
+      if(ch.length) commitProducts(ch, true); localStorage.setItem(KF, JSON.stringify({at:new Date().toISOString(), res}));
+      try{ ssToastSafe(res.join(' · ')); }catch(_){} try{ render(); }catch(_){} }catch(e){ console.error('stokfix', e); } }, 5000);
 })();
 </script>
 </body>
